@@ -1,0 +1,11 @@
+# Netlify-headers (werkt ook bij slepen-en-neerzetten via Netlify Drop).
+# De CSP zorgt ervoor dat de pagina alleen met zichzelf mag praten:
+# je TikTok-data kan technisch gezien de browser niet uit.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
