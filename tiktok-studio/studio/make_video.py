@@ -526,6 +526,15 @@ def mix_audio(shots, total, ep, path):
     ln = f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", chain + "," + ln,
                     "-ar", str(sfx.SR), "-ac", "2", path], check=True)
+    # controle op het eindresultaat; zit het er nog naast, dan één keer bijstellen
+    chk = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    off = -14.0 - float(json.loads(chk[chk.rindex("{"):chk.rindex("}") + 1])["input_i"])
+    if abs(off) > 0.2:
+        tmp = path + ".tmp.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af", f"volume={off:.2f}dB,alimiter=limit=0.84:level=false",
+                        "-ar", str(sfx.SR), "-ac", "2", tmp], check=True)
+        os.replace(tmp, path)
     os.remove(raw)
     # envelope per frame (voor mondbeweging)
     hop = sfx.SR // FPS

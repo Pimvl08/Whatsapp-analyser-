@@ -1193,7 +1193,7 @@ def build_shot(spec):
         anchors[pq.get("id", "prop%d" % i)] = list(pr.matrix_world.translation + Vector(pq.get("anchor", (0, 0, 0))))
     cam = camera(spec.get("cam", {}), anchors)
     tgt = spec.get("cam", {}).get("target", [0, 0, 1])
-    lt = anchors.get(tgt, tgt) if isinstance(tgt, str) else tgt
+    lt = anchors.get(tgt, [0, 0, 1]) if isinstance(tgt, str) else tgt  # onbekend id: niet de hele batch laten vallen
     lighting(spec.get("light", "warm"), tuple(lt))
 
 def setup_render(w, h, samples):

@@ -94,8 +94,8 @@ shots:
     extra_props:
       - {type: can, pos: [0.3, -0.1, 0.78], id: blik}
       - {type: book, pos: [0.0, -0.1, 0.78], open: true, color: "#2F8C4F"}
-      - {type: clock, pos: [-0.3, 0.2, 0.78], time: "22:00", scale: 0.45}
-    cam: {target: [0.0, -0.05, 0.85], dist: 1.4, pitch: 50}
+      - {type: clock, pos: [0.28, 0.15, 0.78], time: "22:00", scale: 0.4}
+    cam: {target: [0.02, -0.02, 0.8], dist: 1.15, pitch: 62}
     move: push
     sfx: ["fizz@energydrankje", "pop@boek"]
 
@@ -167,8 +167,8 @@ shots:
     set: kamer_ochtend
     light: morning
     chars:
-      jij: {pose: table, expr: sleep, head: [35, 0, 0], lean: 25}
-    cam: {target: [0, 0.3, 1.0], dist: 2.4, pitch: 14}
+      jij: {pose: table, expr: sleep, head: [30, 0, 0], lean: 30}
+    cam: {target: [0, 0.35, 0.95], dist: 2.1, pitch: 8, yaw: 55}
     move: push
     pause: 0.35
 
@@ -195,8 +195,8 @@ shots:
     light: studio
     props:
       - {type: table, w: 1.0, d: 0.6, pos: [0, 0, 0], cloth: false, color: "#B9A27E"}
-      - {type: sign, text: "VRAAG 1", w: 0.42, h: 0.56, size: 0.06, color: "#FAFAF5", ink: "#222222", pos: [0, -0.05, 0.79], rot: [-90, 0, 0], id: blad, anchor: [0, 0, 0]}
-    cam: {target: blad, dist: 1.0, pitch: 70}
+      - {type: sign, text: "VRAAG 1", w: 0.6, h: 0.8, size: 0.12, color: "#FAFAF5", ink: "#222222", pos: [0, -0.05, 0.79], rot: [-90, 0, 0], id: blad, anchor: [0, 0, 0]}
+    cam: {target: blad, dist: 1.0, pitch: 75, dof: false}
     move: push
     sfx: ["whoosh@draait"]
 
@@ -205,8 +205,8 @@ shots:
     light: studio
     props:
       - {type: table, w: 1.0, d: 0.6, pos: [0, 0, 0], cloth: false, color: "#B9A27E"}
-      - {type: sign, text: "HOE SLAPEN\nKROKODILLEN?", w: 0.42, h: 0.56, size: 0.045, color: "#FAFAF5", ink: "#222222", pos: [0, -0.05, 0.79], rot: [-90, 0, 0], id: blad, anchor: [0, 0, 0]}
-    cam: {target: blad, dist: 0.8, pitch: 75}
+      - {type: sign, text: "HOE SLAPEN\nKROKODILLEN?", w: 0.6, h: 0.8, size: 0.075, color: "#FAFAF5", ink: "#222222", pos: [0, -0.05, 0.79], rot: [-90, 0, 0], id: blad, anchor: [0, 0, 0]}
+    cam: {target: blad, dist: 0.85, pitch: 80, dof: false}
     move: static
     snap: krokodillen
     sfx: ["boom@krokodillen"]

@@ -21,7 +21,7 @@ ingekort; daar kan dan bijv. de zin van een ander personage tussen.
 De tekst voor ElevenLabs (met tags als [excited], [whispers], HOOFDLETTERS voor nadruk) staat in
 `stemmen/<aflevering>/*.txt`; de `say:`-tekst in het script is wat er als ondertitel komt.
 """
-import difflib, hashlib, json, os, re, subprocess, wave
+import difflib, hashlib, json, os, re, subprocess, unicodedata, wave
 
 import numpy as np
 
@@ -31,7 +31,9 @@ _MODEL = None
 
 
 def norm(s):
-    return re.sub(r"[^0-9a-zà-ÿ]", "", s.lower())
+    """Kleine letters, zonder accenten en leestekens: 'Eén,' en 'één' worden allebei 'een'."""
+    s = unicodedata.normalize("NFD", s.lower())
+    return re.sub(r"[^0-9a-z]", "", "".join(c for c in s if not unicodedata.combining(c)))
 
 
 def _load(path, sr=SR):
