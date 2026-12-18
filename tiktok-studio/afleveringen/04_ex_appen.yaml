@@ -1,8 +1,7 @@
 title: "Oud en nieuw: niet je ex appen"
 hook: "POV: je hebt vannacht\nmaar één doel"
 voice: nl-NL-MaartenNeural
-rate: "+8%"
-gap: 0.08
+flow: true         # doorvertellen, zelfde stem en stijl als aflevering 2
 music: chill
 music_db: -20
 cover: {shot: 20, text: "Wie is dit?"}
@@ -40,20 +39,20 @@ scenes:
       vriend2: {pos: [1.7, 0.6], rot: -30, pose: arms_up, expr: happy}
 
 shots:
-  - say: "Oud en nieuw. Huisfeestje bij Daan."
+  - say: "oud en nieuw, huisfeestje bij Daan, harde muziek, de halve klas is er,"
     scene: groep
     cam: {target: [0.2, 0.2, 1.2], dist: 5.0, pitch: 7}
     move: punch
     sfx: [whoosh]
 
-  - say: "Jouw enige doel vanavond:"
+  - say: "en jij hebt vanavond maar één doel:"
     scene: groep
     chars:
       jij: {expr: determined, pose: idle, hold: null}
     cam: {target: jij, frame: face, pitch: 2}
     move: push
 
-  - say: "Niet je ex appen."
+  - say: "niet je ex appen."
     set: studio_paars
     light: studio
     props: [{type: sign, text: "NIET JE EX APPEN", w: 2.2, h: 0.6, size: 0.2, color: "#C8202A", ink: "#FFFFFF", id: bord, anchor: [0, 0, 0], pos: [0, 0, 1.2]}]
@@ -62,7 +61,7 @@ shots:
     snap: ex
     sfx: ["boom@ex"]
 
-  - say: "Biertje één. Makkelijk."
+  - say: "biertje één, makkelijk, biertje twee, makkelijk,"
     scene: groep
     chars:
       jij: {expr: smug}
@@ -70,7 +69,7 @@ shots:
     move: push
     sfx: [pop]
 
-  - say: "Biertje zes. Je pakt je telefoon."
+  - say: "biertje zes, je pakt je telefoon, je duim hangt al boven haar naam,"
     scene: groep
     chars:
       jij: {expr: drunk, pose: text, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9}}
@@ -78,7 +77,7 @@ shots:
     move: push
     sfx: ["pop@zes"]
 
-  - say: "Daan pakt hem af."
+  - say: "Daan pakt hem gewoon af,"
     scene: groep
     chars:
       daan: {pos: [-0.55, 0.15], rot: 25, pose: hold_up, expr: smug, hold: {type: phone, at: [0, 0.02, -0.12], rot: [180, 0, 0], scale: 0.9}}
@@ -87,15 +86,15 @@ shots:
     move: push
     sfx: [whoosh]
 
-  - say: "Tering, echte vriend!"
+  - say: "tering, echte vriend, je houdt van Daan,"
     scene: groep
     chars:
       jij: {expr: love, pose: arms_up, hold: null}
     cam: {target: jij, frame: face, pitch: 2}
     move: punch
 
-  - say: "Drie! Twee! Eén! Gelukkig nieuwjaar!"
-    mood: shout
+  - say: "drie, twee, één, gelukkig nieuwjaar!"
+    intonatie: 1.9
     scene: groep
     chars:
       daan: {pose: arms_up, hold: null, expr: happy}
@@ -109,7 +108,7 @@ shots:
     shake: nieuwjaar
     sfx: ["firework@nieuwjaar", "firework@nieuwjaar"]
 
-  - say: "Iedereen knuffelt iedereen."
+  - say: "iedereen knuffelt iedereen, Daan knuffelt Sanne, Sanne knuffelt Daan,"
     scene: groep
     chars:
       daan: {pos: [-0.45, 0.2], rot: -70, pose: push, hold: null, expr: love}
@@ -119,7 +118,7 @@ shots:
     cam: {target: [0, 0.2, 1.2], dist: 3.6, pitch: 5}
     move: push
 
-  - say: "Jij knuffelt de koelkast."
+  - say: "jij knuffelt de koelkast."
     set: keuken
     light: party
     props: [{type: fridge, pos: [0, 0.75, 0]}]
@@ -129,7 +128,7 @@ shots:
     move: push
     snap: koelkast
 
-  - say: "Je telefoon ligt op tafel."
+  - say: "je telefoon ligt op tafel, helemaal alleen,"
     set: studio_donker
     light: party
     props:
@@ -140,7 +139,7 @@ shots:
     cam: {target: tel, dist: 1.2, pitch: 50}
     move: push
 
-  - say: "Niemand let op."
+  - say: "en niemand let op,"
     scene: groep
     chars:
       daan: {rot: 160, hold: null, pose: arms_up}
@@ -150,7 +149,7 @@ shots:
     cam: {target: [0.2, 0.2, 1.2], dist: 4.6, pitch: 6}
     move: pan_right
 
-  - say: "Nul nul nul één."
+  - say: "nul nul nul één,"
     set: studio_donker
     light: spot
     props: [{type: clock, time: "00:01", id: klok, anchor: [0, 0, 0.22]}]
@@ -158,7 +157,7 @@ shots:
     move: push
     sfx: [ticktock]
 
-  - say: "Ze staat in je telefoon als: niet appen."
+  - say: "ze staat in je telefoon als: niet appen,"
     chat:
       name: "NIET APPEN ❌"
       sub: "laatst gezien om 23:58"
@@ -168,7 +167,7 @@ shots:
     move: push
     snap: niet
 
-  - say: "Je appt haar. Gelukkig nieuwjaar."
+  - say: "je appt haar, gelukkig nieuwjaar, met een hartje,"
     chat:
       name: "NIET APPEN ❌"
       sub: "laatst gezien om 23:58"
@@ -182,8 +181,7 @@ shots:
     move: push
     sfx: ["pop@Gelukkig"]
 
-  - say: "Gelezen."
-    mood: deadpan
+  - say: "gelezen."
     chat:
       name: "NIET APPEN ❌"
       sub: "online"
@@ -194,10 +192,9 @@ shots:
         - {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}
     move: punch
     snap: Gelezen
-    pause: 0.3
+    pause: 0.15
 
-  - say: "Ze is aan het typen."
-    mood: tense
+  - say: "ze is aan het typen,"
     chat:
       name: "NIET APPEN ❌"
       avatar: "#A8432A"
@@ -208,18 +205,15 @@ shots:
         - {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}
     move: push
 
-  - say: "Tering."
-    mood: deadpan
+  - say: "tering."
     set: feest
     light: party
     chars:
       jij: {pos: [0, 0], expr: scared, pose: text, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9}}
     cam: {target: jij, frame: face, pitch: 2}
     move: static
-    pause: 0.25
 
-  - say: "Ze typt nog steeds."
-    mood: tense
+  - say: "ze typt nog steeds, je zweet, je bidt, je hart bonkt als een fucking bas,"
     chat:
       name: "NIET APPEN ❌"
       avatar: "#A8432A"
@@ -248,17 +242,15 @@ shots:
     sfx: [ding]
     pause: 0.3
 
-  - say: "Twee jaar relatie. Wie is dit."
-    mood: deadpan
+  - say: "twee jaar relatie, twee fucking jaar, wie is dit."
     set: feest
     light: party
     chars:
       jij: {pos: [0, 0], expr: {eyes: half, brows: flat, mouth: line}, pose: text, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9}}
     cam: {target: jij, frame: face, pitch: 2, dist: 1.4}
     move: push
-    pause: 0.2
 
-  - say: "Om nul nul drie app je de volgende ex."
+  - say: "om nul nul drie, app je de volgende ex."
     chat:
       name: "NIET APPEN 2 ❌"
       sub: "laatst gezien gisteren"
