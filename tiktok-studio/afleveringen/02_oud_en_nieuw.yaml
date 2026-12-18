@@ -1,8 +1,7 @@
 title: "Oudejaarsavond: jouw vuurwerk"
 hook: "POV: jij hebt dit jaar\nhet vuurwerk gekocht"
 voice: nl-NL-MaartenNeural
-rate: "+8%"
-gap: 0.08
+flow: true         # doorvertellen: vlot, kettingzinnen, grapwoorden los, korte pauzes
 music: sneaky      # zelfgemaakte achtergrondmuziek, ~20 dB onder de stem
 music_db: -20
 cover: {shot: 21, text: "Jouw vuurwerk. Hun brievenbus."}
@@ -56,14 +55,14 @@ sets:
   studio_donker: {type: studio, color: "#1E2A3A"}
 
 shots:
-  - say: "Oudejaarsavond."
+  - say: "Oudejaarsavond, de hele straat ruikt naar kruit en oliebollen,"
     set: straat
     light: newyear
     cam: {target: [0, 4, 5.0], dist: 10, pitch: 0, dof: false}
     move: punch
     sfx: [firework]
 
-  - say: "Jij hebt vuurwerk gekocht. Voor driehonderd fucking euro."
+  - say: "en jij hebt vuurwerk gekocht, voor driehonderd fucking euro,"
     set: straat
     chars:
       jij: {pos: [0.35, 0.6], pose: arms_up, expr: happy}
@@ -78,21 +77,23 @@ shots:
     snap: driehonderd
     sfx: ["ding@driehonderd"]
 
-  - say: "Je vriendin zegt: doe normaal."
+  - say: "Doe even normaal, schat."
+    voice: nl-NL-FennaNeural
     set: straat
     chars:
       vriendin: {pos: [0, 0.6], pose: cross, expr: deadpan}
+    talk: {who: vriendin}
     cam: {target: vriendin, frame: face, pitch: 2}
     move: push
 
-  - say: "Je doet niet normaal."
+  - say: "je doet niet normaal, je doet nooit normaal,"
     set: straat
     chars:
       jij: {pos: [0, 0.6], pose: hold_up, expr: smug, hold: {type: rocket, at: [0, 0.05, -0.1], rot: [150, 0, 0], scale: 0.6}}
     cam: {target: jij, frame: bust, pitch: 3}
     move: punch
 
-  - say: "Om tien uur eet je je eerste oliebol."
+  - say: "om tien uur je eerste oliebol,"
     set: studio_paars
     light: studio
     props: [{type: bowl, n: 8, id: kom, anchor: [0, 0, 0.12]}]
@@ -100,7 +101,7 @@ shots:
     move: push
     sfx: [whoosh]
 
-  - say: "Om half elf je negende."
+  - say: "om half elf je negende,"
     set: woonkamer
     light: warm
     chars:
@@ -110,14 +111,14 @@ shots:
     snap: negende
     sfx: ["pop@negende"]
 
-  - say: "Je hele hoodie zit onder de poedersuiker."
+  - say: "je hele hoodie zit onder de poedersuiker, je ziet eruit als een fucking donut,"
     set: woonkamer
     chars:
       jij: {pos: [0, 0.4], expr: smile, powder: true, pose: shrug}
     cam: {target: jij.body, frame: bust, pitch: 4}
     move: pull
 
-  - say: "Vijf voor twaalf."
+  - say: "vijf voor twaalf,"
     set: studio_donker
     light: spot
     props: [{type: clock, time: "23:55", id: klok, anchor: [0, 0, 0.22]}]
@@ -125,7 +126,7 @@ shots:
     move: push
     sfx: [ticktock]
 
-  - say: "Iedereen naar buiten."
+  - say: "iedereen naar buiten, jij voorop, met de aansteker, als een fucking held,"
     set: straat
     light: newyear
     chars:
@@ -136,7 +137,7 @@ shots:
     move: push
     sfx: [whoosh]
 
-  - say: "Jij steekt de grootste pijl aan."
+  - say: "jij steekt de grootste pijl aan,"
     set: straat
     props:
       - {type: beer, pos: [0, 0, 0], scale: 1.4}
@@ -145,7 +146,7 @@ shots:
     move: push
     sfx: ["fizz@grootste"]
 
-  - say: "Er gebeurt tering niks."
+  - say: "en er gebeurt, niks."
     set: straat
     props:
       - {type: beer, pos: [0, 0, 0], scale: 1.4}
@@ -153,9 +154,9 @@ shots:
       - {type: smoke, pos: [0.05, 0, 0.95], size: 0.25, n: 4}
     cam: {target: pijl, dist: 1.6, pitch: 8}
     move: static
-    pause: 0.45
+    pause: 0.15
 
-  - say: "Je loopt ernaartoe."
+  - say: "je loopt ernaartoe, je buigt je eroverheen,"
     set: straat
     chars:
       jij: {pos: [-0.35, 0.3], rot: 72, pose: reach, lean: 18, expr: determined}
@@ -176,16 +177,15 @@ shots:
     move: punch
     shake: 0.0
 
-  - say: "Je doet het."
+  - say: "je doet het, natuurlijk doe je het,"
     set: straat
     chars:
       jij: {pos: [0, 0.6], expr: determined}
     cam: {target: jij, frame: face, pitch: 0, dist: 1.4}
     move: static
     snap: doet
-    pause: 0.2
 
-  - say: "Hij gaat."
+  - say: "en hij gaat,"
     set: straat
     props:
       - {type: beer, pos: [0, 0, 0], scale: 1.4}
@@ -197,7 +197,7 @@ shots:
     flash: true
     sfx: [launch]
 
-  - say: "De verkeerde kant op. Tering!"
+  - say: "de verkeerde kant op, horizontaal, met een fucking rotgang,"
     set: straat
     props:
       - {type: rocket, pos: [-1.5, 1.5, 1.4], rot: [0, -78, 0], scale: 1.0, flame: true}
@@ -206,7 +206,7 @@ shots:
     move: pan_left
     sfx: [whoosh]
 
-  - say: "Recht door de brievenbus van de buren."
+  - say: "recht door de brievenbus, van de buren,"
     set: buren
     light: newyear
     props:
@@ -219,22 +219,20 @@ shots:
     pop_at: brievenbus
     sfx: ["firework@brievenbus"]
 
-  - say: "Tering."
-    mood: deadpan
+  - say: "tering."
     set: straat
     chars:
       jij: {pos: [0, 0.6], expr: shocked, powder: true}
     cam: {target: jij, frame: face, pitch: 0, dist: 1.4}
     move: punch
-    pause: 0.25
 
-  - say: "Twaalf uur. Gelukkig nieuwjaar!"
+  - say: "twaalf uur, gelukkig nieuwjaar, iedereen zoent, jij kijkt naar nummer veertien,"
     set: straat_finale
     cam: {target: [0, 5, 6], dist: 11, pitch: -10}
     move: pull
     sfx: [firework, "firework@nieuwjaar"]
 
-  - say: "De deur van de buren gaat open."
+  - say: "de deur van de buren gaat open,"
     set: buren_open
     chars:
       buurman: {pos: [0, 2.2], pose: idle, expr: deadpan}
@@ -242,35 +240,36 @@ shots:
     move: rise
     sfx: [thud]
 
-  - say: "De buurman. In zijn badjas."
+  - say: "de buurman, in zijn badjas, op zijn sloffen,"
     set: buren_open
     chars:
       buurman: {pos: [0, 2.2], pose: cross, expr: angry}
     cam: {target: buurman, frame: bust, pitch: 2}
     move: push
 
-  - say: "Met jouw pijl in zijn hand."
+  - say: "met jouw pijl in zijn hand, en hij rookt nog,"
     set: buren_open
     chars:
       buurman: {pos: [0, 2.2], pose: hold_up, expr: deadpan, hold: {type: rocket, scale: 0.5, at: [0, 0.05, -0.1], rot: [150, 0, 0], color: "#3A3A3A"}}
     cam: {target: buurman, frame: bust, pitch: 2, offset: [0, 0, -0.1]}
     move: push
 
-  - say: "Hij zegt: deze is van jou, toch?"
+  - say: "hij zegt: deze is van jou, toch?"
+    quote: {pitch: -30, rate: -14, shift: -2, inton: 1.2}   # oude, chagrijnige buurman
     set: buren_open
     chars:
       buurman: {pos: [0, 2.2], pose: hold, expr: smug, hold: {type: rocket, scale: 0.45, rot: [90, 0, 70], color: "#3A3A3A"}}
     cam: {target: buurman, frame: face, pitch: 2}
     move: push
 
-  - say: "Jij zegt: gelukkig nieuwjaar, buurman."
+  - say: "je zegt: gelukkig nieuwjaar, buurman,"
     set: straat_rustig
     chars:
       jij: {pos: [0, 0.6], pose: wave, expr: nervous, powder: true}
     cam: {target: jij, frame: face, pitch: 2}
     move: push
 
-  - say: "Goed voornemen: verhuizen."
+  - say: "goed voornemen voor dit jaar: verhuizen."
     set: straat_rustig
     props:
       - {type: sale_sign, pos: [0.6, 1.6, 0.15], rot: [0, 0, -10], scale: 1.3, id: bord, anchor: [0, 0, 1.6]}

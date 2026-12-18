@@ -48,7 +48,7 @@ def group(phrases):
     Na "je zegt:" volgt een 'quote': die wordt nagespeeld, met een andere toon dan de verteller."""
     groups, run, kind = [], [], "run"
     for k, ph in enumerate(phrases):
-        if is_punch(ph, k == len(phrases) - 1):
+        if is_punch(ph, k == len(phrases) - 1) and not (kind == "quote" and run):  # een nagespeelde zin loopt door
             if run:
                 groups.append((kind, run)); run = []
             groups.append(("punch", [ph])); kind = "run"
@@ -108,10 +108,11 @@ def _settings(raw, ep):
         shift = raw.get("shift", 0.0)
     inton = raw.get("intonatie", ep.get("intonatie", 1.5))
     rise = raw.get("komma_stijging", ep.get("komma_stijging", 5.0))
-    return voice, rate, pitch, prate, ppitch, inton, shift, rise
+    quote = dict(QUOTE, **raw.get("quote", {}))  # per shot aan te passen, bv. een oude buurman: {pitch: -30, shift: -2}
+    return voice, rate, pitch, prate, ppitch, inton, shift, rise, quote
 
 
-QUOTE = dict(rate=-6, pitch=+22, inton=1.6)  # nagespeelde zin: iets trager, hoger, levendiger dan de verteller
+QUOTE = dict(rate=-6, pitch=+22, inton=1.6, shift=0.0)  # nagespeelde zin: iets trager, hoger, levendiger
 
 
 def _req(kind, phs, st):
@@ -119,7 +120,8 @@ def _req(kind, phs, st):
     if kind == "run":
         return (" ".join(phs), voice, f"{rate:+d}%", f"{pitch:+d}Hz")
     if kind == "quote":
-        return (" ".join(phs), voice, f"{rate + QUOTE['rate']:+d}%", f"{pitch + QUOTE['pitch']:+d}Hz")
+        q = st[8]
+        return (" ".join(phs), voice, f"{rate + q['rate']:+d}%", f"{pitch + q['pitch']:+d}Hz")
     return (phs[0], voice, f"{prate:+d}%", f"{ppitch:+d}Hz")
 
 
@@ -158,7 +160,7 @@ def shot_audio(raw, ep, cache_dir, next_raw=None):
     if not say:
         return None
     st = _settings(raw, ep)
-    voice, rate, pitch, prate, ppitch, inton, shift, rise = st
+    voice, rate, pitch, prate, ppitch, inton, shift, rise, quote = st
     phrases = split_phrases(say)
     groups = group(phrases)
 
@@ -167,7 +169,7 @@ def shot_audio(raw, ep, cache_dir, next_raw=None):
         wav, words, dur = _speak(_req(kind, phs, st), cache_dir)
         bounds = _split_words(phs, words)
         if kind == "quote":
-            wav = tts.shape(wav, QUOTE["inton"], 0.0)
+            wav = tts.shape(wav, quote["inton"], quote["shift"])
         elif kind == "run":
             # komma midden in een doorlopende zin, of vlak voor een grapwoord: toon laten oplopen (spanning)
             next_punch = g + 1 < len(groups) and groups[g + 1][0] == "punch"
