@@ -11,11 +11,11 @@ Kanaal: "Typisch jij" (@typisch_jij). Low-poly 3D-verhaaltjes in de je-vorm voor
   niet per se een stem die op een voorbeeld lijkt. Gebruik `eleven_v4`/`eleven_v3` met audio-tags
   ([excited], [whispers], [laughs], [nervous], [dramatically], [sarcastic] ...), ellipsen en HOOFDLETTERS
   voor nadruk.
-- **Gekozen verteller (goedgekeurd door de gebruiker, proefversie "A"):** ElevenLabs-stem
-  *Daan – Energetic and natural* (`SFlhmoT9q6x81D3fl3dp`) op `eleven_v4`, met veel tags: [excited] aan het
-  begin, [dramatically] voor de clou, [mischievously] bij ondeugende stukjes, [laughs] na een grap,
-  [whispers] voor "tering" als het spannend wordt, [nervous] bij spanning. Niet het snelle, vlakke
-  `eleven_multilingual_v2` (versie "C"); de emotie is belangrijker dan het tempo.
+- **Verteller = een tiener** (16-20 jaar) die het verhaal aan vrienden vertelt: los, droog, een beetje
+  sarcastisch en spannend waar het moet. **Niet te vrolijk en niet hard/schreeuwerig** (feedback gebruiker op
+  Daan met [excited]/[shouting]: "te vrolijk, past niet bij de vibe"). Dus weinig [excited], [happy] en
+  [shouting]; wel [casually], [sarcastic], [mischievously], [whispers], [nervous], [laughs softly], [pause].
+- Per video mag een andere stem als die beter past: kies wat het beste werkt voor dat verhaal.
 - Spreek een aflevering in één keer in (één doorlopend verhaal), niet zin voor zin. Een ander personage
   (bijv. de ex) is een aparte opname met een eigen stem; laat in de verteller-tekst op die plek een
   `[long pause]` staan.
