@@ -5,6 +5,9 @@ Script erin, kant-en-klare TikTok-video eruit (1080x1920, 30 fps, ondertitels pe
 | Onderdeel | Tool | Kosten |
 |---|---|---|
 | Voice-over | Microsoft Edge neural voices via `edge-tts` (Nederlands: Maarten, Fenna, Colette) | gratis |
+| Intonatie | zinsmelodie uitvergroot met Praat (`praat-parselmouth`), per zin een andere stemming | gratis |
+| Achtergrondmuziek | zelf gecomponeerd in `studio/music.py` (geen licenties, geen claims) | gratis |
+| Chatschermen | eigen ontwerp, getekend met Pillow (`studio/chat.py`) | gratis |
 | 3D-beelden | Blender 4.5 (Cycles), alle poppetjes en decors worden uit blokjes opgebouwd | gratis |
 | Ondertitels | Anton + Montserrat (Google Fonts, OFL-licentie) | gratis |
 | Geluidseffecten | zelf gesynthetiseerd in `studio/sfx.py` | gratis |
@@ -16,7 +19,8 @@ Geen ElevenLabs en geen abonnementen nodig.
 
 ```
 afleveringen/   scripts (.yaml), één per video
-studio/         de motor: make_video.py, blender_kit.py (3D), tts.py (stem), sfx.py (geluid)
+studio/         de motor: make_video.py, blender_kit.py (3D), tts.py (stem), sfx.py (geluid),
+                music.py (muziek), chat.py (chatschermen)
 assets/fonts/   lettertypes
 output/         eindvideo's, covers en posttekst
 cache/          stem en renders (wordt hergebruikt, veilig om te wissen)
@@ -61,6 +65,9 @@ title: "Eerste kerst bij haar ouders"
 hook: "POV: je eerste kerst\nbij haar ouders"   # witte tekst bovenin, eerste 2 shots
 voice: nl-NL-MaartenNeural
 rate: "+8%"                                      # spreektempo
+intonatie: 1.6                                   # 1.0 = vlak, 1.6 = levendig (standaard), 2.0 = heel druk
+music: xmas                                      # playful | sneaky | chill | xmas  (of een eigen .mp3)
+music_db: -20                                    # muziek t.o.v. de stem (-20 = licht op de achtergrond)
 
 shots:
   - say: "Er kraakt iets. Het is jouw hand."
@@ -85,27 +92,40 @@ Handige extra's:
 - `snap: woord`: snelle inzoom op een woord (goed voor punchlines).
 - `scene: tafel`: herbruikbare opstelling (decor + personages + props), zie `scenes:`.
 - `pause: 0.3`: extra stilte na de zin (comic timing).
+- `mood: deadpan`: stemming van de zin. hype, deadpan, question, whisper, shout, sad, fast, tense.
+  Zonder `mood` kiest de studio zelf: `!` = hype, `?` = vraag, één of twee woorden ("Tering.") = droog,
+  en verder wisselt het tempo en de toonhoogte per zin, zodat de stem niet vlak klinkt.
+- `intonatie: 2.0` per shot: deze zin extra veel melodie.
+- `chat: {...}`: in plaats van een 3D-beeld een chatscherm (zie `studio/chat.py` voor alle opties:
+  berichten, groepsapp, filmpje, "Gelezen", typ-puntjes, tekst in het invoerveld). Werkt ook met `then:`.
 - `tint: "#FF1E1E"`: knipperend gekleurd licht over het beeld (alarm, politie, disco).
 - `flash: true`: witte flits bij de overgang naar deze shot.
 
-**Personages:** `jij`, `vriendin`, `vader`, `moeder`, `oma`, `vriend`, `baas`, `buurman`, `hond`.
-Aanpassen per aflevering via `cast:` (bv. `moeder: {hat: santa}`).
+**Personages:** `jij`, `vriendin`, `vader`, `moeder`, `oma`, `vriend`, `vriend2`, `broertje`, `tante`, `baas`,
+`buurman`, `hond`. Aanpassen per aflevering via `cast:` (bv. `moeder: {hat: santa}`). Een nieuw personage op basis
+van een bestaand: `cast: {daan: {preset: vriend, top: "#2D5BA8", hat: party}}`. Hoeden: santa, party, cap.
 
 **Gezichten (`expr`):** neutral, smile, happy, angry, furious, shocked, scared, nervous, awkward, smug, pain,
-sleep, shout, determined, deadpan, side_eye, sad, drunk, blush, wink. Of zelf samenstellen:
-`{eyes: wide, brows: angry, mouth: grimace, sweat: true}`.
+sleep, shout, determined, deadpan, side_eye, sad, drunk, blush, wink, sick (groen, misselijk), hungover (wallen),
+love. Of zelf samenstellen: `{eyes: wide, brows: angry, mouth: grimace, sweat: true, bags: true, green: true}`.
 
 **Houdingen (`pose`):** idle, hold, hold_up, wave, arms_up, shrug, point, facepalm, cross, handshake, push,
-table, hips, panic, tpose, cheers, phone, thinking, fists, reach. Zitten: `sit: true`. Liggen: `lie: true`.
+table, hips, panic, tpose, cheers, phone (bellen), text (op je telefoon kijken), thinking, fists, reach.
+Zitten: `sit: true`. Liggen: `lie: true`. Hoofd kantelen: `head: [14, 0, 0]` (omlaag kijken).
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
 drawer, clock, tree, lights, phone, door, hand, couch, bed, fridge, sign, snow, box, kroket, picture,
-rocket, firework_box, oliebol, bowl, burst, sparks, lighter, sale_sign, champagne, lamp_post.
+rocket, firework_box, oliebol, bowl, burst, sparks, lighter, sale_sign, champagne, lamp_post, kapsalon,
+shot_glass, confetti, balloon, disco_ball, toilet, stink. `steak` met `eyes: true` kijkt terug.
+`hand` met `grip: thumb` is een duim omhoog.
 
 **Decors (`set: {type: ...}`):** studio (effen achtergrond), room (kamer met vloer, muur, raam, lampjes),
-exterior_night (huis met sneeuw), street_night (straat met huizen, lantaarns, vuurwerk).
+exterior_night (huis met sneeuw), street_night (straat met huizen, lantaarns, vuurwerk),
+party (huisfeest/kroeg met lichtjes, ballonnen, discobal, spandoek), snackbar (snackbar 's nachts).
+Licht: warm, night, studio, alarm, newyear, spot, party, club, morning.
 
 ## Bij het posten
 
-Zie `GROEIPLAN.md`. Kort: trending geluid erbij op 5-10% volume, bijschrift uit `_post.txt`,
+Zie `GROEIPLAN.md`. Kort: de video heeft al zachte eigen muziek. Voeg je in TikTok toch een trending
+geluid toe, zet dat dan op 5% en het originele geluid op 100%. Bijschrift uit `_post.txt`,
 label "AI-gegenereerd" aanzetten.

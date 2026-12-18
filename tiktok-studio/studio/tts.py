@@ -5,12 +5,16 @@ camerawissels precies op de stem vallen. Resultaten worden gecachet.
 
 Stemmen (gratis): nl-NL-MaartenNeural (man), nl-NL-FennaNeural, nl-NL-ColetteNeural (vrouw),
 nl-BE-ArnaudNeural, nl-BE-DenaNeural (Vlaams).
+
+Met `intonation` (bijv. 1.5) wordt de zinsmelodie achteraf uitvergroot, zodat de stem
+minder vlak klinkt. Dat gebeurt lokaal met Praat (praat-parselmouth), ook gratis.
 """
-import asyncio, hashlib, json, os, subprocess, time
+import asyncio, hashlib, json, os, random, shutil, subprocess, threading, time
 
 import edge_tts
 
 SR = 44100
+_PRAAT = threading.Lock()  # Praat is niet thread-safe
 
 
 async def _synth(text, voice, rate, pitch, volume):
@@ -25,8 +29,50 @@ async def _synth(text, voice, rate, pitch, volume):
     return bytes(audio), words
 
 
-def speak(text, voice="nl-NL-MaartenNeural", rate="+0%", pitch="+0Hz", volume="+0%", cache_dir="cache/tts"):
+def expand_intonation(src, dst, amount=1.5):
+    """Maakt de zinsmelodie groter: hoge tonen hoger, lage iets lager (Praat PSOLA).
+
+    amount 1.0 = origineel. 1.5 = duidelijk levendiger. De lengte van de zin verandert niet,
+    dus de woordtijden voor de ondertitels blijven kloppen.
+    """
+    try:
+        import numpy as np
+        import parselmouth
+        from parselmouth.praat import call
+    except ImportError:  # zonder praat-parselmouth: originele stem
+        shutil.copyfile(src, dst)
+        return
+    snd = parselmouth.Sound(src)
+    man = call(snd, "To Manipulation", 0.01, 60, 450)
+    pt = call(man, "Extract pitch tier")
+    n = call(pt, "Get number of points")
+    if n < 5:
+        shutil.copyfile(src, dst)
+        return
+    f = np.array([call(pt, "Get value at index", i + 1) for i in range(n)])
+    med = float(np.median(f))
+    up, down = amount, 1 + (amount - 1) * 0.45   # vooral omhoog uitvergroten: klinkt enthousiaster
+    call(pt, "Formula", f"min(430, max(60, if self > {med} then {med} * (self/{med})^{up} "
+                        f"else {med} * (self/{med})^{down} fi))")
+    call([pt, man], "Replace pitch tier")
+    call(man, "Get resynthesis (overlap-add)").save(dst, "WAV")
+
+
+def speak(text, voice="nl-NL-MaartenNeural", rate="+0%", pitch="+0Hz", volume="+0%", cache_dir="cache/tts",
+          intonation=1.0):
     """Geeft (wav_pad, woorden, duur) terug. Woordtijden zijn relatief t.o.v. het begin van de (getrimde) wav."""
+    wav, words, dur = _speak(text, voice, rate, pitch, volume, cache_dir)
+    if abs(float(intonation) - 1.0) < 1e-3:
+        return wav, words, dur
+    out = wav[:-4] + f"_i{float(intonation):.2f}.wav"
+    if not os.path.exists(out):
+        with _PRAAT:
+            expand_intonation(wav, out + ".tmp.wav", float(intonation))
+        os.replace(out + ".tmp.wav", out)
+    return out, words, dur
+
+
+def _speak(text, voice, rate, pitch, volume, cache_dir):
     os.makedirs(cache_dir, exist_ok=True)
     key = hashlib.sha1(json.dumps([text, voice, rate, pitch, volume]).encode()).hexdigest()[:16]
     base = os.path.join(cache_dir, key)
@@ -34,14 +80,14 @@ def speak(text, voice="nl-NL-MaartenNeural", rate="+0%", pitch="+0Hz", volume="+
         meta = json.load(open(base + ".json"))
         return base + ".wav", meta["words"], meta["dur"]
     last = None
-    for attempt in range(6):
+    for attempt in range(8):
         try:
             audio, words = asyncio.run(_synth(text, voice, rate, pitch, volume))
             if audio:
                 break
         except Exception as e:  # dienst is soms even kribbig: opnieuw proberen
             last = e
-        time.sleep(2 + attempt * 2)
+        time.sleep(3 + attempt * 4 + random.random() * 2)
     else:
         raise RuntimeError(f"TTS mislukt voor {text!r}: {last}")
     open(base + ".mp3", "wb").write(audio)

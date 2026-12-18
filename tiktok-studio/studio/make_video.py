@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import tts, sfx  # noqa: E402
+import tts, sfx, music, chat  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 SRC_W, SRC_H = 1188, 2112  # 10% marge voor camerabeweging
@@ -65,6 +65,54 @@ class Shot:
     pass
 
 
+# Intonatie: per zin een andere 'stemming' (tempo %, toonhoogte Hz, volume %), bovenop het basistempo.
+MOODS = {
+    "normal": (0, 0, 0),
+    "hype": (10, 14, 10),       # enthousiast, sneller en hoger
+    "deadpan": (-12, -12, 0),   # droog, voor 'Tering.' en punchlines
+    "question": (2, 9, 0),
+    "whisper": (-6, -6, -25),
+    "shout": (12, 22, 20),
+    "sad": (-10, -10, -5),
+    "fast": (18, 4, 0),
+    "tense": (-4, -4, -10),     # spanning opbouwen
+}
+_VARIATION = [(0, 0), (5, 5), (-3, -4), (3, 8), (0, -3), (6, 2)]
+
+
+def _num(s, unit):
+    return int(str(s).replace(unit, "").replace("+", "") or 0)
+
+
+def voice_args(raw, i, ep):
+    """(tekst, stem, tempo, toon, volume, intonatie) voor één zin, met automatische variatie."""
+    say = str(raw.get("say", "")).strip()
+    voice = raw.get("voice", ep.get("voice", "nl-NL-MaartenNeural"))
+    rate = _num(raw.get("rate", ep.get("rate", "+5%")), "%")
+    pitch = _num(raw.get("pitch", ep.get("pitch", "+0Hz")), "Hz")
+    vol = 0
+    mood = raw.get("mood")
+    if mood is None and ep.get("auto_mood", True):
+        words = len(say.split())
+        if say.endswith("!"):
+            mood = "hype"
+        elif say.endswith("?"):
+            mood = "question"
+        elif words <= 2:
+            mood = "deadpan"
+        else:
+            dr, dp = _VARIATION[i % len(_VARIATION)]
+            rate, pitch = rate + dr, pitch + dp
+    dr, dp, dv = MOODS.get(mood or "normal", (0, 0, 0))
+    rate, pitch, vol = rate + dr, pitch + dp, vol + dv
+    inton = raw.get("intonatie", ep.get("intonatie", 1.6))
+    return say, voice, f"{rate:+d}%", f"{pitch:+d}Hz", f"{vol:+d}%", inton
+
+
+def _speak(a, cache):
+    return tts.speak(*a[:5], cache_dir=os.path.join(cache, "tts"), intonation=a[5])
+
+
 def build_timeline(ep, cache):
     voice = ep.get("voice", "nl-NL-MaartenNeural")
     rate = ep.get("rate", "+5%")
@@ -78,9 +126,9 @@ def build_timeline(ep, cache):
     scenes = ep.get("scenes", {})
     # alle zinnen alvast parallel inspreken (scheelt veel wachttijd)
     from concurrent.futures import ThreadPoolExecutor
-    lines = [(str(r.get("say", "")).strip(), r.get("voice", voice), r.get("rate", rate), r.get("pitch", pitch)) for r in ep["shots"]]
-    with ThreadPoolExecutor(4) as ex:
-        list(ex.map(lambda a: tts.speak(*a, cache_dir=os.path.join(cache, "tts")) if a[0] else None, lines))
+    lines = [voice_args(r, i, ep) for i, r in enumerate(ep["shots"])]
+    with ThreadPoolExecutor(2) as ex:  # niet te veel tegelijk: de gratis dienst knijpt dan af
+        list(ex.map(lambda a: _speak(a, cache) if a[0] else None, lines))
     for i, raw in enumerate(ep["shots"]):
         if raw.get("scene"):
             base = scenes[raw["scene"]]
@@ -92,8 +140,7 @@ def build_timeline(ep, cache):
         say = str(raw.get("say", "")).strip()
         s.say = say
         if say:
-            wav, words, dur = tts.speak(say, raw.get("voice", voice), raw.get("rate", rate), raw.get("pitch", pitch),
-                                        cache_dir=os.path.join(cache, "tts"))
+            wav, words, dur = _speak(lines[i], cache)
         else:
             wav, words, dur = None, [], 0.0
         s.wav = wav
@@ -114,6 +161,8 @@ def build_timeline(ep, cache):
             if c is None:
                 continue
             spec["chars"][nm] = deep_merge(cast.get(nm, {}), c)
+        if raw.get("chat"):  # 2D-chatscherm i.p.v. 3D-shot
+            spec = {"chat": raw["chat"]}
         s.spec = spec
         # varianten: 'then' = wissels op woord/tijd, 'talk' = mondbeweging
         s.variants = [("base", 0.0, spec)]
@@ -196,6 +245,12 @@ def render_all(shots, cache, preview):
 
     def need(spec):
         fn, w, h, smp = spec_file(spec, preview)
+        if "chat" in spec:  # chatscherm: direct met Pillow tekenen op volle resolutie
+            fn = "c_" + fn[2:]
+            if not os.path.exists(os.path.join(rdir, fn)):
+                chat.draw(spec["chat"], SRC_W, SRC_H, os.path.join(rdir, fn))
+            seen.add(fn)
+            return os.path.join(rdir, fn)
         if fn not in seen and not os.path.exists(os.path.join(rdir, fn)):
             jobs.append({"out": fn, "w": w, "h": h, "samples": smp, "spec": spec})
         seen.add(fn)
@@ -402,15 +457,23 @@ def mix_audio(shots, total, ep, path):
             fx[i:i + len(x)] += x[: n - i]
     mix = voice + fx
     if ep.get("music"):
-        mpath = os.path.join(ROOT, ep["music"])
-        tmp = path + ".music.wav"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", mpath, "-t", f"{total:.2f}", "-ac", "1", "-ar", str(sfx.SR), tmp], check=True)
-        m = read_wav(tmp)
-        os.remove(tmp)
+        if ep["music"] in music.STYLES:
+            m = music.make(ep["music"], total, ep.get("music_seed", 0))
+        else:
+            mpath = os.path.join(ROOT, ep["music"])
+            tmp = path + ".music.wav"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", mpath, "-t", f"{total:.2f}", "-ac", "1", "-ar", str(sfx.SR), tmp], check=True)
+            m = read_wav(tmp)
+            os.remove(tmp)
+        m = m[:n]
+        # niveau t.o.v. de stem: standaard ~19 dB zachter (zoals in het voorbeeld), iets extra zacht tijdens praten
+        active = np.abs(voice) > 0.02
+        v_rms = np.sqrt(np.mean(voice[active] ** 2)) if active.any() else 0.1
+        m_rms = np.sqrt(np.mean(m ** 2)) or 1
+        lvl = v_rms / m_rms * 10 ** (ep.get("music_db", -19) / 20)
         env = np.convolve(np.abs(voice), np.ones(4410) / 4410, mode="same")
-        duck = 1.0 - 0.6 * np.clip(env * 12, 0, 1)
-        lvl = 10 ** (ep.get("music_db", -20) / 20)
-        mix[: len(m)] += m[:n] * lvl * duck[: len(m)]
+        duck = 1.0 - 0.3 * np.clip(env * 12, 0, 1)
+        mix[: len(m)] += m * lvl * duck[: len(m)]
     peak = np.max(np.abs(mix)) or 1
     mix = mix / peak * 0.89
     pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
@@ -419,7 +482,10 @@ def mix_audio(shots, total, ep, path):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sfx.SR)
         w.writeframes(pcm.tobytes())
     # TikTok-luidheid (~ -14 LUFS)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+    # stem iets voller en 'radio-achtig': lage rommel weg, aanwezigheid erbij, lichte compressie, dan TikTok-luidheid
+    chain = "highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=3," \
+            "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=11"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", chain,
                     "-ar", str(sfx.SR), "-ac", "2", path], check=True)
     os.remove(raw)
     # envelope per frame (voor mondbeweging)

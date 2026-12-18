@@ -37,8 +37,9 @@ Vandaag is het 18 december. Kerst en oud & nieuw zijn de grootste gesprekken van
 | **vr 19 dec, 18:00** | Eerste kerst bij haar ouders (`01_kerst_schoonouders`) | **klaar** |
 | zo 21 dec | Kerstcadeau van je schoonmoeder | idee |
 | di 23 dec | Kerstdiner: jij hebt gekookt | idee |
-| za 27 dec | Twee dagen na kerst: de weegschaal | idee |
+| **do 25 dec, 12:30** | Kerst met een kater (`03_kerst_kater`): precies als half Nederland brak aan de kerstlunch zit | **klaar** |
 | **ma 29 dec, 18:00** | Oudejaarsavond: jouw vuurwerk (`02_oud_en_nieuw`) | **klaar** |
+| **do 1 jan, 12:30** | Oud en nieuw: niet je ex appen (`04_ex_appen`): iedereen ligt dan brak in bed te scrollen | **klaar** |
 | vr 2 jan | Goede voornemens: dag 1 in de sportschool | idee |
 | ma 5 jan | Eerste werkdag na de vakantie | idee |
 
@@ -49,7 +50,28 @@ Daarna **4-5 video's per week**. In het begin is volume het belangrijkste: elke 
 
 **Posttijden (NL):** 12:00-13:00, 17:30-19:00 of 20:30-22:00. Probeer de eerste twee weken verschillende tijden en kijk welke het best werkt.
 
+## Doelgroep: 16-25 jaar
+
+De meeste kijkers op TikTok NL zijn jong. Daarom gaan de nieuwe afleveringen over hun leven: stappen,
+kater, snackbar om 4 uur, de familie-app, je ex appen. Vuistregels:
+
+- **"Je"-vorm en straattaal zoals ze het zelf zeggen**: "tering", "fucking", "met de boys", "even".
+  "Tering." als droge punchline na een plotwending werkt het best (2-4 keer per video).
+- **Ouders/oma als tegenspelers**: jongeren herkennen het, ouderen sturen het door naar hun kinderen.
+- **Telefoon in beeld**: chatschermen ("Gelezen", typ-puntjes, de familie-app) zijn direct herkenbaar.
+- **Callback-einde**: het slot verwijst naar het begin ("Even." / "app je de volgende ex"). Dat laat mensen
+  de video opnieuw kijken, en herhaald kijken is het sterkste signaal voor het algoritme.
+
 ## Ideeën-voorraad (verhalen die bijna iedereen kent)
+
+**Jong & uitgaan (nieuw)**
+- Je eerste keer in de kroeg met je nep-ID
+- Je moeder vindt je vape
+- Festival: je telefoon is op 3% en je bent je vrienden kwijt
+- Je "date" van Tinder blijkt je oude juf
+- Je bijbaan: je eerste dag achter de kassa en je hele klas komt langs
+- Je stuurt een screenshot van de groepsapp... naar de groepsapp
+
 
 **Relatie & familie**
 - Samen naar IKEA "voor één kastje"
@@ -82,7 +104,7 @@ Daarna **4-5 video's per week**. In het begin is volume het belangrijkste: elke 
 5. **Slotzin van max 5 woorden**, liefst een callback. Dan loopt de video vanzelf opnieuw.
 6. **Bijschrift met een vraag** ("Wie heeft dit ook meegemaakt?"): meer reacties = meer bereik.
 7. **3-6 hashtags**: 1-2 brede (#herkenbaar #grappig), 2-3 over het onderwerp (#kerst #schoonouders).
-8. **Trending geluid erbij in de TikTok-app**, volume op 5-10% onder de stem. Gratis, legaal, en TikTok duwt video's met trending geluid harder.
+8. **Muziek zit er al onder** (zelfgemaakt, ~20 dB zachter dan de stem, net als in je voorbeeldvideo). Wil je toch een trending geluid gebruiken, voeg het dan in de TikTok-app toe op 5% en laat het originele geluid op 100%.
 9. **Zet het label "AI-gegenereerd" aan** bij het posten (stem en script zijn met AI gemaakt). TikTok vraagt dat. Het kost geen bereik, en zonder label riskeer je dat je video wordt verwijderd.
 
 ## Meten en bijsturen
