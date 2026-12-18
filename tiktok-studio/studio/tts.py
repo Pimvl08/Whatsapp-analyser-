@@ -29,11 +29,14 @@ async def _synth(text, voice, rate, pitch, volume):
     return bytes(audio), words
 
 
-def expand_intonation(src, dst, amount=1.5):
+def expand_intonation(src, dst, amount=1.5, shift=0.0, rises=()):
     """Maakt de zinsmelodie groter: hoge tonen hoger, lage iets lager (Praat PSOLA).
 
     amount 1.0 = origineel. 1.5 = duidelijk levendiger. De lengte van de zin verandert niet,
     dus de woordtijden voor de ondertitels blijven kloppen.
+    shift: hele stem zoveel halve tonen omhoog/omlaag (bv. -2.5 = dieper, klankkleur blijft).
+    rises: [(begin, eind, halve_tonen), ...]: laat de toon daar oplopen in plaats van zakken
+    (een 'en toen...'-komma die de luisteraar laat wachten op het vervolg).
     """
     try:
         import numpy as np
@@ -52,10 +55,28 @@ def expand_intonation(src, dst, amount=1.5):
     f = np.array([call(pt, "Get value at index", i + 1) for i in range(n)])
     med = float(np.median(f))
     up, down = amount, 1 + (amount - 1) * 0.45   # vooral omhoog uitvergroten: klinkt enthousiaster
-    call(pt, "Formula", f"min(430, max(60, if self > {med} then {med} * (self/{med})^{up} "
-                        f"else {med} * (self/{med})^{down} fi))")
+    k = 2 ** (shift / 12)
+    ramp = "".join(f" * (if x > {a:.3f} and x < {b:.3f} then 2^((x-{a:.3f})/{max(0.02, b - a):.3f}*{r:.2f}/12) "
+                   f"else if x >= {b:.3f} and x < {b + 0.15:.3f} then 2^({r:.2f}/12) else 1 fi fi)"
+                   for a, b, r in rises)
+    call(pt, "Formula", f"min(430, max(55, {k} * (if self > {med} then {med} * (self/{med})^{up} "
+                        f"else {med} * (self/{med})^{down} fi){ramp}))")
     call([pt, man], "Replace pitch tier")
     call(man, "Get resynthesis (overlap-add)").save(dst, "WAV")
+
+
+def shape(wav, amount=1.0, shift=0.0, rises=()):
+    """Gecachte versie van expand_intonation naast het originele bestand."""
+    if abs(amount - 1) < 1e-3 and abs(shift) < 1e-3 and not rises:
+        return wav
+    tag = hashlib.sha1(json.dumps([round(amount, 3), round(shift, 2),
+                                   [[round(a, 3), round(b, 3), round(r, 2)] for a, b, r in rises]]).encode()).hexdigest()[:8]
+    out = wav[:-4] + f"_x{tag}.wav"
+    if not os.path.exists(out):
+        with _PRAAT:
+            expand_intonation(wav, out + ".tmp.wav", amount, shift, rises)
+        os.replace(out + ".tmp.wav", out)
+    return out
 
 
 def speak(text, voice="nl-NL-MaartenNeural", rate="+0%", pitch="+0Hz", volume="+0%", cache_dir="cache/tts",
@@ -80,14 +101,14 @@ def _speak(text, voice, rate, pitch, volume, cache_dir):
         meta = json.load(open(base + ".json"))
         return base + ".wav", meta["words"], meta["dur"]
     last = None
-    for attempt in range(8):
+    for attempt in range(14):
         try:
             audio, words = asyncio.run(_synth(text, voice, rate, pitch, volume))
             if audio:
                 break
         except Exception as e:  # dienst is soms even kribbig: opnieuw proberen
             last = e
-        time.sleep(3 + attempt * 4 + random.random() * 2)
+        time.sleep(min(30, 2 + attempt * 3) + random.random() * 3)
     else:
         raise RuntimeError(f"TTS mislukt voor {text!r}: {last}")
     open(base + ".mp3", "wb").write(audio)

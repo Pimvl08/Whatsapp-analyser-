@@ -62,6 +62,19 @@ kater, snackbar om 4 uur, de familie-app, je ex appen. Vuistregels:
 - **Callback-einde**: het slot verwijst naar het begin ("Even." / "app je de volgende ex"). Dat laat mensen
   de video opnieuw kijken, en herhaald kijken is het sterkste signaal voor het algoritme.
 
+## Zo schrijf je een tekst die meesleept
+
+Uit de voorbeeldvideo gemeten: ruim 3 woorden per seconde, bijna geen stiltes, en een verteller die
+het verhaal naspeelt in plaats van voorleest. Schrijf daarom:
+
+- **Kettingzinnen met komma's**: "een kapsalon, extra knoflooksaus, extra fucking kaas," in plaats van
+  drie losse zinnen met punten. Elke shot eindigt bij voorkeur op een komma, dan loopt het verhaal door.
+- **Eén los klapwoord** na de opbouw: "even.", "Bijna.", "Tering.", "nee." (2-5 keer per video).
+- **Dialoog als pingpong**: een korte vrouwenstem (oma, vriendin) en dan "je zegt: ..." van de verteller.
+- **Vergelijkingen en details die je ziet**: "als een fucking zeemeeuw", "met één schoen".
+- **Callback aan het eind**: de laatste zin pakt het begin terug ("volgend jaar ga je weer stappen, even.").
+- Mik op 60-90 seconden en 180-300 woorden.
+
 ## Ideeën-voorraad (verhalen die bijna iedereen kent)
 
 **Jong & uitgaan (nieuw)**

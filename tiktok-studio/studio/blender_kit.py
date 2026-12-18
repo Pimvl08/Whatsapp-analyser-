@@ -246,7 +246,10 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
         if sitting:
             knee.rotation_euler = (math.radians(-90), 0, 0)
         box((0.18, 0.21, 0.2), (0, 0, -0.1), p["pants"], 0.2, knee, name="shin")
-        box((0.2, 0.3, 0.08), (0, -0.04, -0.2), p["shoes"], 0.3, knee, name="shoe")
+        if p.get("shoe_off") == side:  # één schoen kwijt: alleen een sok
+            box((0.19, 0.27, 0.07), (0, -0.03, -0.2), p.get("sock", "#D9342B"), 0.35, knee, name="sock")
+        else:
+            box((0.2, 0.3, 0.08), (0, -0.04, -0.2), p["shoes"], 0.3, knee, name="shoe")
 
     # romp
     torso = empty("torso", (0, 0, 0.45), (p.get("lean", 0), 0, 0), root)

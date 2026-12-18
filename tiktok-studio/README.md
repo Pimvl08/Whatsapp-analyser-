@@ -84,6 +84,30 @@ shots:
                                    # firework crackle fizz launch  (volume: "alarm*0.8")
 ```
 
+### Doorvertellen (`flow: true`): de meeslepende verteller
+
+Zet `flow: true` bovenin het script en schrijf zoals een verteller praat: korte zinnetjes aan elkaar met
+komma's, af en toe één los woord als klap. De studio leest dan niet meer zin voor zin voor, maar vertelt door:
+
+- zinnetjes binnen een shot gaan in één adem, vlot (`narrator_rate`, standaard 22) en diep
+  (`narrator_pitch` -30 en `narrator_shift` -2.5 halve toon);
+- bij een komma midden in de zin loopt de toon op, zodat je wacht op het vervolg (`komma_stijging`, standaard 4);
+- één los woord aan het eind van een shot ("even.", "Bijna.", "Tering.") wordt een grapwoord: trager en
+  extra diep (`punch_rate` 0, `punch_pitch` -40), met een korte stilte ervoor;
+- na "je zegt:" speelt de verteller de zin na, met een hogere, levendigere toon;
+- de pauzes zijn kort, zoals bij echte TikTok-vertellers (komma ±0,03 s, punt ±0,16 s, vóór een grapwoord meer).
+
+```yaml
+flow: true
+shots:
+  - say: "eerste shotje, makkelijk, tweede shotje, derde fucking shotje, tering,"
+  - say: "je zegt: nee oma, ik ben gewoon moe,"
+  - say: "je haalt het, bijna."
+  - say: "Je ruikt als een snackbar!"
+    voice: nl-NL-FennaNeural       # oma, vriendin: een vrouwenstem die de verteller onderbreekt
+    pitch: "-12Hz"
+```
+
 Handige extra's:
 
 - `then: [{at: woord, chars: {jij: {expr: shocked}}}]`: wissel van gezicht of beeld midden in een zin.

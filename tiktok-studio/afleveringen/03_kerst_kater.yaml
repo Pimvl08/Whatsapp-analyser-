@@ -1,11 +1,10 @@
 title: "Kerst met een kater"
 hook: "POV: je ging 'even'\nstappen op kerstavond"
 voice: nl-NL-MaartenNeural
-rate: "+8%"
-gap: 0.08
+flow: true          # doorvertellen: vlot, diepe stem, grapwoorden traag en laag, korte pauzes
 music: playful
 music_db: -20
-cover: {shot: 14, text: "Het vlees kijkt terug"}
+cover: {shot: 18, text: "Het vlees kijkt terug"}
 post: |
   Even stappen op kerstavond. Even. 💀🎄 Tag die ene vriend die dit is.
   #kerst #kater #kapsalon #stappen #familieapp #herkenbaar #nederland #grappig #fyp
@@ -84,7 +83,7 @@ scenes:
 
 shots:
   # --- KERSTAVOND ------------------------------------------------------
-  - say: "Kerstavond. Je gaat even stappen met de boys."
+  - say: "Kerstavond, je gaat even stappen met de boys,"
     set: club
     light: club
     chars:
@@ -95,18 +94,16 @@ shots:
     move: punch
     sfx: [whoosh]
 
-  - say: "Even."
-    mood: deadpan
+  - say: "even."
     set: club
     light: club
     chars:
       jij: {pos: [0, -0.1], expr: smug}
     cam: {target: jij, frame: face, pitch: 2}
     move: static
-    snap: Even
-    pause: 0.25
+    snap: even
 
-  - say: "Shotje. Nog een shotje. Tering."
+  - say: "eerste shotje, makkelijk, tweede shotje, derde fucking shotje, tering,"
     set: studio_paars
     light: club
     props:
@@ -116,27 +113,37 @@ shots:
       - {type: shot_glass, pos: [0.4, -0.06, 0], scale: 1.6, drink: "#D8342A"}
     cam: {target: shots, dist: 1.0, pitch: 32}
     move: push
-    sfx: [pop, "pop@Nog", "boom@Tering"]
+    sfx: ["pop@eerste", "pop@tweede", "pop@derde", "boom@tering"]
 
-  - say: "Om vier uur sta je bij de snackbar."
+  - say: "om vier uur sta je bij de snackbar, met één schoen,"
     set: snackbar
     light: night
     chars:
-      jij: {pos: [0, 0.6], rot: 10, expr: drunk}
+      jij: {pos: [0, 0.6], rot: 10, expr: drunk, shoe_off: R, sock: "#D9342B"}
     cam: {target: [0, 1.4, 1.5], dist: 5.2, pitch: 4}
     move: push
+    snap: schoen
+    focus: [0.5, 0.8]
     sfx: [bell]
 
-  - say: "Kapsalon. Extra knoflooksaus."
+  - say: "een kapsalon, extra knoflooksaus, extra fucking kaas,"
     set: studio_hout
     light: warm
     props: [{type: kapsalon, id: kapsalon, anchor: [0, 0, 0.15]}]
     cam: {target: kapsalon, dist: 1.05, pitch: 45}
     move: push
-    snap: knoflooksaus
-    sfx: ["pop@knoflooksaus"]
+    sfx: ["pop@knoflooksaus", "pop@kaas"]
 
-  - say: "Je valt in slaap met de kapsalon op je borst."
+  - say: "je eet hem op straat, met je handen, als een fucking zeemeeuw,"
+    set: snackbar
+    light: night
+    chars:
+      jij: {pos: [0, 0.6], rot: 10, pose: hold, expr: happy, shoe_off: R, hold: {type: kapsalon, at: [0, 0.12, -0.05], rot: [90, 0, 0], scale: 0.55}}
+    cam: {target: jij, frame: bust, pitch: 4}
+    move: push
+    snap: zeemeeuw
+
+  - say: "je valt in slaap, met de kapsalon op je borst,"
     set: slaapkamer
     light: night
     props:
@@ -147,31 +154,32 @@ shots:
     cam: {target: [0, 0.55, 0.8], dist: 2.6, pitch: 62}
     move: push
 
-  - say: "Om elf uur gaat je wekker."
+  - say: "elf uur, de wekker, tering."
     set: studio_donker
     light: spot
     props: [{type: clock, time: "11:00", id: klok, anchor: [0, 0, 0.22]}]
     cam: {target: klok, dist: 1.25, pitch: 4}
     move: punch
-    shake: 0.0
-    sfx: ["alarm*0.5"]
+    shake: wekker
+    sfx: ["alarm*0.5@wekker"]
 
   # --- KERSTLUNCH ------------------------------------------------------
-  - say: "Kerstlunch bij oma. Tering."
+  - say: "kerstlunch bij oma, de hele fucking familie is er,"
     scene: lunch
     cam: {target: [0, 0.3, 1.0], dist: 5.4, pitch: 15, yaw: 14}
     move: push
     sfx: [bell]
 
-  - say: "Je ruikt naar knoflook en tequila."
+  - say: "jij ruikt naar knoflook, en tequila, en spijt,"
     scene: lunch
     extra_props:
       - {type: stink, pos: [-0.46, 0.55, 1.2]}
       - {type: stink, pos: [0.46, 0.55, 1.25], n: 2}
     cam: {target: jij, frame: face, pitch: 3, yaw: 8}
     move: push
+    snap: spijt
 
-  - say: "Oma ruikt het ook."
+  - say: "oma ruikt het ook."
     scene: lunch
     chars:
       oma: {expr: side_eye, head: [0, 0, -30]}
@@ -179,9 +187,9 @@ shots:
     move: push
     snap: ook
 
-  - say: "Heb jij gedronken, jongen?"
+  - say: "Jongen, heb jij gedronken?"
     voice: nl-NL-FennaNeural
-    rate: "+0%"
+    rate: "+4%"
     pitch: "-12Hz"
     scene: lunch
     chars:
@@ -189,18 +197,42 @@ shots:
     talk: {who: oma, mouth: o}
     cam: {target: oma, frame: face, yaw: -5, pitch: 4, dist: 1.4}
     move: punch
-    shake: 0.0
 
-  - say: "Nee oma."
-    mood: deadpan
+  - say: "je zegt: nee oma, ik ben gewoon moe,"
     scene: lunch
     chars:
       jij: {expr: {eyes: half, brows: flat, mouth: line, bags: true, sweat: true}}
     cam: {target: jij, frame: face, pitch: 2}
     move: static
-    pause: 0.2
 
-  - say: "Dan komt het gourmetstel op tafel."
+  - say: "Je ruikt als een snackbar!"
+    voice: nl-NL-FennaNeural
+    rate: "+10%"
+    pitch: "-12Hz"
+    scene: lunch
+    chars:
+      oma: {expr: {eyes: wide, brows: angry, mouth: line}, head: [0, 0, -30]}
+    talk: {who: oma, mouth: shout}
+    cam: {target: oma, frame: face, yaw: -5, pitch: 4, dist: 1.3}
+    move: punch
+    shake: snackbar
+
+  - say: "je zegt: dat is mijn nieuwe parfum,"
+    scene: lunch
+    chars:
+      jij: {expr: awkward}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 6}
+    move: push
+
+  - say: "tante Ria lacht, veel te hard,"
+    scene: lunch
+    chars:
+      tante: {expr: happy, head: [0, 0, 20]}
+    talk: {who: tante, mouth: grin}
+    cam: {target: tante, frame: face, yaw: 15, pitch: 3}
+    move: punch
+
+  - say: "dan komt het gourmetstel op tafel,"
     scene: lunch
     extra_props:
       - {type: gourmet, pos: [0, -0.05, 0.81]}
@@ -208,7 +240,7 @@ shots:
     move: push
     sfx: [ding]
 
-  - say: "Rauw vlees."
+  - say: "rauw vlees, heel veel fucking rauw vlees,"
     set: studio_hout
     light: warm
     props:
@@ -217,7 +249,7 @@ shots:
     cam: {target: vlees, dist: 0.9, pitch: 40}
     move: push
 
-  - say: "Het vlees kijkt naar jou."
+  - say: "het vlees kijkt naar jou,"
     set: studio_hout
     light: warm
     props:
@@ -228,7 +260,7 @@ shots:
     snap: jou
     sfx: ["boom@jou"]
 
-  - say: "Je maag zegt: nee."
+  - say: "jij kijkt terug, je maag zegt: nee."
     scene: lunch
     chars:
       jij: {expr: sick}
@@ -236,7 +268,7 @@ shots:
     move: punch
     shake: nee
 
-  - say: "Je rent naar de wc."
+  - say: "je rent naar de wc, door de gang, langs de kerstboom,"
     set: gang
     light: warm
     chars:
@@ -245,19 +277,18 @@ shots:
     move: pan_right
     sfx: [whoosh]
 
-  - say: "Je haalt het. Bijna."
+  - say: "je haalt het, bijna."
     set: wc
     light: studio
     props: [{type: toilet, id: wc, anchor: [0, 0, 0.5]}]
     cam: {target: wc, dist: 1.6, pitch: 20}
     move: punch
-    snap: Bijna
+    snap: bijna
     pop: "BIJNA"
-    pop_at: Bijna
-    sfx: ["thud@Bijna"]
+    pop_at: bijna
+    sfx: ["thud@bijna"]
 
-  - say: "Tering."
-    mood: deadpan
+  - say: "tering."
     set: wc
     light: studio
     chars:
@@ -265,10 +296,9 @@ shots:
     props: [{type: toilet, pos: [-0.45, 0.2, 0]}]
     cam: {target: jij, frame: face, pitch: 4}
     move: static
-    pause: 0.2
 
   # --- FAMILIE-APP -----------------------------------------------------
-  - say: "Je broertje heeft alles gefilmd."
+  - say: "je broertje staat in de deuropening, met zijn telefoon,"
     set: gang
     light: warm
     chars:
@@ -276,7 +306,15 @@ shots:
     cam: {target: broertje, frame: bust, pitch: 2}
     move: push
 
-  - say: "Het staat al in de familie-app."
+  - say: "hij heeft alles gefilmd, in fucking HD,"
+    set: gang
+    light: warm
+    chars:
+      broertje: {pos: [0, 0], pose: text, expr: wink, hold: {type: phone, at: [0, 0.02, -0.12], rot: [0, 0, 0], scale: 0.9}}
+    cam: {target: broertje, frame: face, pitch: 2}
+    move: punch
+
+  - say: "het staat al in de familie-app,"
     chat:
       name: "Familie 🎄"
       sub: "Oma, Mama, Tante Ria, Broertje, jij"
@@ -287,38 +325,58 @@ shots:
     move: push
     sfx: [ding]
 
-  - say: "Iedereen reageert."
+  - say: "tante Ria stuurt vier huilende smileys,"
     chat:
       name: "Familie 🎄"
       sub: "Oma, Mama, Tante Ria, Broertje, jij"
       avatar: "🎄"
       msgs:
         - {from: them, who: "Broertje", video: "0:14", react: "😂 4"}
-        - {from: them, who: "Tante Ria", text: "HAHAHA"}
+        - {from: them, who: "Tante Ria", text: "😂😂😂😂"}
         - {from: them, who: "Mama", text: "WAT IS DIT"}
     move: push
-    sfx: [ding, "ding@reageert"]
+    sfx: [ding, "ding@smileys"]
 
-  - say: "Oma stuurt een duimpje."
+  - say: "en dan typt oma,"
+    chat:
+      name: "Familie 🎄"
+      sub: "Oma typt..."
+      avatar: "🎄"
+      typing: true
+      msgs:
+        - {from: them, who: "Broertje", video: "0:14", react: "😂 4"}
+        - {from: them, who: "Tante Ria", text: "😂😂😂😂"}
+        - {from: them, who: "Mama", text: "WAT IS DIT"}
+    move: push
+
+  - say: "oma stuurt een duimpje."
     chat:
       name: "Familie 🎄"
       sub: "Oma, Mama, Tante Ria, Broertje, jij"
       avatar: "🎄"
       msgs:
         - {from: them, who: "Broertje", video: "0:14", react: "😂 4"}
-        - {from: them, who: "Tante Ria", text: "HAHAHA"}
+        - {from: them, who: "Tante Ria", text: "😂😂😂😂"}
         - {from: them, who: "Mama", text: "WAT IS DIT"}
         - {from: them, who: "Oma", text: "👍"}
     move: punch
     snap: duimpje
     sfx: ["pop@duimpje"]
 
-  - say: "Volgend jaar ga je gewoon weer. Even."
+  - say: "volgend jaar ga je gewoon weer stappen,"
     set: club
     light: club
     chars:
       jij: {pos: [0, -0.1], expr: wink, pose: arms_up}
     cam: {target: jij, frame: bust, pitch: 2}
     move: push
-    snap: Even
-    sfx: ["whoosh@Even"]
+
+  - say: "even."
+    set: club
+    light: club
+    chars:
+      jij: {pos: [0, -0.1], expr: smug}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: punch
+    snap: even
+    sfx: ["whoosh@even"]

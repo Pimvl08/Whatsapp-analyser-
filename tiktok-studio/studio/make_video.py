@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import tts, sfx, music, chat  # noqa: E402
+import tts, sfx, music, chat, flow  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 SRC_W, SRC_H = 1188, 2112  # 10% marge voor camerabeweging
@@ -126,9 +126,19 @@ def build_timeline(ep, cache):
     scenes = ep.get("scenes", {})
     # alle zinnen alvast parallel inspreken (scheelt veel wachttijd)
     from concurrent.futures import ThreadPoolExecutor
+    flow_mode = ep.get("flow", False)
+    ttsdir = os.path.join(cache, "tts")
     lines = [voice_args(r, i, ep) for i, r in enumerate(ep["shots"])]
     with ThreadPoolExecutor(2) as ex:  # niet te veel tegelijk: de gratis dienst knijpt dan af
-        list(ex.map(lambda a: _speak(a, cache) if a[0] else None, lines))
+        if flow_mode:
+            def fetch(r):
+                try:
+                    flow._speak(r, ttsdir)
+                except RuntimeError as e:  # later in de lus nog een keer proberen
+                    print("  ! ", e)
+            list(ex.map(fetch, sorted(set(flow.plan(ep["shots"], ep)))))
+        else:
+            list(ex.map(lambda a: _speak(a, cache) if a[0] else None, lines))
     for i, raw in enumerate(ep["shots"]):
         if raw.get("scene"):
             base = scenes[raw["scene"]]
@@ -139,14 +149,18 @@ def build_timeline(ep, cache):
         s.i, s.raw = i, raw
         say = str(raw.get("say", "")).strip()
         s.say = say
-        if say:
+        tail = gap_default
+        if say and flow_mode:
+            nxt = ep["shots"][i + 1] if i + 1 < len(ep["shots"]) else None
+            wav, words, dur, tail = flow.shot_audio(raw, ep, ttsdir, nxt)
+        elif say:
             wav, words, dur = _speak(lines[i], cache)
         else:
             wav, words, dur = None, [], 0.0
         s.wav = wav
         s.speech = dur
         s.start = t
-        s.dur = max(raw.get("min", 0.6), dur + raw.get("gap", gap_default) + raw.get("pause", 0.0), raw.get("hold", 0.0))
+        s.dur = max(raw.get("min", 0.6), dur + raw.get("gap", tail) + raw.get("pause", 0.0), raw.get("hold", 0.0))
         s.words = align_words(say, words, t)
         cur_set = raw.get("set", cur_set)
         cur_light = raw.get("light", cur_light)
