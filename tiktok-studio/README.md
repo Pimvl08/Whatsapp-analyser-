@@ -90,6 +90,7 @@ Handige extra's:
 - `talk: {who: oma, mouth: shout}`: mond beweegt mee met de stem.
 - `voice: nl-NL-FennaNeural` per shot: ander personage aan het woord.
 - `snap: woord`: snelle inzoom op een woord (goed voor punchlines).
+- `focus: [0.5, 0.3]`: zoom naar dit punt in beeld (0-1, links-boven = 0,0) in plaats van naar het midden.
 - `scene: tafel`: herbruikbare opstelling (decor + personages + props), zie `scenes:`.
 - `pause: 0.3`: extra stilte na de zin (comic timing).
 - `mood: deadpan`: stemming van de zin. hype, deadpan, question, whisper, shout, sad, fast, tense.

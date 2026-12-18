@@ -403,6 +403,13 @@ def cam_state(s, t, tt):
             k = math.exp(-(t - ts) * 7)
             ox += 0.022 * k * math.sin((t - ts) * 63)
             oy += 0.016 * k * math.cos((t - ts) * 51)
+    is_chat = bool(s.raw.get("chat"))
+    if is_chat:  # chatscherm: rustiger zoomen, anders vallen de berichten buiten beeld
+        z = 1.0 + (z - 1.0) * 0.35
+    focus = s.raw.get("focus", [0.5, 0.42] if is_chat else None)
+    if focus:  # inzoomen naar dit punt (fracties van het beeld) i.p.v. het midden
+        ox += (focus[0] - 0.5) * (1 - 1 / z)
+        oy += (focus[1] - 0.5) * (1 - 1 / z)
     return z, ox, oy
 
 
