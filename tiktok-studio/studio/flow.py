@@ -97,17 +97,17 @@ def _settings(raw, ep):
     voice = raw.get("voice", ep.get("voice", NARRATOR))
     narrator = voice == ep.get("voice", NARRATOR)
     if narrator:
-        rate = raw.get("rate_flow", ep.get("narrator_rate", 22))
-        pitch = raw.get("pitch_flow", ep.get("narrator_pitch", -30))
-        prate, ppitch = ep.get("punch_rate", 0), ep.get("punch_pitch", -40)
-        shift = ep.get("narrator_shift", -2.5)
+        rate = raw.get("rate_flow", ep.get("narrator_rate", 26))
+        pitch = raw.get("pitch_flow", ep.get("narrator_pitch", -8))
+        prate, ppitch = ep.get("punch_rate", 8), ep.get("punch_pitch", -16)
+        shift = ep.get("narrator_shift", -2.0)
     else:  # personage (bv. vriendin, oma): eigen stem, iets sneller dan normaal, geen extra diepte
         rate = int(str(raw.get("rate", "+12%")).replace("%", "").replace("+", ""))
         pitch = int(str(raw.get("pitch", "+0Hz")).replace("Hz", "").replace("+", ""))
         prate, ppitch = rate - 12, pitch - 8
         shift = raw.get("shift", 0.0)
     inton = raw.get("intonatie", ep.get("intonatie", 1.5))
-    rise = raw.get("komma_stijging", ep.get("komma_stijging", 4.0))
+    rise = raw.get("komma_stijging", ep.get("komma_stijging", 5.0))
     return voice, rate, pitch, prate, ppitch, inton, shift, rise
 
 

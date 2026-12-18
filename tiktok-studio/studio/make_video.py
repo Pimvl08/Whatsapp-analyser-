@@ -504,8 +504,13 @@ def mix_audio(shots, total, ep, path):
         w.writeframes(pcm.tobytes())
     # TikTok-luidheid (~ -14 LUFS)
     # stem iets voller en 'radio-achtig': lage rommel weg, aanwezigheid erbij, lichte compressie, dan TikTok-luidheid
-    chain = "highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=3," \
-            "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=11"
+    # stemkleur 'warm' = voller; 'helder' = minder dreun, meer aanwezigheid (lichter, naar voren, zoals TikTok-vertellers)
+    kleur = ep.get("stemkleur", "helder" if ep.get("flow") else "warm")
+    if kleur == "helder":
+        eq = "highpass=f=80,equalizer=f=500:t=q:w=1.2:g=-2,equalizer=f=1800:t=q:w=1:g=2.5,"
+    else:
+        eq = "highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=3,"
+    chain = eq + "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=11"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", chain,
                     "-ar", str(sfx.SR), "-ac", "2", path], check=True)
     os.remove(raw)

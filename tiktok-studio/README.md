@@ -89,11 +89,12 @@ shots:
 Zet `flow: true` bovenin het script en schrijf zoals een verteller praat: korte zinnetjes aan elkaar met
 komma's, af en toe één los woord als klap. De studio leest dan niet meer zin voor zin voor, maar vertelt door:
 
-- zinnetjes binnen een shot gaan in één adem, vlot (`narrator_rate`, standaard 22) en diep
-  (`narrator_pitch` -30 en `narrator_shift` -2.5 halve toon);
-- bij een komma midden in de zin loopt de toon op, zodat je wacht op het vervolg (`komma_stijging`, standaard 4);
+- zinnetjes binnen een shot gaan in één adem, vlot (`narrator_rate`, standaard 26) en iets lager dan normaal
+  (`narrator_pitch` -8 en `narrator_shift` -2 halve toon). Te zwaar? Zet `narrator_shift: 0`;
+- bij een komma midden in de zin loopt de toon op, zodat je wacht op het vervolg (`komma_stijging`, standaard 5);
 - één los woord aan het eind van een shot ("even.", "Bijna.", "Tering.") wordt een grapwoord: trager en
-  extra diep (`punch_rate` 0, `punch_pitch` -40), met een korte stilte ervoor;
+  lager (`punch_rate` 8, `punch_pitch` -16), met een korte stilte ervoor;
+- de stem klinkt helder en naar voren (`stemkleur: helder`, standaard bij `flow`; `warm` = voller);
 - na "je zegt:" speelt de verteller de zin na, met een hogere, levendigere toon;
 - de pauzes zijn kort, zoals bij echte TikTok-vertellers (komma ±0,03 s, punt ±0,16 s, vóór een grapwoord meer).
 
