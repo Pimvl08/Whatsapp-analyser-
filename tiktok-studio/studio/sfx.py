@@ -143,7 +143,7 @@ def launch(d=0.9):
     return 0.6 * env * (lo * 2 + (n - _lowpass(n, 3)) * np.linspace(1, 0.2, len(t)))
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, ticktock, bell, crackle, firework, fizz, launch)}
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch)}
 
 
 def get(name):

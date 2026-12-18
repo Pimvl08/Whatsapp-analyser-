@@ -860,6 +860,16 @@ def prop(kind, q, parent=None):
             for i in range(5):
                 box((0.03, 0.03, 0.085), (x0 + (0.022 if i % 2 else -0.022), 0, i * 0.072 + (0.04 if j % 2 else 0)), c, 0.3, root,
                     rot=(0, 32 if i % 2 else -32, 0), emit=q.get("glow", 0.6))
+    elif k == "kapstok":  # staande kapstok met jassen; omgevallen = rot [0, 80, 0] in het script
+        wood = q.get("color", "#3A2A20")
+        cyl(0.25, 0.05, (0, 0, 0.025), wood, root, seg=12)
+        cyl(0.035, 1.8, (0, 0, 0.9), wood, root, seg=8)
+        sphere(0.055, (0, 0, 1.83), wood, root, seg=(8, 6))
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            box((0.2 if dx else 0.03, 0.2 if dy else 0.03, 0.03), (0.1 * dx, 0.1 * dy, 1.7), wood, 0.3, root)
+        box((0.42, 0.16, 0.85), (0.22, 0, 1.22), q.get("coat", "#2F3B4C"), 0.3, root, name="jas")
+        box((0.16, 0.4, 0.72), (0, -0.21, 1.3), q.get("coat2", "#8A3A2A"), 0.3, root, name="jas2")
+        box((0.07, 0.05, 0.55), (-0.17, 0, 1.4), q.get("scarf", "#D8B03A"), 0.3, root, name="sjaal")
     elif k == "lamp_post":
         cyl(0.05, 3.2, (0, 0, 1.6), "#2A2E36", root, seg=8)
         box((0.3, 0.3, 0.25), (0, 0, 3.25), "#2A2E36", 0.2, root)
