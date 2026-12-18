@@ -1,0 +1,10 @@
+# Netlify-instellingen voor TikTok Wrapped: het rapport.
+# Deploy vanuit Git: zet in Netlify "Base directory" op  tiktok-wrapped
+# (Netlify leest dan dit bestand; build en publish volgen hieronder).
+# Headers (CSP e.d.) staan in public/_headers en gaan mee in de build.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

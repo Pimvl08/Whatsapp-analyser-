@@ -37,3 +37,12 @@ npm run dev      # ontwikkelserver
 npm run build    # productie-build naar dist/
 npm run preview  # bekijk de productie-build lokaal
 ```
+
+---
+
+## Ook in deze repository: TikTok Wrapped (het rapport)
+
+In de map [`tiktok-wrapped/`](tiktok-wrapped/) staat een losstaande app: upload je
+TikTok-data-export en scroll door je jaar als schoolrapport, inclusief roasts,
+cijfers per vak en een deelbaar eindrapport. Zie
+[`tiktok-wrapped/README.md`](tiktok-wrapped/README.md) voor Netlify-instructies.
