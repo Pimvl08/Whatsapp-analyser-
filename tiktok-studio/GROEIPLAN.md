@@ -37,7 +37,7 @@ Vandaag is het 18 december. Kerst en oud & nieuw zijn de grootste gesprekken van
 | **vr 19 dec, 18:00** | Eerste kerst bij haar ouders (`01_kerst_schoonouders`) | **klaar** |
 | zo 21 dec | Kerstcadeau van je schoonmoeder | idee |
 | di 23 dec | Kerstdiner: jij hebt gekookt | idee |
-| **do 25 dec, 12:30** | Oma wordt 80 (`05_oma_80`): drank, om 7 uur op en een oma die harder gaat dan jij. Kerstochtend zit half Nederland brak bij familie | **klaar** |
+| **do 25 dec, 12:30** | Oma wordt 80 (`05_oma_80`): drank, om 7 uur op en een oma die harder gaat dan jij. Kerstochtend zit half Nederland brak bij familie | **online sinds 18 dec** |
 | **ma 29 dec, 18:00** | Oudejaarsavond: jouw vuurwerk (`02_oud_en_nieuw`) | **klaar** |
 | **do 1 jan, 12:30** | Oud en nieuw: niet je ex appen (`04_ex_appen`): iedereen ligt dan brak in bed te scrollen | **klaar** |
 | vr 2 jan | Goede voornemens: dag 1 in de sportschool | idee |
