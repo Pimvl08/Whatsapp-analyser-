@@ -4,7 +4,7 @@ Script erin, kant-en-klare TikTok-video eruit (1080x1920, 30 fps, ondertitels pe
 
 | Onderdeel | Tool | Kosten |
 |---|---|---|
-| Voice-over | **ElevenLabs** (`eleven_v4`, verteller "Daan"): het hele verhaal in één opname, met emotie-tags | ±550 tekens-credits per video |
+| Voice-over | **ElevenLabs** (`eleven_v4`, verteller "Milan", een rustige jonge stem): het hele verhaal in één opname, met emotie-tags | ±550 tekens-credits per video |
 | Voice-over (reserve) | Microsoft Edge neural voices via `edge-tts` (Nederlands: Maarten, Fenna, Colette) | gratis |
 | Intonatie | zinsmelodie uitvergroot met Praat (`praat-parselmouth`), per zin een andere stemming | gratis |
 | Achtergrondmuziek | zelf gecomponeerd in `studio/music.py` (geen licenties, geen claims) | gratis |
@@ -91,9 +91,10 @@ shots:
 De verteller vertelt het **hele verhaal in één opname**, zodat de emotie doorloopt. Zo maak je een aflevering:
 
 1. Schrijf het script (de `say:`-teksten zijn ook de ondertitels).
-2. Schrijf dezelfde tekst als één lap voor ElevenLabs, met tags voor de emotie: `[excited]`, `[mischievously]`,
-   `[laughs]`, `[whispers]`, `[nervous]`, `[sarcastic]`, `[pause]`, HOOFDLETTERS voor nadruk en `…` voor spanning.
-   Model `eleven_v4`, stem *Daan – Energetic and natural*. Zet de tekst in `stemmen/<aflevering>/verteller.txt`.
+2. Schrijf dezelfde tekst als één lap voor ElevenLabs, met tags voor de emotie: `[casually]`, `[mischievously]`,
+   `[laughs softly]`, `[whispers]`, `[nervous]`, `[sarcastic]`, `[sighs]`, `[pause]` en `…` voor spanning.
+   Geen `[excited]`/`[shouting]` voor de verteller: hij is een tiener die het droog vertelt, niet vrolijk of hard.
+   Model `eleven_v4`, stem *Milan – AI-Match.nl – Young Men* (vanaf aflevering 5; aflevering 4 is nog Daan). Zet de tekst in `stemmen/<aflevering>/verteller.txt`.
 3. Praat een ander personage (oma, de ex)? Maak daarvoor een aparte opname met een eigen stem, en laat in de
    tekst van de verteller op die plek een `[long pause]` staan.
 4. Zet de mp3's in `stemmen/<aflevering>/` en verwijs ernaar bovenin het script:

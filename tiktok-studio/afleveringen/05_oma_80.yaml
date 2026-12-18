@@ -3,7 +3,7 @@ hook: "POV: oma wordt 80 en\njij moet om 7 uur op"
 stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/05_oma_80/*.txt)
   verteller: stemmen/05_oma_80/verteller.mp3
   oma: stemmen/05_oma_80/oma.mp3
-music: playful
+music: sneaky
 music_db: -21
 cover: {shot: 19, text: "Oma wordt 80"}
 post: |

@@ -2,7 +2,7 @@ title: "Nachtje doorhalen voor je tentamen"
 hook: "POV: morgen tentamen en je\nhebt nog niks gedaan"
 stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/06_tentamen/*.txt)
   verteller: stemmen/06_tentamen/verteller.mp3
-music: playful
+music: chill
 music_db: -21
 cover: {shot: 13, text: "Hoe slapen krokodillen?"}
 post: |
