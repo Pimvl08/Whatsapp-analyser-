@@ -1,0 +1,260 @@
+title: "Nachtje doorhalen voor je tentamen"
+hook: "POV: morgen tentamen en je\nhebt nog niks gedaan"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/06_tentamen/*.txt)
+  verteller: stemmen/06_tentamen/verteller.mp3
+music: playful
+music_db: -21
+cover: {shot: 13, text: "Hoe slapen krokodillen?"}
+post: |
+  Nachtje doorhalen: 3 uur TikTok, 1 bladzijde geleerd 🐊📚 Wie herkent dit?
+  #tentamen #studeren #nachtjedoorhalen #school #student #herkenbaar #nederland #grappig #fyp
+
+cast:
+  moeder: {}
+
+sets:
+  kamer:
+    type: room
+    wall: "#2E3A5C"
+    floor: "#7A5A3B"
+    back: 1.4
+    window: true
+    window_x: 1.3
+    window_color: "#0E1A33"
+  kamer_ochtend:
+    type: room
+    wall: "#2E3A5C"
+    floor: "#7A5A3B"
+    back: 1.4
+    window: true
+    window_x: 1.3
+    window_color: "#FFC890"
+    window_emit: 1.6
+  zaal:
+    type: room
+    wall: "#D8D2C4"
+    floor: "#9A9A9A"
+    back: 1.6
+    window: true
+    window_x: 1.5
+    window_color: "#CFE3F5"
+    window_emit: 1.2
+  keuken:
+    type: room
+    wall: "#2E5E5A"
+    floor: "#B9A27E"
+    back: 1.2
+  studio_donker: {type: studio, color: "#1E2A3A"}
+  studio_paars: {type: studio, color: "#3B2F4A"}
+  studio_blauw: {type: studio, color: "#3E6E7E"}
+
+scenes:
+  bureau:
+    set: kamer
+    light: night
+    chars:
+      jij: {pos: [0, 0.55], sit: true, pose: table, expr: smile}
+    props:
+      - {type: table, w: 1.3, d: 0.7, pos: [0, 0.0, 0], cloth: false, color: "#5A4030"}
+      - {type: chair, pos: [0, 0.55, 0]}
+      - {type: book, pos: [-0.3, -0.05, 0.78], size: [0.22, 0.3, 0.06], color: "#2F8C4F", title: "BIO"}
+      - {type: book, pos: [-0.3, -0.05, 0.84], size: [0.2, 0.28, 0.05], color: "#C8202A"}
+      - {type: book, pos: [-0.3, -0.05, 0.89], size: [0.21, 0.29, 0.05], color: "#2F6BB0"}
+
+shots:
+  - say: "zondagavond, morgen om negen uur tentamen biologie, honderdtwintig bladzijden,"
+    scene: bureau
+    cam: {target: [0, 0.2, 1.0], dist: 3.4, pitch: 12}
+    move: punch
+    sfx: [whoosh]
+
+  - say: "en jij hebt er nul gelezen."
+    scene: bureau
+    chars:
+      jij: {expr: awkward}
+    cam: {target: jij, frame: face, pitch: 3}
+    move: static
+    snap: nul
+    pop: "0/120"
+    pop_at: nul
+
+  - say: "geen stress, je bent een machine, je haalt gewoon een nachtje door."
+    set: studio_paars
+    light: studio
+    chars:
+      jij: {pos: [0, 0], pose: fists, expr: determined}
+    cam: {target: jij, frame: bust, pitch: 3}
+    move: push
+    snap: machine
+
+  - say: "tien uur: energydrankje open, boek open,"
+    scene: bureau
+    chars:
+      jij: null
+    extra_props:
+      - {type: can, pos: [0.3, -0.1, 0.78], id: blik}
+      - {type: book, pos: [0.0, -0.1, 0.78], open: true, color: "#2F8C4F"}
+      - {type: clock, pos: [-0.3, 0.2, 0.78], time: "22:00", scale: 0.45}
+    cam: {target: [0.0, -0.05, 0.85], dist: 1.4, pitch: 50}
+    move: push
+    sfx: ["fizz@energydrankje", "pop@boek"]
+
+  - say: "TikTok open."
+    scene: bureau
+    chars:
+      jij: {pose: text, expr: happy, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 4}}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: punch
+    snap: TikTok
+    sfx: ["pop@TikTok"]
+
+  - say: "half twaalf: je weet nu alles over hoe krokodillen slapen."
+    set: kamer
+    light: night
+    props:
+      - {type: bed, pos: [0, 0.2, 0]}
+    chars:
+      jij: {pos: [0, -0.35, 0.53], lie: true, pose: hold_up, expr: love, hold: {type: phone, at: [0, 0.05, -0.1], rot: [0, 0, 0], scale: 0.9, glow: 4}}
+    cam: {target: [0, 0.4, 0.9], dist: 2.2, pitch: 62}
+    move: push
+    pop: "KROKODILLEN"
+    pop_size: 150
+    pop_at: krokodillen
+
+  - say: "één uur, paniek, je leest bladzijde één, bladzijde twee, en bladzijde één nog een keer."
+    scene: bureau
+    chars:
+      jij: {expr: nervous, pose: hold, hold: {type: book, open: true, color: "#2F8C4F", at: [0, 0.1, -0.05], rot: [70, 0, 0], scale: 1.0}}
+    extra_props:
+      - {type: clock, pos: [0.35, -0.15, 0.78], time: "01:00", scale: 0.45}
+    then:
+      - at: nog
+        chars:
+          jij: {expr: deadpan}
+    cam: {target: jij, frame: bust, pitch: 4}
+    move: push
+    snap: nog
+
+  - say: "drie uur, energydrankje nummer vier, je hart doet aan techno."
+    scene: bureau
+    light: club
+    chars:
+      jij: {expr: {eyes: wide, brows: raised, mouth: grin, sweat: true}, pose: fists}
+    extra_props:
+      - {type: can, pos: [0.25, -0.15, 0.78]}
+      - {type: can, pos: [0.36, -0.05, 0.78], rot: [0, 0, 40]}
+      - {type: can, pos: [0.45, -0.2, 0.78], rot: [90, 0, 30]}
+      - {type: can, pos: [0.18, -0.25, 0.78], band: "#FF3BA8"}
+    cam: {target: jij, frame: bust, pitch: 4}
+    move: punch
+    shake: techno
+    tint: "#3CC8F0"
+    tint_hz: 6
+    sfx: ["fizz@energydrankje", "boom@techno"]
+
+  - say: "vijf uur: je snapt het, je snapt alles."
+    set: kamer_ochtend
+    light: morning
+    chars:
+      jij: {pos: [0, 0.3], pose: arms_up, expr: happy}
+    cam: {target: jij, frame: bust, pitch: 3}
+    move: punch
+    flash: true
+    snap: alles
+
+  - say: "je legt je hoofd heel even op het boek, vijf minuutjes."
+    scene: bureau
+    set: kamer_ochtend
+    light: morning
+    chars:
+      jij: {pose: table, expr: sleep, head: [35, 0, 0], lean: 25}
+    cam: {target: [0, 0.3, 1.0], dist: 2.4, pitch: 14}
+    move: push
+    pause: 0.35
+
+  - say: "tien voor negen!"
+    set: studio_donker
+    light: alarm
+    props: [{type: clock, time: "08:50", id: klok, anchor: [0, 0, 0.22]}]
+    cam: {target: klok, dist: 1.25, pitch: 4}
+    move: punch
+    shake: true
+    sfx: ["alarm*0.5"]
+
+  - say: "je rent, je fietst door rood, je bent er om één minuut voor negen,"
+    set: studio_blauw
+    light: studio
+    chars:
+      jij: {pos: [0, 0], rot: -70, pose: panic, lean: 20, expr: scared}
+    cam: {target: jij, frame: full, pitch: 4, offset: [0, 0, -0.4]}
+    move: pan_right
+    sfx: [whoosh, "whoosh@rood"]
+
+  - say: "je draait het tentamen om, vraag één:"
+    set: zaal
+    light: studio
+    props:
+      - {type: table, w: 1.0, d: 0.6, pos: [0, 0, 0], cloth: false, color: "#B9A27E"}
+      - {type: sign, text: "VRAAG 1", w: 0.42, h: 0.56, size: 0.06, color: "#FAFAF5", ink: "#222222", pos: [0, -0.05, 0.79], rot: [-90, 0, 0], id: blad, anchor: [0, 0, 0]}
+    cam: {target: blad, dist: 1.0, pitch: 70}
+    move: push
+    sfx: ["whoosh@draait"]
+
+  - say: "hoe slapen krokodillen?"
+    set: zaal
+    light: studio
+    props:
+      - {type: table, w: 1.0, d: 0.6, pos: [0, 0, 0], cloth: false, color: "#B9A27E"}
+      - {type: sign, text: "HOE SLAPEN\nKROKODILLEN?", w: 0.42, h: 0.56, size: 0.045, color: "#FAFAF5", ink: "#222222", pos: [0, -0.05, 0.79], rot: [-90, 0, 0], id: blad, anchor: [0, 0, 0]}
+    cam: {target: blad, dist: 0.8, pitch: 75}
+    move: static
+    snap: krokodillen
+    sfx: ["boom@krokodillen"]
+
+  - say: "je weet het, je weet het, je schrijft drie kantjes."
+    set: zaal
+    light: studio
+    chars:
+      jij: {pos: [0, 0.5], sit: true, pose: table, expr: happy}
+    props:
+      - {type: table, w: 1.0, d: 0.6, pos: [0, 0, 0], cloth: false, color: "#B9A27E"}
+      - {type: chair, pos: [0, 0.5, 0]}
+      - {type: sign, text: "...", w: 0.42, h: 0.56, size: 0.06, color: "#FAFAF5", ink: "#222222", pos: [0, -0.05, 0.79], rot: [-90, 0, 0]}
+    then:
+      - at: drie
+        chars:
+          jij: {expr: smug}
+    cam: {target: jij, frame: bust, pitch: 6}
+    move: punch
+    shake: het
+
+  - say: "je haalt een negen."
+    set: studio_paars
+    light: studio
+    props:
+      - {type: sign, text: "9,0", w: 1.2, h: 0.9, size: 0.5, color: "#FAFAF5", ink: "#1F8A3A", id: cijfer, anchor: [0, 0, 0], pos: [0, 0, 1.2]}
+    cam: {target: cijfer, dist: 2.2, pitch: 0}
+    move: punch
+    snap: negen
+    flash: true
+    sfx: ["ding@negen"]
+
+  - say: "je moeder denkt dat je de hele nacht hebt geleerd."
+    set: keuken
+    light: warm
+    chars:
+      moeder: {pos: [0.35, 0.1], rot: -20, pose: hips, expr: love}
+      jij: {pos: [-0.35, 0.1], rot: 20, expr: smug}
+    cam: {target: [0, 0.1, 1.3], dist: 2.6, pitch: 4}
+    move: push
+
+  - say: "volgende week tentamen scheikunde, je opent TikTok."
+    scene: bureau
+    chars:
+      jij: {pose: text, expr: smug, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 4}}
+    extra_props:
+      - {type: book, pos: [0.0, -0.1, 0.78], color: "#7A3FA0", title: "SCHEIKUNDE", title_size: 0.022, size: [0.24, 0.3, 0.05]}
+    cam: {target: jij, frame: bust, pitch: 3}
+    move: push
+    snap: TikTok
+    sfx: ["whoosh@TikTok"]

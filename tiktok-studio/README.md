@@ -1,10 +1,11 @@
-# TikTok-studio: low-poly 3D-verhaaltjes, 100% gratis
+# TikTok-studio: low-poly 3D-verhaaltjes
 
 Script erin, kant-en-klare TikTok-video eruit (1080x1920, 30 fps, ondertitels per woord, geluidseffecten).
 
 | Onderdeel | Tool | Kosten |
 |---|---|---|
-| Voice-over | Microsoft Edge neural voices via `edge-tts` (Nederlands: Maarten, Fenna, Colette) | gratis |
+| Voice-over | **ElevenLabs** (`eleven_v4`, verteller "Daan"): het hele verhaal in één opname, met emotie-tags | ±550 tekens-credits per video |
+| Voice-over (reserve) | Microsoft Edge neural voices via `edge-tts` (Nederlands: Maarten, Fenna, Colette) | gratis |
 | Intonatie | zinsmelodie uitvergroot met Praat (`praat-parselmouth`), per zin een andere stemming | gratis |
 | Achtergrondmuziek | zelf gecomponeerd in `studio/music.py` (geen licenties, geen claims) | gratis |
 | Chatschermen | eigen ontwerp, getekend met Pillow (`studio/chat.py`) | gratis |
@@ -13,12 +14,13 @@ Script erin, kant-en-klare TikTok-video eruit (1080x1920, 30 fps, ondertitels pe
 | Geluidseffecten | zelf gesynthetiseerd in `studio/sfx.py` | gratis |
 | Montage | Python + ffmpeg | gratis |
 
-Geen ElevenLabs en geen abonnementen nodig.
+De rest is gratis. Zonder ElevenLabs werkt alles ook, met de gratis Microsoft-stemmen (zie "Doorvertellen").
 
 ## Mappen
 
 ```
 afleveringen/   scripts (.yaml), één per video
+stemmen/        ElevenLabs-opnames per aflevering (.mp3) + de tekst met tags waarmee ze gemaakt zijn (.txt)
 studio/         de motor: make_video.py, blender_kit.py (3D), tts.py (stem), sfx.py (geluid),
                 music.py (muziek), chat.py (chatschermen)
 assets/fonts/   lettertypes
@@ -84,7 +86,33 @@ shots:
                                    # firework crackle fizz launch  (volume: "alarm*0.8")
 ```
 
-### Doorvertellen (`flow: true`): de meeslepende verteller
+### De stem uit ElevenLabs (`stemmen:`): standaard voor nieuwe afleveringen
+
+De verteller vertelt het **hele verhaal in één opname**, zodat de emotie doorloopt. Zo maak je een aflevering:
+
+1. Schrijf het script (de `say:`-teksten zijn ook de ondertitels).
+2. Schrijf dezelfde tekst als één lap voor ElevenLabs, met tags voor de emotie: `[excited]`, `[mischievously]`,
+   `[laughs]`, `[whispers]`, `[nervous]`, `[sarcastic]`, `[pause]`, HOOFDLETTERS voor nadruk en `…` voor spanning.
+   Model `eleven_v4`, stem *Daan – Energetic and natural*. Zet de tekst in `stemmen/<aflevering>/verteller.txt`.
+3. Praat een ander personage (oma, de ex)? Maak daarvoor een aparte opname met een eigen stem, en laat in de
+   tekst van de verteller op die plek een `[long pause]` staan.
+4. Zet de mp3's in `stemmen/<aflevering>/` en verwijs ernaar bovenin het script:
+
+```yaml
+stemmen:
+  verteller: stemmen/05_oma_80/verteller.mp3
+  oma: stemmen/05_oma_80/oma.mp3
+shots:
+  - say: "zaterdagavond, kroeg, de boys,"     # zonder stem: = verteller
+  - say: "Jongen, jij hebt een kater, hè?"
+    stem: oma
+```
+
+De studio legt de opname met Whisper op de tekst, knipt hem per shot op de stilste plekken en laat de
+natuurlijke pauzes staan. Stiltes langer dan 0,7 s worden ingekort (`max_stilte`); daar komt de zin van het
+andere personage tussen. Extra stilte na een shot: `pause: 0.3`.
+
+### Doorvertellen (`flow: true`): de gratis verteller (reserve)
 
 Zet `flow: true` bovenin het script en schrijf zoals een verteller praat: korte zinnetjes aan elkaar met
 komma's, af en toe één los woord als klap. De studio leest dan niet meer zin voor zin voor, maar vertelt door:

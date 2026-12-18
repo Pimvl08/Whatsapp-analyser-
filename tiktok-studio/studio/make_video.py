@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import tts, sfx, music, chat, flow  # noqa: E402
+import tts, sfx, music, chat, flow, eleven  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 SRC_W, SRC_H = 1188, 2112  # 10% marge voor camerabeweging
@@ -127,10 +127,13 @@ def build_timeline(ep, cache):
     # alle zinnen alvast parallel inspreken (scheelt veel wachttijd)
     from concurrent.futures import ThreadPoolExecutor
     flow_mode = ep.get("flow", False)
+    takes = eleven.Takes(ep, cache) if ep.get("stemmen") else None  # ElevenLabs-opnames
     ttsdir = os.path.join(cache, "tts")
     lines = [voice_args(r, i, ep) for i, r in enumerate(ep["shots"])]
     with ThreadPoolExecutor(2) as ex:  # niet te veel tegelijk: de gratis dienst knijpt dan af
-        if flow_mode:
+        if takes:
+            pass
+        elif flow_mode:
             def fetch(r):
                 try:
                     flow._speak(r, ttsdir)
@@ -150,7 +153,9 @@ def build_timeline(ep, cache):
         say = str(raw.get("say", "")).strip()
         s.say = say
         tail = gap_default
-        if say and flow_mode:
+        if say and takes:
+            wav, words, dur, tail = takes.shot_audio(i)
+        elif say and flow_mode:
             nxt = ep["shots"][i + 1] if i + 1 < len(ep["shots"]) else None
             wav, words, dur, tail = flow.shot_audio(raw, ep, ttsdir, nxt)
         elif say:
@@ -160,7 +165,7 @@ def build_timeline(ep, cache):
         s.wav = wav
         s.speech = dur
         s.start = t
-        s.dur = max(raw.get("min", 0.6), dur + raw.get("gap", tail) + raw.get("pause", 0.0), raw.get("hold", 0.0))
+        s.dur = max(raw.get("min", 0.4 if takes else 0.6), dur + raw.get("gap", tail) + raw.get("pause", 0.0), raw.get("hold", 0.0))
         s.words = align_words(say, words, t)
         cur_set = raw.get("set", cur_set)
         cur_light = raw.get("light", cur_light)
@@ -505,13 +510,21 @@ def mix_audio(shots, total, ep, path):
     # TikTok-luidheid (~ -14 LUFS)
     # stem iets voller en 'radio-achtig': lage rommel weg, aanwezigheid erbij, lichte compressie, dan TikTok-luidheid
     # stemkleur 'warm' = voller; 'helder' = minder dreun, meer aanwezigheid (lichter, naar voren, zoals TikTok-vertellers)
-    kleur = ep.get("stemkleur", "helder" if ep.get("flow") else "warm")
-    if kleur == "helder":
+    kleur = ep.get("stemkleur", "naturel" if ep.get("stemmen") else "helder" if ep.get("flow") else "warm")
+    if kleur == "naturel":  # ElevenLabs klinkt al goed: alleen lage rommel weg
+        eq = "highpass=f=70,"
+    elif kleur == "helder":
         eq = "highpass=f=80,equalizer=f=500:t=q:w=1.2:g=-2,equalizer=f=1800:t=q:w=1:g=2.5,"
     else:
         eq = "highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=3,"
-    chain = eq + "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=11"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", chain,
+    chain = eq + "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2"
+    # eerst de luidheid meten, dan precies naar -14 LUFS versterken (loudnorm alleen blijft bij veel dynamiek te zacht)
+    meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", chain + ",loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                           "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(meas[meas.rindex("{"):meas.rindex("}") + 1])
+    gain = -14.0 - float(m["input_i"])  # gewoon versterken + begrenzer: houdt de dynamiek van de stem heel
+    ln = f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", chain + "," + ln,
                     "-ar", str(sfx.SR), "-ac", "2", path], check=True)
     os.remove(raw)
     # envelope per frame (voor mondbeweging)

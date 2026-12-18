@@ -37,10 +37,11 @@ Vandaag is het 18 december. Kerst en oud & nieuw zijn de grootste gesprekken van
 | **vr 19 dec, 18:00** | Eerste kerst bij haar ouders (`01_kerst_schoonouders`) | **klaar** |
 | zo 21 dec | Kerstcadeau van je schoonmoeder | idee |
 | di 23 dec | Kerstdiner: jij hebt gekookt | idee |
-| **do 25 dec, 12:30** | Kerst met een kater (`03_kerst_kater`): precies als half Nederland brak aan de kerstlunch zit | **klaar** |
+| **do 25 dec, 12:30** | Oma wordt 80 (`05_oma_80`): drank, om 7 uur op en een oma die harder gaat dan jij. Kerstochtend zit half Nederland brak bij familie | **klaar** |
 | **ma 29 dec, 18:00** | Oudejaarsavond: jouw vuurwerk (`02_oud_en_nieuw`) | **klaar** |
 | **do 1 jan, 12:30** | Oud en nieuw: niet je ex appen (`04_ex_appen`): iedereen ligt dan brak in bed te scrollen | **klaar** |
 | vr 2 jan | Goede voornemens: dag 1 in de sportschool | idee |
+| **zo 4 jan, 20:30** | Nachtje doorhalen voor je tentamen (`06_tentamen`): zondagavond voor school weer begint; in de tentamenweken van januari nog een keer pushen | **klaar** |
 | ma 5 jan | Eerste werkdag na de vakantie | idee |
 
 Wil je de "idee"-video's ook? Stuur me een berichtje, dan schrijf en render ik ze. Hoe eerder, hoe beter:

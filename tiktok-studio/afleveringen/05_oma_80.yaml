@@ -1,0 +1,350 @@
+title: "Oma wordt 80"
+hook: "POV: oma wordt 80 en\njij moet om 7 uur op"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/05_oma_80/*.txt)
+  verteller: stemmen/05_oma_80/verteller.mp3
+  oma: stemmen/05_oma_80/oma.mp3
+music: playful
+music_db: -21
+cover: {shot: 19, text: "Oma wordt 80"}
+post: |
+  "Ik neem er maar één." Oma: hold my jenever 💀🍻 Tag iemand die dit is.
+  #oma #verjaardag #kater #kroeg #laatsterondje #herkenbaar #nederland #grappig #fyp
+
+cast:
+  mo: {preset: vriend, top: "#2D5BA8"}
+  vriend2: {}
+  oma: {}
+  moeder: {}
+  vader: {top: "#3C4A5E", top_style: tee}
+
+sets:
+  kroeg:
+    type: party
+    wall: "#2A1E1A"
+    floor: "#3A2A22"
+    balloons: []
+    confetti: false
+    disco: false
+    banner: "CAFÉ"
+    banner_color: "#E0A040"
+  straat:
+    type: street_night
+    door: {color: "#2D4F7A"}
+    door_pos: [0, 2.68, 0]
+    lamps: [-3.5, 3.5]
+  slaapkamer:
+    type: room
+    wall: "#3E4A5C"
+    floor: "#7A5A3B"
+    back: 1.4
+    window: true
+    window_x: 1.3
+    window_color: "#CFE3F5"
+    window_emit: 1.2
+  gang:
+    type: room
+    wall: "#C9B79C"
+    floor: "#6B4A32"
+    back: 1.2
+    picture: true
+    picture_x: 0.9
+  oma_huis:
+    type: party
+    wall: "#B9785E"
+    floor: "#8A5A3B"
+    banner: "OMA 80!"
+    banner_color: "#F2C230"
+    disco: false
+    confetti: false
+  studio_donker: {type: studio, color: "#1E2A3A"}
+  studio_paars: {type: studio, color: "#3B2F4A"}
+  auto: {type: studio, color: "#22303F", back: 1.2}
+
+scenes:
+  kroeg:
+    set: kroeg
+    light: club
+    chars:
+      mo: {pos: [-0.8, 0.35], rot: 20, pose: hold, expr: happy, hold: beer}
+      jij: {pos: [0, 0.2], pose: hold, expr: smile, hold: beer}
+      vriend2: {pos: [0.8, 0.35], rot: -20, pose: hold, expr: smile, hold: beer}
+    props:
+      - {type: table, w: 1.5, d: 0.6, pos: [0, -0.55, 0], cloth: false, color: "#5A3A2A"}
+      - {type: beer, pos: [-0.35, -0.6, 0.78]}
+      - {type: beer, pos: [-0.1, -0.5, 0.78]}
+      - {type: beer, pos: [0.25, -0.62, 0.78]}
+  feest:
+    set: oma_huis
+    light: party
+    chars:
+      oma: {pos: [0, 0.35, 0.78], pose: arms_up, expr: happy}
+      moeder: {pos: [-1.05, 0.15], rot: 25, pose: arms_up, expr: happy}
+      vader: {pos: [1.05, 0.15], rot: -25, pose: cheers, expr: happy, hold: beer}
+    props:
+      - {type: table, w: 1.4, d: 0.8, pos: [0, 0.35, 0]}
+      - {type: wine, pos: [0.5, 0.2, 0.8], label: "JENEVER", color: "#8A5A2B"}
+      - {type: shot_glass, pos: [-0.45, 0.15, 0.8]}
+      - {type: confetti, pos: [0, -0.2, 0.2], n: 120, size: 2.4, height: 2.6, emit: 0.6}
+      - {type: disco_ball, pos: [0.9, 0.2, 3.1]}
+
+shots:
+  - say: "zaterdagavond, kroeg, de boys, de eerste ronde staat al op tafel,"
+    scene: kroeg
+    cam: {target: [0, 0.1, 1.15], dist: 4.4, pitch: 7}
+    move: punch
+    sfx: [whoosh]
+
+  - say: "en dan appt je moeder: morgen zeven uur op, oma wordt tachtig."
+    chat:
+      name: "Mama ❤️"
+      sub: "online"
+      avatar: "#6E4C8A"
+      msgs:
+        - {from: them, text: "Morgen 7:00 op!! Oma wordt 80 🎉", time: "22:14"}
+    move: push
+    sfx: [ding]
+
+  - say: "je appt terug: komt goed, ik neem er maar één."
+    chat:
+      name: "Mama ❤️"
+      sub: "online"
+      avatar: "#6E4C8A"
+      msgs:
+        - {from: them, text: "Morgen 7:00 op!! Oma wordt 80 🎉", time: "22:14"}
+      draft: "Komt goed, ik neem er maar 1 👍"
+    then:
+      - at: maar
+        chat:
+          draft: null
+          msgs:
+            - {from: them, text: "Morgen 7:00 op!! Oma wordt 80 🎉", time: "22:14"}
+            - {from: me, text: "Komt goed, ik neem er maar 1 👍", time: "22:15"}
+    move: push
+    sfx: ["pop@maar"]
+
+  - say: "één."
+    scene: kroeg
+    chars:
+      jij: {expr: smug}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: static
+    snap: één
+
+  - say: "één biertje wordt twee, wordt een shotje, wordt een rondje tequila,"
+    set: studio_paars
+    light: club
+    props:
+      - {type: beer, pos: [-0.35, 0.1, 0], scale: 1.3, id: tafel, anchor: [0.3, 0, 0.15]}
+    then:
+      - at: twee
+        props:
+          - {type: beer, pos: [-0.35, 0.1, 0], scale: 1.3}
+          - {type: beer, pos: [-0.15, 0.2, 0], scale: 1.3}
+      - at: shotje
+        props:
+          - {type: beer, pos: [-0.35, 0.1, 0], scale: 1.3}
+          - {type: beer, pos: [-0.15, 0.2, 0], scale: 1.3}
+          - {type: shot_glass, pos: [0.1, -0.05, 0], scale: 1.6, lime: true}
+      - at: tequila
+        props:
+          - {type: beer, pos: [-0.35, 0.1, 0], scale: 1.3}
+          - {type: beer, pos: [-0.15, 0.2, 0], scale: 1.3}
+          - {type: shot_glass, pos: [0.1, -0.05, 0], scale: 1.6, lime: true}
+          - {type: shot_glass, pos: [0.3, 0.05, 0], scale: 1.6, lime: true}
+          - {type: shot_glass, pos: [0.5, -0.08, 0], scale: 1.6, lime: true}
+          - {type: shot_glass, pos: [0.65, 0.1, 0], scale: 1.6, lime: true}
+    cam: {target: tafel, dist: 1.5, pitch: 30}
+    move: push
+    sfx: ["pop@twee", "pop@shotje", "pop@tequila"]
+
+  - say: "en dan roept Mo: laatste rondje!"
+    scene: kroeg
+    chars:
+      mo: {pose: arms_up, expr: shout, hold: null}
+    talk: {who: mo, mouth: shout}
+    cam: {target: mo, frame: bust, pitch: 3, yaw: 10}
+    move: punch
+    shake: laatste
+
+  - say: "vijf keer."
+    scene: kroeg
+    chars:
+      mo: {pose: arms_up, expr: drunk, hold: null}
+      jij: {expr: drunk, pose: cheers}
+      vriend2: {expr: drunk, pose: arms_up, hold: null}
+    extra_props:
+      - {type: shot_glass, pos: [-0.5, -0.5, 0.78]}
+      - {type: shot_glass, pos: [0.1, -0.6, 0.78]}
+      - {type: shot_glass, pos: [0.5, -0.45, 0.78]}
+    cam: {target: [0, 0.1, 1.15], dist: 4.0, pitch: 7, roll: -6}
+    move: punch
+    snap: keer
+    sfx: ["boom@keer"]
+
+  - say: "om vier uur probeer je je voordeur open te maken met je OV-kaart,"
+    set: straat
+    light: night
+    chars:
+      jij: {pos: [0.45, 2.1], rot: 145, pose: reach, expr: drunk, hold: {type: box, size: [0.09, 0.006, 0.058], color: "#1E5BB8", at: [0, 0.12, -0.02], rot: [0, 0, 0], scale: 1.0}}
+    cam: {target: [0.25, 2.3, 1.2], dist: 3.4, pitch: 6, yaw: -28}
+    move: push
+    snap: OV
+
+  - say: "saldo te laag."
+    set: studio_donker
+    light: spot
+    props:
+      - {type: sign, text: "SALDO TE LAAG", w: 1.5, h: 0.45, size: 0.16, color: "#101418", ink: "#FF3B30", ink_glow: 6, id: scherm, anchor: [0, 0, 0], pos: [0, 0, 1.2]}
+    cam: {target: scherm, dist: 1.9, pitch: 0}
+    move: punch
+    snap: saldo
+    sfx: ["thud@saldo"]
+
+  - say: "zeven uur, de wekker,"
+    set: studio_donker
+    light: alarm
+    props: [{type: clock, time: "07:00", id: klok, anchor: [0, 0, 0.22]}]
+    cam: {target: klok, dist: 1.25, pitch: 4}
+    move: punch
+    shake: wekker
+    sfx: ["alarm*0.5@wekker"]
+
+  - say: "één oog gaat open, het andere weigert."
+    set: slaapkamer
+    light: morning
+    props:
+      - {type: bed, pos: [0, 0.2, 0]}
+    chars:
+      jij: {pos: [0, -0.35, 0.53], lie: true, expr: {eyes: wink, brows: worried, mouth: line, bags: true}}
+    cam: {target: [0, 0.72, 0.85], dist: 1.25, pitch: 70}
+    move: push
+    snap: weigert
+
+  - say: "je moeder in de deuropening: we vertrekken over vijf minuten."
+    set: gang
+    light: warm
+    chars:
+      moeder: {pos: [0, 0], pose: hips, expr: angry}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: bust, pitch: 3}
+    move: push
+    snap: vijf
+
+  - say: "in de auto: elke bocht, elke fucking bocht,"
+    set: auto
+    light: night
+    chars:
+      vader: {pos: [-0.38, 0], sit: true, pose: table, expr: determined}
+      jij: {pos: [0.38, 0], sit: true, pose: idle, expr: sick, lean: 10}
+    props:
+      - {type: chair, pos: [-0.38, 0.05, 0], color: "#1A1A1E"}
+      - {type: chair, pos: [0.38, 0.05, 0], color: "#1A1A1E"}
+      - {type: box, size: [1.8, 0.35, 0.2], pos: [0, -0.62, 0.68], color: "#15171C"}
+    then:
+      - at: fucking
+        chars:
+          jij: {lean: 25, rot: 15}
+    cam: {target: [0, 0, 1.05], dist: 2.7, pitch: 4, roll: 7}
+    move: push
+    shake: bocht
+    sfx: ["whoosh@bocht", "whoosh@fucking"]
+
+  - say: "oma doet open, ze knuffelt je, ze ruikt aan je, ze kijkt je aan."
+    set: oma_huis
+    light: warm
+    chars:
+      oma: {pos: [0.32, 0.1], rot: -35, pose: push, expr: happy}
+      jij: {pos: [-0.28, 0.1], rot: 25, pose: idle, expr: hungover}
+    then:
+      - at: ruikt
+        chars:
+          oma: {pose: idle, expr: side_eye, lean: 12}
+      - at: kijkt
+        chars:
+          oma: {pose: idle, expr: {eyes: squint, brows: angry, mouth: line}, rot: -25}
+    cam: {target: [0.05, 0.1, 1.3], dist: 2.6, pitch: 4}
+    move: push
+
+  - say: "Jongen, jij hebt een kater, hè?"
+    stem: oma
+    set: oma_huis
+    light: warm
+    chars:
+      oma: {pos: [0.32, 0.1], rot: -25, expr: {eyes: squint, brows: angry, mouth: line}}
+    talk: {who: oma, mouth: o}
+    cam: {target: oma, frame: face, yaw: -10, pitch: 4, dist: 1.4}
+    move: punch
+
+  - say: "je zegt: nee oma, ik ben gewoon, verkouden."
+    set: oma_huis
+    light: warm
+    chars:
+      jij: {pos: [-0.28, 0.1], rot: 25, expr: {eyes: side, brows: worried, mouth: grimace, sweat: true, bags: true}}
+    cam: {target: jij, frame: face, yaw: 10, pitch: 2}
+    move: push
+    snap: verkouden
+
+  - say: "Mooi. Dan haal ik de jenever."
+    stem: oma
+    set: oma_huis
+    light: warm
+    chars:
+      oma: {pos: [0.32, 0.1], rot: -25, pose: hold_up, expr: wink, hold: {type: wine, label: "JENEVER", color: "#8A5A2B", at: [0, 0.05, -0.1], rot: [0, 0, 0], scale: 0.9}}
+    talk: {who: oma, mouth: o}
+    cam: {target: oma, frame: bust, yaw: -10, pitch: 3}
+    move: punch
+    snap: jenever
+    sfx: ["whoosh@jenever"]
+
+  - say: "één borreltje, zegt oma, één."
+    set: oma_huis
+    light: warm
+    chars:
+      oma: {pos: [0.3, 0.1], rot: -30, pose: cheers, expr: wink, hold: {type: shot_glass, at: [0, 0.05, -0.08], rot: [0, 0, 0], scale: 1.0}}
+      jij: {pos: [-0.3, 0.1], rot: 30, pose: cheers, expr: sick, hold: {type: shot_glass, at: [0, 0.05, -0.08], rot: [0, 0, 0], scale: 1.0}}
+    cam: {target: [0, 0.1, 1.35], dist: 2.4, pitch: 4}
+    move: push
+    snap: één
+    sfx: ["pop@borreltje"]
+
+  - say: "drie uur 's middags: jij ligt op de bank, en oma?"
+    set: oma_huis
+    light: warm
+    props:
+      - {type: couch, pos: [0, 0.2, 0], color: "#6E4C5A"}
+    chars:
+      jij: {pos: [0.1, 0.05, 0.3], lie: true, rot: 90, expr: sick}
+    cam: {target: [0, 0.1, 0.8], dist: 3.0, pitch: 18}
+    move: push
+
+  - say: "oma staat op tafel, en roept:"
+    scene: feest
+    cam: {target: [0, 0.3, 1.6], dist: 4.8, pitch: 6}
+    move: punch
+    flash: true
+    snap: tafel
+    sfx: ["firework@tafel"]
+
+  - say: "LAATSTE RONDJE!"
+    stem: oma
+    scene: feest
+    chars:
+      oma: {expr: shout}
+    talk: {who: oma, mouth: shout}
+    cam: {target: oma, frame: face, pitch: 2}
+    move: punch
+    shake: true
+    tint: "#E8459A"
+    tint_hz: 4
+
+  - say: "vijf keer."
+    scene: feest
+    extra_props:
+      - {type: couch, pos: [-1.3, -0.9, 0], rot: [0, 0, 20], color: "#6E4C5A"}
+    chars:
+      jij: {pos: [-1.25, -0.95, 0.3], lie: true, rot: 110, expr: sick}
+      oma: {expr: wink}
+    cam: {target: [-0.3, 0.0, 1.3], dist: 5.4, pitch: 9}
+    move: push
+    snap: keer
+    sfx: ["boom@keer"]

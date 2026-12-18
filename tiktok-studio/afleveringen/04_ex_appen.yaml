@@ -1,7 +1,8 @@
 title: "Oud en nieuw: niet je ex appen"
 hook: "POV: je hebt vannacht\nmaar één doel"
-voice: nl-NL-MaartenNeural
-flow: true         # doorvertellen, zelfde stem en stijl als aflevering 2
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/04_ex_appen/*.txt)
+  verteller: stemmen/04_ex_appen/verteller.mp3
+  ex: stemmen/04_ex_appen/ex.mp3
 music: chill
 music_db: -20
 cover: {shot: 20, text: "Wie is dit?"}
@@ -94,7 +95,6 @@ shots:
     move: punch
 
   - say: "drie, twee, één, gelukkig nieuwjaar!"
-    intonatie: 1.9
     scene: groep
     chars:
       daan: {pose: arms_up, hold: null, expr: happy}
@@ -192,7 +192,6 @@ shots:
         - {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}
     move: punch
     snap: Gelezen
-    pause: 0.15
 
   - say: "ze is aan het typen,"
     chat:
@@ -223,11 +222,9 @@ shots:
         - {from: me, text: "Ok", time: "14 mrt"}
         - {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}
     move: push
-    pause: 0.3
 
   - say: "Wie is dit?"
-    voice: nl-NL-ColetteNeural
-    rate: "+0%"
+    stem: ex
     chat:
       name: "NIET APPEN ❌"
       sub: "online"

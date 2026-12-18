@@ -652,6 +652,26 @@ def prop(kind, q, parent=None):
         for x in (0.2, -0.2):
             for y in (0.19, -0.19):
                 box((0.05, 0.05, 0.45), (x, y, 0.22), c, 0.2, root)
+    elif k == "can":  # blikje energiedrank (eigen ontwerp, geen merk)
+        cyl(0.034, 0.125, (0, 0, 0.0625), q.get("color", "#1E1E2A"), root, seg=16, rough=0.25, spec=0.8)
+        cyl(0.0345, 0.045, (0, 0, 0.07), q.get("band", "#7CFC3A"), root, seg=16, rough=0.3, emit=q.get("glow", 0.6))
+        cyl(0.031, 0.006, (0, 0, 0.128), "#C0C4CC", root, seg=16, rough=0.2, spec=0.9)
+        if q.get("crushed"):
+            root.scale = (1.15, 0.7, 0.75)
+    elif k == "book":
+        c = q.get("color", "#2F6BB0")
+        w, d, t = q.get("size", (0.22, 0.3, 0.05))
+        if q.get("open"):
+            for sx in (-1, 1):
+                box((w, d, 0.012), (sx * w / 2, 0, 0.006), c, 0.05, root)
+                box((w * 0.94, d * 0.94, 0.022), (sx * w * 0.49, 0, 0.022), "#F4F1E8", 0.1, root)
+                for i in range(7):
+                    box((w * 0.7, 0.007, 0.002), (sx * w * 0.49, -d * 0.36 + i * d * 0.12, 0.034), "#9A9A9A", 0, root)
+        else:
+            box((w, d, t), (0, 0, t / 2), c, 0.1, root)
+            box((0.012, d * 0.94, t * 0.8), (w / 2 + 0.002, 0, t / 2), "#F4F1E8", 0, root)
+            if q.get("title"):
+                text3d(q["title"], q.get("title_size", 0.035), (0, 0, t + 0.002), q.get("ink", "#FFFFFF"), root, rot=(0, 0, 0))
     elif k == "phone":
         box((0.12, 0.02, 0.24), (0, 0, 0), "#1C1C20", 0.2, root)
         box((0.105, 0.005, 0.215), (0, -0.011, 0), q.get("screen", "#58C8FF"), 0.1, root, emit=q.get("glow", 3))
