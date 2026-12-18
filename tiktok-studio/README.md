@@ -74,6 +74,7 @@ shots:
     pop: "KRAK!"                   # grote stripteksttekst
     pop_at: kraakt
     sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell
+                                   # firework crackle fizz launch  (volume: "alarm*0.8")
 ```
 
 Handige extra's:
@@ -84,8 +85,10 @@ Handige extra's:
 - `snap: woord`: snelle inzoom op een woord (goed voor punchlines).
 - `scene: tafel`: herbruikbare opstelling (decor + personages + props), zie `scenes:`.
 - `pause: 0.3`: extra stilte na de zin (comic timing).
+- `tint: "#FF1E1E"`: knipperend gekleurd licht over het beeld (alarm, politie, disco).
+- `flash: true`: witte flits bij de overgang naar deze shot.
 
-**Personages:** `jij`, `vriendin`, `vader`, `moeder`, `oma`, `vriend`, `baas`, `hond`.
+**Personages:** `jij`, `vriendin`, `vader`, `moeder`, `oma`, `vriend`, `baas`, `buurman`, `hond`.
 Aanpassen per aflevering via `cast:` (bv. `moeder: {hat: santa}`).
 
 **Gezichten (`expr`):** neutral, smile, happy, angry, furious, shocked, scared, nervous, awkward, smug, pain,
@@ -96,7 +99,11 @@ sleep, shout, determined, deadpan, side_eye, sad, drunk, blush, wink. Of zelf sa
 table, hips, panic, tpose, cheers, phone, thinking, fists, reach. Zitten: `sit: true`. Liggen: `lie: true`.
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
-drawer, clock, tree, lights, phone, door, hand, couch, bed, fridge, sign, snow, box, kroket, picture.
+drawer, clock, tree, lights, phone, door, hand, couch, bed, fridge, sign, snow, box, kroket, picture,
+rocket, firework_box, oliebol, bowl, burst, sparks, lighter, sale_sign, champagne, lamp_post.
+
+**Decors (`set: {type: ...}`):** studio (effen achtergrond), room (kamer met vloer, muur, raam, lampjes),
+exterior_night (huis met sneeuw), street_night (straat met huizen, lantaarns, vuurwerk).
 
 ## Bij het posten
 

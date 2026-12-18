@@ -34,13 +34,16 @@ Vandaag is het 18 december. Kerst en oud & nieuw zijn de grootste gesprekken van
 
 | Datum | Video | Status |
 |---|---|---|
-| **vr 19 dec, 18:00** | #1 Eerste kerst bij haar ouders | **klaar** |
-| zo 21 dec | #2 Kerstcadeau van je schoonmoeder | script |
-| di 23 dec | #3 Kerstdiner: jij hebt gekookt | script |
-| za 27 dec | #4 Twee dagen na kerst: de weegschaal | idee |
-| ma 29 dec | #5 Oudejaarsavond: jouw vuurwerk | **script klaar** (`02_oud_en_nieuw.yaml`) |
-| vr 2 jan | #6 Goede voornemens: dag 1 in de sportschool | idee |
-| ma 5 jan | #7 Eerste werkdag na de vakantie | idee |
+| **vr 19 dec, 18:00** | Eerste kerst bij haar ouders (`01_kerst_schoonouders`) | **klaar** |
+| zo 21 dec | Kerstcadeau van je schoonmoeder | idee |
+| di 23 dec | Kerstdiner: jij hebt gekookt | idee |
+| za 27 dec | Twee dagen na kerst: de weegschaal | idee |
+| **ma 29 dec, 18:00** | Oudejaarsavond: jouw vuurwerk (`02_oud_en_nieuw`) | **klaar** |
+| vr 2 jan | Goede voornemens: dag 1 in de sportschool | idee |
+| ma 5 jan | Eerste werkdag na de vakantie | idee |
+
+Wil je de "idee"-video's ook? Stuur me een berichtje, dan schrijf en render ik ze. Hoe eerder, hoe beter:
+kerstvideo's na 26 december hebben weinig zin meer.
 
 Daarna **4-5 video's per week**. In het begin is volume het belangrijkste: elke video is een lot in de loterij van de For You-pagina.
 
