@@ -35,6 +35,7 @@ Vandaag is het 18 december. Kerst en oud & nieuw zijn de grootste gesprekken van
 | Datum | Video | Status |
 |---|---|---|
 | **vr 19 dec, 18:00** | Eerste kerst bij haar ouders (`01_kerst_schoonouders`) | **online** (met betaalde views) |
+| **za 20 dec, 20:30** | Wie is Karin?! (`08_karin`): filmavond met je vriendin, de boys appen, je scharrel belt en je vriendin zet hem op de luidspreker. Drama + twist aan het eind | **klaar** |
 | zo 21 dec | Kerstcadeau van je schoonmoeder | idee |
 | **ma 22 dec, 18:00** | Eén biertje op maandag (`07_maandag`): om 6 uur werken, blut van de rondjes, vriendin boos, ontslagen. Post op een maandag | **klaar** |
 | di 23 dec | Kerstdiner: jij hebt gekookt | idee |

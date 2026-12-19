@@ -143,7 +143,40 @@ def launch(d=0.9):
     return 0.6 * env * (lo * 2 + (n - _lowpass(n, 3)) * np.linspace(1, 0.2, len(t)))
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch)}
+def buzz(d=0.9):
+    """Telefoon die trilt op tafel: twee korte brom-stoten."""
+    t = _t(d)
+    gate = (((t > 0.0) & (t < 0.32)) | ((t > 0.48) & (t < 0.8))).astype(float)
+    gate = _lowpass(gate, 300)
+    hum = np.sign(np.sin(2 * np.pi * 150 * t)) * 0.5 + np.sin(2 * np.pi * 300 * t) * 0.3
+    rattle = _lowpass(_noise(len(t), 21), 3) * 0.35 * (np.sin(2 * np.pi * 37 * t) > 0)
+    return 0.6 * gate * (hum + rattle)
+
+
+def ring(d=1.8):
+    """Eigen beltoontje: vier oplopende tonen, twee keer."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    notes = (784, 988, 1175, 1568)
+    for rep in range(2):
+        for i, f in enumerate(notes):
+            s = int((rep * 0.9 + i * 0.13) * SR)
+            n = int(0.12 * SR)
+            tt = np.arange(n) / SR
+            tone = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 14)
+            out[s:s + n] += tone[: max(0, len(out) - s)]
+    return 0.4 * out
+
+
+def hangup(d=1.2):
+    """Gesprek beëindigd: tuut, tuut, tuut."""
+    t = _t(d)
+    gate = ((t % 0.4) < 0.22).astype(float)
+    gate = _lowpass(gate, 120)
+    return 0.3 * gate * np.sin(2 * np.pi * 425 * t)
+
+
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup)}
 
 
 def get(name):

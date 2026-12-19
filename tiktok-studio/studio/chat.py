@@ -17,6 +17,15 @@ In een script:
       draft: "Ik mis je"         # tekst in het invoerveld
     then: [{at: Gelezen, chat: {status: "Gelezen"}}]   # wissels zoals bij 3D-shots
 
+Inkomend gesprek (volledig belscherm i.p.v. chat):
+
+    chat:
+      call: ringing             # ringing | active | ended
+      name: "Karin 😘"
+      avatar: "#D9467A"
+      timer: "00:04"            # bij active
+      speaker: true             # luidspreker-knop aan
+
 Emoji's werken als er een kleuren-emoji-lettertype op de computer staat (Noto Color Emoji
 op Linux, Apple Color Emoji op een Mac); anders worden ze weggelaten.
 """
@@ -145,7 +154,85 @@ def _only_emoji(text):
     return bool(segs) and all(k == "e" for k, _ in segs) and len(segs) <= 3 and _emoji_font() is not None
 
 
+def _btn(im, cx, cy, r, fill, icon=None, label=None, rot=0, sx=1.0, active=False, white=False):
+    d = ImageDraw.Draw(im)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
+    if icon:
+        e = _emoji_img(icon, int(r * 1.05))
+        if e is not None:
+            if white:  # witte silhouet (zoals echte belknoppen)
+                a = e.getchannel("A")
+                e = Image.new("RGBA", e.size, (255, 255, 255, 255))
+                e.putalpha(a)
+            if rot:
+                e = e.rotate(rot, resample=Image.BICUBIC, expand=True)
+            im.alpha_composite(e, (int(cx - e.width / 2), int(cy - e.height / 2)))
+    if label:
+        d.text((cx, cy + r + int(48 * sx)), label, font=_font(F_SEMI, int(38 * sx)),
+               fill=(245, 247, 252) if active else (190, 200, 220), anchor="mm")
+
+
+def _draw_call(chat, w, h, out):
+    sx = w / 1188
+
+    def S(v):
+        return int(v * sx)
+
+    state = chat.get("call", "ringing")
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 255))
+    d = ImageDraw.Draw(im)
+    c1, c2 = (58, 28, 70), (12, 14, 30)
+    if state == "ended":
+        c1 = (40, 24, 30)
+    for y in range(h):
+        t = y / h
+        d.line([(0, y), (w, y)], fill=tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3)) + (255,))
+    # avatar met golvende ringen als hij overgaat
+    av = chat.get("avatar", "#D9467A")
+    name = str(chat.get("name", "Onbekend"))
+    cx, cy, r = w // 2, S(620), S(200)
+    if state == "ringing":
+        for k, a in ((3, 40), (2, 70), (1, 110)):
+            rr = r + S(55) * k
+            ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(ov).ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=(255, 255, 255, a // 3))
+            im.alpha_composite(ov)
+    d = ImageDraw.Draw(im)
+    if isinstance(av, str) and av.startswith("#"):
+        col = tuple(int(av[i:i + 2], 16) for i in (1, 3, 5))
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col)
+        letter = next((c for c in name if c.isalnum()), "?").upper()
+        d.text((cx, cy + S(8)), letter, font=_font(F_BOLD, S(190)), fill=(255, 255, 255), anchor="mm")
+    else:
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(70, 60, 96))
+        e = _emoji_img(str(av), S(230))
+        if e is not None:
+            im.alpha_composite(e, (cx - e.width // 2, cy - e.height // 2))
+    d.text((cx, S(190)), chat.get("top", "Spraakoproep"), font=_font(F_SEMI, S(40)), fill=(200, 205, 225), anchor="mm")
+    nf = _font(F_BOLD, S(96))
+    nw = _measure(name, nf)
+    _draw_text(im, (cx - nw / 2, S(880)), name, nf, (255, 255, 255))
+    sub = {"ringing": "belt je...", "active": str(chat.get("timer", "00:01")), "ended": "Gesprek beëindigd"}[state]
+    d = ImageDraw.Draw(im)
+    d.text((cx, S(1040)), chat.get("sub", sub), font=_font(F_SEMI, S(50)),
+           fill=(255, 120, 120) if state == "ended" else (210, 215, 235), anchor="mm")
+    by = S(1880)
+    red, green, grey = (230, 60, 60), (52, 199, 89), (70, 74, 96)
+    if state == "ringing":
+        _btn(im, S(300), by, S(105), red, "📞", "Weigeren", rot=225, sx=sx, white=True)
+        _btn(im, w - S(300), by, S(105), green, "📞", "Accepteren", sx=sx, white=True)
+    else:
+        dim = state == "ended"
+        spk = bool(chat.get("speaker"))
+        _btn(im, S(240), by, S(90), grey, "🔇", "Dempen", sx=sx)
+        _btn(im, w // 2, by, S(90), (245, 245, 250) if spk else grey, "🔊", "Luidspreker", sx=sx, active=spk)
+        _btn(im, w - S(240), by, S(90), (110, 50, 50) if dim else red, "📞", "Ophangen", rot=225, sx=sx, white=True)
+    im.convert("RGB").save(out)
+
+
 def draw(chat, w, h, out):
+    if chat.get("call"):
+        return _draw_call(chat, w, h, out)
     sx = w / 1188  # alles is ontworpen op 1188x2112
     im = Image.new("RGBA", (w, h), BG2 + (255,))
     d = ImageDraw.Draw(im)

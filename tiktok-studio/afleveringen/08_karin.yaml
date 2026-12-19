@@ -1,0 +1,540 @@
+title: "Wie is Karin?!"
+hook: "POV: je scharrel belt\nen je vriendin neemt op"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/08_karin/*.txt)
+  verteller: stemmen/08_karin/verteller.mp3
+  vriendin: stemmen/08_karin/vriendin.mp3
+  karin: stemmen/08_karin/karin.mp3
+max_stilte: 0.55
+music: sneaky
+music_db: -21
+cover: {shot: 24, text: "Wie is Karin?!"}
+post: |
+  "Ik zet hem even op de luidspreker." 📱💀 Tag iemand die een Karin heeft
+  #vriendin #scharrel #betrapt #drama #herkenbaar #fyp
+
+cast:
+  vriendin: {}
+  karin: {}
+  mo: {preset: vriend, top: "#2D5BA8"}
+  vriend2: {}
+  filmman: {preset: baas, glasses: null, hair: "#2A1E18"}
+  filmvrouw: {preset: vriendin, hair: "#1E1410", hair_style: bun, top: "#F2E6EC", top_style: tee}
+
+sets:
+  woonkamer:
+    type: room
+    wall: "#3A4660"
+    floor: "#6B4A32"
+    back: 2.2
+    window: true
+    window_x: 1.3
+    window_color: "#1B2A4A"
+    window_emit: 0.6
+    props:
+      - {type: door, pos: [-1.25, 2.13, 0], color: "#E8E2D6", glow_inside: false}
+      - {type: tv, pos: [1.7, -1.4, 0], rot: [0, 0, -138], screen: "#FF8AB8", glow: 1.6}
+  gang:
+    type: room
+    wall: "#C9B79C"
+    floor: "#6B4A32"
+    back: 1.2
+    picture: true
+    picture_x: 0.9
+  kroeg:
+    type: party
+    wall: "#2A1E1A"
+    floor: "#3A2A22"
+    balloons: []
+    confetti: false
+    disco: false
+    banner: "CAFÉ"
+    banner_color: "#E0A040"
+  karinkamer:
+    type: room
+    wall: "#C77A9E"
+    floor: "#C9B79C"
+    back: 1.3
+    window: true
+    window_x: 0.9
+    window_color: "#1B2A4A"
+    window_emit: 0.6
+  film: {type: studio, color: "#5A2A48"}
+
+scenes:
+  bank:
+    set: woonkamer
+    light: film
+    chars:
+      jij: {pos: [-0.4, 0.4], sit: true, pose: idle, expr: smile}
+      vriendin: {pos: [0.4, 0.4], sit: true, pose: idle, expr: love, head: [0, 0, 12]}
+    props:
+      - {type: couch, pos: [0, 0.5, 0], color: "#6E4C5A"}
+      - {type: box, size: [1.3, 0.4, 0.06], pos: [0, 0.2, 0.58], color: "#9E3B4E", bevel: 0.5}
+      - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+      - {type: candle, pos: [-0.5, -0.55, 0.45]}
+      - {type: candle, pos: [-0.38, -0.42, 0.45]}
+      - {type: popcorn, pos: [0.38, -0.5, 0.45]}
+      - {type: phone, pos: [-0.2, -0.5, 0.465], rot: [-90, 0, 20], screen: "#1A2433", glow: 0.5, id: tel, anchor: [0, 0, 0]}
+  ruzie:
+    set: woonkamer
+    light: film
+    chars:
+      jij: {pos: [-0.45, -0.1], rot: 20, pose: panic, expr: scared}
+      vriendin: {pos: [0.5, -0.05], rot: -30, pose: point, expr: furious, hold: {type: phone, screen: "#E8E8F0", glow: 3}}
+    props:
+      - {type: couch, pos: [0, 0.9, 0], color: "#6E4C5A"}
+  karin:
+    set: karinkamer
+    light: romantic
+    chars:
+      karin: {pos: [0, 0.2], sit: true, pose: phone, expr: love, hold: {type: phone, screen: "#58C8FF", glow: 3}}
+    props:
+      - {type: bed, pos: [0, 0.6, 0], color: "#E8D8E0", blanket: "#E8459A"}
+  kroeg:
+    set: kroeg
+    light: club
+    chars:
+      mo: {pos: [-0.8, 0.35], rot: 20, pose: cheers, expr: happy, hold: beer}
+      jij: {pos: [0, 0.2], pose: hold, expr: sad, hold: beer}
+      vriend2: {pos: [0.8, 0.35], rot: -20, pose: arms_up, expr: happy}
+    props:
+      - {type: table, w: 1.5, d: 0.6, pos: [0, -0.55, 0], cloth: false, color: "#5A3A2A"}
+      - {type: beer, pos: [-0.35, -0.6, 0.78]}
+      - {type: beer, pos: [0.25, -0.62, 0.78]}
+
+shots:
+  # ---------------------------------------------------------------- filmavond
+  - say: "Donderdagavond. Filmavond met je vriendin: kaarsjes, dekentje, romantische film…"
+    scene: bank
+    cam: {target: [0, 0.2, 0.85], dist: 4.4, pitch: 9}
+    move: push
+    sfx: [whoosh]
+
+  - say: "want dat had je beloofd. Beloofd."
+    scene: bank
+    chars:
+      jij: {expr: {eyes: half, brows: flat, mouth: line}}
+    cam: {target: jij, frame: face, pitch: 3, yaw: 12}
+    move: punch
+    snap: Beloofd
+    pop: "BELOOFD"
+    pop_at: Beloofd
+    sfx: ["pop@Beloofd"]
+
+  - say: "Je telefoon trilt."
+    scene: bank
+    props:
+      - {type: couch, pos: [0, 0.5, 0], color: "#6E4C5A"}
+      - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+      - {type: candle, pos: [-0.5, -0.55, 0.45]}
+      - {type: candle, pos: [-0.38, -0.42, 0.45]}
+      - {type: popcorn, pos: [0.38, -0.5, 0.45]}
+      - {type: phone, pos: [-0.2, -0.5, 0.465], rot: [-90, 0, 20], screen: "#58C8FF", glow: 8, id: tel, anchor: [0, 0, 0]}
+    cam: {target: tel, dist: 1.3, pitch: 52}
+    move: punch
+    shake: trilt
+    sfx: ["buzz@trilt"]
+
+  - say: "De boys: kroeg, nu, eerste rondje van Mo."
+    chat:
+      name: "De boys 🍻"
+      sub: "Mo, Sem, jij"
+      avatar: "#2D5BA8"
+      msgs:
+        - {from: them, who: "Mo", text: "Kroeg. Nu. 🍻", time: "21:04"}
+    then:
+      - at: eerste
+        chat:
+          msgs:
+            - {from: them, who: "Mo", text: "Kroeg. Nu. 🍻", time: "21:04"}
+            - {from: them, who: "Sem", text: "Eerste rondje van Mo!!", time: "21:04"}
+    move: push
+    sfx: ["ding@boys", "ding@eerste"]
+
+  - say: "Je kijkt naar je vriendin… zij kijkt naar de film… en jij kijkt naar de deur."
+    scene: bank
+    chars:
+      jij: {head: [0, 0, 32], expr: smile}
+    then:
+      - at: zij
+        chars:
+          vriendin: {head: [0, 0, 28], expr: love}
+      - at: deur
+        chars:
+          jij: {head: [8, 0, -40], expr: {eyes: side, brows: worried, mouth: line}}
+        cam: {target: [-0.75, 0.9, 1.15], dist: 3.6, pitch: 6, yaw: 8}
+    cam: {target: [0, 0.3, 0.95], dist: 3.6, pitch: 7}
+    move: push
+
+  - say: "En dan trilt hij weer."
+    scene: bank
+    props:
+      - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+      - {type: candle, pos: [-0.5, -0.55, 0.45]}
+      - {type: candle, pos: [-0.38, -0.42, 0.45]}
+      - {type: popcorn, pos: [0.38, -0.5, 0.45]}
+      - {type: phone, pos: [-0.16, -0.48, 0.465], rot: [-90, 0, 35], screen: "#E8459A", glow: 10, id: tel, anchor: [0, 0, 0]}
+    cam: {target: tel, dist: 1.1, pitch: 55, yaw: 8}
+    move: punch
+    shake: trilt
+    tint: "#E8459A"
+    sfx: ["buzz@trilt"]
+
+  - say: "Karin."
+    chat:
+      name: "Karin 😘"
+      sub: "typt..."
+      avatar: "#D9467A"
+      msgs: []
+      typing: true
+    move: punch
+    snap: Karin
+    sfx: ["ding@Karin"]
+
+  - say: "Je scharrel: date morgen? Ik mis je."
+    chat:
+      name: "Karin 😘"
+      sub: "online"
+      avatar: "#D9467A"
+      msgs:
+        - {from: them, text: "Hé jij 😘", time: "21:07"}
+    then:
+      - at: date
+        chat:
+          msgs:
+            - {from: them, text: "Hé jij 😘", time: "21:07"}
+            - {from: them, text: "Date morgen? Ik mis je ❤️", time: "21:07"}
+    move: push
+    sfx: ["ding@date"]
+
+  - say: "Tering."
+    scene: bank
+    chars:
+      jij: {expr: {eyes: wide, brows: worried, mouth: grimace, sweat: true}}
+    cam: {target: jij, frame: xclose, pitch: 2, yaw: 10}
+    move: punch
+    shake: true
+    sfx: ["thud@Tering"]
+
+  # ---------------------------------------------------------------- heel normaal doen
+  - say: "Scherm naar beneden, op tafel… en heel normaal doen."
+    scene: bank
+    props:
+      - {type: couch, pos: [0, 0.5, 0], color: "#6E4C5A"}
+      - {type: box, size: [1.3, 0.4, 0.06], pos: [0, 0.2, 0.58], color: "#9E3B4E", bevel: 0.5}
+      - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+      - {type: candle, pos: [-0.5, -0.55, 0.45]}
+      - {type: candle, pos: [-0.38, -0.42, 0.45]}
+      - {type: popcorn, pos: [0.38, -0.5, 0.45]}
+      - {type: phone, pos: [-0.2, -0.5, 0.465], rot: [90, 0, 20], screen: "#1A2433", glow: 0, id: tel, anchor: [0, 0, 0]}
+    chars:
+      jij: {expr: {eyes: side, brows: worried, mouth: line, sweat: true}}
+    then:
+      - at: heel
+        chars:
+          jij: {head: [0, 0, 25], expr: {eyes: open, brows: raised, mouth: grin, sweat: true}}
+        cam: {target: [-0.05, 0.35, 0.95], dist: 3.2, pitch: 6}
+    cam: {target: tel, dist: 1.4, pitch: 48}
+    move: push
+    sfx: ["tick@tafel"]
+
+  - say: "Te normaal."
+    scene: bank
+    chars:
+      jij: {head: [0, 0, 25], expr: {eyes: happy, brows: raised, mouth: grin, sweat: true, blush: true}}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 14}
+    move: punch
+    snap: normaal
+
+  - say: "Waarom doe jij opeens zo lief?"
+    stem: vriendin
+    scene: bank
+    chars:
+      vriendin: {head: [0, 0, -25], expr: {eyes: squint, brows: flat, mouth: line}}
+    talk: {who: vriendin, mouth: o}
+    cam: {target: vriendin, frame: face, pitch: 2, yaw: -14}
+    move: push
+
+  - say: "Je zegt: zomaar?"
+    scene: bank
+    chars:
+      jij: {head: [0, 0, 25], pose: shrug, expr: {eyes: side, brows: raised, mouth: smirk, sweat: true}}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 14}
+    move: push
+    snap: zomaar
+
+  # ---------------------------------------------------------------- Karin belt
+  - say: "En dan… gaat hij over."
+    scene: bank
+    props:
+      - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+      - {type: candle, pos: [-0.5, -0.55, 0.45]}
+      - {type: candle, pos: [-0.38, -0.42, 0.45]}
+      - {type: popcorn, pos: [0.38, -0.5, 0.45]}
+      - {type: phone, pos: [-0.2, -0.5, 0.465], rot: [90, 0, 20], screen: "#1A2433", glow: 0, id: tel, anchor: [0, 0, 0]}
+    then:
+      - at: over
+        props:
+          - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+          - {type: candle, pos: [-0.5, -0.55, 0.45]}
+          - {type: candle, pos: [-0.38, -0.42, 0.45]}
+          - {type: popcorn, pos: [0.38, -0.5, 0.45]}
+          - {type: phone, pos: [-0.17, -0.5, 0.465], rot: [90, 0, 32], screen: "#1A2433", glow: 0, id: tel, anchor: [0, 0, 0]}
+    cam: {target: tel, dist: 1.2, pitch: 40}
+    move: push
+    shake: over
+    sfx: ["ring@over"]
+
+  - say: "Karin belt."
+    chat: {call: ringing, name: "Karin 😘", avatar: "#D9467A"}
+    move: punch
+    shake: true
+    sfx: ["ring@Karin"]
+
+  - say: "Die telefoon trilt de hele fucking tafel over… precies… naar… háár."
+    scene: bank
+    chars:
+      jij: {head: [20, 0, 15], expr: {eyes: wide, brows: worried, mouth: grimace, sweat: true}}
+      vriendin: {head: [20, 0, -15], expr: {eyes: squint, brows: flat, mouth: line}}
+    props:
+      - {type: couch, pos: [0, 0.5, 0], color: "#6E4C5A"}
+      - {type: box, size: [1.3, 0.4, 0.06], pos: [0, 0.2, 0.58], color: "#9E3B4E", bevel: 0.5}
+      - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+      - {type: candle, pos: [-0.5, -0.55, 0.45]}
+      - {type: candle, pos: [-0.38, -0.42, 0.45]}
+      - {type: popcorn, pos: [0.38, -0.62, 0.45]}
+      - {type: phone, pos: [-0.3, -0.45, 0.465], rot: [90, 0, 20], screen: "#1A2433", glow: 0}
+    then:
+      - at: fucking
+        props:
+          - {type: couch, pos: [0, 0.5, 0], color: "#6E4C5A"}
+          - {type: box, size: [1.3, 0.4, 0.06], pos: [0, 0.2, 0.58], color: "#9E3B4E", bevel: 0.5}
+          - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+          - {type: candle, pos: [-0.5, -0.55, 0.45]}
+          - {type: candle, pos: [-0.38, -0.42, 0.45]}
+          - {type: popcorn, pos: [0.38, -0.62, 0.45]}
+          - {type: phone, pos: [-0.1, -0.43, 0.465], rot: [90, 0, 5], screen: "#1A2433", glow: 0}
+      - at: precies
+        props:
+          - {type: couch, pos: [0, 0.5, 0], color: "#6E4C5A"}
+          - {type: box, size: [1.3, 0.4, 0.06], pos: [0, 0.2, 0.58], color: "#9E3B4E", bevel: 0.5}
+          - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+          - {type: candle, pos: [-0.5, -0.55, 0.45]}
+          - {type: candle, pos: [-0.38, -0.42, 0.45]}
+          - {type: popcorn, pos: [0.38, -0.62, 0.45]}
+          - {type: phone, pos: [0.08, -0.4, 0.465], rot: [90, 0, 30], screen: "#1A2433", glow: 0}
+      - at: háár
+        chars:
+          vriendin: {head: [20, 0, -15], expr: {eyes: half, brows: angry, mouth: line}}
+        props:
+          - {type: couch, pos: [0, 0.5, 0], color: "#6E4C5A"}
+          - {type: box, size: [1.3, 0.4, 0.06], pos: [0, 0.2, 0.58], color: "#9E3B4E", bevel: 0.5}
+          - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+          - {type: candle, pos: [-0.5, -0.55, 0.45]}
+          - {type: candle, pos: [-0.38, -0.42, 0.45]}
+          - {type: popcorn, pos: [0.38, -0.62, 0.45]}
+          - {type: phone, pos: [0.18, -0.32, 0.465], rot: [90, 0, 5], screen: "#1A2433", glow: 0}
+    cam: {target: [0, 0.0, 0.8], dist: 2.9, pitch: 38}
+    move: push
+    shake: háár
+    sfx: ["buzz@trilt", "buzz@fucking", "buzz@precies", "thud@háár"]
+
+  - say: "En zij is sneller."
+    scene: bank
+    chars:
+      jij: {pose: reach, lean: 10, head: [0, 0, 20], expr: {eyes: wide, brows: worried, mouth: o, sweat: true}}
+      vriendin: {pose: hold_up, head: [0, 0, -10], expr: {eyes: half, brows: smug, mouth: smirk}, hold: {type: phone, screen: "#E8E8F0", glow: 3}}
+    props:
+      - {type: couch, pos: [0, 0.5, 0], color: "#6E4C5A"}
+      - {type: box, size: [1.3, 0.4, 0.06], pos: [0, 0.2, 0.58], color: "#9E3B4E", bevel: 0.5}
+      - {type: table, w: 1.3, d: 0.55, h: 0.42, cloth: false, color: "#5A3A2A", pos: [0, -0.5, 0]}
+      - {type: candle, pos: [-0.5, -0.55, 0.45]}
+      - {type: candle, pos: [-0.38, -0.42, 0.45]}
+      - {type: popcorn, pos: [0.38, -0.5, 0.45]}
+    cam: {target: [0, 0.3, 1.0], dist: 3.3, pitch: 6}
+    move: punch
+    snap: sneller
+    sfx: ["whoosh@sneller"]
+
+  - say: "Ik zet hem even op de luidspreker."
+    stem: vriendin
+    scene: bank
+    chars:
+      jij: null
+      vriendin: {pose: hold_up, head: [0, 0, -15], expr: {eyes: half, brows: smug, mouth: smirk}, hold: {type: phone, screen: "#E8E8F0", glow: 3}}
+    talk: {who: vriendin, mouth: o}
+    cam: {target: vriendin, frame: bust, pitch: 3, yaw: -14}
+    move: push
+    sfx: ["tick@luidspreker"]
+
+  - say: "Hé, schatje… ben je al van háár af?"
+    stem: karin
+    scene: karin
+    talk: {who: karin, mouth: o}
+    cam: {target: karin, frame: bust, pitch: 3, yaw: 8}
+    move: push
+
+  # ---------------------------------------------------------------- doodstil
+  - say: "Doodstil."
+    scene: bank
+    chars:
+      jij: {pose: idle, head: [0, 0, 20], expr: {eyes: wide, brows: worried, mouth: grimace, sweat: true}}
+      vriendin: {pose: hold, head: [0, 0, -28], expr: {eyes: half, brows: flat, mouth: line}, hold: {type: phone, screen: "#E8E8F0", glow: 3}}
+    cam: {target: [0, 0.3, 1.0], dist: 3.8, pitch: 6}
+    move: push
+
+  - say: "Op tv zegt die gast:"
+    scene: bank
+    chars:
+      jij: {pose: idle, head: [0, 0, 20]}
+      vriendin: {pose: hold, head: [0, 0, -28], hold: {type: phone, screen: "#E8E8F0", glow: 3}}
+    cam: {target: [1.7, -1.4, 1.05], dist: 4.2, lens: 28, pitch: 20, yaw: 207, fstop: 8}
+    move: push
+
+  - say: "ik zou je nooit bedriegen."
+    set: film
+    light: romantic
+    chars:
+      filmman: {pos: [-0.45, 0], rot: 55, pose: handshake, expr: love}
+      filmvrouw: {pos: [0.45, 0], rot: -55, pose: idle, expr: love}
+    talk: {who: filmman, mouth: o}
+    cam: {target: [0, 0, 1.2], dist: 3.1, pitch: 3, yaw: 14}
+    move: push
+
+  - say: "Hoi Karin. Met zijn vriendin."
+    stem: vriendin
+    scene: bank
+    chars:
+      jij: null
+      vriendin: {pose: hold, head: [0, 0, -10], expr: {eyes: half, brows: angry, mouth: line}, hold: {type: phone, screen: "#E8E8F0", glow: 3}}
+    talk: {who: vriendin, mouth: o}
+    cam: {target: vriendin, frame: face, pitch: 2, yaw: -10}
+    move: push
+
+  - say: "Oh… eh… doei!"
+    stem: karin
+    scene: karin
+    chars:
+      karin: {expr: {eyes: wide, brows: worried, mouth: grimace, sweat: true}}
+    talk: {who: karin, mouth: o}
+    then:
+      - at: doei
+        chat: {call: ended, name: "Karin 😘", avatar: "#D9467A"}
+    cam: {target: karin, frame: bust, pitch: 3, yaw: 8}
+    move: punch
+    sfx: ["hangup@doei"]
+
+  # ---------------------------------------------------------------- ruzie
+  - say: "KARIN?! WIE IS KARIN?!"
+    stem: vriendin
+    scene: ruzie
+    chars:
+      jij: null
+    talk: {who: vriendin, mouth: shout}
+    cam: {target: vriendin, frame: face, pitch: 2, yaw: -15}
+    move: punch
+    shake: true
+    tint: "#E8452A"
+    tint_hz: 4
+    sfx: ["thud@WIE"]
+
+  - say: "Je zegt: Karin van… het werk?"
+    scene: ruzie
+    chars:
+      jij: {pose: shrug, expr: {eyes: side, brows: raised, mouth: smirk, sweat: true, blush: true}}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 15}
+    move: push
+    snap: werk
+
+  - say: "Jij HEBT niet eens werk!"
+    stem: vriendin
+    scene: ruzie
+    talk: {who: vriendin, mouth: shout}
+    cam: {target: [0.05, -0.05, 1.05], dist: 3.6, pitch: 6}
+    move: punch
+    shake: werk
+    sfx: ["boom@werk"]
+
+  - say: "Je wilde toch zo graag weg? Nou. Wegwezen."
+    stem: vriendin
+    set: gang
+    light: warm
+    chars:
+      vriendin: {pos: [0.75, 0.1], rot: -35, pose: point, expr: {eyes: half, brows: angry, mouth: smirk}}
+      jij: {pos: [-0.15, 0.55], rot: 25, pose: idle, expr: sad}
+    props:
+      - {type: door, pos: [-0.35, 1.12, 0], open: 75, id: deur, glow_color: "#16223C", glow_emit: 1.0, anchor: [0, 0, 1.1]}
+    then:
+      - at: Wegwezen
+        chars:
+          jij: null
+          vriendin: {pose: cross, expr: smug}
+        props:
+          - {type: door, pos: [-0.35, 1.12, 0], open: 0, id: deur, anchor: [0, 0, 1.1]}
+    talk: {who: vriendin, mouth: o}
+    cam: {target: [0.15, 0.4, 1.05], dist: 3.9, pitch: 6}
+    move: push
+    sfx: ["thud@Wegwezen"]
+
+  # ---------------------------------------------------------------- de kroeg
+  - say: "Dus je zit toch in de kroeg. Precies wat je wilde."
+    scene: kroeg
+    cam: {target: [0, 0.15, 1.15], dist: 4.2, pitch: 7}
+    move: push
+
+  - say: "Je telefoon trilt. Karin:"
+    chat:
+      name: "Karin 😘"
+      sub: "typt..."
+      avatar: "#D9467A"
+      msgs:
+        - {from: them, text: "Hé jij 😘", time: "21:07"}
+        - {from: them, text: "Date morgen? Ik mis je ❤️", time: "21:07"}
+      typing: true
+    move: push
+    sfx: ["buzz@trilt"]
+
+  - say: "je vriendin is superaardig. We kijken samen de film af."
+    chat:
+      name: "Karin 😘"
+      sub: "online"
+      avatar: "#D9467A"
+      msgs:
+        - {from: them, text: "Hé jij 😘", time: "21:07"}
+        - {from: them, text: "Date morgen? Ik mis je ❤️", time: "21:07"}
+        - {from: them, text: "Je vriendin is superaardig 😊", time: "22:41"}
+    then:
+      - at: kijken
+        chat:
+          msgs:
+            - {from: them, text: "Hé jij 😘", time: "21:07"}
+            - {from: them, text: "Date morgen? Ik mis je ❤️", time: "21:07"}
+            - {from: them, text: "Je vriendin is superaardig 😊", time: "22:41"}
+            - {from: them, text: "We kijken samen de film af 🍿", time: "22:41"}
+    move: push
+    sfx: ["ding@vriendin", "ding@kijken"]
+
+  # ---------------------------------------------------------------- zonder jou
+  - say: "Jouw romantische film… met jouw vriendin… en jouw scharrel."
+    scene: bank
+    chars:
+      jij: null
+      vriendin: {head: [0, 0, 15], expr: happy, pose: hold, hold: {type: popcorn, scale: 0.5}}
+    then:
+      - at: scharrel
+        chars:
+          karin: {pos: [-0.4, 0.4], sit: true, pose: idle, head: [0, 0, 20], expr: happy}
+          vriendin: {head: [0, 0, -15], expr: happy, pose: hold, hold: {type: popcorn, scale: 0.5}}
+    cam: {target: [0, 0.3, 0.95], dist: 3.8, pitch: 8}
+    move: push
+    sfx: ["pop@scharrel"]
+
+  - say: "Zonder jou."
+    scene: kroeg
+    light: night
+    chars:
+      mo: null
+      vriend2: null
+      jij: {pose: idle, hold: null, expr: {eyes: half, brows: worried, mouth: frown}}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: push

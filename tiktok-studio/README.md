@@ -95,6 +95,9 @@ De verteller vertelt het **hele verhaal in één opname**, zodat de emotie doorl
    `[laughs softly]`, `[whispers]`, `[nervous]`, `[sarcastic]`, `[sighs]`, `[pause]` en `…` voor spanning.
    Geen `[excited]`/`[shouting]` voor de verteller: hij is een tiener die het droog vertelt, niet vrolijk of hard.
    Model `eleven_v4`, stem *Milan – AI-Match.nl – Young Men* (vanaf aflevering 5; aflevering 4 is nog Daan). Zet de tekst in `stemmen/<aflevering>/verteller.txt`.
+   Andere personages: vriendin = *Noa*, scharrel Karin = *Lieke – Bright and upbeat*, oma = *Johanna*, ex = *Roos*.
+   Wordt een take te lang (veel pauzes), versnel hem dan licht: `ffmpeg -i take.mp3 -filter:a atempo=1.1 verteller.mp3`.
+   Belscherm in een shot: `chat: {call: ringing|active|ended, name: "Karin 😘", avatar: "#D9467A"}`.
 3. Praat een ander personage (oma, de ex)? Maak daarvoor een aparte opname met een eigen stem, en laat in de
    tekst van de verteller op die plek een `[long pause]` staan.
 4. Zet de mp3's in `stemmen/<aflevering>/` en verwijs ernaar bovenin het script:

@@ -158,6 +158,8 @@ PRESETS = {
                   pants="#33333F", shoes="#4A3A30", scale=0.96, lashes=True, glasses="#8A2A4A"),
     "vriend2": dict(skin="#F3CFB3", hair="#D9B25A", hair_style="side", top="#7A3FA0", top_style="tee",
                     pants="#2E3646", shoes="#F4F4F4", scale=1.0),
+    "karin": dict(skin="#F3CDB0", hair="#E3C46A", hair_style="bob", top="#D9467A", top_style="tee",
+                  pants="#2B2B38", shoes="#F4F4F4", scale=0.95, lashes=True),
     "baas": dict(skin="#F0BE98", hair="#5A4636", hair_style="side", top="#3C4A5E", top_style="suit",
                  pants="#2E3646", shoes="#1E1E1E", scale=1.05, glasses="#1E1E1E"),
 }
@@ -538,14 +540,14 @@ def prop(kind, q, parent=None):
         cyl(0.025, 0.08, (0, 0, 0.33), "#5A2E0E", root, seg=8, rough=0.15)
         box((0.09, 0.02, 0.09), (0, -0.052, 0.12), "#E8D8A0", 0.1, root)
     elif k == "table":
-        w, d = q.get("w", 2.2), q.get("d", 1.0)
-        box((w, d, 0.06), (0, 0, 0.75), q.get("color", "#7A4B2C"), 0.2, root, name="tabletop")
+        w, d, th = q.get("w", 2.2), q.get("d", 1.0), q.get("h", 0.75)  # h: hoogte (salontafel ~0.42)
+        box((w, d, 0.06), (0, 0, th), q.get("color", "#7A4B2C"), 0.2, root, name="tabletop")
         if q.get("cloth", True):
-            box((w + 0.06, d + 0.06, 0.03), (0, 0, 0.79), q.get("cloth_color", "#F4F1EA"), 0.1, root)
-            box((w * 0.9, 0.3, 0.032), (0, 0, 0.795), "#B7262E", 0.1, root, name="runner")
+            box((w + 0.06, d + 0.06, 0.03), (0, 0, th + 0.04), q.get("cloth_color", "#F4F1EA"), 0.1, root)
+            box((w * 0.9, 0.3, 0.032), (0, 0, th + 0.045), "#B7262E", 0.1, root, name="runner")
         for x in (w / 2 - 0.1, -w / 2 + 0.1):
             for y in (d / 2 - 0.1, -d / 2 + 0.1):
-                box((0.08, 0.08, 0.72), (x, y, 0.36), q.get("color", "#7A4B2C"), 0.2, root)
+                box((0.08, 0.08, th - 0.03), (x, y, (th - 0.03) / 2), q.get("color", "#7A4B2C"), 0.2, root)
     elif k == "plate":
         cyl(0.17, 0.02, (0, 0, 0.01), "#FAFAFA", root, seg=14, rough=0.2)
         cyl(0.12, 0.022, (0, 0, 0.012), "#EDEDED", root, seg=14, rough=0.2)
@@ -692,8 +694,8 @@ def prop(kind, q, parent=None):
                 a = i / 14 * math.tau
                 sphere(0.07, (math.cos(a) * 0.2, math.sin(a) * 0.2, 0), "#1F6B3A", ring, seg=(6, 4))
             box((0.12, 0.06, 0.08), (0.48, -0.14, 1.42), "#C8202A", 0.3, dp)
-        if q.get("glow_inside", True) and q.get("open", 0) > 0:
-            box((1.0, 0.02, 2.2), (0, 0.08, 1.1), "#FFD9A0", 0, root, emit=3.5)
+        if q.get("glow_inside", True) and q.get("open", 0) > 0:  # glow_color: bv. donkerblauw = buiten, nacht
+            box((1.0, 0.02, 2.2), (0, 0.08, 1.1), q.get("glow_color", "#FFD9A0"), 0, root, emit=q.get("glow_emit", 3.5))
     elif k == "hand":
         big_hand(root, q)
     elif k == "couch":
@@ -860,6 +862,19 @@ def prop(kind, q, parent=None):
             for i in range(5):
                 box((0.03, 0.03, 0.085), (x0 + (0.022 if i % 2 else -0.022), 0, i * 0.072 + (0.04 if j % 2 else 0)), c, 0.3, root,
                     rot=(0, 32 if i % 2 else -32, 0), emit=q.get("glow", 0.6))
+    elif k == "tv":  # tv op een laag kastje; screen = kleur van het beeld
+        cab = q.get("color", "#2A2A30")
+        box((1.5, 0.45, 0.45), (0, 0, 0.225), cab, 0.15, root, name="tvkast")
+        box((0.3, 0.12, 0.08), (0, 0, 0.49), "#1A1A1E", 0.2, root)
+        box((0.05, 0.05, 0.2), (0, 0.02, 0.6), "#1A1A1E", 0.2, root)
+        box((1.35, 0.06, 0.8), (0, 0, 1.05), "#111114", 0.08, root, name="tvframe")
+        box((1.27, 0.01, 0.72), (0, -0.032, 1.05), q.get("screen", "#6FA8FF"), 0, root, emit=q.get("glow", 4), name="tvscreen")
+    elif k == "popcorn":  # bak popcorn
+        cyl(0.2, 0.16, (0, 0, 0.08), q.get("color", "#C8202A"), root, r2=0.16, seg=12, rough=0.3)
+        rnd = random.Random(5)
+        for i in range(q.get("n", 26)):
+            a, r = rnd.uniform(0, math.tau), rnd.uniform(0, 0.17)
+            sphere(0.035, (math.cos(a) * r, math.sin(a) * r, 0.16 + rnd.uniform(0, 0.07)), rnd.choice(("#FFF6D8", "#F8E8B0", "#FFFFFF")), root, seg=(6, 4))
     elif k == "kapstok":  # staande kapstok met jassen; omgevallen = rot [0, 80, 0] in het script
         wood = q.get("color", "#3A2A20")
         cyl(0.25, 0.05, (0, 0, 0.025), wood, root, seg=12)
@@ -1103,6 +1118,16 @@ def lighting(preset, target=(0, 0, 1.2)):
         area((tx - 2.5, ty - 3.5, tz + 2.5), target, 380, "#FFF6E8", 3)
         area((tx + 3.0, ty - 2.0, tz + 0.8), target, 160, "#DDE8FF", 3)
         area((tx + 0.5, ty + 3.0, tz + 2.5), target, 300, "#FFF0D0", 2)
+    elif preset == "film":  # filmavond: donker, blauw tv-licht van voren, warm kaarslicht
+        set_world("#0C1224", 0.6)
+        area((tx, ty - 3.5, tz + 0.6), target, 330, "#9DB8FF", 3)
+        area((tx - 2.5, ty - 1.5, tz + 0.2), target, 120, "#FFB060", 2)
+        area((tx + 0.5, ty + 2.5, tz + 2.5), target, 160, "#6A7CFF", 2)
+    elif preset == "romantic":  # de film op tv: roze en zacht
+        set_world("#3A1A2E", 0.7)
+        area((tx - 2.5, ty - 3.5, tz + 2.5), target, 380, "#FFD6E6", 3)
+        area((tx + 3.0, ty - 2.0, tz + 0.8), target, 160, "#FF8AB8", 3)
+        area((tx + 0.5, ty + 3.0, tz + 2.5), target, 300, "#FFB070", 2)
     elif preset == "spot":
         set_world("#101014", 0.25)
         area((tx, ty - 1.5, tz + 3.0), target, 520, "#FFF0D8", 1.2)
