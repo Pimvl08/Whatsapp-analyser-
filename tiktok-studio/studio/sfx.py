@@ -176,7 +176,32 @@ def hangup(d=1.2):
     return 0.3 * gate * np.sin(2 * np.pi * 425 * t)
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup)}
+def toeter(d=0.7):
+    """Autoclaxon: twee tonen tegelijk, kort en fel."""
+    t = _t(d)
+    gate = _lowpass(((t > 0.02) & (t < 0.6)).astype(float), 200)
+    x = np.sign(np.sin(2 * np.pi * 415 * t)) * 0.5 + np.sign(np.sin(2 * np.pi * 523 * t)) * 0.5
+    return 0.35 * gate * _lowpass(x, 6)
+
+
+def afslaan(d=1.1):
+    """Motor die afslaat: steeds tragere ploffen die wegsterven."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    at, gap, k = 0.0, 0.09, 0
+    while at < d - 0.12:
+        i = int(at * SR)
+        m = int(0.08 * SR)
+        tt = np.arange(m) / SR
+        puf = (np.sin(2 * np.pi * 55 * tt) + 0.4 * _lowpass(_noise(m, 30 + k), 5)) * np.exp(-tt * 40)
+        out[i:i + m] += puf[: len(out) - i] * (1 - at / d)
+        at += gap
+        gap *= 1.25
+        k += 1
+    return 0.8 * out
+
+
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan)}
 
 
 def get(name):

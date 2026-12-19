@@ -211,10 +211,13 @@ def resolve_time(at, s):
         return s.start + float(at)
     if re.match(r"^[0-9.]+$", str(at)):
         return s.start + float(at)
-    target = norm(str(at))
+    target, _, nth = str(at).partition("#")  # "nog#2" = het tweede 'nog' in de zin
+    target, nth = norm(target), int(nth or 1)
     for w in s.words:
         if norm(w["w"]).startswith(target) or target in norm(w["w"]):
-            return w["t"]
+            nth -= 1
+            if nth == 0:
+                return w["t"]
     print(f"  ! woord '{at}' niet gevonden in: {s.say}")
     return s.start + s.dur / 2
 

@@ -84,7 +84,7 @@ shots:
     shake: kraakt                  # beeld schudt op dit woord
     pop: "KRAK!"                   # grote stripteksttekst
     pop_at: kraakt
-    sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell
+    sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell toeter afslaan
                                    # firework crackle fizz launch  (volume: "alarm*0.8")
 ```
 
@@ -146,6 +146,7 @@ shots:
 Handige extra's:
 
 - `then: [{at: woord, chars: {jij: {expr: shocked}}}]`: wissel van gezicht of beeld midden in een zin.
+  Komt het woord vaker voor, kies dan met `#`: `at: nog#2` is het tweede "nog" (werkt ook in `sfx: ["whoosh@nog#2"]`).
 - `talk: {who: oma, mouth: shout}`: mond beweegt mee met de stem.
 - `voice: nl-NL-FennaNeural` per shot: ander personage aan het woord.
 - `snap: woord`: snelle inzoom op een woord (goed voor punchlines).
@@ -172,6 +173,7 @@ love. Of zelf samenstellen: `{eyes: wide, brows: angry, mouth: grimace, sweat: t
 **Houdingen (`pose`):** idle, hold, hold_up, wave, arms_up, shrug, point, facepalm, cross, handshake, push,
 table, hips, panic, tpose, cheers, phone (bellen), text (op je telefoon kijken), thinking, fists, reach.
 Zitten: `sit: true`. Liggen: `lie: true` (pos = voeten, hoofd ligt richting +y). Zonnebril: `glasses: "#111111", shades: true`. Hoofd kantelen: `head: [14, 0, 0]` (omlaag kijken).
+Nekkraag: `nekkraag: true`. Pleister op het voorhoofd: `pleister: true`.
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
 drawer, clock, tree, lights, phone, door, hand, couch, bed, fridge, sign, snow, box, kroket, picture,
@@ -179,14 +181,20 @@ rocket, firework_box, oliebol, bowl, burst, sparks, lighter, sale_sign, champagn
 shot_glass, confetti, balloon, disco_ball, toilet, stink, tv, popcorn, fiets (`basket`, `streamers`,
 `zijwieltjes`), wieltje, slot, scootmobiel (rijdt naar +x; bestuurder `sit: true`, `rot: 90`, achterop staan
 op z 0.33), shelf (supermarktschap), pak, taart, tumbleweed, speedlines (vaartstrepen achter iets dat
-naar +x gaat). `steak` met `eyes: true` kijkt terug.
+naar +x gaat), auto (rijdt naar +x; `les: true` = lesauto met bord, `sport: true`, `deuk: true`,
+`wissers: 0..90` (0 = in rust), `color`; bestuurder `pos: [x-0.15, y+0.32, 0]`, `sit: true`, `rot: 90`,
+bijrijder op y-0.32), vuilniswagen, klembord (`text`, `streep: true` = doorgestreept), zon.
+In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
+`steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.
 
 **Decors (`set: {type: ...}`):** studio (effen achtergrond), room (kamer met vloer, muur, raam, lampjes),
 exterior_night (huis met sneeuw), street_night (straat met huizen, lantaarns, vuurwerk),
 party (huisfeest/kroeg met lichtjes, ballonnen, discobal, spandoek), snackbar (snackbar 's nachts),
-bridge (ophaalbrug over een gracht; `open: 0..60` = hoek van de brugdelen, weg loopt langs x).
-Licht: warm, night, studio, alarm, newyear, spot, party, club, morning.
+bridge (ophaalbrug over een gracht; `open: 0..60` = hoek van de brugdelen, weg loopt langs x),
+road (weg langs x met gras, stoepen en huizen; `rotonde: true` = rotonde met R 4,5 rond het midden),
+examencentrum (parkeerplaats voor een gebouw met bord "EXAMENCENTRUM").
+Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten).
 
 ## Bij het posten
 
