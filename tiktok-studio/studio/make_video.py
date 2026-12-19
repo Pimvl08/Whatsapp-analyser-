@@ -642,8 +642,8 @@ def cover(ep, shots, out_jpg):
     if title:
         f = ImageFont.truetype(FONT_CAP, 150)
         d = ImageDraw.Draw(im)
-        lines = wrap(title.upper(), f, W - 120)
-        y = int(H * 0.2)
+        lines = [l for part in title.upper().split("\n") for l in wrap(part, f, W - 120)]
+        y = int(H * c.get("y", 0.2))  # cover.y = hoogte van de tekst (0..1), standaard bovenin
         for i, l in enumerate(lines):
             col = YELLOW if i == len(lines) - 1 else (255, 255, 255)
             d.text(((W - f.getlength(l)) / 2, y), l, font=f, fill=col, stroke_width=14, stroke_fill=(10, 10, 14))

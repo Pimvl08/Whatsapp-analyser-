@@ -6,7 +6,7 @@ stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in
 max_stilte: 0.5
 music: playful
 music_db: -21
-cover: {shot: 11, text: "Ben er over 5 min"}
+cover: {shot: 16, text: "Ben er over\n5 min", y: 0.64}
 post: |
   "Ben er over 5 min" 🚲💨 Tag die ene vriend die dit ALTIJD zegt
   #telaat #date #oma #herkenbaar #grappig #fyp
