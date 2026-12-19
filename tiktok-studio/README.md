@@ -169,17 +169,21 @@ love. Of zelf samenstellen: `{eyes: wide, brows: angry, mouth: grimace, sweat: t
 
 **Houdingen (`pose`):** idle, hold, hold_up, wave, arms_up, shrug, point, facepalm, cross, handshake, push,
 table, hips, panic, tpose, cheers, phone (bellen), text (op je telefoon kijken), thinking, fists, reach.
-Zitten: `sit: true`. Liggen: `lie: true`. Hoofd kantelen: `head: [14, 0, 0]` (omlaag kijken).
+Zitten: `sit: true`. Liggen: `lie: true` (pos = voeten, hoofd ligt richting +y). Zonnebril: `glasses: "#111111", shades: true`. Hoofd kantelen: `head: [14, 0, 0]` (omlaag kijken).
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
 drawer, clock, tree, lights, phone, door, hand, couch, bed, fridge, sign, snow, box, kroket, picture,
 rocket, firework_box, oliebol, bowl, burst, sparks, lighter, sale_sign, champagne, lamp_post, kapsalon,
-shot_glass, confetti, balloon, disco_ball, toilet, stink. `steak` met `eyes: true` kijkt terug.
+shot_glass, confetti, balloon, disco_ball, toilet, stink, tv, popcorn, fiets (`basket`, `streamers`,
+`zijwieltjes`), wieltje, slot, scootmobiel (rijdt naar +x; bestuurder `sit: true`, `rot: 90`, achterop staan
+op z 0.33), shelf (supermarktschap), pak, taart, tumbleweed, speedlines (vaartstrepen achter iets dat
+naar +x gaat). `steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.
 
 **Decors (`set: {type: ...}`):** studio (effen achtergrond), room (kamer met vloer, muur, raam, lampjes),
 exterior_night (huis met sneeuw), street_night (straat met huizen, lantaarns, vuurwerk),
-party (huisfeest/kroeg met lichtjes, ballonnen, discobal, spandoek), snackbar (snackbar 's nachts).
+party (huisfeest/kroeg met lichtjes, ballonnen, discobal, spandoek), snackbar (snackbar 's nachts),
+bridge (ophaalbrug over een gracht; `open: 0..60` = hoek van de brugdelen, weg loopt langs x).
 Licht: warm, night, studio, alarm, newyear, spot, party, club, morning.
 
 ## Bij het posten

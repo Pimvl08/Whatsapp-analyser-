@@ -40,6 +40,7 @@ Vandaag is het 18 december. Kerst en oud & nieuw zijn de grootste gesprekken van
 | **ma 22 dec, 18:00** | Eén biertje op maandag (`07_maandag`): om 6 uur werken, blut van de rondjes, vriendin boos, ontslagen. Post op een maandag | **klaar** |
 | di 23 dec | Kerstdiner: jij hebt gekookt | idee |
 | **do 25 dec, 12:30** | Oma wordt 80 (`05_oma_80`): drank, om 7 uur op en een oma die harder gaat dan jij. Kerstochtend zit half Nederland brak bij familie | **online sinds 18 dec** |
+| **za 27 dec, 19:55** | Ben er over 5 min (`09_over_5_min`): je appt dat je onderweg bent terwijl je nog in bed ligt. Fiets van je zusje, een brug die opengaat, oma op de scootmobiel en een twist. Post om 19:55, net als het eerste appje | **klaar** |
 | **ma 29 dec, 18:00** | Oudejaarsavond: jouw vuurwerk (`02_oud_en_nieuw`) | **online** (met betaalde views) |
 | **do 1 jan, 12:30** | Oud en nieuw: niet je ex appen (`04_ex_appen`): iedereen ligt dan brak in bed te scrollen | **online** |
 | vr 2 jan | Goede voornemens: dag 1 in de sportschool | idee |

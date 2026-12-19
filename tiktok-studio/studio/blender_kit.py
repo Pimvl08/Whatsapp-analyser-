@@ -441,6 +441,10 @@ def face(g, p):
             for (w, h, dx, dz) in ((0.2, 0.02, 0, 0.075), (0.2, 0.02, 0, -0.065), (0.02, 0.15, 0.09, 0), (0.02, 0.15, -0.09, 0)):
                 box((w, 0.02, h), (sx * 0.135 + dx, fy - 0.035, ez + dz), gc, 0, g, name="glasses")
         box((0.08, 0.02, 0.02), (0, fy - 0.035, ez + 0.05), gc, 0, g)
+        if p.get("shades"):  # zonnebril: donkere glazen in het montuur
+            for sx in (1, -1):
+                box((0.17, 0.012, 0.12), (sx * 0.135, fy - 0.032, ez + 0.005), p.get("shades") if isinstance(p.get("shades"), str) else "#121418",
+                    0, g, name="shades", rough=0.12)
     if p.get("hearing_aid"):
         cyl(0.03, 0.03, (0.33, 0.02, -0.02), "#E8B9A0", g, rot=(0, 90, 0), seg=8)
 
@@ -875,6 +879,96 @@ def prop(kind, q, parent=None):
         for i in range(q.get("n", 26)):
             a, r = rnd.uniform(0, math.tau), rnd.uniform(0, 0.17)
             sphere(0.035, (math.cos(a) * r, math.sin(a) * r, 0.16 + rnd.uniform(0, 0.07)), rnd.choice(("#FFF6D8", "#F8E8B0", "#FFFFFF")), root, seg=(6, 4))
+    elif k == "fiets":  # fiets langs de x-as (voorwiel op +x); zijwieltjes/mandje/linten voor het kinderfietsje
+        c = q.get("color", "#2A4F7A")
+        r = q.get("wheel", 0.3)
+        for x in (-0.42, 0.42):
+            cyl(r, 0.06, (x, 0, r), "#1A1A1E", root, rot=(90, 0, 0), seg=16, name="band")
+            cyl(r * 0.72, 0.065, (x, 0, r), q.get("rim", "#E9EDF2"), root, rot=(90, 0, 0), seg=16, spec=0.8, name="velg")
+            cyl(0.04, 0.09, (x, 0, r), "#8A8E96", root, rot=(90, 0, 0), seg=8)
+        box((0.62, 0.05, 0.05), (-0.02, 0, r + 0.33), c, 0.3, root, name="stang")
+        box((0.7, 0.05, 0.05), (0.04, 0, r + 0.15), c, 0.3, root, rot=(0, -26, 0), name="stang2")
+        box((0.44, 0.04, 0.04), (-0.21, 0, r + 0.02), c, 0.3, root)
+        box((0.05, 0.05, 0.48), (-0.2, 0, r + 0.2), c, 0.3, root, rot=(0, -8, 0))
+        box((0.05, 0.05, 0.52), (0.36, 0, r + 0.22), c, 0.3, root, rot=(0, -14, 0))
+        box((0.26, 0.12, 0.06), (-0.24, 0, r + 0.47), "#1A1A1E", 0.4, root, name="zadel")
+        box((0.05, 0.5, 0.04), (0.42, 0, r + 0.5), "#1A1A1E", 0.3, root, name="stuur")
+        if q.get("basket"):
+            box((0.3, 0.32, 0.2), (0.62, 0, r + 0.4), q.get("basket_color", "#F4F4F4"), 0.15, root, name="mandje")
+            box((0.24, 0.26, 0.02), (0.62, 0, r + 0.51), "#2A2A30", 0, root)
+        if q.get("streamers"):
+            for y, col in ((0.25, "#F2C230"), (-0.25, "#3CC8F0")):
+                for i in range(3):
+                    box((0.02, 0.02, 0.22), (0.44 + 0.03 * i, y, r + 0.38), col, 0.2, root, rot=(0, 25 + 10 * i, 0))
+        if q.get("zijwieltjes"):
+            for y in (0.27, -0.27):
+                cyl(0.1, 0.04, (-0.52, y, 0.1), "#F4F4F4", root, rot=(90, 0, 0), seg=12)
+                box((0.04, 0.27, 0.03), (-0.5, y / 2, 0.14), "#C8CCD2", 0.2, root)
+    elif k == "wieltje":  # los zijwieltje (in je hand)
+        cyl(0.1, 0.04, (0, 0, 0), "#F4F4F4", root, rot=(90, 0, 0), seg=12)
+        box((0.03, 0.03, 0.2), (0, 0.03, 0.1), "#C8CCD2", 0.2, root)
+    elif k == "slot":  # beugelslot (zonder fiets)
+        c = q.get("color", "#E8C020")
+        box((0.2, 0.07, 0.06), (0, 0, 0), "#2A2A30", 0.3, root)
+        for x in (0.08, -0.08):
+            box((0.03, 0.03, 0.22), (x, 0, 0.12), c, 0.3, root)
+        box((0.19, 0.03, 0.03), (0, 0, 0.23), c, 0.3, root)
+    elif k == "scootmobiel":  # rijrichting +x
+        c = q.get("color", "#C8202A")
+        for x in (-0.38, 0.4):
+            for y in (-0.3, 0.3):
+                cyl(0.13, 0.09, (x, y, 0.13), "#1A1A1E", root, rot=(90, 0, 0), seg=12)
+        box((1.2, 0.62, 0.13), (0, 0, 0.27), c, 0.25, root, name="bodem")
+        box((0.32, 0.62, 0.05), (-0.72, 0, 0.3), "#3A3A40", 0.2, root, name="treeplank")
+        box((0.5, 0.56, 0.13), (-0.12, 0, 0.5), "#2A2A30", 0.35, root, name="zitting")
+        box((0.12, 0.56, 0.5), (-0.38, 0, 0.78), "#2A2A30", 0.35, root, name="rugleuning")
+        box((0.07, 0.07, 0.6), (0.42, 0, 0.58), "#3A3A40", 0.2, root, rot=(0, -18, 0))
+        box((0.08, 0.52, 0.06), (0.5, 0, 0.86), "#3A3A40", 0.3, root, name="stuur")
+        box((0.3, 0.42, 0.22), (0.66, 0, 0.47), "#B8C0C8", 0.2, root, name="mandje")
+        box((0.12, 0.6, 0.18), (0.6, 0, 0.31), c, 0.3, root)
+        sphere(0.05, (0.7, 0, 0.36), "#FFF4C8", root, emit=8)
+        cyl(0.012, 1.3, (-0.5, 0.26, 0.95), "#C8CCD2", root, seg=6)
+        box((0.24, 0.01, 0.15), (-0.38, 0.26, 1.5), "#FF7A1A", 0.1, root, name="vlaggetje")
+    elif k == "shelf":  # supermarktschap met pakken
+        w = q.get("w", 2.4)
+        sc = q.get("color", "#E9EDF2")
+        box((w, 0.05, 1.9), (0, 0.27, 0.95), "#C9CED6", 0, root)
+        for x in (-w / 2, w / 2):
+            box((0.05, 0.55, 1.9), (x, 0, 0.95), sc, 0.1, root)
+        rnd = random.Random(q.get("seed", 2))
+        cols = ["#C8202A", "#2F6BB0", "#F2C230", "#2E8C4F", "#F26A1B", "#8E5CE6", "#F4F1EA"]
+        for z in (0.08, 0.58, 1.08, 1.58):
+            box((w, 0.5, 0.04), (0, 0, z), sc, 0.1, root)
+            x = -w / 2 + 0.12
+            while x < w / 2 - 0.12:
+                bw, bh = rnd.uniform(0.12, 0.2), rnd.uniform(0.2, 0.36)
+                box((bw, 0.3, bh), (x + bw / 2, -0.05, z + 0.02 + bh / 2), rnd.choice(cols), 0.2, root)
+                x += bw + 0.03
+    elif k == "pak":  # los pak (vliegt door de lucht)
+        box(q.get("size", (0.16, 0.12, 0.3)), (0, 0, 0), q.get("color", "#2F6BB0"), 0.2, root)
+    elif k == "taart":  # bruidstaart
+        z = 0
+        for r, h in ((0.36, 0.26), (0.27, 0.22), (0.18, 0.2)):
+            cyl(r, h, (0, 0, z + h / 2), "#FFF6EC", root, seg=16, rough=0.4)
+            cyl(r + 0.01, 0.04, (0, 0, z + 0.03), q.get("band", "#E8A0C0"), root, seg=16)
+            z += h
+        for i in range(6):
+            a = i / 6 * math.tau
+            sphere(0.035, (math.cos(a) * 0.13, math.sin(a) * 0.13, z + 0.02), "#D8202A", root, seg=(6, 4))
+    elif k == "tumbleweed":  # rollende bol takjes (lege-kroeg-grap)
+        rnd = random.Random(9)
+        c = q.get("color", "#9A7A4A")
+        for i in range(40):
+            a, b = rnd.uniform(0, math.tau), rnd.uniform(-1, 1)
+            rr = 0.22
+            pos = (math.cos(a) * math.sqrt(1 - b * b) * rr, math.sin(a) * math.sqrt(1 - b * b) * rr, b * rr + 0.25)
+            box((0.26, 0.02, 0.02), pos, c, 0.2, root, rot=(rnd.uniform(0, 180), rnd.uniform(0, 180), rnd.uniform(0, 180)))
+    elif k == "speedlines":  # witte snelheidsstrepen langs de x-as
+        rnd = random.Random(q.get("seed", 4))
+        for i in range(q.get("n", 12)):
+            L = rnd.uniform(0.6, 1.6)
+            box((L, 0.02, 0.02), (rnd.uniform(-1.2, 0.2) - L / 2, rnd.uniform(-0.3, 0.3), rnd.uniform(0.2, 1.8)),
+                "#FFFFFF", 0, root, emit=q.get("glow", 3))
     elif k == "kapstok":  # staande kapstok met jassen; omgevallen = rot [0, 80, 0] in het script
         wood = q.get("color", "#3A2A20")
         cyl(0.25, 0.05, (0, 0, 0.025), wood, root, seg=12)
@@ -1035,6 +1129,38 @@ def build_set(s):
             rnd2 = random.Random(5)
             for i in range(14):
                 sphere(rnd2.uniform(0.6, 1.4), (rnd2.uniform(-7, 7), rnd2.uniform(4, 8), rnd2.uniform(6, 10)), "#2A2F45", None, seg=(8, 6), rough=1.0)
+    elif t == "bridge":  # ophaalbrug over een gracht; open = hoek van de brugdelen
+        ang = s.get("open", 0)
+        gap = 1.6
+        box((60, 60, 0.1), (0, 0, -1.3), "#1E4466", 0, name="water", rough=0.1)
+        for sx in (1, -1):
+            box((20, 8, 1.3), (sx * (10 + gap), 0, -0.65), "#6B5A4E", 0.02, name="kade")
+            box((20, 3.0, 0.04), (sx * (10 + gap), 0, 0.02), "#2C2F36", 0, name="weg")
+            pv = empty("brugpivot", (sx * gap, 0, 0), (0, sx * ang, 0))
+            box((gap, 3.0, 0.16), (-sx * gap / 2, 0, -0.06), "#7A5A3E", 0.05, pv, name="brugdek")
+            for y in (1.45, -1.45):
+                box((gap, 0.06, 0.5), (-sx * gap / 2, y, 0.27), "#F0EDE6", 0.1, pv, name="leuning")
+            for y in (1.7, -1.7):
+                box((0.2, 0.2, 2.4), (sx * (gap + 0.1), y, 1.2), "#F0EDE6", 0.1)
+            box((0.12, 3.0, 0.12), (sx * (gap + 0.9), 0, 0.85), "#D8202A", 0.2, name="slagboom")
+            for y in (-1.2, -0.4, 0.4, 1.2):
+                box((0.13, 0.3, 0.13), (sx * (gap + 0.9), y, 0.85), "#F4F4F4", 0.2)
+        rnd = random.Random(6)
+        cols = ["#7A3B2E", "#D9CBB0", "#3E4A5C", "#8C4A35", "#B9A27E", "#5E6470"]
+        for i, x in enumerate(range(-12, 13, 2)):
+            if abs(x) < 3:
+                continue
+            h = rnd.uniform(4.5, 6.5)
+            box((1.9, 0.4, h), (x, 4.5, h / 2), cols[i % len(cols)], 0.02)
+            box((1.0, 0.42, 0.8), (x, 4.5, h + 0.3), cols[i % len(cols)], 0.02, rot=(0, 45, 0))
+            for wz in (1.4, 2.8, 4.0):
+                lit = rnd.random() < 0.65
+                box((0.5, 0.43, 0.7), (x, 4.48, wz), "#FFC870" if lit else "#1B2238", 0, emit=3 if lit else 0.2)
+        for x in (-4.0, 4.0):
+            lp = prop("lamp_post", {}, None)
+            lp.location = (x, 1.9, 0)
+            point((x, 1.9, 2.9), 120, "#FFD9A0", 0.3)
+        point((0, -3.0, 3.0), 200, "#BFD4FF", 1.5)  # maanlicht op de voorkant
     elif t == "party":
         # huisfeest / kroeg: donkere kamer, lichtjes, ballonnen, discobal, spandoek
         build_set({"type": "room", "wall": s.get("wall", "#2A2340"), "floor": s.get("floor", "#4A3A3A"),

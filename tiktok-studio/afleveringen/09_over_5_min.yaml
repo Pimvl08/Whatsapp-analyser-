@@ -1,0 +1,501 @@
+title: "Ben er over 5 min"
+hook: "POV: je appt ‘ben er over 5 min’\nen je ligt nog in bed"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/09_over_5_min/*.txt)
+  verteller: stemmen/09_over_5_min/verteller.mp3
+  oma: stemmen/09_over_5_min/oma.mp3
+max_stilte: 0.5
+music: playful
+music_db: -21
+cover: {shot: 11, text: "Ben er over 5 min"}
+post: |
+  "Ben er over 5 min" 🚲💨 Tag die ene vriend die dit ALTIJD zegt
+  #telaat #date #oma #herkenbaar #grappig #fyp
+
+cast:
+  jij: {top: "#6F7F4A", pants: "#3A7BD5", shoe_off: L}          # shirt van de grond, onderbroek, één sok
+  sanne: {preset: vriendin, hair: "#2A1A14", hair_style: bun, top: "#8E5CE6"}
+  oma: {}
+  vader: {top: "#4F6D8A", top_style: sweater}
+  moeder: {}
+  bruid: {preset: karin, top: "#FAFAFA", hair_style: bun}
+  bruidegom: {preset: baas, glasses: null, hair: "#2A1E18"}
+
+sets:
+  slaapkamer:
+    type: room
+    wall: "#4A5A7A"
+    floor: "#7A5A3B"
+    back: 1.6
+    window: true
+    window_x: 1.2
+    window_color: "#1B2A4A"
+  straat:
+    type: street_night
+    lamps: [0.9, 6.5]
+  brug_dicht: {type: bridge, open: 0}
+  brug_open: {type: bridge, open: 55}
+  supermarkt:
+    type: room
+    wall: "#E8ECEF"
+    floor: "#CFCFD4"
+    back: 2.2
+    props:
+      - {type: shelf, pos: [0, 1.85, 0], w: 3.6, seed: 2}
+      - {type: shelf, pos: [-2.0, 0.2, 0], rot: [0, 0, -90], w: 2.6, seed: 5}
+      - {type: sale_sign, pos: [1.2, 1.5, 2.3]}
+  bruiloft:
+    type: party
+    wall: "#F2E6EC"
+    floor: "#C9B79C"
+    banner: "GETROUWD!"
+    banner_color: "#F2C230"
+    disco: false
+    confetti: true
+  ouders:
+    type: room
+    wall: "#7A6450"
+    floor: "#8A5A3B"
+    back: 1.6
+    picture: true
+    picture_x: -0.9
+  cafe_buiten: {type: snackbar, name: "CAFÉ", wall: "#6E4A3A", lamps: [-3.2, 3.2]}
+  cafe:
+    type: party
+    wall: "#2A1E1A"
+    floor: "#3A2A22"
+    balloons: []
+    confetti: false
+    disco: false
+    banner: "CAFÉ"
+    banner_color: "#E0A040"
+  sannekamer:
+    type: room
+    wall: "#8E7AB0"
+    floor: "#C9B79C"
+    back: 1.4
+    window: true
+    window_x: 1.0
+    window_color: "#1B2A4A"
+
+scenes:
+  bed:
+    set: slaapkamer
+    light: warm
+    chars:
+      jij: {pos: [0.05, 0.0, 0.52], lie: true, top: "#F2C29B", top_style: tee, shoes: "#F2C29B", expr: smug, pose: text, hold: {type: phone, screen: "#58C8FF", glow: 4}}
+    props:
+      - {type: bed, pos: [0, 0.55, 0], color: "#6B4A32", blanket: "#3E6FB0"}
+  kamer:
+    set: slaapkamer
+    light: warm
+    chars:
+      jij: {pos: [0, 0.2], top: "#F2C29B", top_style: tee, shoes: "#F2C29B", pose: shrug, expr: smug}
+    props:
+      - {type: bed, pos: [0.9, 0.9, 0], color: "#6B4A32", blanket: "#3E6FB0"}
+  scootmobiel:
+    set: straat
+    light: night
+    props:
+      - {type: scootmobiel, pos: [0, 0, 0], color: "#C8202A"}
+    chars:
+      oma: {pos: [-0.14, 0, 0.12], rot: 90, sit: true, pose: push, expr: smile}
+      jij: {pos: [-0.74, 0, 0.33], rot: 90, pose: push, expr: shocked}
+  cafe_binnen:
+    set: cafe
+    light: warm
+    props:
+      - {type: table, w: 0.9, d: 0.7, pos: [0.9, 0.2, 0], cloth: true, cloth_color: "#7A1E2A"}
+      - {type: table, w: 0.9, d: 0.7, pos: [-1.3, 0.4, 0], cloth: true, cloth_color: "#7A1E2A"}
+      - {type: candle, pos: [0.9, 0.2, 0.8]}
+      - {type: chair, pos: [0.9, 0.85, 0], rot: [0, 0, 180]}
+      - {type: chair, pos: [0.9, -0.45, 0]}
+
+shots:
+  # ---------------------------------------------------------------- 19:55
+  - say: "Zaterdag, 19:55. Je date appt: ben je onderweg?"
+    chat:
+      name: "Sanne 💕"
+      sub: "online"
+      avatar: "#8E5CE6"
+      msgs:
+        - {from: them, text: "Ben je onderweg? 😊", time: "19:55"}
+    move: push
+    pop: "19:55"
+    sfx: ["ding@onderweg"]
+
+  - say: "Jij: ja, ben er over vijf minuten."
+    chat:
+      name: "Sanne 💕"
+      sub: "online"
+      avatar: "#8E5CE6"
+      msgs:
+        - {from: them, text: "Ben je onderweg? 😊", time: "19:55"}
+      draft: "Ja, ben er over 5 min 😘"
+    then:
+      - at: minuten
+        chat:
+          draft: null
+          msgs:
+            - {from: them, text: "Ben je onderweg? 😊", time: "19:55"}
+            - {from: me, text: "Ja, ben er over 5 min 😘", time: "19:55"}
+          status: "Gelezen"
+    move: push
+    sfx: ["whoosh@minuten"]
+
+  - say: "Je ligt in bed. In je onderbroek. Met één sok."
+    scene: bed
+    then:
+      - at: onderbroek
+        cam: {target: [0.05, 0.5, 0.75], dist: 2.6, pitch: 42, yaw: 0}
+      - at: sok
+        cam: {target: jij.feet, dist: 1.4, pitch: 55, yaw: 25}
+    cam: {target: [0.05, 0.45, 0.8], dist: 3.6, pitch: 32}
+    move: push
+    sfx: ["pop@sok"]
+
+  - say: "Douchen? Geen tijd."
+    scene: kamer
+    cam: {target: jij, frame: bust, pitch: 3}
+    move: punch
+    snap: Geen
+
+  - say: "Halve bus deo… overal."
+    scene: kamer
+    chars:
+      jij: {pose: hold_up, expr: {eyes: squeeze, brows: raised, mouth: grin}, hold: {type: can, color: "#E9EDF2", band: "#3C7BD5", glow: 0, scale: 1.4}}
+    props:
+      - {type: smoke, pos: [-0.1, -0.45, 1.15], size: 0.4, n: 6, color: "#F4F4F8"}
+    then:
+      - at: overal
+        chars:
+          jij: {pose: panic, expr: pain}
+        props:
+          - {type: smoke, pos: [0, -0.35, 0.0], size: 1.7, n: 24, color: "#F4F4F8", seed: 5}
+    cam: {target: jij, frame: bust, pitch: 3}
+    move: push
+    sfx: ["fizz@deo", "fizz@overal"]
+
+  - say: "Shirt van de grond, ruiktest… kan nog."
+    scene: kamer
+    chars:
+      jij: {pose: hold_up, expr: {eyes: squeeze, brows: worried, mouth: wavy}, hold: {type: box, size: [0.5, 0.1, 0.45], color: "#6F7F4A", scale: 0.7}}
+    props:
+      - {type: stink, pos: [0.05, -0.45, 1.75], n: 3}
+    then:
+      - at: kan
+        chars:
+          jij: {top: "#6F7F4A", pose: shrug, hold: null, expr: {eyes: open, brows: raised, mouth: smirk}}
+        props: []
+    cam: {target: jij, frame: bust, pitch: 3}
+    move: push
+    sfx: ["pop@kan"]
+
+  # ---------------------------------------------------------------- de fiets
+  - say: "Je rent naar buiten: je fiets is gejat. Alleen je slot staat er nog."
+    set: straat
+    light: night
+    chars:
+      jij: {pos: [-0.2, 0.7], rot: -25, pose: panic, expr: shocked}
+    props:
+      - {type: slot, pos: [0.9, 1.43, 0.45], rot: [0, 0, 0], scale: 1.3, id: slot}
+    then:
+      - at: slot
+        cam: {target: slot, dist: 1.2, pitch: 10}
+    cam: {target: [0.3, 0.9, 1.0], dist: 4.0, pitch: 6}
+    move: push
+    pop: "GEJAT"
+    pop_at: gejat
+    sfx: ["thud@gejat"]
+
+  - say: "Tering."
+    set: straat
+    light: night
+    chars:
+      jij: {pos: [-0.2, 0.7], rot: -10, pose: idle, expr: {eyes: wide, brows: worried, mouth: grimace, sweat: true}}
+    cam: {target: jij, frame: xclose, pitch: 2}
+    move: punch
+    shake: true
+
+  - say: "Dus je pakt de fiets van je zusje. Roze. Met een mandje. En zijwieltjes."
+    set: straat
+    light: night
+    chars:
+      jij: {pos: [-0.65, 0.6], rot: 15, pose: idle, expr: deadpan}
+    props:
+      - {type: fiets, pos: [0.35, 0.45, 0], rot: [0, 0, -20], color: "#F07AB4", wheel: 0.22, basket: true, streamers: true, zijwieltjes: true, id: fiets, anchor: [0, 0, 0.5]}
+    then:
+      - at: mandje
+        cam: {target: [0.92, 0.25, 0.65], dist: 1.4, pitch: 12, yaw: 20}
+      - at: zijwieltjes
+        cam: {target: [-0.15, 0.62, 0.15], dist: 1.2, pitch: 8, yaw: -15}
+    cam: {target: [-0.1, 0.5, 0.8], dist: 3.4, pitch: 6}
+    move: push
+    sfx: ["ding@Roze", "ding@mandje", "ding@zijwieltjes"]
+
+  # ---------------------------------------------------------------- de brug
+  - say: "Je trapt als een gek, de brug in zicht… en de brug gaat open."
+    set: brug_dicht
+    light: night
+    chars:
+      jij: {pos: [-6.15, 0, 0.27], rot: 90, sit: true, pose: push, expr: determined}
+    props:
+      - {type: fiets, pos: [-6.0, 0, 0], color: "#F07AB4", wheel: 0.22, basket: true, streamers: true, zijwieltjes: true}
+      - {type: speedlines, pos: [-6.6, 0, 0], n: 12}
+    then:
+      - at: open
+        set: {open: 55}
+        chars:
+          jij: {expr: shocked}
+        cam: {target: [-3.8, 0, 0.9], dist: 5.6, pitch: 18, yaw: -62}
+    cam: {target: [-6.0, 0, 0.9], dist: 3.2, pitch: 6, yaw: 50}
+    move: push
+    sfx: ["bell@open"]
+
+  - say: "Je trapt nóg harder."
+    set: brug_open
+    light: night
+    chars:
+      jij: {pos: [-3.15, 0, 0.27], rot: 90, sit: true, pose: push, lean: 15, expr: {eyes: squint, brows: angry, mouth: grimace, sweat: true}}
+    props:
+      - {type: fiets, pos: [-3.0, 0, 0], color: "#F07AB4", wheel: 0.22, basket: true, streamers: true, zijwieltjes: true}
+      - {type: speedlines, pos: [-3.6, 0, 0], n: 16, seed: 7}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 60}
+    move: punch
+    shake: true
+
+  - say: "En je vliegt. Zijwieltjes en al."
+    set: brug_open
+    light: night
+    chars:
+      jij: {pos: [-0.15, 0, 2.17], rot: 90, sit: true, pose: panic, expr: {eyes: wide, brows: raised, mouth: o}}
+    props:
+      - {type: fiets, pos: [0, 0, 1.9], rot: [0, -12, 0], color: "#F07AB4", wheel: 0.22, basket: true, streamers: true, zijwieltjes: true}
+    then:
+      - at: Zijwieltjes
+        props:
+          - {type: fiets, pos: [0, 0, 1.9], rot: [0, -12, 0], color: "#F07AB4", wheel: 0.22, basket: true, streamers: true, zijwieltjes: true}
+          - {type: wieltje, pos: [-0.9, 0.5, 1.5], rot: [30, 40, 0], scale: 1.4}
+    cam: {target: [0, 0, 1.6], dist: 7.0, pitch: 4, yaw: 28}
+    move: push
+    flash: true
+    sfx: ["whoosh@vliegt", "pop@Zijwieltjes"]
+
+  # ---------------------------------------------------------------- de scootmobiel
+  - say: "Je landt… achterop een scootmobiel."
+    scene: scootmobiel
+    chars:
+      oma: {head: [0, 0, -40], expr: shocked}
+    props:
+      - {type: scootmobiel, pos: [0, 0, 0], color: "#C8202A"}
+      - {type: smoke, pos: [-0.8, 0, 0.1], size: 0.5, n: 6}
+    cam: {target: [-0.3, 0, 0.9], dist: 3.6, pitch: 8, yaw: 45}
+    move: punch
+    shake: scootmobiel
+    sfx: ["thud@scootmobiel"]
+
+  - say: "Waar moet je heen, jongen?"
+    stem: oma
+    scene: scootmobiel
+    chars:
+      oma: {head: [0, 0, -55], expr: {eyes: happy, brows: raised, mouth: smile}}
+    talk: {who: oma, mouth: o}
+    cam: {target: oma, frame: face, pitch: 3, yaw: 20}
+    move: push
+
+  - say: "Je zegt: naar het café, en snel!"
+    scene: scootmobiel
+    chars:
+      jij: {pose: point, expr: determined}
+    cam: {target: jij, frame: bust, pitch: 20, yaw: 38}
+    move: push
+    snap: snel
+
+  - say: "Hou je vast."
+    stem: oma
+    scene: scootmobiel
+    chars:
+      oma: {head: [0, 0, -30], expr: {eyes: squint, brows: smug, mouth: smirk}}
+    then:
+      - at: vast
+        chars:
+          oma: {head: [0, 0, -30], glasses: "#111111", shades: true, expr: {eyes: squint, brows: smug, mouth: smirk}}
+    talk: {who: oma, mouth: o}
+    cam: {target: oma, frame: face, pitch: 3, yaw: 25}
+    move: punch
+    sfx: ["pop@vast"]
+
+  - say: "Ze gaat vijfenveertig per uur:"
+    scene: scootmobiel
+    chars:
+      oma: {glasses: "#111111", shades: true, expr: {eyes: squint, brows: angry, mouth: grin}, lean: 10}
+      jij: {pose: panic, expr: scared}
+    props:
+      - {type: scootmobiel, pos: [0, 0, 0], color: "#C8202A"}
+      - {type: speedlines, pos: [-0.8, 0, 0], n: 18, seed: 3}
+    cam: {target: [-0.3, 0, 0.9], dist: 3.4, pitch: 6, yaw: 50}
+    move: punch
+    shake: true
+    pop: "45 KM/U"
+    sfx: ["launch@vijfenveertig"]
+
+  - say: "door de supermarkt,"
+    set: supermarkt
+    light: studio
+    chars:
+      oma: {pos: [-0.14, 0, 0.12], rot: 90, sit: true, pose: push, glasses: "#111111", shades: true, expr: {eyes: squint, brows: angry, mouth: grin}}
+      jij: {pos: [-0.74, 0, 0.33], rot: 90, pose: panic, expr: scared}
+    props:
+      - {type: scootmobiel, pos: [0, 0, 0], color: "#C8202A"}
+      - {type: speedlines, pos: [-0.8, 0, 0], n: 14, seed: 3}
+      - {type: pak, pos: [0.9, -0.3, 1.4], rot: [30, 50, 10], color: "#F2C230"}
+      - {type: pak, pos: [0.6, 0.4, 1.9], rot: [70, 10, 40], color: "#C8202A"}
+      - {type: pak, pos: [1.2, 0.1, 1.1], rot: [10, 80, 60], color: "#2F6BB0", size: [0.2, 0.1, 0.22]}
+      - {type: pak, pos: [-1.3, -0.2, 1.7], rot: [50, 20, 80], color: "#2E8C4F"}
+    cam: {target: [0, 0, 0.9], dist: 4.0, pitch: 8, yaw: 30}
+    move: punch
+    shake: true
+    sfx: ["crack@supermarkt"]
+
+  - say: "door een bruiloft,"
+    set: bruiloft
+    light: party
+    chars:
+      oma: {pos: [-0.84, -0.3, 0.12], rot: 90, sit: true, pose: push, glasses: "#111111", shades: true, expr: {eyes: squint, brows: angry, mouth: grin}}
+      jij: {pos: [-1.44, -0.3, 0.33], rot: 90, pose: panic, expr: scared}
+      bruid: {pos: [0.25, 0.6], rot: 10, pose: panic, expr: shocked}
+      bruidegom: {pos: [0.9, 0.7], rot: 10, pose: panic, expr: shocked}
+    props:
+      - {type: scootmobiel, pos: [-0.7, -0.3, 0], color: "#C8202A"}
+      - {type: speedlines, pos: [-1.5, -0.3, 0], n: 14, seed: 3}
+      - {type: taart, pos: [-0.05, -0.45, 1.65], rot: [25, 35, 0]}
+    cam: {target: [-0.1, 0.2, 1.1], dist: 5.0, pitch: 8, yaw: 8}
+    move: punch
+    shake: true
+    sfx: ["crack@bruiloft"]
+
+  - say: "door de woonkamer van je ouders…"
+    set: ouders
+    light: warm
+    chars:
+      oma: {pos: [-0.94, -0.5, 0.12], rot: 90, sit: true, pose: push, glasses: "#111111", shades: true, expr: {eyes: squint, brows: angry, mouth: grin}}
+      jij: {pos: [-1.54, -0.5, 0.33], rot: 90, pose: panic, expr: scared}
+      vader: {pos: [0.45, 0.75], sit: true, pose: idle, expr: neutral}
+      moeder: {pos: [1.25, 0.75], sit: true, pose: idle, expr: shocked}
+    props:
+      - {type: couch, pos: [0.85, 0.85, 0], color: "#5A6E4C"}
+      - {type: scootmobiel, pos: [-0.8, -0.5, 0], color: "#C8202A"}
+      - {type: speedlines, pos: [-1.6, -0.5, 0], n: 14, seed: 3}
+    cam: {target: [0, 0.2, 1.0], dist: 5.0, pitch: 8, yaw: 8}
+    move: push
+    sfx: ["whoosh@woonkamer"]
+
+  - say: "je vader zegt hoi."
+    set: ouders
+    light: warm
+    chars:
+      vader: {pos: [-0.45, 0.75], sit: true, pose: wave, expr: neutral}
+      moeder: {pos: [0.45, 0.75], sit: true, pose: idle, expr: shocked}
+    props:
+      - {type: couch, pos: [0, 0.85, 0], color: "#5A6E4C"}
+    cam: {target: [-0.3, 0.75, 1.2], dist: 3.0, pitch: 4, yaw: -4}
+    move: push
+    snap: hoi
+
+  # ---------------------------------------------------------------- 20:04:59
+  - say: "20:04 en 59 seconden."
+    set: cafe_buiten
+    light: night
+    chars:
+      oma: {pos: [-0.9, 0.3, 0.12], rot: 90, sit: true, pose: push, glasses: "#111111", shades: true, expr: smug}
+      jij: {pos: [0.5, 0.3, 0.25], rot: -10, pose: arms_up, expr: {eyes: wide, brows: raised, mouth: grin, sweat: true}}
+    props:
+      - {type: scootmobiel, pos: [-0.76, 0.3, 0], color: "#C8202A"}
+    cam: {target: [0, 0.4, 1.1], dist: 4.6, pitch: 6}
+    move: punch
+    pop: "20:04:59"
+    sfx: ["ding@seconden"]
+
+  - say: "Eén schoen, geen zijwieltjes… maar je bent er."
+    set: cafe_buiten
+    light: night
+    chars:
+      jij: {pos: [0.2, 0.3], pose: hold_up, expr: {eyes: happy, brows: raised, mouth: grin, sweat: true}, hold: {type: wieltje, scale: 1.2}}
+    cam: {target: jij, frame: full, pitch: -4, yaw: 10}
+    move: push
+
+  - say: "Je loopt naar binnen als een held…"
+    scene: cafe_binnen
+    chars:
+      jij: {pos: [-0.2, -0.4], pose: hips, expr: smug}
+    cam: {target: [0, 0.1, 1.0], dist: 4.4, pitch: 6}
+    move: push
+
+  - say: "Ze is er niet."
+    scene: cafe_binnen
+    chars:
+      jij: {pos: [-0.2, -0.1], pose: idle, expr: {eyes: half, brows: worried, mouth: frown}}
+    props:
+      - {type: table, w: 0.9, d: 0.7, pos: [0.9, 0.2, 0], cloth: true, cloth_color: "#7A1E2A"}
+      - {type: table, w: 0.9, d: 0.7, pos: [-1.3, 0.4, 0], cloth: true, cloth_color: "#7A1E2A"}
+      - {type: candle, pos: [0.9, 0.2, 0.8]}
+      - {type: chair, pos: [0.9, 0.85, 0], rot: [0, 0, 180]}
+      - {type: chair, pos: [0.9, -0.45, 0]}
+      - {type: tumbleweed, pos: [0.6, -0.9, 0], scale: 1.3}
+    cam: {target: [0, 0.2, 0.9], dist: 5.4, pitch: 10}
+    move: push
+
+  # ---------------------------------------------------------------- de twist
+  - say: "Je telefoon trilt: sorry, ben er over vijf minuten."
+    chat:
+      name: "Sanne 💕"
+      sub: "online"
+      avatar: "#8E5CE6"
+      msgs:
+        - {from: them, text: "Ben je onderweg? 😊", time: "19:55"}
+        - {from: me, text: "Ja, ben er over 5 min 😘", time: "19:55"}
+    then:
+      - at: sorry
+        chat:
+          msgs:
+            - {from: them, text: "Ben je onderweg? 😊", time: "19:55"}
+            - {from: me, text: "Ja, ben er over 5 min 😘", time: "19:55"}
+            - {from: them, text: "Sorry, ben er over 5 min 😘", time: "20:05"}
+    move: push
+    sfx: ["buzz@trilt", "ding@sorry"]
+
+  - say: "Ze ligt nog in bed."
+    set: sannekamer
+    light: warm
+    chars:
+      sanne: {pos: [0.05, 0.0, 0.52], lie: true, green: true, pose: text, expr: smug, hold: {type: phone, screen: "#58C8FF", glow: 4}}
+    props:
+      - {type: bed, pos: [0, 0.55, 0], color: "#F0EDE6", blanket: "#E8A0C0"}
+    cam: {target: [0.05, 0.6, 0.85], dist: 2.6, pitch: 45}
+    move: push
+
+  - say: "Is deze stoel nog vrij, lekker ding?"
+    stem: oma
+    scene: cafe_binnen
+    chars:
+      oma: {pos: [0.3, -0.2], rot: -20, pose: hips, glasses: "#111111", shades: true, expr: wink}
+    talk: {who: oma, mouth: o}
+    cam: {target: oma, frame: bust, pitch: 3, yaw: -10}
+    move: punch
+
+  - say: "Om vijf over acht… heb je toch een date."
+    set: cafe
+    light: warm
+    props:
+      - {type: table, w: 1.3, d: 0.7, pos: [0.1, 0.25, 0], cloth: true, cloth_color: "#7A1E2A"}
+      - {type: candle, pos: [0.1, 0.15, 0.8]}
+      - {type: chair, pos: [-0.25, 0.9, 0], rot: [0, 0, 180]}
+      - {type: chair, pos: [0.45, 0.9, 0], rot: [0, 0, 180]}
+      - {type: tumbleweed, pos: [-1.3, -0.4, 0], scale: 0.9}
+    chars:
+      jij: {pos: [-0.25, 0.82, 0.02], sit: true, pose: idle, expr: deadpan}
+      oma: {pos: [0.45, 0.82, 0.02], sit: true, pose: hold_up, hold: beer, glasses: "#111111", shades: true, head: [0, 0, -25], expr: love}
+    cam: {target: [0.1, 0.6, 1.0], dist: 3.4, pitch: 8, yaw: 0}
+    move: push
+    pop: "20:05"
+    pop_at: date
+    sfx: ["pop@date"]
