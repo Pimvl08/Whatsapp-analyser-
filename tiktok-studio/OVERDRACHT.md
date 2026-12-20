@@ -99,6 +99,13 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 
 ### De verhalen
 
+- **Checklist vóór elke video** (eis van de gebruiker, staat ook in `CLAUDE.md`). Alleen maken als alles **ja** is:
+  1. zou ik dit kijken als Gen Z'er met weinig geduld?
+  2. stop ik met scrollen, of swipe ik binnen een seconde door? (het eerste beeld moet het gekste beeld zijn);
+  3. is het verhaal interessant, met om de paar seconden een nieuwe klapper?
+  4. wil ik meer van dit soort video's?
+  5. wil ik hem aan anderen laten zien of iemand taggen?
+- **Elke video begint met "Het is weer zover."** op een zuchttoon.
 - **Doelgroep 16-25 jaar.** De vorm is de **je-vorm**: de kijker is de hoofdpersoon. Onderwerpen uit hun leven:
   stappen, kater, ouders, rijexamen, scharrel, werk, school.
 - De **eerste zin is de hook**: situatie plus spanning in een paar woorden. Daarbij hoort een POV-tekst bovenin (`hook:`).

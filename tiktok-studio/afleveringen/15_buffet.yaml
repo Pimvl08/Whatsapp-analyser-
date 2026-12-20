@@ -8,7 +8,7 @@ stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in
 max_stilte: 0.42
 music: playful
 music_db: -21
-cover: {shot: 6, variant: 1, text: "All-in buffet\nkan beter", y: 0.05}
+cover: {shot: 0, variant: 0, text: "All-in\nvolgens je vader", y: 0.05}
 post: |
   All-in op wintersport. Kan beter. 🧀💀 Tag degene die altijd broodjes smokkelt 👇
   #wintersport #allin #buffet #vader #skivakantie #herkenbaar #fyp
@@ -96,12 +96,22 @@ shots:
   - say: "Het is weer zover."
     aanloop: 1.0
     scene: buffet
-    chars:
-      jij: {pos: [0, -0.5], pose: hold, hold: {type: plate, scale: 1.0}, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    chars:   # eerste beeld = het gekste beeld: je vader met zijn skijas vol gesmokkelde broodjes
+      vader: {pos: [0.1, -0.5], pose: cross, head: [0, 0, 15], expr: {eyes: side, brows: smug, mouth: smirk, sweat: true}}
+    extra_props:
+      - {type: broodje, pos: [0.02, -0.8, 0.98], rot: [80, 0, 10], scale: 1.1}
+      - {type: broodje, pos: [0.24, -0.8, 0.86], rot: [80, 0, -15], scale: 1.1}
+      - {type: broodje, pos: [-0.04, -0.82, 0.78], rot: [80, 0, 30], scale: 1.0}
+      - {type: broodje, pos: [0.3, -0.8, 1.06], rot: [80, 0, -30], scale: 1.0}
     then:
       - at: zover
+        props:
+          - {type: buffet, pos: [0, 0.9, 0], w: 3.4, bakken: [kaas, schnitzel, aardappel, mousse, jus], namen: {mousse: "JUS", jus: "MOUSSE"}}
+        chars:
+          vader: null
+          jij: {pos: [0, -0.5], pose: hold, hold: {type: plate, scale: 1.0}, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
         cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: 6}
-    cam: {target: [0, -0.2, 1.1], dist: 4.2, pitch: 6, yaw: -8}
+    cam: {target: vader, frame: bust, dist: 2.1, pitch: 3, yaw: 0}
     move: push
 
   - say: "Wintersport. All-in."
@@ -262,7 +272,7 @@ shots:
         cam: {target: jij, frame: xclose, dist: 1.0, pitch: 2, yaw: -25}
     cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: -6}
     move: push
-    sfx: ["kauw@kauwt", "kauw@kauwt#2", "kauw@kauwt#3"]
+    sfx: ["kauw*0.6@kauwt", "kauw*0.6@kauwt#2", "kauw*0.6@kauwt#3"]
 
   - say: "Gadverdamme."
     scene: tafel
@@ -387,7 +397,7 @@ shots:
     move: static
     pop: "JUS."
     pop_at: jus
-    sfx: ["scratch@jus"]
+    sfx: ["scratch*0.7@Het"]
 
   - say: "Tering."
     scene: tafel
@@ -430,7 +440,7 @@ shots:
     move: push
     pop: "12 STUKS"
     pop_at: Twaalf
-    sfx: ["whoosh@ontbijtbuffet", "pop@skijas"]
+    sfx: ["whoosh@Volgende", "pop@skijas"]
 
   - say: "Voor de lunch op de piste! Scheelt weer!"
     stem: vader

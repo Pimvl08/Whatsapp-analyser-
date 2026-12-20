@@ -293,12 +293,12 @@ def piep(d=0.5):
     return 0.5 * out
 
 
-def kauw(d=1.2):
-    """Kauwen op iets taais: drie natte, rubberachtige knauwen."""
+def kauw(d=0.4):
+    """Kauwen op iets taais: één natte, rubberachtige knauw (zet er per 'kauwt' één neer)."""
     t = _t(d)
     out = np.zeros(len(t))
     rng = np.random.default_rng(12)
-    for st in (0.0, 0.4, 0.8):
+    for st in (0.0,):
         tt = t - st
         on = (tt >= 0) & (tt < 0.3)
         env = np.sin(np.pi * np.clip(tt, 0, 0.3) / 0.3) * on
