@@ -130,8 +130,8 @@ class Takes:
         bounds = []  # (start, eind) per shot in de opname
         for n, i in enumerate(idx):
             s0 = times[first[i]][0]
-            if n == 0:
-                start = max(0.0, s0 - 0.12)
+            if n == 0:  # aanloop: houd een zucht of ademhaling vóór het eerste woord (bv. aanloop: 1.0)
+                start = max(0.0, s0 - float(shots[i].get("aanloop", 0.12)))
             else:
                 start = bounds[-1][2]
             if n + 1 < len(idx):

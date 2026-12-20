@@ -82,15 +82,18 @@ vooraf goedgekeurd te worden.
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-12 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Verteller ep 10-14 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
 | Oma | Johanna | `F6nGuJbivpy6qJE45XFS` |
 | Vriendin | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard | John | `g02xX6ZwDQb1FkIzlRx9` |
 | Vader (ep 11-12) | Ridge | `F3GlMntvm6GTykIglZ1K` |
-| Moeder (ep 11-12) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
+| Moeder (ep 11, 12, 14) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
 | Zusje (ep 11-12) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
+| Schoonvader (ep 13) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
+| Vriend Bram, hype (ep 14) | Dex | `SpRzmdV0YTgetjcWNbpH` |
+| Dronken gast bij het urinoir (ep 14) | Marvin | `XWw6BayktH5jsnELw9Bc` |
 
 Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit je geheugen, alleen uit deze tabel of uit die lijst.
 
@@ -177,6 +180,9 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 - **Camera in `then` met `frame:`:** heeft de basiscamera een `dist`, geef de nieuwe camera dan ook een `dist`
   (face 1.75, bust 2.7, xclose 1.05). Anders blijft hij ver weg.
 - `at: woord#2` kiest het tweede voorkomen van een woord. Dat werkt ook in `sfx: ["whoosh@woord#2"]`.
+  Let op: een woord telt ook mee als het ín een ander woord zit ("ze" zit in "zei", "een" in "tweeënhalve").
+- Een wissel mag naar een andere scène springen (`scene: naam` in de `then`). Nieuwe personages krijgen hun `cast`.
+- Wie praat (`talk`) maar na een scènewissel niet in beeld is, wordt niet meer toegevoegd. Dat gaat vanzelf goed.
 
 ### In de auto filmen
 - Film altijd **van voren**. De stijlen en ruitenwissers blokkeren anders het gezicht.
@@ -194,6 +200,15 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 - De cache-sleutel is de shot-spec plus `KIT_VERSION` in `studio/make_video.py`.
 - Verander je de code van een **bestaand** prop of decor in `blender_kit.py`, verhoog dan `KIT_VERSION` (nu "k2").
   Anders blijven oude renders staan. Of verwijder de betreffende renders uit `cache/renders/`.
+
+### Zucht aan het begin
+- Een opname die begint met `[sighs heavily]` verliest die zucht, want de eerste shot start vlak voor het eerste woord.
+  Zet `aanloop: 1.0` op de eerste shot (ep 13 en 14).
+
+### Personages op de wc
+- Bij urinoirs zie je van achteren alleen achterhoofden. Film **vanuit het urinoir**: `urinoir` met `muur: false`,
+  camera `yaw: 180` (zie de scène `pov` in ep 14).
+- `adem: true` (wolkjes in de kou) staat schuin naast de mond. Gebruik het niet bij iemand die praat.
 
 ### Overig
 - **Cover:** `cover: {shot: N, ...}` telt vanaf 0, over de shots **na** `cut: true`. Kies een herkenbaar beeld met twee
@@ -219,6 +234,8 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 10 | `10_rijexamen` | Je vierde rijexamen, examinator Gerard (Rachid) | klaar |
 | 11 | `11_wintersport` | "Het is weer zover": 14 uur in de auto met je ouders, skis vergeten (Rachid) | klaar |
 | 12 | `12_geen_sneeuw` | "Je vader heeft geboekt": wintersport zonder sneeuw, alles groen, koeienstront; twist: Nederland is wit (Rachid) | klaar |
+| 13 | `13_kevin` | "Het is weer zover": kerstdiner bij de schoonfamilie, demente oma noemt je Kevin (de ex); twist: je vriendin zegt het ook (Rachid) | klaar |
+| 14 | `14_legendarisch` | "Het is weer zover": oud en nieuw in een loods, Bram belooft "legendarisch"; urinoir om 12 uur, Bram zoent je crush (Rachid) | klaar |
 
 De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan voordat je het schema aanpast.
 
@@ -243,10 +260,9 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 
 ## 8. Openstaand
 
-- Feedback van de gebruiker op verteller Rachid (ep 10-11) en de TikTok-cijfers zijn nog niet binnen. Vraag ernaar.
+- Feedback van de gebruiker op verteller Rachid (ep 10-14) en de TikTok-cijfers zijn nog niet binnen. Vraag ernaar.
 - Ideeën die nog in het schema staan:
   - kerstcadeau van je schoonmoeder;
-  - kerstdiner (jij hebt gekookt);
   - goede voornemens (dag 1 sportschool);
   - eerste werkdag na de vakantie.
 - Meer ideeën staan in `GROEIPLAN.md` ("Ideeën-voorraad").

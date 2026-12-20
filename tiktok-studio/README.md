@@ -87,6 +87,7 @@ shots:
     pop: "KRAK!"                   # grote stripteksttekst
     pop_at: kraakt
     sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell toeter afslaan kots
+                                   # boe plets klik (fototoestel) smak (zoen) juich (publiek) tril (telefoon) fizz
                                    # boe (koe die loeit) plets (natte plets)
                                    # firework crackle fizz launch  (volume: "alarm*0.8")
 ```
@@ -151,6 +152,10 @@ shots:
 Handige extra's:
 
 - `then: [{at: woord, chars: {jij: {expr: shocked}}}]`: wissel van gezicht of beeld midden in een zin.
+  Ook naar een andere scène: `then: [{at: brommer, scene: flash, chars: {kevin: {...}}}]` (nieuwe personages
+  krijgen dan gewoon hun uiterlijk uit `cast:`; `set: naam` en `extra_props` werken ook in een wissel).
+- `aanloop: 1.0` op de eerste shot: laat een zucht of ademhaling vóór het eerste woord staan (standaard 0,12 s).
+  Gebruikt bij "[sighs heavily] Het is weer zover." in aflevering 13 en 14.
   Komt het woord vaker voor, kies dan met `#`: `at: nog#2` is het tweede "nog" (werkt ook in `sfx: ["whoosh@nog#2"]`).
   Een `cam:` in `then` wordt samengevoegd met de camera van de shot. Heeft die een `dist`, geef de nieuwe camera
   met `frame:` dan ook een eigen `dist` (face 1.75, bust 2.7, xclose 1.05), anders blijft hij ver weg.
@@ -188,6 +193,9 @@ Nekkraag: `nekkraag: true`. Pleister op het voorhoofd: `pleister: true`.
 Korte broek met witte sokken: `korte_broek: true`. Ski's aan je voeten: `ski_aan: true` (`ski_kleur`);
 ligt het personage (`lie: true`), dan steken de ski's omhoog. Skistokken in de handen: `stokken: true`.
 Voorover leunen: `lean: 20`. Een personage weghalen in een `then:`: `chars: {rij3: null}`.
+Kleding: `top_style: overhemd` (kraag en knoopjes) en `top_style: jas` (gewatteerde winterjas met rits).
+Tekst op de trui: `trui_tekst: "KEVIN"` (`tekst_kleur`, `tekst_grootte`, `tekst_z`), met `glitter: true` erbij.
+Gouden ketting: `ketting: true`. Enkelband met groen lampje: `enkelband: true`. Adem in de kou: `adem: true`.
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
 drawer, clock, tree, lights, phone, door, hand, couch, bed, fridge, sign, snow, box, kroket, picture,
@@ -206,7 +214,13 @@ van `pos` naar `naar` [dx, dy, dz] met `boog`, `n` blobs en een `plens` aan het 
 alleen een plens), kaart (wegenkaart, vasthouden met `pose: hold_up`), koe (kop naar +x, met koebel;
 `bel: false`, `seed` voor andere vlekken), vlaai (koeienvlaai), sneeuwhoop (vies hoopje sneeuw),
 sneeuwpop (`scale`, `color: "#8A7560"` = bruin, `muts: false`, `gesmolten: true` = plasje met wortel en muts),
-accordeon (vasthouden met `pose: table`), regen (regenstrepen in een blok van 6 x 6 m).
+accordeon (vasthouden met `pose: table`), regen (regenstrepen in een blok van 6 x 6 m),
+kalkoen (op een schaal, poten naar +x; `poten: 2|1|0`), kalkoenpoot (los, bot naar +x), hart (rood hartje,
+`r`), naamkaartje (`text`, `hart: false`), jus (juskom), mes (lemmet naar +x), wijnglas (`vol: 0..1`,
+`spat: true` = wijn spat eruit), fototoestel (lens naar -y; `flits: true`), brommer (rijdt naar +x; `color`,
+`streep`; berijder `sit: true`, `rot: 90`, z ±0.04), munten (hoopje consumptiemunten, `n`), bar (tap met
+bierglazen langs x, klanten aan de -y-kant; `w`), urinoir (rij urinoirs tegen een betegelde muur op y = 0;
+`n`, `tussen`, `muur: false` = zonder muur, voor een shot vanuit het urinoir), dranghek (`n` hekken langs x).
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
 `steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.
@@ -217,13 +231,16 @@ party (huisfeest/kroeg met lichtjes, ballonnen, discobal, spandoek), snackbar (s
 bridge (ophaalbrug over een gracht; `open: 0..60` = hoek van de brugdelen, weg loopt langs x),
 road (weg langs x met gras, stoepen en huizen; `rotonde: true` = rotonde met R 4,5 rond het midden),
 examencentrum (parkeerplaats voor een gebouw met bord "EXAMENCENTRUM"),
+loods (feestloods op een industrieterrein 's nachts: golfplaat, lichtreclame `tekst: "OUD & NIEUW"`, `neon`,
+verlichte deur `deur_licht`, lantaarns `lamps`, dranghekken `hekken: [[x, y], ...]`),
 alpen (sneeuw, bergen, een chalet met verlichte ramen op `chalet: [x, y]`, dennen en maanlicht `maan: 0.8`;
 `groen: true` = wintersport zonder sneeuw: gras, groene bergen met een miezerig wit topje, zon `zon: 2.2`;
 `piste: true` = groene helling met één witte streep kunstsneeuw en een sleeplift, onderaan op
 `piste_pos: [x, y]`, met `helling` (graden), `piste_breed` en `piste_uitloop`).
 `road` met `sneeuw: true` = alles wit (Nederland onder de sneeuw); `exterior_night` met `sneeuw: false` =
 het huis zonder sneeuw (nat gras, stoep), mooi met `light: morning`.
-Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten).
+Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten), film (donker
+met blauw tv-licht), romantic (roze, mooi voor een herinnering).
 
 ## Bij het posten
 

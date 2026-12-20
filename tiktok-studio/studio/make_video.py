@@ -190,13 +190,30 @@ def build_timeline(ep, cache):
         for th in raw.get("then", []) or []:
             th = dict(th)
             at = th.pop("at", 0.5)
-            s.variants.append(("then", resolve_time(at, s), deep_merge(spec, th)))
+            vbase = spec
+            if th.get("scene"):  # wissel naar een andere scène midden in de zin
+                sc = scenes[th.pop("scene")]
+                sset = sc.get("set", cur_set)
+                vbase = {"set": sets.get(sset, {"type": sset}) if isinstance(sset, str) else sset,
+                         "light": sc.get("light", cur_light), "props": list(sc.get("props", [])), "cam": spec.get("cam", {}),
+                         "chars": {nm: deep_merge(cast.get(nm, {}), c) for nm, c in (sc.get("chars") or {}).items() if c is not None}}
+            if isinstance(th.get("set"), str):
+                th["set"] = sets.get(th["set"], {"type": th["set"]})
+            if th.get("extra_props"):
+                th["props"] = list(th.get("props", vbase.get("props", []))) + list(th.pop("extra_props"))
+            if th.get("chars"):  # nieuwe personages in een wissel krijgen ook hun cast-uiterlijk
+                th["chars"] = {nm: (deep_merge(cast.get(nm, {}), c) if c is not None and nm not in vbase.get("chars", {}) else c)
+                               for nm, c in th["chars"].items()}
+            s.variants.append(("then", resolve_time(at, s), deep_merge(vbase, th)))
         s.talk = None
         if raw.get("talk"):
             tk = raw["talk"] if isinstance(raw["talk"], dict) else {"who": raw["talk"]}
             mouth = tk.get("mouth", "o")
             open_specs = []
             for (_, _, vs) in s.variants:
+                if not (vs.get("chars") or {}).get(tk["who"]):  # spreker niet in beeld (bv. na een scènewissel)
+                    open_specs.append(vs)
+                    continue
                 o = deep_merge(vs, {"chars": {tk["who"]: {"expr_mod": {"mouth": mouth}}}})
                 open_specs.append(o)
             s.talk = open_specs

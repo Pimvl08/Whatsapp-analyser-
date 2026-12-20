@@ -1,0 +1,632 @@
+title: "Je heet Kevin"
+hook: "POV: haar oma vergeet alles.\nBehalve haar ex."
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/13_kevin/*.txt)
+  verteller: stemmen/13_kevin/verteller.mp3       # Rachid, take 2
+  oma: stemmen/13_kevin/oma.mp3                   # Johanna, take 1
+  vriendin: stemmen/13_kevin/vriendin.mp3         # Noa, take 2
+  schoonvader: stemmen/13_kevin/schoonvader.mp3   # Jim, take 1
+max_stilte: 0.32
+music: xmas
+music_db: -21
+cover: {shot: 20, text: "Haar oma noemt\nje Kevin", y: 0.66}
+post: |
+  Haar oma vergeet alles. Behalve Kevin. 🎄💀 Tag degene die dit kerst gaat meemaken 👇
+  #kerst #kerstdiner #schoonfamilie #oma #ex #herkenbaar #fyp
+
+cast:
+  jij: {}
+  vriendin: {}
+  oma: {}
+  moeder: {}
+  schoonvader: {preset: vader}
+  kevin: {preset: vriend2, top: "#1E1E22", top_style: tee, pants: "#6B6F78", shoes: "#F4F4F4", hat: cap, hat_color: "#F4F4F4",
+          glasses: "#111111", shades: true, ketting: true, enkelband: true}
+  nieuw: {preset: vriend, top: "#2E8C4F", top_style: hoodie}
+
+sets:
+  buiten: {type: exterior_night}
+  eetkamer:
+    type: room
+    wall: "#2E4A3A"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.6
+    window: true
+    window_x: 1.5
+    lights: true
+    picture: true
+    picture_x: -0.9
+    props:
+      - {type: tree, pos: [-2.6, 1.1, 0], size: 1.25}
+      - {type: gift, pos: [-2.1, 0.7, 0], color: "#2F7D4F"}
+      - {type: gift, pos: [-2.7, 0.45, 0], color: "#C8202A", ribbon: "#F2F2F2", scale: 0.8}
+  roze: {type: studio, color: "#C25A9A"}     # oma's herinnering aan Kevin
+  slaapkamer: {type: room, wall: "#3E4A5E", floor: "#7A5A42", back: 1.6, side: -2.6, window: true, window_x: -1.4}
+
+scenes:
+  tafel:
+    set: eetkamer
+    light: warm
+    chars:
+      vriendin: {pos: [-0.85, 0.66], sit: true, pose: table, expr: smile}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: nervous}
+      oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: smile}
+      schoonvader: {pos: [1.62, 0], rot: -90, sit: true, pose: table, expr: deadpan}
+      moeder: {pos: [-1.62, 0], rot: 90, sit: true, pose: table, expr: smile}
+    props:
+      - {type: table, w: 2.6, d: 1.0}
+      - {type: chair, pos: [-0.85, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.85, 0.66, 0]}
+      - {type: chair, pos: [1.62, 0, 0], rot: [0, 0, -90]}
+      - {type: chair, pos: [-1.62, 0, 0], rot: [0, 0, 90]}
+      - {type: kalkoen, pos: [0, -0.2, 0.81], scale: 0.7}
+      - {type: candle, pos: [0.62, -0.3, 0.81]}
+      - {type: candle, pos: [-0.62, -0.3, 0.81]}
+      - {type: plate, pos: [-0.85, 0.3, 0.81]}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [0.85, 0.3, 0.81]}
+      - {type: plate, pos: [1.2, 0, 0.81]}
+      - {type: plate, pos: [-1.2, 0, 0.81]}
+      - {type: naamkaartje, pos: [0, 0.095, 0.81], text: "KEVIN"}
+      - {type: wijnglas, pos: [0.58, 0.22, 0.81], scale: 1.4, vol: 0.6}
+      - {type: wijnglas, pos: [-0.58, 0.22, 0.81], scale: 1.4, vol: 0.5}
+      - {type: jus, pos: [-0.38, -0.12, 0.81], scale: 0.8}
+  snijden:           # jij staat op en snijdt de kalkoen
+    set: eetkamer
+    light: warm
+    chars:
+      jij: {pos: [0, 0.75], pose: table, lean: 10, expr: nervous}
+      oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: smile}
+      vriendin: {pos: [-0.85, 0.66], sit: true, pose: table, expr: smile}
+      schoonvader: {pos: [1.62, 0], rot: -90, sit: true, pose: table, expr: smug}
+    props:
+      - {type: table, w: 2.6, d: 1.0}
+      - {type: chair, pos: [-0.85, 0.66, 0]}
+      - {type: chair, pos: [0.85, 0.66, 0]}
+      - {type: chair, pos: [1.62, 0, 0], rot: [0, 0, -90]}
+      - {type: kalkoen, pos: [0, 0.08, 0.81], scale: 0.75}
+      - {type: mes, pos: [-0.04, 0.02, 1.08], rot: [0, 50, 20], scale: 1.6}
+      - {type: candle, pos: [0.62, -0.3, 0.81]}
+      - {type: candle, pos: [-0.62, -0.3, 0.81]}
+      - {type: plate, pos: [-0.85, 0.3, 0.81]}
+      - {type: plate, pos: [0.85, 0.3, 0.81]}
+      - {type: wijnglas, pos: [0.58, 0.22, 0.81], scale: 1.4, vol: 0.6}
+  boom:              # cadeaus bij de kerstboom
+    set: eetkamer
+    light: warm
+    chars:
+      oma: {pos: [-1.75, 0.35], rot: 35, pose: hold_up, hold: {type: gift, scale: 0.55, color: "#C8202A", ribbon: "#F2C230"}, expr: happy}
+      jij: {pos: [-0.85, 0.2], rot: -40, pose: idle, expr: smile}
+  flash:             # Kevin in oma's herinnering
+    set: roze
+    light: romantic
+    props:
+      - {type: brommer, pos: [0.35, 0.25, 0], color: "#D8202A", streep: "#F4F4F4"}
+  bed:
+    set: slaapkamer
+    light: film
+    chars:
+      jij: {pos: [0.05, 0.0, 0.52], lie: true, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true,
+            pose: text, hold: {type: phone, screen: "#58C8FF", glow: 4}, expr: {eyes: half, brows: worried, mouth: line, bags: true}}
+    props:
+      - {type: bed, pos: [0, 0.55, 0], color: "#6B4A32", blanket: "#3E6FB0"}
+
+shots:
+  # ---------------------------------------------------------------- aankomst
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    set: buiten
+    light: night
+    chars:
+      jij: {pos: [-0.3, -0.6], rot: 8, pose: hold, hold: {type: gift, scale: 0.45, color: "#2F7D4F"}, adem: true,
+            expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+      vriendin: {pos: [0.5, -0.5], rot: -15, pose: wave, expr: happy}
+    then:
+      - at: zover
+        cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: -14}
+    cam: {target: [0.1, -0.5, 1.2], dist: 3.6, pitch: 5, yaw: -8}
+    move: push
+    sfx: ["bell@zover"]
+
+  - say: "Kerstdiner. Bij haar familie."
+    set: buiten
+    light: night
+    chars:
+      jij: {pos: [-0.3, -0.6], rot: 8, pose: hold, hold: {type: gift, scale: 0.45, color: "#2F7D4F"}, adem: true, expr: nervous}
+      vriendin: {pos: [0.5, -0.5], rot: -15, pose: wave, expr: happy}
+    then:
+      - at: familie
+        scene: tafel
+        cam: {target: [0, 0.3, 1.0], dist: 4.4, pitch: 10, yaw: 0}
+    cam: {target: [0, 0.4, 1.8], dist: 7.5, pitch: 6, yaw: 6}
+    move: push
+    pop: "KERSTDINER"
+    pop_at: Kerstdiner
+
+  - say: "Haar oma is een beetje... dement."
+    scene: tafel
+    then:
+      - at: dement
+        chars:
+          oma: {pos: [0.85, 0.66], sit: true, pose: table, head: [0, 0, 18], expr: {eyes: side, brows: raised, mouth: smile}}
+        cam: {target: oma, frame: xclose, dist: 1.05, pitch: 2, yaw: 6}
+    cam: {target: oma, frame: bust, pitch: 3, yaw: -8}
+    move: push
+    snap: dement
+
+  - say: "Ze weet niet welke dag het is, niet waar ze woont, niet eens hoe haar eigen dochter heet."
+    scene: tafel
+    chars:
+      oma: {pos: [0.85, 0.66], sit: true, pose: table, head: [0, 0, -20], expr: {eyes: wide, brows: worried, mouth: o}}
+    then:
+      - at: woont
+        chars:
+          oma: {pos: [0.85, 0.66], sit: true, pose: shrug, head: [0, 0, 22], expr: {eyes: side, brows: raised, mouth: wavy}}
+        cam: {target: oma, frame: face, dist: 1.75, pitch: 4, yaw: 16}
+      - at: dochter
+        chars:
+          moeder: {pos: [-1.62, 0], rot: 90, sit: true, pose: wave, expr: deadpan}
+        cam: {target: moeder, frame: bust, dist: 2.7, pitch: 3, yaw: 75}
+    cam: {target: oma, frame: face, pitch: 3, yaw: -10}
+    move: push
+    pop: "???"
+    pop_at: dag
+
+  - say: "Maar één naam... weet ze nog heel goed."
+    scene: tafel
+    chars:
+      oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: {eyes: squint, brows: smug, mouth: smirk}}
+    then:
+      - at: goed
+        chars:
+          oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: {eyes: wide, brows: raised, mouth: grin}}
+        cam: {target: oma, frame: xclose, dist: 1.05, pitch: 2, yaw: 0}
+    cam: {target: oma, frame: face, pitch: 2, yaw: 0}
+    move: push
+    sfx: ["ding@goed"]
+
+  - say: "KEVIN! Jongen, wat leuk dat je er weer bent!"
+    stem: oma
+    scene: tafel
+    chars:
+      oma: {pos: [0.85, 0.66], rot: -25, sit: true, pose: arms_up, expr: happy}
+    talk: {who: oma, mouth: shout}
+    then:
+      - at: Jongen
+        chars:
+          jij: {pos: [0, 0.66], sit: true, pose: table, head: [0, 0, -30], expr: shocked}
+        cam: {target: [0.42, 0.66, 1.15], dist: 2.6, pitch: 3, yaw: -4}
+    cam: {target: oma, frame: bust, pitch: 3, yaw: -14}
+    move: punch
+    pop: "KEVIN!"
+    pop_at: KEVIN
+    shake: KEVIN
+
+  - say: "Je heet Luuk."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: half, brows: flat, mouth: line}}
+    cam: {target: jij, frame: xclose, dist: 1.05, pitch: 2, yaw: 0}
+    move: push
+    pop: "LUUK."
+    pop_at: Luuk
+    sfx: ["scratch@Je"]
+
+  # ---------------------------------------------------------------- Kevin
+  - say: "Kevin is haar ex. Van vorig jaar."
+    scene: flash
+    chars:
+      kevin: {pos: [-0.75, -0.15], rot: 10, pose: cross, expr: smug}
+    then:
+      - at: vorig
+        cam: {target: kevin, frame: face, dist: 1.75, pitch: 3, yaw: -10}
+    cam: {target: [-0.1, 0.1, 0.95], dist: 4.2, pitch: 5, yaw: -16}
+    move: push
+    pop: "DE EX"
+    pop_at: ex
+    sfx: ["whoosh@Kevin"]
+
+  - say: "Oma, dat is Kevin niet! Dat is Luuk!"
+    stem: vriendin
+    scene: tafel
+    chars:
+      vriendin: {pos: [-0.85, 0.66], rot: 40, sit: true, pose: point, expr: {eyes: open, brows: worried, mouth: grimace, blush: true}}
+    talk: {who: vriendin, mouth: o}
+    then:
+      - at: Luuk
+        chars:
+          jij: {pos: [0, 0.66], sit: true, pose: table, expr: awkward}
+        cam: {target: [-0.42, 0.66, 1.1], dist: 2.4, pitch: 3, yaw: 6}
+    cam: {target: vriendin, frame: face, pitch: 3, yaw: 12}
+    move: punch
+
+  - say: "Kevin, wil je nog wat jus?"
+    stem: oma
+    scene: tafel
+    chars:
+      oma: {pos: [0.85, 0.66], rot: -20, sit: true, pose: table, head: [8, 0, -10], expr: {eyes: happy, brows: raised, mouth: smile}}
+    extra_props:
+      - {type: jus, pos: [0.66, 0.02, 0.81], scale: 1.1}
+    talk: {who: oma, mouth: o}
+    then:
+      - at: jus
+        cam: {target: oma, frame: face, dist: 1.6, pitch: 3, yaw: 22}
+    cam: {target: oma, frame: bust, pitch: 4, yaw: 14}
+    move: push
+    sfx: ["pop@jus"]
+
+  - say: "Prima. Je bent nu Kevin."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: closed, brows: flat, mouth: line}}
+    then:
+      - at: Kevin
+        chars:
+          jij: {pos: [0, 0.66], sit: true, pose: shrug, expr: {eyes: half, brows: flat, mouth: grin}}
+        cam: {target: jij, frame: face, dist: 1.75, pitch: 2, yaw: 0}
+    cam: {target: jij, frame: bust, pitch: 3, yaw: 8}
+    move: push
+    pop: "KEVIN."
+    pop_at: Kevin
+
+  - say: "Op je naamkaartje staat het ook. Kevin. Met een hartje."
+    scene: tafel
+    props:
+      - {type: table, w: 2.6, d: 1.0}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [-0.85, 0.3, 0.81]}
+      - {type: plate, pos: [0.85, 0.3, 0.81]}
+      - {type: naamkaartje, pos: [0, 0.095, 0.81], text: "KEVIN", size: 0.066, ink: "#B8202A"}
+      - {type: candle, pos: [0.62, -0.3, 0.81]}
+      - {type: candle, pos: [-0.62, -0.3, 0.81]}
+      - {type: wijnglas, pos: [0.58, 0.22, 0.81], scale: 1.4, vol: 0.6}
+    then:
+      - at: Kevin
+        cam: {target: [0, 0.07, 0.86], dist: 0.42, pitch: 8, yaw: 0}
+      - at: hartje
+        cam: {target: [0.088, 0.07, 0.86], dist: 0.24, pitch: 6, yaw: 0}
+    cam: {target: [0, 0.07, 0.88], dist: 0.75, pitch: 22, yaw: 10}
+    move: push
+    snap: hartje
+    sfx: ["smak@hartje"]
+
+  - say: "Kevin had zo'n mooie brommer!"
+    stem: oma
+    scene: tafel
+    chars:
+      oma: {pos: [0.85, 0.66], sit: true, pose: table, head: [-12, 0, 0], expr: love}
+    extra_props:
+      - {type: hart, pos: [0.6, 0.5, 1.42], r: 0.07}
+      - {type: hart, pos: [1.14, 0.42, 1.46], r: 0.055}
+      - {type: hart, pos: [0.78, 0.5, 1.6], r: 0.045}
+    talk: {who: oma, mouth: smile}
+    then:
+      - at: brommer
+        scene: flash
+        chars:
+          kevin: {pos: [0.15, 0.25, 0.04], rot: 90, sit: true, pose: push, expr: smug}
+        cam: {target: [0.2, 0.25, 0.8], dist: 3.4, pitch: 5, yaw: -12}
+    cam: {target: oma, frame: face, pitch: 2, yaw: -4}
+    move: push
+
+  - say: "Kevin had een brommer. En een enkelband."
+    scene: flash
+    chars:
+      kevin: {pos: [-0.75, -0.15], rot: 10, pose: cross, expr: smug}
+    then:
+      - at: En
+        cam: {target: kevin, frame: face, dist: 1.75, pitch: 3, yaw: -14}
+      - at: enkelband
+        cam: {target: [-0.95, -0.15, 0.1], dist: 0.7, pitch: 6, yaw: -40}
+    cam: {target: kevin, frame: full, pitch: 4, yaw: -8}
+    move: push
+    pop: "ENKELBAND"
+    pop_at: enkelband
+    sfx: ["buzz@enkelband"]
+
+  - say: "Haar vader vindt het prima. Hij noemt je ook gewoon Kevin."
+    scene: tafel
+    chars:
+      schoonvader: {pos: [1.62, 0], rot: -90, sit: true, pose: cheers, hold: {type: beer, scale: 0.9}, expr: happy}
+    then:
+      - at: noemt
+        chars:
+          schoonvader: {pos: [1.62, 0], rot: -90, sit: true, pose: point, expr: wink}
+        cam: {target: schoonvader, frame: face, dist: 1.75, pitch: 2, yaw: -100}
+    cam: {target: schoonvader, frame: bust, pitch: 3, yaw: -70}
+    move: push
+
+  # ---------------------------------------------------------------- de kalkoen
+  - say: "Kevin, snij jij de kalkoen even?"
+    stem: schoonvader
+    scene: tafel
+    chars:
+      schoonvader: {pos: [1.62, 0], rot: -90, sit: true, pose: hold_up, hold: {type: mes, scale: 1.3}, expr: smug}
+    talk: {who: schoonvader, mouth: smirk}
+    then:
+      - at: kalkoen
+        cam: {target: [0, -0.2, 0.92], dist: 1.0, pitch: 18, yaw: -10}
+    cam: {target: schoonvader, frame: bust, pitch: 3, yaw: -84}
+    move: punch
+
+  - say: "Kevin kon dat blijkbaar. Jij niet."
+    scene: snijden
+    then:
+      - at: blijkbaar
+        cam: {target: [0, 0.1, 1.0], dist: 1.1, pitch: 26, yaw: 12}
+      - at: Jij
+        chars:
+          jij: {pos: [0, 0.75], pose: table, lean: 10, expr: scared}
+        cam: {target: jij, frame: face, dist: 1.75, pitch: 2, yaw: 0}
+    cam: {target: [0, 0.45, 1.2], dist: 2.3, pitch: 16, yaw: -10}
+    move: push
+    pop: "JIJ NIET."
+    pop_at: Jij
+
+  - say: "De poot schiet los, vliegt over de tafel... recht in oma's glas."
+    scene: snijden
+    chars:
+      jij: {pos: [0, 0.75], pose: panic, lean: 10, expr: shocked}
+    props:
+      - {type: table, w: 2.6, d: 1.0}
+      - {type: chair, pos: [-0.85, 0.66, 0]}
+      - {type: chair, pos: [0.85, 0.66, 0]}
+      - {type: chair, pos: [1.62, 0, 0], rot: [0, 0, -90]}
+      - {type: kalkoen, pos: [0, 0.08, 0.81], scale: 0.75, poten: 1}
+      - {type: kalkoenpoot, pos: [0.12, 0.0, 1.12], rot: [0, -30, 20], scale: 0.75}
+      - {type: speedlines, pos: [-0.25, 0.0, 1.0], n: 8, scale: 0.25}
+      - {type: candle, pos: [0.62, -0.3, 0.81]}
+      - {type: plate, pos: [0.85, 0.3, 0.81]}
+      - {type: wijnglas, pos: [0.58, 0.22, 0.81], scale: 1.4, vol: 0.6}
+    then:
+      - at: vliegt
+        chars:
+          oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: neutral}
+        props:
+          - {type: table, w: 2.6, d: 1.0}
+          - {type: chair, pos: [-0.85, 0.66, 0]}
+          - {type: chair, pos: [0.85, 0.66, 0]}
+          - {type: chair, pos: [1.62, 0, 0], rot: [0, 0, -90]}
+          - {type: kalkoen, pos: [0, 0.08, 0.81], scale: 0.75, poten: 1}
+          - {type: kalkoenpoot, pos: [0.42, 0.12, 1.42], rot: [0, -20, -10], scale: 0.75}
+          - {type: speedlines, pos: [0.05, 0.12, 1.32], n: 8, scale: 0.3}
+          - {type: candle, pos: [0.62, -0.3, 0.81]}
+          - {type: plate, pos: [0.85, 0.3, 0.81]}
+          - {type: wijnglas, pos: [0.58, 0.22, 0.81], scale: 1.4, vol: 0.6}
+        cam: {target: [0.35, 0.3, 1.15], dist: 3.0, pitch: 6, yaw: -8}
+      - at: glas
+        chars:
+          oma: {pos: [0.85, 0.66], sit: true, pose: panic, expr: shocked}
+        props:
+          - {type: table, w: 2.6, d: 1.0}
+          - {type: chair, pos: [0.85, 0.66, 0]}
+          - {type: kalkoen, pos: [0, 0.08, 0.81], scale: 0.75, poten: 1}
+          - {type: plate, pos: [0.85, 0.3, 0.81]}
+          - {type: wijnglas, pos: [0.58, 0.22, 0.81], scale: 1.4, vol: 0.7, spat: true}
+          - {type: kalkoenpoot, pos: [0.6, 0.22, 1.12], rot: [0, -70, 0], scale: 0.55}
+        cam: {target: [0.66, 0.3, 1.05], dist: 1.3, pitch: 8, yaw: -12}
+    cam: {target: [0.05, 0.05, 1.0], dist: 1.4, pitch: 16, yaw: -14}
+    move: push
+    shake: glas
+    sfx: ["whoosh@schiet", "plets@glas"]
+
+  - say: "Dat deed Kevin nooit!"
+    stem: oma
+    scene: tafel
+    chars:
+      oma: {pos: [0.85, 0.66], sit: true, pose: hips, expr: {eyes: squint, brows: angry, mouth: frown}}
+    talk: {who: oma, mouth: shout}
+    extra_props:
+      - {type: wijnglas, pos: [0.58, 0.22, 0.81], scale: 1.4, vol: 0.1}
+      - {type: kalkoenpoot, pos: [0.6, 0.22, 1.12], rot: [0, -70, 0], scale: 0.55}
+    cam: {target: oma, frame: face, pitch: 3, yaw: -6}
+    move: punch
+    shake: nooit
+
+  # ---------------------------------------------------------------- de trui
+  - say: "Dan de cadeaus. Oma heeft iets voor je gebreid."
+    scene: boom
+    then:
+      - at: gebreid
+        cam: {target: oma, frame: face, dist: 1.75, pitch: 2, yaw: 40}
+    cam: {target: [-1.3, 0.3, 1.1], dist: 3.4, pitch: 5, yaw: 8}
+    move: push
+    sfx: ["pop@cadeaus"]
+
+  - say: "Een kersttrui. Met KEVIN erop. In glitters."
+    set: eetkamer
+    light: warm
+    chars:
+      jij: {pos: [-0.85, 0.2], rot: -10, pose: shrug, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true,
+            expr: {eyes: half, brows: flat, mouth: line}}
+    then:
+      - at: KEVIN
+        cam: {target: [-0.85, 0.08, 0.92], dist: 0.95, pitch: 2, yaw: -10}
+      - at: glitters
+        extra_props:
+          - {type: sparks, pos: [-0.85, 0.0, 0.95]}
+        cam: {target: [-0.85, 0.08, 0.92], dist: 0.62, pitch: 2, yaw: -10}
+    cam: {target: jij, frame: bust, pitch: 3, yaw: -10}
+    move: push
+    snap: glitters
+    sfx: ["ding@glitters"]
+
+  - say: "Iedereen klapt."
+    set: eetkamer
+    light: warm
+    chars:
+      jij: {pos: [-0.85, 0.2], rot: 0, pose: idle, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true,
+            expr: {eyes: half, brows: flat, mouth: line}}
+      oma: {pos: [-1.65, 0.3], rot: 20, pose: arms_up, expr: happy}
+      schoonvader: {pos: [0.15, 0.35], rot: -20, pose: arms_up, expr: happy}
+      moeder: {pos: [-2.4, 0.5], rot: 30, pose: wave, expr: happy}
+      vriendin: {pos: [0.95, 0.4], rot: -30, pose: arms_up, expr: happy}
+    cam: {target: [-0.85, 0.3, 1.2], dist: 4.6, pitch: 5, yaw: 4}
+    move: push
+    sfx: ["juich@Iedereen"]
+
+  - say: "Lachen, Kevin!"
+    stem: schoonvader
+    set: eetkamer
+    light: warm
+    chars:
+      schoonvader: {pos: [-0.85, -1.2], rot: 180, pose: push, expr: happy}
+    props:
+      - {type: fototoestel, pos: [-0.85, -0.82, 1.22], rot: [0, 0, 180], scale: 1.7}
+    talk: {who: schoonvader, mouth: o}
+    then:
+      - at: Kevin
+        props:
+          - {type: fototoestel, pos: [-0.85, -0.82, 1.22], rot: [0, 0, 180], scale: 1.7, flits: true}
+    cam: {target: schoonvader, frame: bust, dist: 2.4, pitch: 3, yaw: 180}
+    move: punch
+    sfx: ["klik@Kevin"]
+
+  - say: "En dan zegt je vriendin..."
+    flash: true
+    set: eetkamer
+    light: warm
+    chars:
+      jij: {pos: [-0.85, 0.2], pose: idle, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true,
+            expr: {eyes: half, brows: flat, mouth: line}}
+      vriendin: {pos: [-0.25, 0.25], rot: -20, pose: wave, expr: happy}
+      oma: {pos: [-1.5, 0.3], rot: 20, pose: arms_up, expr: happy}
+    then:
+      - at: vriendin
+        cam: {target: vriendin, frame: face, dist: 1.75, pitch: 2, yaw: -14}
+    cam: {target: [-0.85, 0.25, 1.2], dist: 2.9, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Kevin, schenk jij nog even bij?"
+    stem: vriendin
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true, expr: smile}
+      vriendin: {pos: [-0.85, 0.66], rot: 30, sit: true, pose: hold_up, hold: {type: wijnglas, scale: 1.3, vol: 0.05}, expr: {eyes: happy, brows: raised, mouth: smile}}
+    talk: {who: vriendin, mouth: smile}
+    cam: {target: vriendin, frame: face, pitch: 2, yaw: 18}
+    move: push
+
+  - say: "Stilte."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true, expr: deadpan}
+      vriendin: {pos: [-0.85, 0.66], sit: true, pose: table, expr: {eyes: wide, brows: worried, mouth: o}}
+      oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: {eyes: wide, brows: raised, mouth: o}}
+      schoonvader: {pos: [1.62, 0], rot: -90, sit: true, pose: table, expr: shocked}
+      moeder: {pos: [-1.62, 0], rot: 90, sit: true, pose: table, expr: shocked}
+    extra_props:
+      - {type: tumbleweed, pos: [0.35, -0.32, 0.81], scale: 0.8}
+    cam: {target: [0.1, 0.1, 1.0], dist: 3.4, pitch: 8, yaw: 0}
+    move: push
+    pause: 0.2
+
+  - say: "Ze zei Kevin. Ze zei fucking KEVIN."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true,
+            expr: {eyes: wide, brows: raised, mouth: line}}
+    then:
+      - at: "Ze#3"
+        cam: {target: jij, frame: face, dist: 1.35, pitch: 2, yaw: 4}
+      - at: fucking
+        chars:
+          jij: {pos: [0, 0.66], sit: true, pose: fists, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true, expr: furious}
+        cam: {target: jij, frame: xclose, dist: 1.05, pitch: 2, yaw: 0}
+    cam: {target: jij, frame: face, pitch: 2, yaw: -6}
+    move: push
+    pop: "KEVIN?!"
+    pop_at: "KEVIN#2"
+    shake: "KEVIN#2"
+    sfx: ["thud@KEVIN#2"]
+
+  - say: "Tering."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: facepalm, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true, expr: deadpan}
+    cam: {target: jij, frame: face, pitch: 0, yaw: 4}
+    move: punch
+
+  - say: "Ik bedoel... Luuk! Luuk, schatje!"
+    stem: vriendin
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true, expr: deadpan}
+      vriendin: {pos: [-0.85, 0.66], rot: 40, sit: true, pose: reach, expr: nervous}
+    talk: {who: vriendin, mouth: grimace}
+    then:
+      - at: schatje
+        chars:
+          vriendin: {pos: [-0.85, 0.66], rot: 40, sit: true, pose: reach, expr: {eyes: happy, brows: worried, mouth: grin, sweat: true, blush: true}}
+    cam: {target: [-0.42, 0.66, 1.12], dist: 2.4, pitch: 3, yaw: 4}
+    move: push
+    sfx: ["smak@schatje"]
+
+  # ---------------------------------------------------------------- een jaar later
+  - say: "Een jaar later. Het is uit. De trui heb je nog."
+    scene: bed
+    then:
+      - at: uit
+        cam: {target: [0.05, 1.05, 0.75], dist: 1.25, pitch: 66, yaw: -6}
+      - at: trui
+        cam: {target: [0.05, 0.75, 0.75], dist: 0.8, pitch: 62, yaw: 0}
+    cam: {target: [0.1, 0.5, 0.7], dist: 3.6, pitch: 40, yaw: -14}
+    move: push
+    pop: "1 JAAR LATER"
+    pop_at: jaar
+    sfx: ["whoosh@Een"]
+
+  - say: "Kerst. Je ziet haar story. Nieuw vriendje, zelfde tafel, zelfde oma."
+    scene: bed
+    then:
+      - at: Nieuw
+        scene: tafel
+        chars:
+          jij: null
+          nieuw: {pos: [0, 0.66], sit: true, pose: table, expr: smile}
+        cam: {target: [0, 0.4, 1.05], dist: 2.8, pitch: 6, yaw: 0}
+      - at: tafel
+        scene: tafel
+        chars:
+          jij: null
+          nieuw: {pos: [0, 0.66], sit: true, pose: table, expr: smile}
+        cam: {target: [0, 0.3, 1.0], dist: 4.2, pitch: 10, yaw: 6}
+      - at: oma
+        scene: tafel
+        chars:
+          jij: null
+          nieuw: {pos: [0, 0.66], sit: true, pose: table, expr: smile}
+          oma: {pos: [0.85, 0.66], sit: true, pose: table, head: [0, 0, -25], expr: {eyes: squint, brows: smug, mouth: smirk}}
+        cam: {target: oma, frame: face, dist: 1.75, pitch: 3, yaw: -10}
+    cam: {target: [0.05, 0.95, 0.75], dist: 1.5, pitch: 60, yaw: 10}
+    move: push
+
+  - say: "LUUK! Jongen, wat leuk dat je er weer bent!"
+    stem: oma
+    scene: tafel
+    chars:
+      jij: null
+      nieuw: {pos: [0, 0.66], sit: true, pose: table, head: [0, 0, 30], expr: {eyes: wide, brows: worried, mouth: line}}
+      oma: {pos: [0.85, 0.66], rot: -25, sit: true, pose: arms_up, expr: happy}
+    talk: {who: oma, mouth: shout}
+    then:
+      - at: Jongen
+        cam: {target: nieuw, frame: face, dist: 1.75, pitch: 3, yaw: 10}
+    cam: {target: [0.42, 0.66, 1.15], dist: 2.6, pitch: 3, yaw: -4}
+    move: punch
+    pop: "LUUK!"
+    pop_at: LUUK
+    shake: LUUK
+
+  - say: "Eindelijk... weet ze je naam."
+    scene: bed
+    chars:
+      jij: {pos: [0.05, 0.0, 0.52], lie: true, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true,
+            pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    then:
+      - at: naam
+        cam: {target: [0.05, 0.75, 0.75], dist: 0.8, pitch: 66, yaw: 0}
+    cam: {target: [0.05, 1.05, 0.75], dist: 1.4, pitch: 64, yaw: 0}
+    move: push

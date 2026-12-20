@@ -235,7 +235,51 @@ def plets(d=0.5):
     return 0.8 * nat * np.exp(-t * 11) + 0.6 * low
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots, boe, plets)}
+def klik(d=0.35):
+    """Fototoestel: korte mechanische klik plus het oplaadpiepje van de flits."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    for at, amp in ((0.0, 1.0), (0.045, 0.7)):
+        i = int(at * SR)
+        m = int(0.02 * SR)
+        out[i:i + m] += amp * _noise(m, 11 + i) * np.exp(-np.arange(m) / SR * 260)
+    f = 2400 + 1800 * t / d
+    out += 0.12 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (t > 0.08) * np.exp(-(t - 0.08) * 8)
+    return 0.6 * out
+
+
+def smak(d=0.3):
+    """Natte zoen: zuigend ploppie."""
+    t = _t(d)
+    f = 420 * np.exp(-t * 18) + 160
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    body = np.sin(ph) * np.exp(-t * 26)
+    lip = _lowpass(_noise(len(t), 5), 3) * np.exp(-t * 60) * 0.5
+    return 0.6 * (body + lip)
+
+
+def juich(d=1.8):
+    """Juichende menigte (aftellen, nieuwjaar)."""
+    t = _t(d)
+    rng = np.random.default_rng(9)
+    out = 0.5 * _lowpass(rng.standard_normal(len(t)), 9)
+    for k in range(18):  # losse stemmen: 'woo' met een stijgende toon
+        f0 = rng.uniform(220, 520)
+        st = rng.uniform(0, 0.5)
+        f = f0 * (1 + 0.35 * np.clip((t - st) / 0.4, 0, 1))
+        env = np.clip((t - st) / 0.08, 0, 1) * np.exp(-np.clip(t - st - 0.5, 0, None) * 2.2)
+        out += 0.12 * np.sin(2 * np.pi * np.cumsum(f) / SR) * env * (1 + 0.3 * np.sin(2 * np.pi * 6 * t + k))
+    return 0.5 * out * np.minimum(1, t / 0.15) * np.minimum(1, (d - t) / 0.4)
+
+
+def tril(d=0.8):
+    """Telefoon die trilt op tafel (twee keer)."""
+    t = _t(d)
+    gate = ((t % 0.4) < 0.25).astype(float)
+    return 0.55 * np.sign(np.sin(2 * np.pi * 150 * t)) * _lowpass(gate, 200) * 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 12 * t))
+
+
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots, boe, plets, klik, smak, juich, tril)}
 
 
 def get(name):
