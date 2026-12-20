@@ -2,6 +2,8 @@
 
 Kanaal: "Typisch jij" (@typisch_jij). Low-poly 3D-verhaaltjes in de je-vorm voor 16-25 jaar.
 
+Nieuwe sessie? Lees eerst `OVERDRACHT.md`: opzetten, werkwijze per aflevering, stemmen, valkuilen en status.
+
 ## De stem (belangrijkste regel)
 
 - **De stem mag nooit de reden zijn dat een verhaal saai is.** Kijkers moeten blijven kijken.

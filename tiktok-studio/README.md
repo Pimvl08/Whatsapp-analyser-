@@ -27,6 +27,8 @@ assets/fonts/   lettertypes
 output/         eindvideo's, covers en posttekst
 cache/          stem en renders (wordt hergebruikt, veilig om te wissen)
 GROEIPLAN.md    strategie, postschema en ideeën
+OVERDRACHT.md   alles wat een nieuwe Claude-sessie moet weten (werkwijze, stemmen, valkuilen, status)
+tools/          stemcheck.py (takes vergelijken), synccheck.py (eindvideo controleren)
 ```
 
 ## Installeren (Mac)
