@@ -309,6 +309,7 @@ def render_all(shots, cache, preview):
 
 class Captions:
     def __init__(self, size=118):
+        self.size = size
         self.font = ImageFont.truetype(FONT_CAP, size)
         self.cache = {}
 
@@ -346,6 +347,12 @@ class Captions:
         if total > W - 140 and len(words) > 1:
             half = len(words) // 2 + (len(words) % 2)
             lines = [list(range(half)), list(range(half, len(words)))]
+        widest = max(sum(widths[i] for i in ln) + space * (len(ln) - 1) for ln in lines)
+        if widest > W - 100:  # te lang woord ("NEGENTIENACHTENNEGENTIG"): kleiner, zodat het in beeld past
+            f = ImageFont.truetype(FONT_CAP, int(self.size * (W - 100) / widest))
+            sw = max(6, int(sw * (W - 100) / widest))
+            space = f.getlength(" ")
+            widths = [f.getlength(w) for w in words]
         asc, desc = f.getmetrics()
         lh = asc + desc
         img_w = int(min(W, max(sum(widths[i] for i in ln) + space * (len(ln) - 1) for ln in lines) + 2 * sw + 20))
