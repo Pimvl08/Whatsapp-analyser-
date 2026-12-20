@@ -82,15 +82,15 @@ vooraf goedgekeurd te worden.
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-11 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Verteller ep 10-12 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
 | Oma | Johanna | `F6nGuJbivpy6qJE45XFS` |
 | Vriendin | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard | John | `g02xX6ZwDQb1FkIzlRx9` |
-| Vader (ep 11) | Ridge | `F3GlMntvm6GTykIglZ1K` |
-| Moeder (ep 11) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
-| Zusje (ep 11) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
+| Vader (ep 11-12) | Ridge | `F3GlMntvm6GTykIglZ1K` |
+| Moeder (ep 11-12) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
+| Zusje (ep 11-12) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
 
 Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit je geheugen, alleen uit deze tabel of uit die lijst.
 
@@ -133,8 +133,9 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
    ep = yaml.safe_load(open('afleveringen/NN_naam.yaml')); shots, total = mv.build_timeline(ep, 'cache'); print(len(shots), total)
    ```
 6. **Preview.** Draai `python studio/make_video.py afleveringen/NN_naam.yaml --preview --stills`. Dat maakt
-   `output/NN_naam_preview_shots.jpg`. Knip die contactsheet in twee helften met PIL en bekijk ze met Read. Losse renders
-   staan in `cache/renders/` en `cache/jobs.json` zegt welke het laatst gerenderd zijn. Check per shot:
+   `output/NN_naam_preview_shots.jpg`. Beter: `python tools/contactsheet.py afleveringen/NN_naam.yaml output/check`
+   maakt bladen met álle beelden (ook de `then:`-wissels), elk met shotnummer en zin; bekijk ze met Read. Na een
+   aanpassing kun je alleen die shots tonen: `... output/check 9,17,26`. Losse renders staan in `cache/renders/`. Check per shot:
    - zie je de gezichten (geen stijl of auto ervoor);
    - is het niet te donker;
    - zie je de grap (de kots, de kaart, de lege skibox);
@@ -166,6 +167,9 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 - `yaw 90` betekent: camera op +X, kijkt naar -X.
 - Personages kijken standaard naar -Y. Met `rot: 90` kijken ze naar +X.
 - Bij `head: [0, 0, z]` draait een positieve z het hoofd naar de eigen linkerkant van het personage.
+- Personage met `rot: θ` kijkt in de richting (sin θ, -cos θ). Een camera met `yaw` gelijk aan θ staat recht voor zijn gezicht.
+- **Zwart beeld** = de camera staat in een personage (vaak bij over-de-schouder-shots). Kies een andere `yaw`.
+- Een koe of boom vóór je shot? Verplaats de prop in de `scene`, of geef de shot een eigen `props:`-lijst.
 
 ### `then:` (wissel midden in een zin)
 - `then:`-varianten worden samengevoegd met de shot, maar **prop-lijsten worden in hun geheel vervangen**. Herhaal dus
@@ -214,6 +218,7 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 9 | `09_over_5_min` | "Ben er over 5 min" (absurd, eigen verhaal) | klaar |
 | 10 | `10_rijexamen` | Je vierde rijexamen, examinator Gerard (Rachid) | klaar |
 | 11 | `11_wintersport` | "Het is weer zover": 14 uur in de auto met je ouders, skis vergeten (Rachid) | klaar |
+| 12 | `12_geen_sneeuw` | "Je vader heeft geboekt": wintersport zonder sneeuw, alles groen, koeienstront; twist: Nederland is wit (Rachid) | klaar |
 
 De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan voordat je het schema aanpast.
 

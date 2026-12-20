@@ -12,6 +12,7 @@ In een script:
         - {from: them, text: "Wie is dit?"}
         - {from: them, who: "Oma", text: "👍"}          # groepsapp: naam boven de bubbel
         - {from: them, who: "Broertje", video: "0:14"}  # filmpje
+        - {from: them, who: "Oma", foto: sneeuw}         # foto (een straat onder de sneeuw)
       status: "Gelezen"          # onder je laatste eigen bericht
       typing: true               # drie puntjes
       draft: "Ik mis je"         # tekst in het invoerveld
@@ -265,7 +266,7 @@ def draw(chat, w, h, out):
         b = {"me": me, "who": who, "m": m}
         if m.get("typing"):
             b["w"], b["h"] = S(190), S(100)
-        elif m.get("video"):
+        elif m.get("video") or m.get("foto"):
             b["w"], b["h"] = S(560) + 2 * S(14), S(330) + 2 * S(14) + (S(48) if who else 0)
         elif _only_emoji(str(m.get("text", ""))):
             b["emoji"] = True
@@ -320,6 +321,33 @@ def draw(chat, w, h, out):
                 d.ellipse([ccx - S(56), ccy - S(56), ccx + S(56), ccy + S(56)], fill=(255, 255, 255, 230))
                 d.polygon([(ccx - S(18), ccy - S(30)), (ccx - S(18), ccy + S(30)), (ccx + S(32), ccy)], fill=(20, 20, 26))
                 d.text((vx0 + S(24), vy0 + S(272)), str(m["video"]), font=tf, fill=(240, 240, 240))
+            elif m.get("foto"):  # foto: een straat onder de sneeuw (foto: sneeuw)
+                yy = y + S(14)
+                if b["who"]:
+                    d.text((x + S(26), yy + S(4)), b["who"], font=whof, fill=who_cols[b["who"]]); yy += S(48)
+                vx0, vy0, fw, fh = x + S(14), yy, S(560), S(330)
+                ph = Image.new("RGBA", (fw, fh), (196, 208, 222, 255))
+                pd = ImageDraw.Draw(ph)
+                pd.rectangle([0, int(fh * 0.62), fw, fh], fill=(244, 247, 251))
+                for i, (hx, hc) in enumerate(((0.04, (122, 59, 46)), (0.3, (181, 82, 59)), (0.56, (142, 106, 78)), (0.8, (122, 59, 46)))):
+                    x0, x1 = int(fw * hx), int(fw * (hx + 0.2))
+                    pd.rectangle([x0, int(fh * 0.3), x1, int(fh * 0.64)], fill=hc)
+                    pd.polygon([(x0 - S(8), int(fh * 0.31)), ((x0 + x1) // 2, int(fh * 0.12)), (x1 + S(8), int(fh * 0.31))], fill=(246, 248, 252))
+                    for wx in (0.25, 0.6):
+                        wx0 = x0 + int((x1 - x0) * wx)
+                        pd.rectangle([wx0, int(fh * 0.4), wx0 + S(26), int(fh * 0.5)], fill=(255, 214, 140))
+                cx_, gy = int(fw * 0.5), int(fh * 0.86)
+                for (r, dy) in ((S(46), 0), (S(34), S(70)), (S(24), S(124))):
+                    pd.ellipse([cx_ - r, gy - dy - r, cx_ + r, gy - dy + r], fill=(255, 255, 255), outline=(200, 208, 220), width=S(3))
+                pd.polygon([(cx_, gy - S(126)), (cx_ + S(30), gy - S(120)), (cx_, gy - S(114))], fill=(242, 106, 27))
+                import random as _r
+                rr = _r.Random(4)
+                for i in range(70):
+                    fx, fy, fr = rr.uniform(0, fw), rr.uniform(0, fh), rr.uniform(S(3), S(7))
+                    pd.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], fill=(255, 255, 255, 235))
+                mask = Image.new("L", (fw, fh), 0)
+                ImageDraw.Draw(mask).rounded_rectangle([0, 0, fw - 1, fh - 1], radius=S(28), fill=255)
+                im.paste(ph, (int(vx0), int(vy0)), mask)
             else:
                 yy = y + pad_y
                 if b["who"]:

@@ -28,7 +28,7 @@ output/         eindvideo's, covers en posttekst
 cache/          stem en renders (wordt hergebruikt, veilig om te wissen)
 GROEIPLAN.md    strategie, postschema en ideeën
 OVERDRACHT.md   alles wat een nieuwe Claude-sessie moet weten (werkwijze, stemmen, valkuilen, status)
-tools/          stemcheck.py (takes vergelijken), synccheck.py (eindvideo controleren)
+tools/          stemcheck.py (takes vergelijken), contactsheet.py (alle beelden per shot), synccheck.py (eindvideo controleren)
 ```
 
 ## Installeren (Mac)
@@ -87,6 +87,7 @@ shots:
     pop: "KRAK!"                   # grote stripteksttekst
     pop_at: kraakt
     sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell toeter afslaan kots
+                                   # boe (koe die loeit) plets (natte plets)
                                    # firework crackle fizz launch  (volume: "alarm*0.8")
 ```
 
@@ -101,7 +102,7 @@ De verteller vertelt het **hele verhaal in één opname**, zodat de emotie doorl
    Model `eleven_v4`, stem *Milan – AI-Match.nl – Young Men* (vanaf aflevering 5; aflevering 4 is nog Daan). Zet de tekst in `stemmen/<aflevering>/verteller.txt`.
    Andere personages: vriendin = *Noa*, scharrel Karin = *Lieke – Bright and upbeat*, oma = *Johanna*, ex = *Roos*.
    Vanaf aflevering 10 een tweede verteller: *Rachid – Vibrant* (chagrijnig, vloekt alsof hij het meent).
-   Examinator Gerard = *John*; in aflevering 11 vader = *Ridge*, moeder = *Julia*, zusje = *Esmee*.
+   Examinator Gerard = *John*; in aflevering 11 en 12 vader = *Ridge*, moeder = *Julia*, zusje = *Esmee*.
    Wordt een take te lang (veel pauzes), versnel hem dan licht: `ffmpeg -i take.mp3 -filter:a atempo=1.1 verteller.mp3`.
    Belscherm in een shot: `chat: {call: ringing|active|ended, name: "Karin 😘", avatar: "#D9467A"}`.
 3. Praat een ander personage (oma, de ex)? Maak daarvoor een aparte opname met een eigen stem, en laat in de
@@ -166,7 +167,8 @@ Handige extra's:
   en verder wisselt het tempo en de toonhoogte per zin, zodat de stem niet vlak klinkt.
 - `intonatie: 2.0` per shot: deze zin extra veel melodie.
 - `chat: {...}`: in plaats van een 3D-beeld een chatscherm (zie `studio/chat.py` voor alle opties:
-  berichten, groepsapp, filmpje, "Gelezen", typ-puntjes, tekst in het invoerveld). Werkt ook met `then:`.
+  berichten, groepsapp, filmpje, foto (`foto: sneeuw` = een straat onder de sneeuw), "Gelezen", typ-puntjes,
+  tekst in het invoerveld). Werkt ook met `then:`.
 - `tint: "#FF1E1E"`: knipperend gekleurd licht over het beeld (alarm, politie, disco).
 - `flash: true`: witte flits bij de overgang naar deze shot.
 
@@ -183,6 +185,9 @@ love. Of zelf samenstellen: `{eyes: wide, brows: angry, mouth: grimace, sweat: t
 table, hips, panic, tpose, cheers, phone (bellen), text (op je telefoon kijken), thinking, fists, reach.
 Zitten: `sit: true`. Liggen: `lie: true` (pos = voeten, hoofd ligt richting +y). Zonnebril: `glasses: "#111111", shades: true`. Hoofd kantelen: `head: [14, 0, 0]` (omlaag kijken).
 Nekkraag: `nekkraag: true`. Pleister op het voorhoofd: `pleister: true`.
+Korte broek met witte sokken: `korte_broek: true`. Ski's aan je voeten: `ski_aan: true` (`ski_kleur`);
+ligt het personage (`lie: true`), dan steken de ski's omhoog. Skistokken in de handen: `stokken: true`.
+Voorover leunen: `lean: 20`. Een personage weghalen in een `then:`: `chars: {rij3: null}`.
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
 drawer, clock, tree, lights, phone, door, hand, couch, bed, fridge, sign, snow, box, kroket, picture,
@@ -198,7 +203,10 @@ voor nachtshots, `voorstoelen: false` / `ramen: false` om er van voren of opzij 
 = alarmlichten, `achterlicht`; voorin: bestuurder `pos: [-0.15, 0.32, 0]`, bijrijder y -0.32; achterbank op
 x -1.2), koelbox, ski (paar ski's met stokken; schuin tegen de muur met `rot: [-10, 0, 0]`), kots (straal
 van `pos` naar `naar` [dx, dy, dz] met `boog`, `n` blobs en een `plens` aan het eind; `naar: [0, 0, 0]` =
-alleen een plens), kaart (wegenkaart, vasthouden met `pose: hold_up`).
+alleen een plens), kaart (wegenkaart, vasthouden met `pose: hold_up`), koe (kop naar +x, met koebel;
+`bel: false`, `seed` voor andere vlekken), vlaai (koeienvlaai), sneeuwhoop (vies hoopje sneeuw),
+sneeuwpop (`scale`, `color: "#8A7560"` = bruin, `muts: false`, `gesmolten: true` = plasje met wortel en muts),
+accordeon (vasthouden met `pose: table`), regen (regenstrepen in een blok van 6 x 6 m).
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
 `steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.
@@ -209,7 +217,12 @@ party (huisfeest/kroeg met lichtjes, ballonnen, discobal, spandoek), snackbar (s
 bridge (ophaalbrug over een gracht; `open: 0..60` = hoek van de brugdelen, weg loopt langs x),
 road (weg langs x met gras, stoepen en huizen; `rotonde: true` = rotonde met R 4,5 rond het midden),
 examencentrum (parkeerplaats voor een gebouw met bord "EXAMENCENTRUM"),
-alpen (sneeuw, bergen, een chalet met verlichte ramen op `chalet: [x, y]`, dennen en maanlicht `maan: 0.8`).
+alpen (sneeuw, bergen, een chalet met verlichte ramen op `chalet: [x, y]`, dennen en maanlicht `maan: 0.8`;
+`groen: true` = wintersport zonder sneeuw: gras, groene bergen met een miezerig wit topje, zon `zon: 2.2`;
+`piste: true` = groene helling met één witte streep kunstsneeuw en een sleeplift, onderaan op
+`piste_pos: [x, y]`, met `helling` (graden), `piste_breed` en `piste_uitloop`).
+`road` met `sneeuw: true` = alles wit (Nederland onder de sneeuw); `exterior_night` met `sneeuw: false` =
+het huis zonder sneeuw (nat gras, stoep), mooi met `light: morning`.
 Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten).
 
 ## Bij het posten

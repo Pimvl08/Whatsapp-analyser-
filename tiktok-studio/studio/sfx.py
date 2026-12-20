@@ -214,7 +214,28 @@ def afslaan(d=1.1):
     return 0.8 * out
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots)}
+def boe(d=1.6):
+    """Koe die loeit: lage zaagtand die aanzwelt, iets omhoog gaat en wegzakt, door een 'oe'-filter."""
+    t = _t(d)
+    f = 92 + 42 * np.sin(np.pi * np.clip(t / 1.35, 0, 1)) ** 1.3 - 8 * t + 2.5 * np.sin(2 * np.pi * 5.5 * t)
+    ph = np.cumsum(f) / SR
+    saw = 2 * (ph % 1) - 1
+    voice = 0.7 * _lowpass(saw, 45) + 0.3 * _lowpass(saw, 14)
+    adem = _lowpass(_noise(len(t), 12), 30) * 0.15
+    env = np.clip(t / 0.18, 0, 1) * np.clip((1.45 - t) / 0.3, 0, 1)
+    return 0.7 * (voice + adem) * env
+
+
+def plets(d=0.5):
+    """Natte plets (in de koeienvlaai)."""
+    t = _t(d)
+    n = _noise(len(t), 21)
+    nat = _lowpass(n, 6) - _lowpass(n, 60)
+    low = np.sin(2 * np.pi * 70 * t) * np.exp(-t * 18)
+    return 0.8 * nat * np.exp(-t * 11) + 0.6 * low
+
+
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots, boe, plets)}
 
 
 def get(name):
