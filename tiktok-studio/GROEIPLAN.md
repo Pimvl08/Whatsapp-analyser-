@@ -36,6 +36,7 @@ Vandaag is het 18 december. Kerst en oud & nieuw zijn de grootste gesprekken van
 |---|---|---|
 | **vr 19 dec, 18:00** | Eerste kerst bij haar ouders (`01_kerst_schoonouders`) | **online** (met betaalde views) |
 | **za 20 dec, 20:30** | Wie is Karin?! (`08_karin`): filmavond met je vriendin, de boys appen, je scharrel belt en je vriendin zet hem op de luidspreker. Drama + twist aan het eind | **klaar** |
+| **zo 21 dec, 19:30** | Het is weer zover (`11_wintersport`): veertien uur in de auto met je ouders. Ruzie over het gas, de weg en wie er rijdt, je zusje kotst in je capuchon en bij het chalet blijken de ski's nog thuis in de gang te staan. Jij zou ze meenemen. Post op de eerste zondag van de kerstvakantie: half Nederland zit dit weekend zelf in de auto naar de sneeuw | **klaar** |
 | zo 21 dec | Kerstcadeau van je schoonmoeder | idee |
 | **ma 22 dec, 18:00** | Eén biertje op maandag (`07_maandag`): om 6 uur werken, blut van de rondjes, vriendin boos, ontslagen. Post op een maandag | **klaar** |
 | di 23 dec | Kerstdiner: jij hebt gekookt | idee |

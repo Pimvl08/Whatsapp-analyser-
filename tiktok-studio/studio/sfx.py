@@ -184,6 +184,19 @@ def toeter(d=0.7):
     return 0.35 * gate * _lowpass(x, 6)
 
 
+def kots(d=0.9):
+    """Kotsgeluid: een natte gorgel (lage toon die zakt) en daarna een plens."""
+    t = _t(d)
+    f = 140 * np.exp(-t * 1.5) + 70
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    gurgle = np.sin(ph) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 23 * t)))
+    g_env = np.clip(t / 0.05, 0, 1) * np.exp(-t * 3.5) * (t < 0.55)
+    n = _noise(len(t), 9)
+    splash = _lowpass(n, 5) - _lowpass(n, 40)
+    s_env = np.where(t > 0.38, np.exp(-(t - 0.38) * 9), 0) * np.clip((t - 0.38) / 0.01, 0, 1)
+    return 0.45 * _lowpass(gurgle, 12) * g_env + 0.9 * splash * s_env
+
+
 def afslaan(d=1.1):
     """Motor die afslaat: steeds tragere ploffen die wegsterven."""
     t = _t(d)
@@ -201,7 +214,7 @@ def afslaan(d=1.1):
     return 0.8 * out
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan)}
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots)}
 
 
 def get(name):

@@ -84,7 +84,7 @@ shots:
     shake: kraakt                  # beeld schudt op dit woord
     pop: "KRAK!"                   # grote stripteksttekst
     pop_at: kraakt
-    sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell toeter afslaan
+    sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell toeter afslaan kots
                                    # firework crackle fizz launch  (volume: "alarm*0.8")
 ```
 
@@ -98,6 +98,8 @@ De verteller vertelt het **hele verhaal in één opname**, zodat de emotie doorl
    Geen `[excited]`/`[shouting]` voor de verteller: hij is een tiener die het droog vertelt, niet vrolijk of hard.
    Model `eleven_v4`, stem *Milan – AI-Match.nl – Young Men* (vanaf aflevering 5; aflevering 4 is nog Daan). Zet de tekst in `stemmen/<aflevering>/verteller.txt`.
    Andere personages: vriendin = *Noa*, scharrel Karin = *Lieke – Bright and upbeat*, oma = *Johanna*, ex = *Roos*.
+   Vanaf aflevering 10 een tweede verteller: *Rachid – Vibrant* (chagrijnig, vloekt alsof hij het meent).
+   Examinator Gerard = *John*; in aflevering 11 vader = *Ridge*, moeder = *Julia*, zusje = *Esmee*.
    Wordt een take te lang (veel pauzes), versnel hem dan licht: `ffmpeg -i take.mp3 -filter:a atempo=1.1 verteller.mp3`.
    Belscherm in een shot: `chat: {call: ringing|active|ended, name: "Karin 😘", avatar: "#D9467A"}`.
 3. Praat een ander personage (oma, de ex)? Maak daarvoor een aparte opname met een eigen stem, en laat in de
@@ -147,6 +149,10 @@ Handige extra's:
 
 - `then: [{at: woord, chars: {jij: {expr: shocked}}}]`: wissel van gezicht of beeld midden in een zin.
   Komt het woord vaker voor, kies dan met `#`: `at: nog#2` is het tweede "nog" (werkt ook in `sfx: ["whoosh@nog#2"]`).
+  Een `cam:` in `then` wordt samengevoegd met de camera van de shot. Heeft die een `dist`, geef de nieuwe camera
+  met `frame:` dan ook een eigen `dist` (face 1.75, bust 2.7, xclose 1.05), anders blijft hij ver weg.
+- `cut: true`: zin geschrapt. De tekst blijft nodig om de opname goed te knippen, maar de shot (en dat stuk
+  stem) komt niet in de video. Handig als een aflevering te lang is zonder opnieuw in te spreken.
 - `talk: {who: oma, mouth: shout}`: mond beweegt mee met de stem.
 - `voice: nl-NL-FennaNeural` per shot: ander personage aan het woord.
 - `snap: woord`: snelle inzoom op een woord (goed voor punchlines).
@@ -164,7 +170,8 @@ Handige extra's:
 
 **Personages:** `jij`, `vriendin`, `vader`, `moeder`, `oma`, `vriend`, `vriend2`, `broertje`, `tante`, `baas`,
 `buurman`, `hond`. Aanpassen per aflevering via `cast:` (bv. `moeder: {hat: santa}`). Een nieuw personage op basis
-van een bestaand: `cast: {daan: {preset: vriend, top: "#2D5BA8", hat: party}}`. Hoeden: santa, party, cap.
+van een bestaand: `cast: {daan: {preset: vriend, top: "#2D5BA8", hat: party}}`. Hoeden: santa, party, cap,
+muts (`hat_color`, `pompon: "#E8459A"`). Skibril op de muts: `skibril: true`.
 
 **Gezichten (`expr`):** neutral, smile, happy, angry, furious, shocked, scared, nervous, awkward, smug, pain,
 sleep, shout, determined, deadpan, side_eye, sad, drunk, blush, wink, sick (groen, misselijk), hungover (wallen),
@@ -183,7 +190,13 @@ shot_glass, confetti, balloon, disco_ball, toilet, stink, tv, popcorn, fiets (`b
 op z 0.33), shelf (supermarktschap), pak, taart, tumbleweed, speedlines (vaartstrepen achter iets dat
 naar +x gaat), auto (rijdt naar +x; `les: true` = lesauto met bord, `sport: true`, `deuk: true`,
 `wissers: 0..90` (0 = in rust), `color`; bestuurder `pos: [x-0.15, y+0.32, 0]`, `sit: true`, `rot: 90`,
-bijrijder op y-0.32), vuilniswagen, klembord (`text`, `streep: true` = doorgestreept), zon.
+bijrijder op y-0.32), vuilniswagen, klembord (`text`, `streep: true` = doorgestreept), zon,
+gezinsauto (stationwagen, rijdt naar +x; `skibox: true|open`, `bagage`, `binnenlicht: 35` = lampje binnen
+voor nachtshots, `voorstoelen: false` / `ramen: false` om er van voren of opzij in te filmen, `knipper: true`
+= alarmlichten, `achterlicht`; voorin: bestuurder `pos: [-0.15, 0.32, 0]`, bijrijder y -0.32; achterbank op
+x -1.2), koelbox, ski (paar ski's met stokken; schuin tegen de muur met `rot: [-10, 0, 0]`), kots (straal
+van `pos` naar `naar` [dx, dy, dz] met `boog`, `n` blobs en een `plens` aan het eind; `naar: [0, 0, 0]` =
+alleen een plens), kaart (wegenkaart, vasthouden met `pose: hold_up`).
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
 `steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.
@@ -193,7 +206,8 @@ exterior_night (huis met sneeuw), street_night (straat met huizen, lantaarns, vu
 party (huisfeest/kroeg met lichtjes, ballonnen, discobal, spandoek), snackbar (snackbar 's nachts),
 bridge (ophaalbrug over een gracht; `open: 0..60` = hoek van de brugdelen, weg loopt langs x),
 road (weg langs x met gras, stoepen en huizen; `rotonde: true` = rotonde met R 4,5 rond het midden),
-examencentrum (parkeerplaats voor een gebouw met bord "EXAMENCENTRUM").
+examencentrum (parkeerplaats voor een gebouw met bord "EXAMENCENTRUM"),
+alpen (sneeuw, bergen, een chalet met verlichte ramen op `chalet: [x, y]`, dennen en maanlicht `maan: 0.8`).
 Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten).
 
 ## Bij het posten

@@ -143,6 +143,8 @@ def build_timeline(ep, cache):
         else:
             list(ex.map(lambda a: _speak(a, cache) if a[0] else None, lines))
     for i, raw in enumerate(ep["shots"]):
+        if raw.get("cut"):  # geschrapte zin: telt mee bij het knippen van de opname, maar komt niet in de video
+            continue
         if raw.get("scene"):
             base = scenes[raw["scene"]]
             raw = deep_merge(base, {k: v for k, v in raw.items() if k != "scene"})
