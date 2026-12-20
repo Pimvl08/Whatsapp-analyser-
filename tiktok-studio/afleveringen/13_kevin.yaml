@@ -8,7 +8,7 @@ stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in
 max_stilte: 0.32
 music: xmas
 music_db: -21
-cover: {shot: 20, text: "Haar oma noemt\nje Kevin", y: 0.66}
+cover: {shot: 23, variant: 0, text: "Oma noemt\nje Kevin", y: 0.05}
 post: |
   Haar oma vergeet alles. Behalve Kevin. 🎄💀 Tag degene die dit kerst gaat meemaken 👇
   #kerst #kerstdiner #schoonfamilie #oma #ex #herkenbaar #fyp
@@ -571,7 +571,7 @@ shots:
       - at: uit
         cam: {target: [0.05, 1.05, 0.75], dist: 1.25, pitch: 66, yaw: -6}
       - at: trui
-        cam: {target: [0.05, 0.75, 0.75], dist: 0.8, pitch: 62, yaw: 0}
+        cam: {target: [0.05, 0.6, 0.75], dist: 0.8, pitch: 62, yaw: 0}
     cam: {target: [0.1, 0.5, 0.7], dist: 3.6, pitch: 40, yaw: -14}
     move: push
     pop: "1 JAAR LATER"
@@ -627,6 +627,6 @@ shots:
             pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
     then:
       - at: naam
-        cam: {target: [0.05, 0.75, 0.75], dist: 0.8, pitch: 66, yaw: 0}
+        cam: {target: [0.05, 0.6, 0.75], dist: 0.8, pitch: 66, yaw: 0}
     cam: {target: [0.05, 1.05, 0.75], dist: 1.4, pitch: 64, yaw: 0}
     move: push

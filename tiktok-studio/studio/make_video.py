@@ -666,7 +666,8 @@ def cover(ep, shots, out_jpg):
     c = ep.get("cover", {})
     si = c.get("shot", 0)
     s = shots[min(si, len(shots) - 1)]
-    im = frame_from(Image.open(s.files[-1]).convert("RGB").resize((SRC_W, SRC_H)), 1.05, 0, 0)
+    vi = c.get("variant", -1)  # welk beeld van de shot: 0 = het eerste, -1 = het laatste (standaard)
+    im = frame_from(Image.open(s.files[vi]).convert("RGB").resize((SRC_W, SRC_H)), 1.05, 0, 0)
     title = c.get("text", ep.get("title", ""))
     if title:
         f = ImageFont.truetype(FONT_CAP, 150)

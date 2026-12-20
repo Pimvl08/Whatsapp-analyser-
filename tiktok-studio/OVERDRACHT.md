@@ -212,8 +212,9 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 
 ### Overig
 - **Cover:** `cover: {shot: N, ...}` telt vanaf 0, over de shots **na** `cut: true`. Kies een herkenbaar beeld met twee
-  personages en niet te veel tekst.
-- **Ondertitels:** te lange woorden worden automatisch kleiner gezet ("NEGENTIENACHTENNEGENTIG").
+  personages en niet te veel tekst. De cover is het **laatste** beeld van de shot; wil je het eerste, zet dan `variant: 0`.
+- **Ondertitels:** staan op ~68% hoogte. Zet tekst in beeld (zoals KEVIN op de trui) dus hoger, anders valt hij weg.
+- **Ondertitels (lengte):** te lange woorden worden automatisch kleiner gezet ("NEGENTIENACHTENNEGENTIG").
 - **Whisper** verhoort zich soms ("Tering" wordt "Dering"). Dat is niet erg zolang de echte opname klopt.
 - **Achtergrondmuziek** is zelfgemaakt (`music: playful | sneaky | chill | xmas`). `music_db` ligt rond -20, zodat de
   muziek zacht onder de stem zit.
