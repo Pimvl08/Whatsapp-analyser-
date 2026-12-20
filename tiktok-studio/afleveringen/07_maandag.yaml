@@ -1,0 +1,372 @@
+title: "Eén biertje op maandag"
+hook: "POV: morgen om 6 uur werken\nen je gaat ‘eentje’ doen"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/07_maandag/*.txt)
+  verteller: stemmen/07_maandag/verteller.mp3
+  vriendin: stemmen/07_maandag/vriendin.mp3
+music: sneaky
+music_db: -21
+cover: {shot: 12, text: "Eén biertje op maandag"}
+post: |
+  "Eén biertje, schat." 🍻💀 Welke vriend van jou is dit?
+  #kater #maandag #vriendin #herkenbaar #grappig #fyp
+
+cast:
+  vriendin: {}
+  mo: {preset: vriend, top: "#2D5BA8"}
+  vriend2: {}
+  gast: {preset: buurman, top: "#3A8C5A", top_style: tee, pants: "#2E3646", glasses: null}
+
+sets:
+  gang:
+    type: room
+    wall: "#C9B79C"
+    floor: "#6B4A32"
+    back: 1.2
+    picture: true
+    picture_x: 0.9
+  kroeg:
+    type: party
+    wall: "#2A1E1A"
+    floor: "#3A2A22"
+    balloons: []
+    confetti: false
+    disco: false
+    banner: "CAFÉ"
+    banner_color: "#E0A040"
+  woonkamer:
+    type: room
+    wall: "#4A5A6E"
+    floor: "#7A5A3B"
+    back: 1.4
+    window: true
+    window_x: -1.2
+    window_color: "#CFE3F5"
+    window_emit: 1.0
+  studio_donker: {type: studio, color: "#1E2A3A"}
+
+scenes:
+  kroeg:
+    set: kroeg
+    light: club
+    chars:
+      mo: {pos: [-0.8, 0.35], rot: 20, pose: hold, expr: happy, hold: beer}
+      jij: {pos: [0, 0.2], pose: hold, expr: smile, hold: beer}
+      vriend2: {pos: [0.8, 0.35], rot: -20, pose: hold, expr: smile, hold: beer}
+    props:
+      - {type: table, w: 1.5, d: 0.6, pos: [0, -0.55, 0], cloth: false, color: "#5A3A2A"}
+      - {type: beer, pos: [-0.35, -0.6, 0.78]}
+      - {type: beer, pos: [0.25, -0.62, 0.78]}
+  thuis:
+    set: gang
+    light: warm
+    chars:
+      jij: {pos: [-0.35, 0.1], rot: 20, pose: idle, expr: smile}
+      vriendin: {pos: [0.4, 0.1], rot: -25, pose: cross, expr: deadpan}
+    props:
+      - {type: kapstok, pos: [-1.25, 0.75, 0]}
+  betrapt:
+    set: gang
+    light: warm
+    chars:
+      jij: {pos: [0.05, -0.1], rot: 10, pose: panic, expr: {eyes: wide, brows: worried, mouth: grimace, sweat: true, blush: true}}
+      vriendin: {pos: [0.78, 0.3], rot: -30, pose: hips, expr: furious}
+    props:
+      - {type: kapstok, pos: [-0.9, 0.5, -0.12], rot: [0, 80, -30]}
+  bank:
+    set: woonkamer
+    light: night
+    props:
+      - {type: couch, pos: [0, 0.2, 0], color: "#6E4C5A"}
+    chars:
+      jij: {pos: [0.72, 0.02, 0.3], lie: true, rot: 90, expr: sick}
+
+shots:
+  - say: "maandagavond, morgen om zes uur werken, en je vriendin zegt:"
+    scene: thuis
+    cam: {target: [0, 0.1, 1.2], dist: 3.6, pitch: 5}
+    move: punch
+    sfx: [whoosh]
+
+  - say: "Om tien uur thuis, hè?"
+    stem: vriendin
+    scene: thuis
+    chars:
+      vriendin: {pose: point, expr: {eyes: squint, brows: angry, mouth: line}}
+    talk: {who: vriendin, mouth: o}
+    cam: {target: vriendin, frame: bust, pitch: 3, yaw: -10}
+    move: push
+
+  - say: "je zegt: tuurlijk schat, één biertje met de boys."
+    scene: thuis
+    chars:
+      jij: {pose: hold_up, expr: wink}
+    cam: {target: jij, frame: bust, pitch: 3, yaw: 10}
+    move: push
+    pop: "1 BIERTJE"
+    sfx: ["pop@één"]
+
+  - say: "tien uur: jij geeft een rondje."
+    scene: kroeg
+    chars:
+      jij: {pose: arms_up, expr: happy, hold: null}
+    cam: {target: [0, 0.1, 1.15], dist: 4.4, pitch: 7}
+    move: punch
+    pop: "€32"
+    sfx: ["pop@rondje"]
+
+  - say: "elf uur: jij geeft nog een rondje."
+    scene: kroeg
+    chars:
+      jij: {pose: cheers, expr: drunk}
+      mo: {expr: drunk}
+    extra_props:
+      - {type: shot_glass, pos: [-0.5, -0.5, 0.78]}
+      - {type: shot_glass, pos: [-0.1, -0.45, 0.78]}
+      - {type: shot_glass, pos: [0.1, -0.6, 0.78]}
+      - {type: shot_glass, pos: [0.5, -0.45, 0.78]}
+    cam: {target: [0, 0.1, 1.15], dist: 3.6, pitch: 8, yaw: 12}
+    move: punch
+    pop: "€71"
+    sfx: ["pop@rondje"]
+
+  - say: "twaalf uur: jij bent de koning van de kroeg, iedereen is je beste vriend, zelfs een gast die je niet kent."
+    scene: kroeg
+    chars:
+      jij: {pose: arms_up, expr: drunk, hold: null, hat: party, hat_color: "#F2C230"}
+      mo: {pose: arms_up, expr: drunk, hold: null}
+      vriend2: {pose: cheers, expr: drunk}
+      gast: {pos: [1.2, 0.55], rot: -30, pose: idle, expr: neutral}
+    then:
+      - at: gast
+        chars:
+          gast: {pose: arms_up, expr: happy, lean: 8}
+    extra_props:
+      - {type: shot_glass, pos: [-0.5, -0.5, 0.78]}
+      - {type: shot_glass, pos: [0.1, -0.6, 0.78]}
+      - {type: shot_glass, pos: [0.5, -0.45, 0.78]}
+      - {type: confetti, pos: [0, -0.2, 0.2], n: 80, size: 2.4, height: 2.6, emit: 0.6}
+    cam: {target: [0.45, 0.2, 1.2], dist: 5.0, pitch: 7}
+    move: push
+    sfx: ["whoosh@koning", "pop@gast"]
+
+  - say: "half twee, de rekening: honderdzesentachtig fucking euro."
+    set: studio_donker
+    light: spot
+    props:
+      - {type: sign, text: "TOTAAL", w: 1.1, h: 1.3, size: 0.16, color: "#F4F1EA", ink: "#555555", pos: [0, 0, 1.25], id: bon, anchor: [0, 0, 0]}
+      - {type: sign, text: "€ 186,00", w: 0.9, h: 0.3, size: 0.2, color: "#F4F1EA", ink: "#C21818", pos: [0, -0.03, 1.0]}
+    cam: {target: bon, dist: 2.1, pitch: 0, offset: [0, 0, -0.12]}
+    move: punch
+    snap: fucking
+    shake: euro
+    sfx: ["thud@euro"]
+
+  - say: "je pint,"
+    set: studio_donker
+    light: spot
+    props:
+      - {type: box, size: [0.36, 0.2, 0.55], pos: [0, 0, 0.7], color: "#22252B", id: pin, anchor: [0, 0, 0.35]}
+      - {type: sign, text: "PINNEN...", w: 0.28, h: 0.13, size: 0.05, color: "#0E1A14", ink: "#7CFC3A", ink_glow: 5, pos: [0, -0.115, 1.08]}
+    cam: {target: pin, dist: 1.5, pitch: 6}
+    move: push
+    sfx: ["tick@pint"]
+
+  - say: "geweigerd."
+    set: studio_donker
+    light: alarm
+    props:
+      - {type: box, size: [0.36, 0.2, 0.55], pos: [0, 0, 0.7], color: "#22252B", id: pin, anchor: [0, 0, 0.35]}
+      - {type: sign, text: "GEWEIGERD", w: 0.28, h: 0.13, size: 0.045, color: "#1A0E0E", ink: "#FF3B30", ink_glow: 7, pos: [0, -0.115, 1.08]}
+    cam: {target: pin, dist: 1.1, pitch: 6}
+    move: punch
+    shake: true
+    sfx: ["thud@geweigerd"]
+
+  - say: "blut, op een maandag."
+    scene: kroeg
+    chars:
+      mo: null
+      vriend2: null
+      jij: {pose: idle, hold: null, expr: {eyes: half, brows: worried, mouth: frown, bags: true}}
+    light: night
+    cam: {target: jij, frame: face, pitch: 2}
+    move: push
+    pop: "€0,00"
+
+  - say: "je sluipt naar huis, je doet de deur zo zachtjes mogelijk open,"
+    set: gang
+    light: night
+    chars:
+      jij: {pos: [0.1, 0.25], rot: 15, pose: reach, lean: 12, expr: {eyes: side, brows: worried, mouth: grimace, blush: true}}
+    props:
+      - {type: kapstok, pos: [-0.9, 0.5, 0]}
+      - {type: door, pos: [0.95, 1.12, 0], open: 0, id: deur, anchor: [0, 0, 1.1]}
+    then:
+      - at: zachtjes
+        props:
+          - {type: kapstok, pos: [-0.9, 0.5, 0]}
+          - {type: door, pos: [0.95, 1.12, 0], open: 35, id: deur, anchor: [0, 0, 1.1]}
+    cam: {target: [0.05, 0.4, 1.1], dist: 3.4, pitch: 8}
+    move: push
+
+  - say: "en je trekt de hele kapstok om."
+    set: gang
+    light: night
+    chars:
+      jij: {pos: [0.1, 0.25], rot: 15, pose: reach, lean: 12, expr: {eyes: side, brows: worried, mouth: grimace, blush: true}}
+    props:
+      - {type: kapstok, pos: [-0.9, 0.5, 0], id: kapstok, anchor: [0, 0, 1.0]}
+      - {type: door, pos: [0.95, 1.12, 0], open: 35}
+    then:
+      - at: om
+        chars:
+          jij: {pose: panic, lean: 0, expr: shocked}
+        props:
+          - {type: kapstok, pos: [-0.9, 0.5, -0.12], rot: [0, 80, -30], id: kapstok, anchor: [0, 0, 1.0]}
+          - {type: door, pos: [0.95, 1.12, 0], open: 35}
+    cam: {target: [-0.15, 0.2, 0.85], dist: 3.4, pitch: 14}
+    move: push
+    shake: om
+    sfx: ["crack@kapstok", "boom@om"]
+
+  - say: "het licht gaat aan."
+    scene: betrapt
+    cam: {target: [0.3, 0.25, 1.05], dist: 3.9, pitch: 7}
+    move: punch
+    flash: true
+    snap: aan
+    sfx: ["tick@licht"]
+
+  - say: "Weet jij hoe laat het is?!"
+    stem: vriendin
+    scene: betrapt
+    chars:
+      jij: null
+    talk: {who: vriendin, mouth: shout}
+    cam: {target: vriendin, frame: face, pitch: 2, yaw: -15}
+    move: punch
+    shake: true
+
+  - say: "je zegt: half elf?"
+    scene: betrapt
+    chars:
+      jij: {pose: shrug, expr: {eyes: half, brows: raised, mouth: smirk, blush: true}}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 10}
+    move: push
+    snap: elf
+
+  - say: "HALF DRIE!"
+    stem: vriendin
+    scene: betrapt
+    chars:
+      jij: null
+    talk: {who: vriendin, mouth: shout}
+    cam: {target: vriendin, frame: face, pitch: 2, yaw: -15}
+    move: punch
+    shake: true
+    tint: "#E8452A"
+    tint_hz: 4
+    sfx: ["thud@drie"]
+
+  - say: "je slaapt op de bank."
+    scene: bank
+    cam: {target: [0, 0.1, 0.75], dist: 3.0, pitch: 18}
+    move: push
+
+  - say: "zes uur gaat je wekker: in je jaszak, onder de kapstok, op de grond,"
+    set: gang
+    light: night
+    props:
+      - {type: kapstok, pos: [-0.9, 0.5, -0.12], rot: [0, 80, -30]}
+      - {type: phone, pos: [0.42, -0.42, 0.03], rot: [-90, 0, 25], scale: 1.8, screen: "#FF3B30", glow: 14, id: tel, anchor: [-0.15, 0.12, 0.1]}
+    cam: {target: tel, dist: 1.9, pitch: 34}
+    move: push
+    pop: "06:00"
+    sfx: ["alarm*0.45@wekker"]
+
+  - say: "jij hoort helemaal niks."
+    scene: bank
+    chars:
+      jij: {expr: sleep}
+    cam: {target: [0.2, 0.1, 0.7], dist: 2.2, pitch: 22}
+    move: push
+    pop: "ZZZ"
+
+  - say: "tien uur: zeventien gemiste oproepen van je baas, en één appje:"
+    chat:
+      name: "Baas"
+      sub: "laatst gezien 09:58"
+      avatar: "#3C4A5E"
+      msgs:
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "06:15"}
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "06:40"}
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "07:12"}
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "08:03"}
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "09:31"}
+      typing: true
+    move: push
+    pop: "17x"
+    sfx: ["ding@zeventien"]
+
+  - say: "je hoeft niet meer te komen."
+    chat:
+      name: "Baas"
+      sub: "online"
+      avatar: "#3C4A5E"
+      msgs:
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "06:40"}
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "07:12"}
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "08:03"}
+        - {from: them, text: "📞 Gemiste spraakoproep", time: "09:31"}
+        - {from: them, text: "Je hoeft niet meer te komen.", time: "09:58"}
+    move: punch
+    snap: komen
+    sfx: ["ding@hoeft"]
+
+  - say: "je vriendin kijkt je aan:"
+    set: woonkamer
+    light: morning
+    props:
+      - {type: couch, pos: [0, 0.2, 0], color: "#6E4C5A"}
+    chars:
+      jij: {pos: [0.35, 0.1], sit: true, pose: idle, expr: hungover}
+      vriendin: {pos: [-0.8, -0.3], rot: 35, pose: cross, expr: deadpan}
+    cam: {target: [-0.2, 0.0, 1.05], dist: 3.6, pitch: 6}
+    move: push
+
+  - say: "En? Hoe was je ene biertje?"
+    stem: vriendin
+    set: woonkamer
+    light: morning
+    chars:
+      vriendin: {pos: [-0.8, -0.3], rot: 35, pose: cross, expr: {eyes: half, brows: smug, mouth: smirk}}
+    talk: {who: vriendin, mouth: o}
+    cam: {target: vriendin, frame: face, pitch: 3, yaw: -12}
+    move: punch
+
+  - say: "blut, ontslagen, en op de bank."
+    set: woonkamer
+    light: morning
+    props:
+      - {type: couch, pos: [0, 0.2, 0], color: "#6E4C5A"}
+    chars:
+      jij: {pos: [0.35, 0.1], sit: true, pose: facepalm, expr: sad}
+    cam: {target: [0.3, 0.1, 0.95], dist: 2.4, pitch: 6}
+    move: push
+
+  - say: "je appt de boys: één biertje vanavond?"
+    chat:
+      name: "De boys 🍻"
+      sub: "Mo, Sem, jij"
+      avatar: "#2D5BA8"
+      msgs: []
+      draft: "Eén biertje vanavond? 🍺"
+    then:
+      - at: vanavond
+        chat:
+          draft: null
+          msgs:
+            - {from: me, text: "Eén biertje vanavond? 🍺", time: "10:24"}
+    move: push
+    snap: vanavond
+    sfx: ["whoosh@vanavond"]

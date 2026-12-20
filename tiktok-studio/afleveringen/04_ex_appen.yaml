@@ -1,0 +1,259 @@
+title: "Oud en nieuw: niet je ex appen"
+hook: "POV: je hebt vannacht\nmaar één doel"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/04_ex_appen/*.txt)
+  verteller: stemmen/04_ex_appen/verteller.mp3
+  ex: stemmen/04_ex_appen/ex.mp3
+music: chill
+music_db: -20
+cover: {shot: 20, text: "Wie is dit?"}
+post: |
+  Twee jaar relatie. "Wie is dit?" 💀📱 Wie heeft dit ooit gedaan? Eerlijk zijn.
+  #oudennieuw #ex #appen #huisfeest #relatable #herkenbaar #nederland #grappig #fyp
+
+cast:
+  daan: {preset: vriend, top: "#2D5BA8", hat: party}
+  sanne: {preset: vriendin, top: "#C77DFF", hair: "#2A1A12"}
+  vriend2: {hat: party}
+
+sets:
+  feest:
+    type: party
+    banner: "2027"
+    banner_x: -0.9
+  keuken:
+    type: room
+    wall: "#2E5E5A"
+    floor: "#B9A27E"
+    back: 1.2
+    lights: true
+  studio_paars: {type: studio, color: "#3B2F4A"}
+  studio_donker: {type: studio, color: "#1E2A3A"}
+
+scenes:
+  groep:
+    set: feest
+    light: party
+    chars:
+      daan: {pos: [-0.9, 0.25], rot: 18, pose: hold, expr: happy, hold: beer}
+      jij: {pos: [0, 0.0], pose: hold, expr: smile, hold: beer}
+      sanne: {pos: [0.9, 0.25], rot: -18, pose: hold, expr: happy, hold: beer}
+      vriend2: {pos: [1.7, 0.6], rot: -30, pose: arms_up, expr: happy}
+
+shots:
+  - say: "oud en nieuw, huisfeestje bij Daan, harde muziek, de halve klas is er,"
+    scene: groep
+    cam: {target: [0.2, 0.2, 1.2], dist: 5.0, pitch: 7}
+    move: punch
+    sfx: [whoosh]
+
+  - say: "en jij hebt vanavond maar één doel:"
+    scene: groep
+    chars:
+      jij: {expr: determined, pose: idle, hold: null}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: push
+
+  - say: "niet je ex appen."
+    set: studio_paars
+    light: studio
+    props: [{type: sign, text: "NIET JE EX APPEN", w: 2.2, h: 0.6, size: 0.2, color: "#C8202A", ink: "#FFFFFF", id: bord, anchor: [0, 0, 0], pos: [0, 0, 1.2]}]
+    cam: {target: bord, dist: 2.2, pitch: 0}
+    move: punch
+    snap: ex
+    sfx: ["boom@ex"]
+
+  - say: "biertje één, makkelijk, biertje twee, makkelijk,"
+    scene: groep
+    chars:
+      jij: {expr: smug}
+    cam: {target: jij, frame: bust, pitch: 3}
+    move: push
+    sfx: [pop]
+
+  - say: "biertje zes, je pakt je telefoon, je duim hangt al boven haar naam,"
+    scene: groep
+    chars:
+      jij: {expr: drunk, pose: text, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9}}
+    cam: {target: jij, frame: bust, pitch: 3}
+    move: push
+    sfx: ["pop@zes"]
+
+  - say: "Daan pakt hem gewoon af,"
+    scene: groep
+    chars:
+      daan: {pos: [-0.55, 0.15], rot: 25, pose: hold_up, expr: smug, hold: {type: phone, at: [0, 0.02, -0.12], rot: [180, 0, 0], scale: 0.9}}
+      jij: {pos: [0.25, 0.0], rot: -15, pose: reach, expr: sad, hold: null}
+    cam: {target: [-0.15, 0.1, 1.35], dist: 3.0, pitch: 4}
+    move: push
+    sfx: [whoosh]
+
+  - say: "tering, echte vriend, je houdt van Daan,"
+    scene: groep
+    chars:
+      jij: {expr: love, pose: arms_up, hold: null}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: punch
+
+  - say: "drie, twee, één, gelukkig nieuwjaar!"
+    scene: groep
+    chars:
+      daan: {pose: arms_up, hold: null, expr: happy}
+      jij: {pose: arms_up, hold: null, expr: happy}
+      sanne: {pose: arms_up, hold: null, expr: happy}
+    extra_props:
+      - {type: confetti, pos: [0, -0.2, 0.2], n: 140, size: 2.2, height: 2.6, emit: 0.6}
+    cam: {target: [0.2, 0.2, 1.3], dist: 4.6, pitch: 5}
+    move: punch
+    flash: true
+    shake: nieuwjaar
+    sfx: ["firework@nieuwjaar", "firework@nieuwjaar"]
+
+  - say: "iedereen knuffelt iedereen, Daan knuffelt Sanne, Sanne knuffelt Daan,"
+    scene: groep
+    chars:
+      daan: {pos: [-0.45, 0.2], rot: -70, pose: push, hold: null, expr: love}
+      sanne: {pos: [0.25, 0.2], rot: 75, pose: push, hold: null, expr: love}
+      jij: null
+      vriend2: {pos: [1.4, 0.4], rot: -20, pose: arms_up, expr: happy}
+    cam: {target: [0, 0.2, 1.2], dist: 3.6, pitch: 5}
+    move: push
+
+  - say: "jij knuffelt de koelkast."
+    set: keuken
+    light: party
+    props: [{type: fridge, pos: [0, 0.75, 0]}]
+    chars:
+      jij: {pos: [0, 0.18], rot: 180, pose: push, lean: 12, expr: love}
+    cam: {target: [0, 0.35, 1.2], dist: 3.2, pitch: 6, yaw: -35}
+    move: push
+    snap: koelkast
+
+  - say: "je telefoon ligt op tafel, helemaal alleen,"
+    set: studio_donker
+    light: party
+    props:
+      - {type: table, w: 1.6, d: 0.9, cloth: false, color: "#3A2A2A"}
+      - {type: phone, pos: [0, -0.1, 0.8], rot: [-90, 0, 10], id: tel, glow: 1.2, screen: "#FF8A3D"}
+      - {type: beer, pos: [0.35, 0.1, 0.78]}
+      - {type: beer, pos: [-0.4, 0.15, 0.78], rot: [0, 80, 20]}
+    cam: {target: tel, dist: 1.2, pitch: 50}
+    move: push
+
+  - say: "en niemand let op,"
+    scene: groep
+    chars:
+      daan: {rot: 160, hold: null, pose: arms_up}
+      sanne: {rot: 200, hold: null, pose: arms_up}
+      vriend2: {rot: 180}
+      jij: null
+    cam: {target: [0.2, 0.2, 1.2], dist: 4.6, pitch: 6}
+    move: pan_right
+
+  - say: "nul nul nul één,"
+    set: studio_donker
+    light: spot
+    props: [{type: clock, time: "00:01", id: klok, anchor: [0, 0, 0.22]}]
+    cam: {target: klok, dist: 1.25, pitch: 4}
+    move: push
+    sfx: [ticktock]
+
+  - say: "ze staat in je telefoon als: niet appen,"
+    chat:
+      name: "NIET APPEN ❌"
+      sub: "laatst gezien om 23:58"
+      avatar: "#A8432A"
+      msgs:
+        - {from: me, text: "Ok", time: "14 mrt"}
+    move: push
+    snap: niet
+
+  - say: "je appt haar, gelukkig nieuwjaar, met een hartje,"
+    chat:
+      name: "NIET APPEN ❌"
+      sub: "laatst gezien om 23:58"
+      avatar: "#A8432A"
+      msgs:
+        - {from: me, text: "Ok", time: "14 mrt"}
+      draft: "Gelukkig nieuwjaar ❤️"
+    then:
+      - at: Gelukkig
+        chat: {draft: null, msgs: [{from: me, text: "Ok", time: "14 mrt"}, {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}]}
+    move: push
+    sfx: ["pop@Gelukkig"]
+
+  - say: "gelezen."
+    chat:
+      name: "NIET APPEN ❌"
+      sub: "online"
+      avatar: "#A8432A"
+      status: "Gelezen"
+      msgs:
+        - {from: me, text: "Ok", time: "14 mrt"}
+        - {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}
+    move: punch
+    snap: Gelezen
+
+  - say: "ze is aan het typen,"
+    chat:
+      name: "NIET APPEN ❌"
+      avatar: "#A8432A"
+      status: "Gelezen"
+      typing: true
+      msgs:
+        - {from: me, text: "Ok", time: "14 mrt"}
+        - {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}
+    move: push
+
+  - say: "tering."
+    set: feest
+    light: party
+    chars:
+      jij: {pos: [0, 0], expr: scared, pose: text, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9}}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: static
+
+  - say: "ze typt nog steeds, je zweet, je bidt, je hart bonkt als een fucking bas,"
+    chat:
+      name: "NIET APPEN ❌"
+      avatar: "#A8432A"
+      status: "Gelezen"
+      typing: true
+      msgs:
+        - {from: me, text: "Ok", time: "14 mrt"}
+        - {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}
+    move: push
+
+  - say: "Wie is dit?"
+    stem: ex
+    chat:
+      name: "NIET APPEN ❌"
+      sub: "online"
+      avatar: "#A8432A"
+      status: "Gelezen"
+      msgs:
+        - {from: me, text: "Ok", time: "14 mrt"}
+        - {from: me, text: "Gelukkig nieuwjaar ❤️", time: "00:01"}
+        - {from: them, text: "Wie is dit?", time: "00:02"}
+    move: punch
+    shake: 0.0
+    sfx: [ding]
+    pause: 0.3
+
+  - say: "twee jaar relatie, twee fucking jaar, wie is dit."
+    set: feest
+    light: party
+    chars:
+      jij: {pos: [0, 0], expr: {eyes: half, brows: flat, mouth: line}, pose: text, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9}}
+    cam: {target: jij, frame: face, pitch: 2, dist: 1.4}
+    move: push
+
+  - say: "om nul nul drie, app je de volgende ex."
+    chat:
+      name: "NIET APPEN 2 ❌"
+      sub: "laatst gezien gisteren"
+      avatar: "#2E8C83"
+      msgs: []
+      draft: "Gelukkig nieuwjaar ❤️"
+    move: push
+    snap: volgende
+    sfx: ["whoosh@volgende"]

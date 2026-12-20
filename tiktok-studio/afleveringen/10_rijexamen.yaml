@@ -1,0 +1,394 @@
+title: "Je vierde rijexamen"
+hook: "POV: je vierde rijexamen\nen je examinator lacht nooit"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/10_rijexamen/*.txt)
+  verteller: stemmen/10_rijexamen/verteller.mp3
+  gerard: stemmen/10_rijexamen/gerard.mp3
+max_stilte: 0.55
+music: sneaky
+music_db: -21
+cover: {shot: 5, text: "Je vierde\nrijexamen", y: 0.68}
+post: |
+  Rijexamen nummer 4 🚗💥 Hoe vaak ging het bij jou mis? 👇
+  #rijexamen #rijbewijs #rijles #gezakt #herkenbaar #fyp
+
+cast:
+  jij: {}
+  gerard: {preset: baas, hair: "#A8A8A8", hair_style: bald, mustache: "#8E8E8E", top: "#5B6470", scale: 1.05}
+  moeder: {}
+
+sets:
+  examen: {type: examencentrum}
+  weg: {type: road}
+  rotonde: {type: road, rotonde: true, R: 4.5}
+  kamer:
+    type: room
+    wall: "#C9B79C"
+    floor: "#8A5A3B"
+    back: 1.6
+    window: true
+    window_x: 1.0
+    window_color: "#9CCBF0"
+  wit: {type: studio, color: "#3A4A63"}
+
+scenes:
+  binnen:            # in de lesauto: jij rijdt (links), Gerard ernaast
+    set: weg
+    light: day
+    props:
+      - {type: auto, pos: [0, 0, 0], les: true, wissers: 0}
+    chars:
+      jij: {pos: [-0.15, 0.32, 0], rot: 90, sit: true, pose: push, expr: nervous}
+      gerard: {pos: [-0.15, -0.32, 0], rot: 90, sit: true, pose: hold, hold: {type: klembord, scale: 0.55}, expr: deadpan}
+  parkeer:           # parkeerplaats voor het examencentrum
+    set: examen
+    light: day
+    props:
+      - {type: auto, pos: [-1.6, 1.0, 0], les: true}
+      - {type: auto, pos: [1.9, 1.0, 0], color: "#56697E"}
+
+shots:
+  # ---------------------------------------------------------------- examen 4
+  - say: "Dinsdag, half negen. Je vierde rijexamen."
+    scene: parkeer
+    chars:
+      jij: {pos: [-0.9, -0.6], rot: -15, pose: idle, expr: nervous}
+    cam: {target: [-0.6, 0.6, 1.1], dist: 6.0, pitch: 8, yaw: -10}
+    move: push
+    pop: "08:30"
+    sfx: ["ding@negen"]
+
+  - say: "Vier."
+    scene: parkeer
+    chars:
+      jij: {pos: [-0.9, -0.6], rot: -15, pose: idle, expr: deadpan}
+    cam: {target: jij, frame: face, pitch: 2, yaw: -10}
+    move: punch
+    pop: "POGING 4"
+    snap: Vier
+
+  - say: "Je moeder heeft er al drieduizend euro in zitten."
+    set: kamer
+    light: warm
+    chars:
+      moeder: {pos: [0, 0.3], pose: cross, expr: {eyes: half, brows: angry, mouth: frown}}
+    cam: {target: moeder, frame: bust, pitch: 3}
+    move: push
+    pop: "€3000"
+    pop_at: drieduizend
+    sfx: ["ding@drieduizend"]
+
+  - say: "Je examinator heet Gerard."
+    scene: parkeer
+    chars:
+      gerard: {pos: [0.2, 2.9], pose: hold, hold: {type: klembord, scale: 0.55}, expr: deadpan}
+    cam: {target: gerard, frame: full, pitch: 2}
+    move: push
+
+  - say: "Gerard lacht nooit."
+    scene: parkeer
+    chars:
+      gerard: {pos: [0.2, 2.9], pose: hold, hold: {type: klembord, scale: 0.55}, expr: deadpan}
+    cam: {target: gerard, frame: face, pitch: 1}
+    move: punch
+    snap: nooit
+
+  - say: "Rijdt u maar weg."
+    stem: gerard
+    scene: binnen
+    talk: {who: gerard, mouth: line}
+    cam: {target: [-0.1, 0, 1.3], dist: 2.6, pitch: 4, yaw: 90}
+    move: push
+
+  # ---------------------------------------------------------------- afslaan
+  - say: "Je start de auto... en hij slaat af."
+    scene: binnen
+    chars:
+      jij: {expr: smile}
+    then:
+      - at: af
+        chars:
+          jij: {expr: shocked}
+        props:
+          - {type: auto, pos: [0, 0, 0], les: true, wissers: 0}
+          - {type: smoke, pos: [1.0, 0, 0.7], size: 0.6, n: 8, color: "#6A6E76"}
+    cam: {target: jij, frame: face, pitch: 3, yaw: 84}
+    move: push
+    sfx: ["afslaan@af"]
+
+  - say: "Op de parkeerplaats."
+    scene: parkeer
+    props:
+      - {type: auto, pos: [-1.6, 1.0, 0], les: true}
+      - {type: auto, pos: [1.9, 1.0, 0], color: "#56697E"}
+      - {type: smoke, pos: [-0.3, 1.0, 0.6], size: 0.6, n: 8, color: "#6A6E76"}
+    cam: {target: [-1.2, 1.0, 0.6], dist: 6.5, pitch: 38, yaw: -20}
+    move: push
+    pop: "0 METER"
+
+  - say: "Kut. Kut."
+    scene: binnen
+    chars:
+      jij: {expr: {eyes: squint, brows: angry, mouth: grimace}}
+    cam: {target: jij, frame: xclose, pitch: 2, yaw: 84}
+    move: punch
+    shake: true
+
+  - say: "Gerard schrijft iets op."
+    scene: binnen
+    chars:
+      gerard: {head: [8, 0, 28], expr: side_eye}
+    cam: {target: gerard, frame: face, pitch: 3, yaw: 106}
+    move: push
+    sfx: ["scratch@schrijft"]
+
+  # ---------------------------------------------------------------- de rotonde
+  - say: "Eerste rotonde. Je wilt richting aangeven... ruitenwissers. Op de hoogste stand."
+    set: rotonde
+    light: day
+    props:
+      - {type: auto, pos: [0, -4.6, 0], rot: [0, 0, 0], les: true, wissers: 0}
+    chars:
+      jij: {pos: [-0.15, -4.28, 0], rot: 90, sit: true, pose: push, expr: nervous}
+      gerard: {pos: [-0.15, -4.92, 0], rot: 90, sit: true, pose: hold, expr: deadpan}
+    then:
+      - at: ruitenwissers
+        props:
+          - {type: auto, pos: [0, -4.6, 0], rot: [0, 0, 0], les: true, wissers: 45}
+        chars:
+          jij: {expr: shocked}
+        cam: {target: [0.3, -4.5, 1.2], dist: 3.2, pitch: 6, yaw: 90}
+      - at: hoogste
+        props:
+          - {type: auto, pos: [0, -4.6, 0], rot: [0, 0, 0], les: true, wissers: 88}
+        chars:
+          jij: {expr: scared}
+        cam: {target: [0.3, -4.5, 1.2], dist: 3.0, pitch: 6, yaw: 98}
+    cam: {target: [0, -3.2, 0.6], dist: 10, pitch: 40, yaw: -10}
+    move: push
+    sfx: ["whoosh@ruitenwissers", "whoosh@hoogste"]
+    shake: hoogste
+
+  - say: "Het is zonnig."
+    scene: binnen
+    props:
+      - {type: auto, pos: [0, 0, 0], les: true, wissers: 62}
+      - {type: zon, pos: [-14, -3, 9], r: 1.6}
+    chars:
+      gerard: {head: [0, 0, 0], expr: {eyes: half, brows: flat, mouth: line}}
+    cam: {target: gerard, frame: bust, pitch: 3, yaw: 100}
+    move: push
+
+  - say: "Je mist de afslag. Dus nog een rondje. En nog een."
+    set: rotonde
+    light: day
+    props:
+      - {type: auto, pos: [0, -4.6, 0], rot: [0, 0, 0], les: true}
+    then:
+      - at: rondje
+        props:
+          - {type: auto, pos: [0, 4.6, 0], rot: [0, 0, 180], les: true}
+      - at: nog#2
+        props:
+          - {type: auto, pos: [-2.3, -3.98, 0], rot: [0, 0, 330], les: true}
+    cam: {target: [0, 0, 0], dist: 14, pitch: 74, yaw: 0}
+    move: push
+    pop: "RONDJE 2"
+    pop_at: rondje
+    sfx: ["whoosh@rondje", "whoosh@nog#2"]
+
+  - say: "Gezellig hè."
+    stem: gerard
+    scene: binnen
+    chars:
+      gerard: {head: [0, 0, 28], expr: {eyes: half, brows: flat, mouth: line}}
+    talk: {who: gerard, mouth: line}
+    cam: {target: gerard, frame: face, pitch: 3, yaw: 106}
+    move: punch
+
+  - say: "Kutrotonde."
+    scene: binnen
+    chars:
+      jij: {expr: {eyes: half, brows: angry, mouth: frown}, green: true}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 84}
+    move: punch
+    shake: true
+
+  # ---------------------------------------------------------------- fileparkeren
+  - say: "Dan fileparkeren. Tussen een gloednieuwe sportwagen en een vuilniswagen."
+    set: weg
+    light: day
+    props:
+      - {type: auto, pos: [-3.3, -1.15, 0], color: "#D8202A", sport: true}
+      - {type: vuilniswagen, pos: [3.6, -1.15, 0]}
+      - {type: auto, pos: [0.6, 0.85, 0], les: true}
+    then:
+      - at: sportwagen
+        cam: {target: [-3.3, -1.15, 0.5], dist: 4.2, pitch: 18, yaw: -20}
+      - at: vuilniswagen
+        cam: {target: [3.4, -1.15, 1.2], dist: 6.0, pitch: 10, yaw: 15}
+    cam: {target: [0.2, -0.4, 0.5], dist: 11, pitch: 42, yaw: -8}
+    move: push
+    sfx: ["pop@sportwagen", "toeter@vuilniswagen"]
+
+  - say: "En je doet het... in één keer. Perfect."
+    set: weg
+    light: day
+    props:
+      - {type: auto, pos: [-3.3, -1.15, 0], color: "#D8202A", sport: true}
+      - {type: vuilniswagen, pos: [3.6, -1.15, 0]}
+      - {type: auto, pos: [0.15, -1.15, 0], les: true}
+    cam: {target: [0.2, -1.0, 0.5], dist: 10, pitch: 50, yaw: -8}
+    move: push
+    pop: "PERFECT"
+    pop_at: Perfect
+    sfx: ["ding@Perfect"]
+
+  - say: "Gerard knikt."
+    scene: binnen
+    chars:
+      gerard: {head: [22, 0, 20], expr: {eyes: half, brows: flat, mouth: line}}
+    cam: {target: gerard, frame: face, pitch: 3, yaw: 106}
+    move: push
+    snap: knikt
+
+  # ---------------------------------------------------------------- de crash
+  - say: "Nou... gefeliciteerd."
+    stem: gerard
+    scene: binnen
+    set: examen
+    chars:
+      gerard: {head: [0, 0, 28], expr: {eyes: half, brows: flat, mouth: line}}
+    talk: {who: gerard, mouth: line}
+    cam: {target: gerard, frame: face, pitch: 3, yaw: 106}
+    move: push
+
+  - say: "Je gooit je handen in de lucht..."
+    scene: binnen
+    set: examen
+    chars:
+      jij: {pose: arms_up, expr: happy}
+    cam: {target: [-0.1, 0.1, 1.4], dist: 2.8, pitch: 4, yaw: 90}
+    move: push
+    sfx: ["ding@lucht"]
+
+  - say: "en je voet schiet van de koppeling."
+    scene: binnen
+    set: examen
+    chars:
+      jij: {pose: arms_up, expr: shocked}
+      gerard: {expr: shocked}
+    cam: {target: [-0.1, 0.1, 1.4], dist: 2.6, pitch: 4, yaw: 90}
+    move: punch
+    shake: koppeling
+    sfx: ["launch@koppeling"]
+
+  - say: "De auto springt naar voren..."
+    scene: parkeer
+    props:
+      - {type: auto, pos: [-0.9, 1.0, 0], les: true}
+      - {type: auto, pos: [1.9, 1.0, 0], color: "#56697E"}
+      - {type: speedlines, pos: [-2.3, 1.0, 0.1], n: 16}
+    cam: {target: [0.4, 1.0, 0.9], dist: 6.5, pitch: 10, yaw: -8}
+    move: push
+    sfx: ["whoosh@springt"]
+
+  - say: "recht in de auto van Gerard."
+    scene: parkeer
+    props:
+      - {type: auto, pos: [-0.45, 1.0, 0], les: true, deuk: true}
+      - {type: auto, pos: [2.05, 1.0, 0], color: "#56697E", rot: [0, 0, 6]}
+      - {type: burst, pos: [0.95, 0.3, 0.8], scale: 1.3}
+      - {type: sparks, pos: [0.95, 0.4, 0.7]}
+      - {type: smoke, pos: [0.8, 1.0, 0.8], size: 0.8, n: 9, color: "#6A6E76"}
+    cam: {target: [0.6, 1.0, 0.8], dist: 5.6, pitch: 12, yaw: -12}
+    move: punch
+    shake: auto
+    flash: true
+    sfx: ["crack@recht", "toeter@Gerard"]
+
+  - say: "Fuck."
+    scene: binnen
+    set: examen
+    chars:
+      jij: {expr: {eyes: wide, brows: worried, mouth: grimace, sweat: true}}
+    cam: {target: jij, frame: xclose, pitch: 2, yaw: 84}
+    move: punch
+
+  - say: "Gerard pakt zijn pen."
+    scene: binnen
+    set: examen
+    chars:
+      gerard: {head: [0, 0, 30], expr: {eyes: half, brows: angry, mouth: line}}
+    cam: {target: gerard, frame: face, pitch: 3, yaw: 106}
+    move: push
+    snap: pen
+
+  - say: "Hij streept iets door."
+    set: wit
+    light: studio
+    props:
+      - {type: klembord, pos: [0, 0, 1.2], rot: [0, 0, 0]}
+    then:
+      - at: door
+        props:
+          - {type: klembord, pos: [0, 0, 1.2], rot: [0, 0, 0], streep: true}
+    cam: {target: [0, 0, 1.15], dist: 1.1, pitch: 0}
+    move: push
+    sfx: ["scratch@door"]
+
+  - say: "Echt... KUT."
+    scene: binnen
+    set: examen
+    chars:
+      jij: {lean: 28, expr: {eyes: closed, brows: worried, mouth: frown}}
+    then:
+      - at: KUT
+        chars:
+          jij: {lean: 0, expr: furious}
+    cam: {target: jij, frame: face, pitch: 4, yaw: 84}
+    move: push
+    shake: KUT
+    sfx: ["thud@KUT"]
+
+  # ---------------------------------------------------------------- examen 5
+  - say: "Volgende week dinsdag. Half negen. Je vijfde rijexamen."
+    scene: parkeer
+    props:
+      - {type: auto, pos: [-1.6, 1.0, 0], les: true, deuk: true}
+    chars:
+      jij: {pos: [-0.6, -0.5], rot: -10, pose: idle, expr: deadpan}
+    cam: {target: [-0.6, 0.4, 1.1], dist: 5.6, pitch: 8, yaw: -10}
+    move: push
+    pop: "POGING 5"
+    pop_at: vijfde
+    sfx: ["ding@vijfde"]
+
+  - say: "Raad eens wie je examinator is."
+    scene: parkeer
+    props:
+      - {type: auto, pos: [-1.6, 1.0, 0], les: true, deuk: true}
+    chars:
+      jij: {pos: [-0.6, -0.5], rot: -10, pose: idle, head: [0, 0, -15], expr: side_eye}
+    cam: {target: jij, frame: bust, pitch: 3, yaw: -12}
+    move: push
+
+  - say: "Goedemorgen."
+    stem: gerard
+    scene: parkeer
+    chars:
+      gerard: {pos: [0.2, 2.9], pose: hold, hold: {type: klembord, scale: 0.55}, nekkraag: true, expr: deadpan}
+    talk: {who: gerard, mouth: line}
+    cam: {target: gerard, frame: bust, pitch: 2}
+    move: punch
+
+  - say: "En voor het eerst in zijn leven... lacht Gerard."
+    scene: parkeer
+    chars:
+      gerard: {pos: [0.2, 2.9], pose: hold, hold: {type: klembord, scale: 0.55}, nekkraag: true, expr: deadpan}
+    then:
+      - at: lacht
+        chars:
+          gerard: {expr: {eyes: happy, brows: raised, mouth: grin}}
+    cam: {target: gerard, frame: face, pitch: 2}
+    move: push
+    sfx: ["ding@lacht"]

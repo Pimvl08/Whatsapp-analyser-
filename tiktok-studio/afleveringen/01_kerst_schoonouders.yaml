@@ -1,0 +1,314 @@
+title: "Eerste kerst bij haar ouders"
+hook: "POV: je eerste kerst\nbij haar ouders"
+voice: nl-NL-MaartenNeural
+rate: "+8%"
+gap: 0.08
+music: xmas        # zelfgemaakte achtergrondmuziek, ~20 dB onder de stem
+music_db: -20
+cover: {shot: 13, text: "Eerste kerst bij haar ouders"}
+post: |
+  Oma had geen ongelijk 💀🎄 Wie heeft dit ook meegemaakt?
+  #kerst #schoonouders #gourmetten #relatable #herkenbaar #nederland #grappig #fyp
+
+# Eigen cast-aanpassingen voor deze aflevering
+cast:
+  moeder: {hat: santa}
+  vader: {shoes: "#C8202A"}
+
+sets:
+  buiten: {type: exterior_night}
+  eetkamer:
+    type: room
+    wall: "#2C4F5E"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.6
+    window: true
+    window_x: 1.5
+    lights: true
+    picture: true
+    picture_x: -0.9
+    props:
+      - {type: tree, pos: [-2.5, 1.1, 0], size: 1.25}
+      - {type: gift, pos: [-2.0, 0.7, 0], color: "#2F7D4F"}
+      - {type: gift, pos: [-2.6, 0.45, 0], color: "#C8202A", ribbon: "#F2F2F2", scale: 0.8}
+  studio_paars: {type: studio, color: "#3B2F4A"}
+  studio_licht: {type: studio, color: "#D9D4CC", back: 0.35}
+  studio_donker: {type: studio, color: "#1E2A3A"}
+  studio_hout: {type: studio, color: "#5A4030"}
+
+scenes:
+  tafel:
+    set: eetkamer
+    light: warm
+    chars:
+      vriendin: {pos: [-0.85, 0.66], sit: true, pose: table, expr: smile}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: nervous}
+      oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: neutral}
+      vader: {pos: [1.62, 0], rot: -90, sit: true, pose: table, expr: deadpan}
+      moeder: {pos: [-1.62, 0], rot: 90, sit: true, pose: table, expr: smile}
+    props:
+      - {type: table, w: 2.6, d: 1.0}
+      - {type: chair, pos: [-0.85, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.85, 0.66, 0]}
+      - {type: chair, pos: [1.62, 0, 0], rot: [0, 0, -90]}
+      - {type: chair, pos: [-1.62, 0, 0], rot: [0, 0, 90]}
+      - {type: gourmet, pos: [0, -0.05, 0.81]}
+      - {type: candle, pos: [0.42, -0.32, 0.81]}
+      - {type: candle, pos: [-0.42, -0.32, 0.81]}
+      - {type: plate, pos: [-0.85, 0.3, 0.81]}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [0.85, 0.3, 0.81]}
+  deur:
+    set: {type: exterior_night, door_open: 75}
+    light: night
+    chars:
+      jij: {pos: [-0.42, -0.3], rot: 90, pose: {L: [0, 8, 8], R: [62, 0, 12]}, expr: smile}
+      vader: {pos: [0.45, -0.3], rot: -90, pose: {L: [62, 0, 12], R: [0, 8, 8]}, expr: deadpan}
+
+shots:
+  # --- AANKOMST -------------------------------------------------------
+  - say: "Eerste kerst bij haar ouders."
+    set: buiten
+    light: night
+    chars:
+      jij: {pos: [0, -0.7], pose: hold, expr: smile, hold: {type: wine, price: "€2,99"}}
+    cam: {target: jij, frame: full, pitch: 4, yaw: -12, offset: [0, 0, -0.45]}
+    move: punch
+    sfx: [bell]
+
+  - say: "Missie: gewoon normaal doen."
+    set: buiten
+    chars:
+      jij: {pos: [0, -0.7], pose: hold, expr: determined, hold: {type: wine, price: "€2,99"}}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 8}
+    move: push
+
+  - say: "Je hebt wijn mee."
+    set: studio_paars
+    light: studio
+    props: [{type: wine, price: "€2,99", id: fles, anchor: [0, 0, 0.3]}]
+    cam: {target: fles, dist: 1.05, pitch: 6}
+    move: push
+    sfx: [whoosh]
+
+  - say: "Drie euro. Het fucking prijsje zit er nog op."
+    set: studio_paars
+    light: studio
+    props: [{type: wine, price: "€2,99", id: sticker, anchor: [0, -0.1, 0.075]}]
+    cam: {target: sticker, dist: 0.5, pitch: 3}
+    move: push
+    snap: prijsje
+    sfx: ["pop@prijsje"]
+
+  - say: "Tering."
+    mood: deadpan
+    set: buiten
+    light: night
+    chars:
+      jij: {pos: [0, -0.7], pose: facepalm, expr: shocked}
+    cam: {target: jij, frame: face, pitch: 0}
+    move: punch
+    shake: 0.0
+    pause: 0.25
+
+  - say: "Haar vader doet open."
+    set: {type: exterior_night, door_open: 75}
+    light: night
+    chars:
+      vader: {pos: [0, 0.75], pose: cross, expr: deadpan}
+    cam: {target: vader, frame: full, pitch: -14, offset: [0, 0, -0.45]}
+    move: rise
+    sfx: [thud]
+
+  - say: "Hij geeft je een hand."
+    scene: deur
+    cam: {target: [0, -0.4, 0.95], frame: bust, pitch: 4}
+    move: push
+
+  - say: "Er kraakt iets. Tering. Het is jouw hand."
+    set: {type: exterior_night, door_open: 75}
+    light: night
+    chars:
+      jij: {pos: [0, -0.5], pose: handshake, expr: pain}
+    cam: {target: jij, frame: face, yaw: 10, pitch: 2}
+    move: push
+    shake: kraakt
+    pop: "KRAK!"
+    pop_at: kraakt
+    sfx: ["crack@kraakt"]
+
+  # --- AAN TAFEL -------------------------------------------------------
+  - say: "Aan tafel zit je naast oma."
+    scene: tafel
+    cam: {target: [0, 0.3, 1.0], dist: 5.4, pitch: 15, yaw: 14}
+    move: push
+    sfx: [whoosh]
+
+  - say: "Oma is tering doof."
+    scene: tafel
+    cam: {target: oma, frame: face, yaw: -15, pitch: 3}
+    move: push
+
+  - say: "Is dit die nieuwe?!"
+    voice: nl-NL-FennaNeural
+    rate: "+0%"
+    pitch: "-12Hz"
+    scene: tafel
+    chars:
+      oma: {expr: {eyes: wide, brows: raised, mouth: line}}
+    talk: {who: oma, mouth: shout}
+    cam: {target: oma, frame: face, yaw: -5, pitch: 4, dist: 1.4}
+    move: punch
+    shake: 0.0
+    pause: 0.15
+
+  - say: "Iedereen kijkt naar jou."
+    scene: tafel
+    chars:
+      vriendin: {head: [0, 0, 35], expr: shocked}
+      oma: {head: [0, 0, -35], expr: smug}
+      vader: {head: [0, 0, -20], expr: angry}
+      moeder: {head: [0, 0, 20], expr: shocked}
+      jij: {expr: nervous}
+    cam: {target: [0, 0.4, 1.15], dist: 4.6, pitch: 9}
+    move: push
+    snap: jou
+
+  - say: "Jullie gaan gourmetten."
+    scene: tafel
+    cam: {target: [0, -0.05, 0.95], dist: 1.7, pitch: 38}
+    move: push
+    sfx: [ding]
+
+  - say: "Jij hebt nog nooit in je fucking leven gegourmet."
+    scene: tafel
+    chars:
+      jij: {expr: scared}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: push
+
+  - say: "Je propt een hele biefstuk in zo'n kutpannetje."
+    scene: tafel
+    extra_props:
+      - {type: pan, pos: [0.05, -0.38, 0.83], rot: [0, 0, 20]}
+      - {type: steak, pos: [0.05, -0.38, 0.86], scale: 1.45, rot: [0, 6, 0]}
+    cam: {target: [0.05, -0.38, 0.86], dist: 1.0, pitch: 48, yaw: 12}
+    move: push
+
+  - say: "Het rookalarm gaat. Tering, tering, tering!"
+    mood: fast
+    set: {type: studio, color: "#8E9199", back: 0.35}
+    light: studio
+    props:
+      - {type: smoke_alarm, pos: [0, 0.2, 1.5], id: alarm, scale: 1.4}
+      - {type: smoke, pos: [0.1, 0.05, 0.75], size: 0.7, color: "#5F626B"}
+    cam: {target: alarm, dist: 1.7, pitch: -4}
+    tint: "#FF1E1E"
+    move: punch
+    shake: 0.0
+    flash: true
+    sfx: ["alarm*0.8"]
+
+  - say: "Haar vader kijkt naar jou."
+    scene: tafel
+    light: alarm
+    chars:
+      vader: {expr: angry}
+    cam: {target: vader, frame: face, yaw: -90, pitch: 3}
+    move: push
+
+  - say: "Jij kijkt naar de hond."
+    scene: tafel
+    light: alarm
+    chars:
+      jij: {expr: {eyes: side, look: 0.06, brows: worried, mouth: grimace, sweat: true}, head: [0, 0, 12]}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: pan_right
+
+  - say: "De hond heeft niks gedaan."
+    scene: tafel
+    chars:
+      hond: {pos: [0.6, -0.95], rot: -15}
+    cam: {target: hond, frame: face, dist: 1.35, pitch: 6}
+    move: push
+
+  - say: "De hond weet dat."
+    scene: tafel
+    chars:
+      hond: {pos: [0.6, -0.95], rot: -15, eyes: squint}
+    cam: {target: hond, frame: face, dist: 1.1, pitch: 6}
+    move: static
+    snap: weet
+
+  # --- CADEAUS -------------------------------------------------------
+  - say: "Dan de cadeaus."
+    set: eetkamer
+    light: warm
+    cam: {target: [-2.25, 0.65, 0.35], dist: 1.9, pitch: 18, yaw: 15}
+    move: push
+    sfx: [bell]
+
+  - say: "Jij hebt sokken voor haar vader."
+    set: eetkamer
+    chars:
+      vader: {pos: [0.2, 0.3], pose: hold_up, expr: deadpan, hold: {type: sock, at: [0, -0.05, -0.15], rot: [180, 0, 0], scale: 1.6}}
+    cam: {target: vader, frame: bust, pitch: 3, offset: [0, 0, -0.35]}
+    move: push
+
+  - say: "Hij zegt: die heb ik al."
+    set: eetkamer
+    chars:
+      vader: {pos: [0.2, 0.3], pose: hold_up, expr: deadpan, hold: {type: sock, at: [0, -0.05, -0.15], rot: [180, 0, 0], scale: 1.6}}
+    cam: {target: vader, frame: face, pitch: 3}
+    move: push
+
+  - say: "Hij trekt een la open."
+    set: studio_hout
+    light: warm
+    props: [{type: drawer, n: 16}]
+    cam: {target: [0, 0, 0.1], dist: 2.3, pitch: 52}
+    move: push
+    sfx: [whoosh]
+
+  - say: "Allemaal dezelfde sokken. Van alle vorige vriendjes."
+    set: studio_hout
+    light: warm
+    props: [{type: drawer, n: 16}]
+    cam: {target: [0, 0, 0.1], dist: 1.4, pitch: 60}
+    move: push
+    snap: vorige
+    sfx: ["boom@vorige"]
+    pause: 0.2
+
+  - say: "Waar is die andere?!"
+    voice: nl-NL-FennaNeural
+    rate: "+0%"
+    pitch: "-12Hz"
+    scene: tafel
+    chars:
+      oma: {expr: {eyes: wide, brows: angry, mouth: line}}
+    talk: {who: oma, mouth: shout}
+    cam: {target: oma, frame: face, yaw: -12, pitch: -4}
+    move: punch
+    shake: 0.0
+    pause: 0.2
+
+  - say: "Tering."
+    mood: deadpan
+    scene: tafel
+    chars:
+      jij: {expr: scared}
+    cam: {target: jij, frame: face, pitch: 2}
+    move: punch
+    pause: 0.2
+
+  - say: "Het is pas half acht."
+    set: studio_donker
+    light: spot
+    props: [{type: clock, time: "19:32", id: klok, anchor: [0, 0, 0.22]}]
+    cam: {target: klok, dist: 1.25, pitch: 4}
+    move: push
+    sfx: [ticktock]
+    pause: 0.6

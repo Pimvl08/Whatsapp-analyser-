@@ -1,0 +1,6 @@
+edge-tts>=7.0
+pyyaml>=6.0
+pillow>=10.0
+numpy>=1.26
+praat-parselmouth>=0.4
+faster-whisper>=1.0   # alleen nodig voor ElevenLabs-opnames (stemmen: in een script)
