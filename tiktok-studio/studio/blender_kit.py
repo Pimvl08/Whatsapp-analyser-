@@ -948,6 +948,11 @@ def prop(kind, q, parent=None):
         box((0.05, 0.05, 0.2), (0, 0.02, 0.6), "#1A1A1E", 0.2, root)
         box((1.35, 0.06, 0.8), (0, 0, 1.05), "#111114", 0.08, root, name="tvframe")
         box((1.27, 0.01, 0.72), (0, -0.032, 1.05), q.get("screen", "#6FA8FF"), 0, root, emit=q.get("glow", 4), name="tvscreen")
+        if q.get("tekst"):  # tekst op het scherm (lijst met regels), bijv. een nieuwsbalk
+            box((1.27, 0.012, 0.2), (0, -0.04, 0.8), q.get("balk", "#C8202A"), 0, root, emit=1.5)
+            regels = q["tekst"] if isinstance(q["tekst"], list) else [q["tekst"]]
+            for i, r in enumerate(regels):
+                text3d(r, q.get("size", 0.11), (0, -0.05, 0.84 - i * 0.12 + (0.06 if len(regels) > 1 else 0) - 0.03), q.get("ink", "#FFFFFF"), root, emit=2)
     elif k == "popcorn":  # bak popcorn
         cyl(0.2, 0.16, (0, 0, 0.08), q.get("color", "#C8202A"), root, r2=0.16, seg=12, rough=0.3)
         rnd = random.Random(5)
@@ -1177,10 +1182,60 @@ def prop(kind, q, parent=None):
             if q.get("ski_in"):
                 for y in (-0.2, 0, 0.2):
                     box((1.8, 0.09, 0.025), (-0.98, y, 2.09), "#D8202A", 0.2, root)
-    elif k == "koelbox":
+    elif k == "koelbox":  # gordel: true = met de autogordel om; open: true = zonder deksel, ijs en melk erin
         box((0.42, 0.36, 0.34), (0, 0, 0.17), q.get("color", "#2F7FD0"), 0.2, root, name="koelbox")
-        box((0.44, 0.38, 0.08), (0, 0, 0.38), "#F4F4F4", 0.3, root)
-        box((0.3, 0.05, 0.04), (0, 0, 0.45), "#F4F4F4", 0.3, root)
+        if not q.get("open"):
+            box((0.44, 0.38, 0.08), (0, 0, 0.38), "#F4F4F4", 0.3, root)
+            box((0.3, 0.05, 0.04), (0, 0, 0.45), "#F4F4F4", 0.3, root)
+        else:
+            box((0.38, 0.32, 0.02), (0, 0, 0.3), "#BFE6F5", 0, root, rough=0.1, spec=0.8)
+            rnd = random.Random(3)
+            for i in range(9):
+                box((0.06, 0.06, 0.06), (rnd.uniform(-0.15, 0.15), rnd.uniform(-0.12, 0.12), 0.33), "#DDF3FB", 0.2, root,
+                    rot=(rnd.uniform(0, 40), rnd.uniform(0, 40), rnd.uniform(0, 90)), rough=0.05, spec=1.0)
+            mp = prop("melkpak", {}, root)
+            mp.location = (0.1, 0.06, 0.28)
+        if q.get("gordel"):  # schuine riem over de voorkant, met gesp
+            box((0.07, 0.012, 0.62), (0, -0.19, 0.2), "#2A2A30", 0, root, rot=(0, 38, 0))
+            box((0.07, 0.38, 0.012), (0.17, 0, 0.415), "#2A2A30", 0, root, rot=(0, 0, 0))
+            box((0.07, 0.025, 0.05), (-0.12, -0.2, 0.05), "#C9CDD2", 0.2, root, rough=0.2, spec=1.0)
+    elif k == "melkpak":  # pak melk (wit met blauw); giet: true = er komt een witte straal uit (naar -z)
+        box((0.09, 0.09, 0.2), (0, 0, 0.1), "#F6F6F2", 0.1, root)
+        box((0.092, 0.092, 0.06), (0, 0, 0.09), q.get("band", "#3C7DD9"), 0.05, root)
+        box((0.09, 0.02, 0.05), (0, 0, 0.215), "#F6F6F2", 0.1, root, rot=(0, 0, 0))
+        if q.get("giet"):
+            cyl(0.018, 0.5, (0, 0, -0.25), "#FAFAF6", root, seg=8, rough=0.3)
+    elif k == "ijsblokjes":  # ijsblokjes verspreid over de grond; n, r = straal van het gebied
+        rnd = random.Random(q.get("seed", 6))
+        for i in range(q.get("n", 9)):
+            a, r = rnd.uniform(0, math.tau), rnd.uniform(0, q.get("r", 0.5))
+            box((0.07, 0.07, 0.06), (math.cos(a) * r, math.sin(a) * r, 0.03), "#DDF3FB", 0.2, root,
+                rot=(0, 0, rnd.uniform(0, 90)), rough=0.05, spec=1.0)
+    elif k == "melkplas":  # witte plas melk op het gras ('sneeuw')
+        rnd = random.Random(q.get("seed", 2))
+        for i in range(q.get("n", 6)):
+            sphere(rnd.uniform(0.15, 0.32) * q.get("size", 1.0), (rnd.uniform(-0.4, 0.4) * q.get("size", 1.0),
+                   rnd.uniform(-0.25, 0.25) * q.get("size", 1.0), 0.0), "#FAFAF4", root, scale=(1.3, 1.0, 0.04), seg=(12, 6), rough=0.15, spec=0.6)
+    elif k == "weidehek":  # houten weidehek langs x; kapot: true = gat in het midden, planken vliegen weg
+        w = q.get("w", 4.0)
+        c = q.get("color", "#8A6440")
+        for i in range(int(w / 1.0) + 1):
+            x = -w / 2 + i * 1.0
+            if q.get("kapot") and abs(x) < 0.6:
+                continue
+            box((0.1, 0.1, 1.1), (x, 0, 0.55), c, 0.2, root)
+        for z in (0.45, 0.85):
+            if q.get("kapot"):
+                for sx in (-1, 1):
+                    L = w / 2 - 0.6
+                    box((L, 0.05, 0.12), (sx * (0.6 + L / 2), 0, z), c, 0.2, root)
+            else:
+                box((w, 0.05, 0.12), (0, 0, z), c, 0.2, root)
+        if q.get("kapot"):
+            rnd = random.Random(4)
+            for i in range(5):
+                box((rnd.uniform(0.4, 0.8), 0.05, 0.12), (rnd.uniform(-0.6, 0.6), rnd.uniform(-1.2, -0.4), rnd.uniform(0.4, 1.6)), c, 0.2, root,
+                    rot=(rnd.uniform(-60, 60), rnd.uniform(-60, 60), rnd.uniform(0, 180)))
     elif k == "ski":  # paar ski's met stokken, rechtop (rot [0, -12, 0] = tegen een muur geleund)
         cols = q.get("colors", ["#D8202A", "#F2C230"])
         for i, x in enumerate((-0.07, 0.07)):

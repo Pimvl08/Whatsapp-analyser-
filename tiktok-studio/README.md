@@ -201,7 +201,8 @@ Gouden ketting: `ketting: true`. Enkelband met groen lampje: `enkelband: true`. 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
 drawer, clock, tree, lights, phone, door, hand, couch, bed, fridge, sign, snow, box, kroket, picture,
 rocket, firework_box, oliebol, bowl, burst, sparks, lighter, sale_sign, champagne, lamp_post, kapsalon,
-shot_glass, confetti, balloon, disco_ball, toilet, stink, tv, popcorn, fiets (`basket`, `streamers`,
+shot_glass, confetti, balloon, disco_ball, toilet, stink, tv (`tekst` = tekst of lijst regels in een rode
+nieuwsbalk, `balk`, `size`, `ink`), popcorn, fiets (`basket`, `streamers`,
 `zijwieltjes`), wieltje, slot, scootmobiel (rijdt naar +x; bestuurder `sit: true`, `rot: 90`, achterop staan
 op z 0.33), shelf (supermarktschap), pak, taart, tumbleweed, speedlines (vaartstrepen achter iets dat
 naar +x gaat), auto (rijdt naar +x; `les: true` = lesauto met bord, `sport: true`, `deuk: true`,
@@ -210,7 +211,9 @@ bijrijder op y-0.32), vuilniswagen, klembord (`text`, `streep: true` = doorgestr
 gezinsauto (stationwagen, rijdt naar +x; `skibox: true|open`, `bagage`, `binnenlicht: 35` = lampje binnen
 voor nachtshots, `voorstoelen: false` / `ramen: false` om er van voren of opzij in te filmen, `knipper: true`
 = alarmlichten, `achterlicht`; voorin: bestuurder `pos: [-0.15, 0.32, 0]`, bijrijder y -0.32; achterbank op
-x -1.2), koelbox, ski (paar ski's met stokken; schuin tegen de muur met `rot: [-10, 0, 0]`), kots (straal
+x -1.2), koelbox (`gordel: true` = riem met gesp aan de -y-kant, `open: true` = ijs en melkpak erin),
+melkpak (`band`, `giet: true` = witte straal naar beneden), ijsblokjes (`n`, `r`, `seed`), melkplas (`n`,
+`size`, `seed`), weidehek (`w`, `color`, `kapot: true` = gat met wegvliegende planken), ski (paar ski's met stokken; schuin tegen de muur met `rot: [-10, 0, 0]`), kots (straal
 van `pos` naar `naar` [dx, dy, dz] met `boog`, `n` blobs en een `plens` aan het eind; `naar: [0, 0, 0]` =
 alleen een plens), kaart (wegenkaart, vasthouden met `pose: hold_up`), koe (kop naar +x, met koebel;
 `bel: false`, `seed` voor andere vlekken), vlaai (koeienvlaai), sneeuwhoop (vies hoopje sneeuw),

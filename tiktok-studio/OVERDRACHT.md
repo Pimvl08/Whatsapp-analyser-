@@ -237,6 +237,11 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 - **Whisper** verhoort zich soms ("Tering" wordt "Dering"). Dat is niet erg zolang de echte opname klopt.
 - **Achtergrondmuziek** is zelfgemaakt (`music: playful | sneaky | chill | xmas`). `music_db` ligt rond -20, zodat de
   muziek zacht onder de stem zit.
+- **Hook-tekst:** maximaal ongeveer 28 tekens per regel, anders valt hij links en rechts buiten beeld. Gebruik
+  liever drie korte regels (ep 14).
+- **Chatscherm:** emoji in `sub` (de regel onder de groepsnaam) worden een blokje. Zet emoji alleen in `name` of in
+  berichten. Laat een chatwissel (`then:` met `chat:`) minstens 1 seconde staan, anders kan niemand hem lezen
+  (ep 13: wissel op "Als" in plaats van op "Kevin").
 
 ## 6. Status van de afleveringen
 
@@ -253,9 +258,9 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 9 | `09_over_5_min` | "Ben er over 5 min" (absurd, eigen verhaal) | klaar |
 | 10 | `10_rijexamen` | Je vierde rijexamen, examinator Gerard (Rachid) | klaar |
 | 11 | `11_wintersport` | "Het is weer zover": 14 uur in de auto met je ouders, skis vergeten (Rachid) | klaar |
-| 12 | `12_geen_sneeuw` | "Je vader heeft geboekt": wintersport zonder sneeuw, alles groen, koeienstront; twist: Nederland is wit (Rachid) | klaar |
-| 13 | `13_kevin` | "Het is weer zover": kerstdiner bij de schoonfamilie, demente oma noemt je Kevin (de ex); twist: je vriendin zegt het ook (Rachid) | klaar |
-| 14 | `14_legendarisch` | "Het is weer zover": oud en nieuw in een loods, Bram belooft "legendarisch"; urinoir om 12 uur, Bram zoent je crush (Rachid) | klaar |
+| 12 | `12_geen_sneeuw` | "Zelf geboekt" (versie 2, v1 was saai): je vader boekt zelf voor 400 euro, de koelbox heeft een eigen gordel, 16 graden en vader in zwembroek met skibril, hij maakt een eigen piste van ijs en melk, jij glijdt door het hek en de après-ski de koeienstront in; Nederland is wit en thuis ligt er een meter sneeuw in jullie dorp (Rachid) | klaar (v2)
+| 13 | `13_kevin` | "Het is weer zover": kerstdiner bij de schoonfamilie, demente oma noemt je Kevin (de ex), zet je als Kevin in de familie-app; twist: je vriendin zegt het ook. Versie 2: opent met jou in de KEVIN-glittertrui (Rachid) | klaar (v2)
+| 14 | `14_legendarisch` | "Het is weer zover": oud en nieuw in een loods, Bram belooft "legendarisch" (lag vorig jaar om 10 uur in de bosjes); urinoir om 12 uur, Bram zoent je crush; slot: Bram post een story met jou bij het urinoir, 2.000 views. Versie 2: opent met de knuffelende gast (Rachid) | klaar (v2)
 | 15 | `15_buffet` | "Kan beter": all-in op wintersport, plastic kaas, schnitzel = schoenzool; twist: de mousse is jus; je vader smokkelt broodjes (Rachid) | klaar |
 
 De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan voordat je het schema aanpast.
@@ -282,6 +287,9 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 ## 8. Openstaand
 
 - Feedback van de gebruiker op verteller Rachid (ep 10-15) en de TikTok-cijfers zijn nog niet binnen. Vraag ernaar.
+- Ep 12, 13 en 14 zijn opnieuw gemaakt (versie 2) na de feedback "saai en niet leuk om af te kijken". Alle drie
+  openen nu met het gekste beeld en hebben om de paar seconden een klapper. Het verschil in views tussen v1 en v2
+  is nog niet bekend.
 - Ideeën die nog in het schema staan:
   - kerstcadeau van je schoonmoeder;
   - goede voornemens (dag 1 sportschool);

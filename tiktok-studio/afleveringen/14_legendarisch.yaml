@@ -1,7 +1,7 @@
 title: "Legendarisch"
-hook: "POV: je vriend zegt dat oud en nieuw\nLEGENDARISCH wordt"
+hook: "POV: je vriend zegt dat\noud en nieuw\nLEGENDARISCH wordt"
 stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/14_legendarisch/*.txt)
-  verteller: stemmen/14_legendarisch/verteller.mp3   # Rachid, take 2
+  verteller: stemmen/14_legendarisch/verteller.mp3   # Rachid, take 2 (versie 2: strakker, met Brams story)
   bram: stemmen/14_legendarisch/bram.mp3             # Dex, take 2
   gast: stemmen/14_legendarisch/gast.mp3             # Marvin, take 2
   moeder: stemmen/14_legendarisch/moeder.mp3         # Julia, take 1
@@ -119,14 +119,19 @@ shots:
   # ---------------------------------------------------------------- thuis: Bram belooft veel
   - say: "Het is weer zover."
     aanloop: 1.0
-    set: kamer
-    light: warm
-    chars:
-      jij: {pos: [0, 0.2], pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    scene: pov
+    chars:   # eerste beeld = het gekste beeld: om 12 uur knuffelt een dronken gast je bij het urinoir
+      gast: {pos: [0.3, 0.2], rot: -100, pose: push, expr: love}
+      jij: {pos: [-0.42, 0.28], rot: 150, pose: panic, lean: -10, expr: scared}
+    extra_props:
+      - {type: confetti, pos: [0, 0.2, 0]}
     then:
       - at: zover
-        cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: 6}
-    cam: {target: jij, frame: full, pitch: 4, yaw: -8}
+        cam: {target: jij, frame: face, dist: 1.75, pitch: 24, yaw: 165}
+        chars:
+          gast: {pos: [0.3, 0.2], rot: -100, pose: push, expr: love}
+          jij: {pos: [-0.42, 0.28], rot: 150, pose: panic, lean: -10, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    cam: {target: [-0.05, 0.25, 1.3], dist: 2.4, pitch: 24, yaw: 180}
     move: push
 
   - say: "Oud en nieuw. En Bram zegt..."
@@ -159,7 +164,7 @@ shots:
     shake: LEGENDARISCH
     sfx: ["firework@LEGENDARISCH"]
 
-  - say: "Dat zei hij vorig jaar ook."
+  - say: "Dat zei hij vorig jaar ook. Toen lag hij om tien uur al in de bosjes."
     set: straat
     light: newyear
     chars:
@@ -167,11 +172,23 @@ shots:
     then:
       - at: vorig
         cam: {target: jij, frame: xclose, dist: 1.05, pitch: 2, yaw: 8}
+      - at: Toen
+        chars:
+          jij: null
+          bram: {pos: [0.9, 0.0, 0.02], rot: 0, lie: true, pose: tpose, hat: party, hat_color: "#E8459A", expr: sleep}
+        props:
+          - {type: tree, pos: [0.3, 1.6, 0], size: 0.65}
+          - {type: tree, pos: [1.6, 1.7, 0], size: 0.55}
+          - {type: tree, pos: [0.95, 2.1, 0], size: 0.8}
+          - {type: beer, pos: [0.3, 0.3, 0], rot: [90, 0, 30]}
+        cam: {target: [0.9, 0.85, 0.3], dist: 3.3, pitch: 42, yaw: -35}
+    pop: "22:00"
+    pop_at: tien
     cam: {target: jij, frame: face, pitch: 3, yaw: 14}
     move: push
 
   # ---------------------------------------------------------------- de loods
-  - say: "Ticket: zestig euro. Voor een loods op een industrieterrein."
+  - say: "Ticket: zestig euro. Voor een loods."
     set: kamer
     light: warm
     chars:
@@ -190,7 +207,7 @@ shots:
     pop_at: zestig
     sfx: ["pop@zestig"]
 
-  - say: "Je outfit: een overhemd. Het is min vijf."
+  - say: "Jij, in een overhemd. Het is min vijf."
     set: loods
     light: night
     chars:
@@ -219,10 +236,10 @@ shots:
     sfx: ["ticktock@Twee"]
 
   # ---------------------------------------------------------------- binnen
-  - say: "Binnen: muntjes. Een biertje is tweeënhalve munt. Eén munt is drie euro twintig."
+  - say: "Binnen: muntjes. Een bier is tweeënhalve munt. Een munt is drie euro twintig."
     scene: bar
     then:
-      - at: biertje
+      - at: bier
         cam: {target: [0.4, 0.6, 1.2], dist: 0.85, pitch: 18, yaw: -6}
       - at: "munt#3"
         cam: {target: [0.2, 0.6, 1.13], dist: 0.55, pitch: 30, yaw: 8}
@@ -233,7 +250,7 @@ shots:
     pop: "€3,20"
     pop_at: drie
 
-  - say: "Je snapt er niks van. Je koopt er gewoon twintig."
+  - say: "Je snapt er niks van. Je koopt er twintig."
     scene: bar
     chars:
       jij: {pos: [-0.2, 0.0], rot: 20, pose: thinking, expr: {eyes: side, brows: worried, mouth: wavy}}
@@ -369,7 +386,7 @@ shots:
     sfx: ["thud@Tering"]
 
   # ---------------------------------------------------------------- Bram en Lotte
-  - say: "Je komt de wc uit. Daar is Bram eindelijk."
+  - say: "Je komt de wc uit. Daar is Bram."
     scene: wcrij
     chars:
       g4: null
@@ -419,7 +436,7 @@ shots:
     move: punch
 
   # ---------------------------------------------------------------- naar huis
-  - say: "Om twee uur sta je buiten. Geen taxi. Geen jas."
+  - say: "Geen taxi. Geen jas."
     set: loods_leeg
     light: night
     chars:
@@ -439,7 +456,7 @@ shots:
     cam: {target: jij, frame: full, pitch: 4, yaw: -10}
     move: push
     pop: "02:00"
-    pop_at: twee
+    pop_at: Geen
 
   - say: "Twee uur lopen. In een overhemd. Met zeventien muntjes."
     set: straat
@@ -460,25 +477,52 @@ shots:
     pop: "17 MUNTJES"
     pop_at: zeventien
 
-  - say: "Om vijf uur ben je thuis. Je moeder is nog wakker."
+  - say: "Thuis. Je telefoon gaat weer aan. Bram heeft een story gepost."
     set: thuis
     light: night
     chars:
       jij: {pos: [0, -0.7], rot: 0, pose: idle, powder: true, adem: true, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
     then:
-      - at: moeder
-        set: gang
+      - at: telefoon
+        set: kamer
         light: film
         chars:
-          jij: null
-          moeder: {pos: [0, 0.2], pose: cross, expr: {eyes: half, brows: raised, mouth: smirk}}
-        props:
-          - {type: kapstok, pos: [-1.9, 1.2, 0]}
-        cam: {target: moeder, frame: bust, dist: 2.7, pitch: 3, yaw: -8}
+          jij: {pos: [0, 0.2], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 4}, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+        props: []
+        cam: {target: jij, frame: bust, dist: 2.4, pitch: 3, yaw: -8}
+      - at: story
+        set: kamer
+        light: film
+        chars:
+          jij: {pos: [0, 0.2], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 4}, expr: {eyes: wide, brows: worried, mouth: o}}
+        props: []
+        cam: {target: jij, frame: xclose, dist: 1.05, pitch: 2, yaw: 0}
     cam: {target: [0, -0.2, 1.4], dist: 5, pitch: 4, yaw: -6}
     move: push
     pop: "05:00"
-    pop_at: vijf
+    pop_at: Thuis
+    sfx: ["buzz@telefoon", "ding@story"]
+
+  - say: "Op de achtergrond: jij. Bij het urinoir. Met die gast. Tweeduizend views."
+    set: wc
+    light: club
+    props:
+      - {type: urinoir, pos: [0, 0.8, 0], n: 4, tussen: 0.85}
+    chars:   # Brams story: selfie met Lotte, op de achtergrond jij met die gast
+      bram: {pos: [-0.75, -0.9], rot: 20, pose: hold_up, hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 1.1, glow: 3}, expr: happy}
+      lotte: {pos: [-0.2, -0.95], rot: 5, pose: idle, expr: {eyes: happy, brows: raised, mouth: smile, blush: true}}
+      jij: {pos: [0.55, 0.35], rot: -20, pose: panic, lean: -10, expr: scared}
+      gast: {pos: [0.98, 0.3], rot: -110, pose: push, expr: love}
+    then:
+      - at: jij
+        cam: {target: [0.6, 0.35, 1.3], dist: 1.9, pitch: 4, yaw: -12}
+      - at: Tweeduizend
+        cam: {target: [0.05, -0.3, 1.3], dist: 4.2, pitch: 4, yaw: -4}
+    cam: {target: [-0.45, -0.92, 1.45], dist: 1.9, pitch: 3, yaw: 0}
+    move: push
+    pop: "2.000 VIEWS"
+    pop_at: Tweeduizend
+    sfx: ["scratch@jij", "ding@Tweeduizend"]
 
   - say: "En? Was het leuk?"
     stem: moeder

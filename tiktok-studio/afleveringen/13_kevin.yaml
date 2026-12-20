@@ -1,14 +1,14 @@
 title: "Je heet Kevin"
 hook: "POV: haar oma vergeet alles.\nBehalve haar ex."
 stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/13_kevin/*.txt)
-  verteller: stemmen/13_kevin/verteller.mp3       # Rachid, take 2
+  verteller: stemmen/13_kevin/verteller.mp3       # Rachid, take 2 (versie 2: strakker, met familie-app)
   oma: stemmen/13_kevin/oma.mp3                   # Johanna, take 1
   vriendin: stemmen/13_kevin/vriendin.mp3         # Noa, take 2
   schoonvader: stemmen/13_kevin/schoonvader.mp3   # Jim, take 1
 max_stilte: 0.32
 music: xmas
 music_db: -21
-cover: {shot: 23, variant: 0, text: "Oma noemt\nje Kevin", y: 0.05}
+cover: {shot: 0, variant: 0, text: "Oma noemt\nje Kevin", y: 0.05}
 post: |
   Haar oma vergeet alles. Behalve Kevin. 🎄💀 Tag degene die dit kerst gaat meemaken 👇
   #kerst #kerstdiner #schoonfamilie #oma #ex #herkenbaar #fyp
@@ -116,20 +116,22 @@ shots:
   # ---------------------------------------------------------------- aankomst
   - say: "Het is weer zover."
     aanloop: 1.0
-    set: buiten
-    light: night
-    chars:
-      jij: {pos: [-0.3, -0.6], rot: 8, pose: hold, hold: {type: gift, scale: 0.45, color: "#2F7D4F"}, adem: true,
+    set: eetkamer
+    light: warm
+    chars:   # eerste beeld = het gekste beeld: jij in oma's glittertrui met KEVIN erop, oma juicht
+      jij: {pos: [-0.85, 0.2], rot: -10, pose: idle, top: "#B8202A", top_style: sweater, trui_tekst: "KEVIN", glitter: true,
             expr: {eyes: half, brows: flat, mouth: line, bags: true}}
-      vriendin: {pos: [0.5, -0.5], rot: -15, pose: wave, expr: happy}
+      oma: {pos: [-1.65, 0.3], rot: 20, pose: arms_up, expr: happy}
     then:
       - at: zover
-        cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: -14}
-    cam: {target: [0.1, -0.5, 1.2], dist: 3.6, pitch: 5, yaw: -8}
+        extra_props:
+          - {type: sparks, pos: [-0.85, 0.0, 0.95]}
+        cam: {target: [-0.85, 0.1, 1.15], dist: 1.6, pitch: 2, yaw: -10}
+    cam: {target: [-1.2, 0.25, 1.15], dist: 2.6, pitch: 3, yaw: -6}
     move: push
     sfx: ["bell@zover"]
 
-  - say: "Kerstdiner. Bij haar familie."
+  - say: "Kerst. Bij haar familie."
     set: buiten
     light: night
     chars:
@@ -141,10 +143,10 @@ shots:
         cam: {target: [0, 0.3, 1.0], dist: 4.4, pitch: 10, yaw: 0}
     cam: {target: [0, 0.4, 1.8], dist: 7.5, pitch: 6, yaw: 6}
     move: push
-    pop: "KERSTDINER"
-    pop_at: Kerstdiner
+    pop: "KERST"
+    pop_at: Kerst
 
-  - say: "Haar oma is een beetje... dement."
+  - say: "Haar oma is dement."
     scene: tafel
     then:
       - at: dement
@@ -155,12 +157,12 @@ shots:
     move: push
     snap: dement
 
-  - say: "Ze weet niet welke dag het is, niet waar ze woont, niet eens hoe haar eigen dochter heet."
+  - say: "Ze weet niet welke dag het is. Niet eens hoe haar dochter heet."
     scene: tafel
     chars:
       oma: {pos: [0.85, 0.66], sit: true, pose: table, head: [0, 0, -20], expr: {eyes: wide, brows: worried, mouth: o}}
     then:
-      - at: woont
+      - at: eens
         chars:
           oma: {pos: [0.85, 0.66], sit: true, pose: shrug, head: [0, 0, 22], expr: {eyes: side, brows: raised, mouth: wavy}}
         cam: {target: oma, frame: face, dist: 1.75, pitch: 4, yaw: 16}
@@ -173,18 +175,18 @@ shots:
     pop: "???"
     pop_at: dag
 
-  - say: "Maar één naam... weet ze nog heel goed."
+  - say: "Maar één naam... vergeet ze nooit."
     scene: tafel
     chars:
       oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: {eyes: squint, brows: smug, mouth: smirk}}
     then:
-      - at: goed
+      - at: nooit
         chars:
           oma: {pos: [0.85, 0.66], sit: true, pose: table, expr: {eyes: wide, brows: raised, mouth: grin}}
         cam: {target: oma, frame: xclose, dist: 1.05, pitch: 2, yaw: 0}
     cam: {target: oma, frame: face, pitch: 2, yaw: 0}
     move: push
-    sfx: ["ding@goed"]
+    sfx: ["ding@nooit"]
 
   - say: "KEVIN! Jongen, wat leuk dat je er weer bent!"
     stem: oma
@@ -270,7 +272,7 @@ shots:
     pop: "KEVIN."
     pop_at: Kevin
 
-  - say: "Op je naamkaartje staat het ook. Kevin. Met een hartje."
+  - say: "Je naamkaartje: Kevin. Met een hartje."
     scene: tafel
     props:
       - {type: table, w: 2.6, d: 1.0}
@@ -291,6 +293,22 @@ shots:
     move: push
     snap: hartje
     sfx: ["smak@hartje"]
+
+  - say: "Oma zet je in de familie-app. Als Kevin."
+    chat:
+      name: "Familie 🎄"
+      sub: "Oma, Mama, Papa, jij"
+      avatar: "#C8202A"
+      msgs:
+        - {from: them, who: "Oma", text: "Welkom in de familie-app!! 🎄", time: "18:42"}
+    then:
+      - at: Als
+        chat:
+          sub: "Oma, Mama, Papa, KEVIN"
+          msgs:
+            - {from: them, who: "Oma", text: "Welkom in de familie-app!! 🎄", time: "18:42"}
+            - {from: them, who: "Oma", text: "Fijn dat je er weer bij bent KEVIN 😘😘", time: "18:42"}
+    sfx: ["pop@familie", "pop@Als"]
 
   - say: "Kevin had zo'n mooie brommer!"
     stem: oma
@@ -326,12 +344,12 @@ shots:
     pop_at: enkelband
     sfx: ["buzz@enkelband"]
 
-  - say: "Haar vader vindt het prima. Hij noemt je ook gewoon Kevin."
+  - say: "Haar vader doet gewoon mee."
     scene: tafel
     chars:
       schoonvader: {pos: [1.62, 0], rot: -90, sit: true, pose: cheers, hold: {type: beer, scale: 0.9}, expr: happy}
     then:
-      - at: noemt
+      - at: gewoon
         chars:
           schoonvader: {pos: [1.62, 0], rot: -90, sit: true, pose: point, expr: wink}
         cam: {target: schoonvader, frame: face, dist: 1.75, pitch: 2, yaw: -100}
@@ -351,10 +369,10 @@ shots:
     cam: {target: schoonvader, frame: bust, pitch: 3, yaw: -84}
     move: punch
 
-  - say: "Kevin kon dat blijkbaar. Jij niet."
+  - say: "Kevin kon dat. Jij niet."
     scene: snijden
     then:
-      - at: blijkbaar
+      - at: dat
         cam: {target: [0, 0.1, 1.0], dist: 1.1, pitch: 26, yaw: 12}
       - at: Jij
         chars:
@@ -426,16 +444,18 @@ shots:
     shake: nooit
 
   # ---------------------------------------------------------------- de trui
-  - say: "Dan de cadeaus. Oma heeft iets voor je gebreid."
+  - say: "Dan de cadeaus. Oma heeft een trui gebreid."
     scene: boom
     then:
+      - at: Oma
+        cam: {target: oma, frame: bust, dist: 2.7, pitch: 3, yaw: 30}
       - at: gebreid
         cam: {target: oma, frame: face, dist: 1.75, pitch: 2, yaw: 40}
     cam: {target: [-1.3, 0.3, 1.1], dist: 3.4, pitch: 5, yaw: 8}
     move: push
     sfx: ["pop@cadeaus"]
 
-  - say: "Een kersttrui. Met KEVIN erop. In glitters."
+  - say: "Met KEVIN erop. In glitters."
     set: eetkamer
     light: warm
     chars:
@@ -578,7 +598,7 @@ shots:
     pop_at: jaar
     sfx: ["whoosh@Een"]
 
-  - say: "Kerst. Je ziet haar story. Nieuw vriendje, zelfde tafel, zelfde oma."
+  - say: "Kerst. Je ziet haar story. Nieuw vriendje. Zelfde oma."
     scene: bed
     then:
       - at: Nieuw
@@ -587,7 +607,7 @@ shots:
           jij: null
           nieuw: {pos: [0, 0.66], sit: true, pose: table, expr: smile}
         cam: {target: [0, 0.4, 1.05], dist: 2.8, pitch: 6, yaw: 0}
-      - at: tafel
+      - at: Zelfde
         scene: tafel
         chars:
           jij: null
