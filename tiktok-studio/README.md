@@ -87,7 +87,7 @@ shots:
     shake: kraakt                  # beeld schudt op dit woord
     pop: "KRAK!"                   # grote stripteksttekst
     pop_at: kraakt
-    sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell toeter afslaan kots
+    sfx: ["crack@kraakt"]          # whoosh pop crack thud boom alarm ding scratch ticktock bell toeter afslaan kots piep kauw
                                    # boe plets klik (fototoestel) smak (zoen) juich (publiek) tril (telefoon) fizz
                                    # boe (koe die loeit) plets (natte plets)
                                    # firework crackle fizz launch  (volume: "alarm*0.8")
@@ -221,7 +221,13 @@ kalkoen (op een schaal, poten naar +x; `poten: 2|1|0`), kalkoenpoot (los, bot na
 `spat: true` = wijn spat eruit), fototoestel (lens naar -y; `flits: true`), brommer (rijdt naar +x; `color`,
 `streep`; berijder `sit: true`, `rot: 90`, z ±0.04), munten (hoopje consumptiemunten, `n`), bar (tap met
 bierglazen langs x, klanten aan de -y-kant; `w`), urinoir (rij urinoirs tegen een betegelde muur op y = 0;
-`n`, `tussen`, `muur: false` = zonder muur, voor een shot vanuit het urinoir), dranghek (`n` hekken langs x).
+`n`, `tussen`, `muur: false` = zonder muur, voor een shot vanuit het urinoir), dranghek (`n` hekken langs x),
+buffet (lopend buffet langs x, gasten aan de -y-kant; `w`, `bakken: [kaas, schnitzel, aardappel, mousse, jus,
+broodjes, friet, erwten, worst, kool]`, vlaggetjes met de naam (`namen: {mousse: "JUS"}` om ze om te wisselen,
+`vlaggen: false`), warmtelampen (`lampen: false`); mousse en jus zien er hetzelfde uit), kaasplak (plastic kaas,
+`n` = stapel), vlaggetje (prikker met `text`), schnitzel (`hap: true`, `vlag: "SCHNITZEL"`, `zool: true` = een
+schoenzool met paneermeel), mousse (coupe; `jus: true` = glanzend, `toef: false`, `lepel: true`), lepel (`vol` =
+kleur van wat erop ligt), broodje (`beleg: kaas|schnitzel|zool`), bordstapel (`n`).
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
 `steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.
@@ -237,7 +243,10 @@ verlichte deur `deur_licht`, lantaarns `lamps`, dranghekken `hekken: [[x, y], ..
 alpen (sneeuw, bergen, een chalet met verlichte ramen op `chalet: [x, y]`, dennen en maanlicht `maan: 0.8`;
 `groen: true` = wintersport zonder sneeuw: gras, groene bergen met een miezerig wit topje, zon `zon: 2.2`;
 `piste: true` = groene helling met één witte streep kunstsneeuw en een sleeplift, onderaan op
-`piste_pos: [x, y]`, met `helling` (graden), `piste_breed` en `piste_uitloop`).
+`piste_pos: [x, y]`, met `helling` (graden), `piste_breed` en `piste_uitloop`; `dag: true` = sneeuw maar
+overdag, zonder maan: gebruik dan `light: day`),
+eetzaal (eetzaal van een skihotel: blokhutwanden, ramen met sneeuw en geruite gordijnen op `windows: [x, ...]`,
+gewei `gewei_x`, bord `tekst` (`tekst_w`, `tekst_z`), hanglampen `lamps: [[x, y], ...]`; achterwand op `back`).
 `road` met `sneeuw: true` = alles wit (Nederland onder de sneeuw); `exterior_night` met `sneeuw: false` =
 het huis zonder sneeuw (nat gras, stoep), mooi met `light: morning`.
 Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten), film (donker

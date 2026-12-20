@@ -279,7 +279,37 @@ def tril(d=0.8):
     return 0.55 * np.sign(np.sin(2 * np.pi * 150 * t)) * _lowpass(gate, 200) * 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 12 * t))
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots, boe, plets, klik, smak, juich, tril)}
+def piep(d=0.5):
+    """Rubber dat piept (een schoenzool, of vlees dat geen vlees is): twee korte piepjes."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    for st, f0 in ((0.0, 1150), (0.24, 1350)):
+        tt = t - st
+        on = (tt >= 0) & (tt < 0.17)
+        f = f0 + 260 * np.sin(np.pi * np.clip(tt, 0, 0.17) / 0.17) + 40 * np.sin(2 * np.pi * 38 * t)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        env = np.sin(np.pi * np.clip(tt, 0, 0.17) / 0.17) * on
+        out += (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env
+    return 0.5 * out
+
+
+def kauw(d=1.2):
+    """Kauwen op iets taais: drie natte, rubberachtige knauwen."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    rng = np.random.default_rng(12)
+    for st in (0.0, 0.4, 0.8):
+        tt = t - st
+        on = (tt >= 0) & (tt < 0.3)
+        env = np.sin(np.pi * np.clip(tt, 0, 0.3) / 0.3) * on
+        f = 140 + 60 * np.sin(np.pi * np.clip(tt, 0, 0.3) / 0.3)
+        body = np.sin(2 * np.pi * np.cumsum(f) / SR)
+        squish = _lowpass(rng.standard_normal(len(t)), 6)
+        out += env * (0.6 * body + 0.7 * squish)
+    return 0.6 * out
+
+
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots, boe, plets, klik, smak, juich, tril, piep, kauw)}
 
 
 def get(name):
