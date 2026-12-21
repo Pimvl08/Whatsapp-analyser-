@@ -707,18 +707,25 @@ def prop(kind, q, parent=None):
         box((0.9, 0.35, 0.42), (0, 0, 0.21), "#2A2422", 0.15, root)
         box((0.8, 0.02, 0.3), (0, -0.17, 0.22), "#120A0A", 0.05, root)
         text3d(q.get("time", "19:30"), 0.26, (0, -0.185, 0.22), "#FF3B30", root, emit=6)
-    elif k == "tree":
+    elif k == "tree":  # kerstboom; versiering: false = kale boom (verkoop), color, glans: true = plastic
         s = q.get("size", 1.0)
         cyl(0.06 * s, 0.25 * s, (0, 0, 0.12 * s), "#5A3A22", root, seg=8)
+        gl = q.get("glans", False)
+        br = q.get("breed", 1.0)  # < 1 = smaller (ingepakt in een net)
         for i, (r, z) in enumerate(((0.55, 0.45), (0.45, 0.85), (0.33, 1.2), (0.2, 1.5))):
-            cyl(r * s, 0.55 * s, (0, 0, z * s), "#1F6B3A", root, r2=0.02, seg=9)
-        rnd = random.Random(2)
-        for i in range(18):
-            z = rnd.uniform(0.3, 1.5)
-            r = (0.55 - (z - 0.3) * 0.33) * s
-            a = rnd.uniform(0, math.tau)
-            sphere(0.045 * s, (math.cos(a) * r * 0.8, math.sin(a) * r * 0.8, z * s), rnd.choice(["#D6262E", "#F2C230", "#3C7DD9", "#F5F5F5"]), root, rough=0.15, spec=0.9, emit=1.5 if i % 3 == 0 else 0)
-        sphere(0.09 * s, (0, 0, 1.82 * s), "#FFD34D", root, emit=8, seg=(6, 4))
+            cyl(r * s * br, 0.55 * s, (0, 0, z * s), q.get("color", "#1F6B3A"), root, r2=0.02, seg=9,
+                rough=0.12 if gl else 0.5, spec=0.9 if gl else 0.3)
+        if q.get("net"):  # verkoopnet: witte banden om de boom
+            for z in (0.5, 0.9, 1.25):
+                cyl((0.5 - (z - 0.5) * 0.35) * s * br, 0.025 * s, (0, 0, z * s), "#E8E8E8", root, seg=9)
+        if q.get("versiering", True):
+            rnd = random.Random(2)
+            for i in range(18):
+                z = rnd.uniform(0.3, 1.5)
+                r = (0.55 - (z - 0.3) * 0.33) * s
+                a = rnd.uniform(0, math.tau)
+                sphere(0.045 * s, (math.cos(a) * r * 0.8, math.sin(a) * r * 0.8, z * s), rnd.choice(["#D6262E", "#F2C230", "#3C7DD9", "#F5F5F5"]), root, rough=0.15, spec=0.9, emit=1.5 if i % 3 == 0 else 0)
+            sphere(0.09 * s, (0, 0, 1.82 * s), "#FFD34D", root, emit=8, seg=(6, 4))
     elif k == "lights":
         n = q.get("n", 14); w = q.get("w", 3.0)
         rnd = random.Random(5)
@@ -1199,6 +1206,24 @@ def prop(kind, q, parent=None):
             box((0.07, 0.012, 0.62), (0, -0.19, 0.2), "#2A2A30", 0, root, rot=(0, 38, 0))
             box((0.07, 0.38, 0.012), (0.17, 0, 0.415), "#2A2A30", 0, root, rot=(0, 0, 0))
             box((0.07, 0.025, 0.05), (-0.12, -0.2, 0.05), "#C9CDD2", 0.2, root, rough=0.2, spec=1.0)
+    elif k == "zaag":  # handzaag, blad langs +x, handvat bij x = 0
+        box((0.12, 0.035, 0.11), (0, 0, 0.0), q.get("color", "#C8202A"), 0.3, root)
+        box((0.62, 0.006, 0.12), (0.38, 0, 0.0), "#C9CDD2", 0.02, root, rough=0.2, spec=0.9)
+        for i in range(14):
+            box((0.025, 0.007, 0.025), (0.1 + i * 0.042, 0, -0.065), "#8E949C", 0.0, root, rot=(0, 45, 0))
+    elif k == "paal":  # paaltje op een parkeerplaats, rood-wit; scheef = graden schuin (na een botsing)
+        sch = empty("paal", (0, 0, 0), (0, q.get("scheef", 0), 0), root)
+        h = q.get("h", 0.9)
+        cyl(0.08, h, (0, 0, h / 2), "#E9E9E9", sch, seg=12)
+        for z in (0.25, 0.55):
+            cyl(0.083, 0.1, (0, 0, z * h / 0.9), "#D8202A", sch, seg=12)
+        cyl(0.085, 0.03, (0, 0, h), "#3A3A3A", sch, seg=12)
+    elif k == "kruk":  # houten krukje
+        c = q.get("color", "#8A5A3B")
+        h = q.get("h", 0.5)
+        cyl(0.2, 0.05, (0, 0, h), c, root, seg=12)
+        for a in (45, 135, 225, 315):
+            cyl(0.025, h, (math.cos(math.radians(a)) * 0.13, math.sin(math.radians(a)) * 0.13, h / 2), c, root, seg=6)
     elif k == "kaaswiel":  # heel wiel kaas (korst + lichte bovenkant met gaatjes)
         r = q.get("r", 0.22)
         cyl(r, 0.13, (0, 0, 0.065), q.get("korst", "#C98E1E"), root, seg=18, rough=0.45)

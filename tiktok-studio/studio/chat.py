@@ -13,6 +13,7 @@ In een script:
         - {from: them, who: "Oma", text: "👍"}          # groepsapp: naam boven de bubbel
         - {from: them, who: "Broertje", video: "0:14"}  # filmpje
         - {from: them, who: "Oma", foto: sneeuw}         # foto (een straat onder de sneeuw)
+        - {info: "Papa heeft de groep verlaten"}         # grijze regel in het midden
       status: "Gelezen"          # onder je laatste eigen bericht
       typing: true               # drie puntjes
       draft: "Ik mis je"         # tekst in het invoerveld
@@ -250,6 +251,7 @@ def draw(chat, w, h, out):
     mf = _font(F_SEMI, S(60))
     whof = _font(F_BOLD, S(40))
     tf = _font(F_SEMI, S(30))
+    infof = _font(F_SEMI, S(40))
     pad_x, pad_y, gap = S(36), S(26), S(26)
     maxw = S(860)
     blocks = []
@@ -266,6 +268,9 @@ def draw(chat, w, h, out):
         b = {"me": me, "who": who, "m": m}
         if m.get("typing"):
             b["w"], b["h"] = S(190), S(100)
+        elif m.get("info"):
+            b["info"] = True
+            b["w"], b["h"] = int(infof.getlength(str(m["info"])) + S(70)), S(80)
         elif m.get("video") or m.get("foto"):
             b["w"], b["h"] = S(560) + 2 * S(14), S(330) + 2 * S(14) + (S(48) if who else 0)
         elif _only_emoji(str(m.get("text", ""))):
@@ -290,6 +295,12 @@ def draw(chat, w, h, out):
         m = b["m"]
         x = w - S(80) - b["w"] if b["me"] else S(80)
         if y + b["h"] < y_top - S(20):  # weggescrold
+            y += b["h"] + b["extra"] + gap
+            continue
+        if b.get("info"):
+            x = (w - b["w"]) // 2
+            d.rounded_rectangle([x, y, x + b["w"], y + b["h"]], radius=S(40), fill=(30, 38, 58))
+            d.text((w // 2, y + b["h"] // 2), str(m["info"]), font=infof, fill=(200, 208, 222), anchor="mm")
             y += b["h"] + b["extra"] + gap
             continue
         fill = ORANGE if b["me"] else THEM

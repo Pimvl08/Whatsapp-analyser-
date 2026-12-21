@@ -1,0 +1,371 @@
+title: "Kerstboom met je vader"
+hook: "POV: kerstboom kopen\nmet je vader"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/17_kerstboom/*.txt)
+  verteller: stemmen/17_kerstboom/verteller.mp3   # Rachid
+  vader: stemmen/17_kerstboom/vader.mp3           # Ridge
+  moeder: stemmen/17_kerstboom/moeder.mp3         # Julia
+max_stilte: 0.36
+music: xmas
+music_db: -21
+cover: {shot: 14, variant: 0, text: "Kerstboom\nmet je vader", y: 0.6}
+post: |
+  Kerstboom kopen met je vader 🎄💀 Tag degene wiens vader dit ook doet 👇
+  #kerstboom #kerst #ouders #vader #herkenbaar #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader, top: "#2F7FD0", top_style: jas, scale: 1.05, hat: muts, hat_color: "#D8202A"}
+  moeder: {preset: moeder, top: "#E8459A", top_style: hoodie}
+
+sets:
+  weg: {type: road, sneeuw: true}
+  huis: {type: exterior_night, door_open: 90}
+  gang: {type: room, wall: "#BFB2A0", floor: "#8A5A3B", back: 1.6, side: -2.6}
+  kamer: {type: room, wall: "#C9B79C", floor: "#8A5A3B", back: 1.6, window: true, window_x: 1.3, lights: true, picture: true, picture_x: -0.9}
+
+scenes:
+  lot:               # kerstbomenverkoop langs de weg: nog drie bomen over
+    set: weg
+    light: day
+    props:
+      - {type: box, pos: [-1.3, 7.03, 0], size: [0.1, 0.1, 2.4], color: "#7A5A3B"}
+      - {type: box, pos: [1.3, 7.03, 0], size: [0.1, 0.1, 2.4], color: "#7A5A3B"}
+      - {type: sign, pos: [0, 7.0, 2.4], text: "KERSTBOMEN", w: 2.8, h: 0.62, size: 0.32, color: "#2E8C4F", ink: "#FFFFFF"}
+      - {type: sale_sign, pos: [2.9, 4.3, 0], text: "-50%", color: "#D8202A"}
+      - {type: tree, pos: [-1.8, 5.0, 0], size: 0.95, versiering: false, color: "#8A6A3A"}
+      - {type: tree, pos: [-0.55, 4.8, 0], size: 0.42, versiering: false, color: "#47D85E", glans: true}
+      - {type: tree, pos: [1.3, 5.6, 0], size: 2.25, versiering: false, net: true}
+  lot_gratis:        # de volgende ochtend: alles gratis, en het zijn mooie bomen
+    set: weg
+    light: morning
+    props:
+      - {type: box, pos: [-1.3, 7.03, 0], size: [0.1, 0.1, 2.4], color: "#7A5A3B"}
+      - {type: box, pos: [1.3, 7.03, 0], size: [0.1, 0.1, 2.4], color: "#7A5A3B"}
+      - {type: sign, pos: [0, 7.0, 2.4], text: "KERSTBOMEN", w: 2.8, h: 0.62, size: 0.32, color: "#2E8C4F", ink: "#FFFFFF"}
+      - {type: sale_sign, pos: [2.9, 4.3, 0], text: "GRATIS", color: "#2E8C4F"}
+      - {type: tree, pos: [-2.2, 5.2, 0], size: 1.05, versiering: false}
+      - {type: tree, pos: [-0.8, 5.0, 0], size: 1.1, versiering: false}
+      - {type: tree, pos: [0.6, 5.3, 0], size: 1.0, versiering: false}
+      - {type: tree, pos: [1.9, 5.0, 0], size: 1.1, versiering: false}
+  snelweg:           # de boom op het dak, jij houdt hem vast
+    set: weg
+    light: day
+    props:
+      - {type: gezinsauto, pos: [0, -0.85, 0], ramen: false}
+      - {type: tree, pos: [2.5, -0.85, 2.3], rot: [0, -90, 0], size: 2.6, breed: 0.42, versiering: false, net: true}
+      - {type: speedlines, pos: [-2.8, -0.85, 0.1], n: 16}
+    chars:
+      jij: {pos: [-1.2, -1.3, 0], rot: 90, sit: true, pose: wave, expr: {eyes: squeeze, brows: worried, mouth: wavy}}
+  achterin:          # achterin, arm omhoog door het raam
+    set: weg
+    light: day
+    props:
+      - {type: gezinsauto, pos: [0, 0, 0], voorstoelen: false, ramen: false}
+    chars:
+      jij: {pos: [-1.2, -0.45, 0], rot: 90, sit: true, pose: wave, adem: true, expr: {eyes: wide, brows: worried, mouth: wavy}}
+  deur:              # thuis: de boom zit klem in de voordeur (zijaanzicht, het huis rechts)
+    set: huis
+    light: night
+    props:
+      - {type: tree, pos: [0, -1.12, 1.05], rot: [-90, 0, 0], size: 2.6, breed: 0.85, versiering: false}
+    chars:
+      vader: {pos: [0, -1.55], rot: 180, pose: push, lean: 15, adem: true, expr: {eyes: squeeze, brows: angry, mouth: grimace, sweat: true}}
+  gangboom:          # binnen: de top van de boom steekt de gang in
+    set: gang
+    light: warm
+    props:
+      - {type: tree, pos: [-4.6, 0.4, 1.0], rot: [0, 90, 0], size: 2.6, breed: 0.85, versiering: false}
+    chars:
+      moeder: {pos: [1.05, 0.2], rot: -35, pose: cross, expr: {eyes: half, brows: angry, mouth: frown}}
+  kamer:
+    set: kamer
+    light: warm
+    props:
+      - {type: couch, pos: [-1.5, 0.95, 0], color: "#4E6E8E"}
+  auto:              # voorin: vader rijdt, jij ernaast
+    set: weg
+    light: morning
+    props:
+      - {type: gezinsauto, pos: [0, 0, 0]}
+    chars:
+      vader: {pos: [-0.15, 0.32, 0], rot: 90, sit: true, pose: point, expr: happy}
+      jij: {pos: [-0.15, -0.32, 0], rot: 90, sit: true, pose: idle, expr: deadpan}
+
+shots:
+  # ---------------------------------------------------------------- opening: een boom van vier meter op het dak
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: snelweg
+    cam: {target: [0.2, -0.95, 1.8], dist: 6.0, pitch: 8, yaw: -60}
+    move: push
+    sfx: ["whoosh@zover"]
+
+  - say: "Kerstboom kopen. Met je vader."
+    scene: lot
+    chars:
+      vader: {pos: [0.2, 3.9], rot: 15, pose: hips, expr: smug}
+      jij: {pos: [-0.8, 3.7], rot: 10, pose: cross, adem: true, expr: {eyes: half, brows: flat, mouth: line}}
+    then:
+      - at: vader
+        scene: lot
+        chars:
+          vader: {pos: [0.2, 3.9], rot: 15, pose: hips, expr: smug}
+          jij: {pos: [-0.8, 3.7], rot: 10, pose: cross, adem: true, expr: {eyes: half, brows: flat, mouth: line}}
+        cam: {target: [0.2, 3.9, 1.6], dist: 1.9, pitch: 3, yaw: 10}
+    cam: {target: [0, 5.0, 1.4], dist: 7.0, pitch: 6, yaw: -6}
+    move: push
+
+  - say: "Op tweeëntwintig december."
+    scene: lot
+    chars:
+      vader: {pos: [0.2, 3.9], rot: 15, pose: hips, expr: smug}
+      jij: {pos: [-0.8, 3.7], rot: 10, pose: cross, adem: true, expr: {eyes: half, brows: flat, mouth: line}}
+    cam: {target: [-0.8, 3.7, 1.45], dist: 1.6, pitch: 3, yaw: 35}
+    move: punch
+    pop: "22 DEC"
+    pop_at: december
+    sfx: ["ding@december"]
+
+  - say: "Nu zijn ze HALF geld!"
+    stem: vader
+    scene: lot
+    chars:
+      vader: {pos: [1.6, 3.8], rot: 20, pose: arms_up, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [2.3, 4.0, 1.3], dist: 3.4, pitch: 4, yaw: -15}
+    move: punch
+    pop: "HALF GELD"
+    pop_at: HALF
+    shake: HALF
+
+  - say: "Er staan er nog drie."
+    scene: lot
+    cam: {target: [0, 5.0, 1.4], dist: 7.8, pitch: 6, yaw: 0}
+    move: push
+    pop: "NOG 3"
+    pop_at: drie
+
+  - say: "Eén is bruin. Eén is van plastic. En één... is vier meter."
+    scene: lot
+    then:
+      - at: plastic
+        cam: {target: [-0.55, 4.8, 0.45], dist: 1.6, pitch: 8, yaw: 0}
+      - at: En
+        cam: {target: [1.3, 5.6, 1.4], dist: 5.2, pitch: -14, yaw: -6}
+      - at: vier
+        chars:
+          vader: {pos: [0.4, 4.1], rot: 0, pose: idle, expr: {eyes: wide, brows: raised, mouth: o}}
+        cam: {target: [1.0, 5.4, 2.1], dist: 7.6, pitch: -4, yaw: -6}
+    cam: {target: [-1.8, 5.0, 0.95], dist: 2.6, pitch: 4, yaw: 0}
+    move: push
+    pop: "4 METER"
+    pop_at: vier
+    sfx: ["pop@bruin", "pop@plastic", "boom@vier"]
+
+  - say: "Die past makkelijk!"
+    stem: vader
+    scene: lot
+    chars:
+      vader: {pos: [0.4, 4.1], rot: 40, pose: point, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [0.4, 4.1, 1.6], dist: 1.9, pitch: 3, yaw: 25}
+    move: punch
+
+  - say: "Jullie plafond: twee meter veertig."
+    scene: lot
+    chars:
+      jij: {pos: [-0.5, 3.8], rot: 0, pose: cross, adem: true, expr: {eyes: half, brows: flat, mouth: line}}
+    then:
+      - at: twee
+        cam: {target: [1.3, 5.6, 2.4], dist: 4.4, pitch: -20, yaw: -10}
+    cam: {target: [-0.5, 3.8, 1.45], dist: 1.05, pitch: 2, yaw: 0}
+    move: punch
+    pop: "2,40 M"
+    pop_at: twee
+    snap: twee
+
+  # ---------------------------------------------------------------- op het dak, de snelweg
+  - say: "Hij past niet in de auto. Dus hij gaat op het dak."
+    scene: lot
+    props:
+      - {type: gezinsauto, pos: [0.4, -0.85, 0]}
+      - {type: tree, pos: [3.2, 1.6, 0.6], rot: [0, -90, 0], size: 2.25, versiering: false, net: true}
+    chars:
+      vader: {pos: [-1.0, 1.4], rot: 20, pose: thinking, expr: {eyes: half, brows: worried, mouth: line}}
+    then:
+      - at: Dus
+        scene: lot
+        props:
+          - {type: gezinsauto, pos: [0.4, -0.85, 0]}
+          - {type: tree, pos: [2.9, -0.85, 2.3], rot: [0, -90, 0], size: 2.6, breed: 0.42, versiering: false, net: true}
+        chars:
+          vader: {pos: [-1.0, 1.4], rot: 20, pose: arms_up, expr: happy}
+        cam: {target: [0.3, 0, 1.6], dist: 7.0, pitch: 8, yaw: 20}
+    cam: {target: [0.8, 0.6, 1.0], dist: 7.2, pitch: 8, yaw: 20}
+    move: push
+
+  - say: "En jij houdt hem vast. Door het raam."
+    scene: achterin
+    then:
+      - at: Door
+        scene: snelweg
+        cam: {target: [-1.0, -1.3, 1.95], dist: 3.4, pitch: 8, yaw: -25}
+    cam: {target: [-1.2, -0.45, 1.25], dist: 1.7, pitch: 4, yaw: 95}
+    move: push
+
+  - say: "Op de snelweg. Min drie."
+    scene: snelweg
+    cam: {target: [0, -0.85, 1.5], dist: 6.5, pitch: 6, yaw: -45}
+    move: push
+    pop: "-3°"
+    pop_at: Min
+    sfx: ["whoosh@snelweg"]
+
+  - say: "Je voelt je arm niet meer."
+    scene: achterin
+    chars:
+      jij: {pos: [-1.2, -0.45, 0], rot: 90, sit: true, pose: wave, adem: true, expr: {eyes: squeeze, brows: worried, mouth: wavy}}
+    cam: {target: [-1.2, -0.45, 1.28], dist: 1.05, pitch: 2, yaw: 95}
+    move: punch
+    pause: 0.3
+
+  # ---------------------------------------------------------------- thuis: de deur
+  - say: "Thuis. De boom past niet door de deur."
+    scene: deur
+    then:
+      - at: De
+        cam: {target: [0, -0.6, 1.25], dist: 3.2, pitch: 4, yaw: 60}
+    cam: {target: [0, -0.4, 1.2], dist: 6.4, pitch: 6, yaw: 90}
+    move: push
+    pop: "THUIS"
+    pop_at: Thuis
+    sfx: ["thud@deur"]
+
+  - say: "DUWEN!"
+    stem: vader
+    scene: deur
+    chars:
+      vader: {pos: [0, -1.55], rot: 180, pose: push, lean: 15, head: [0, 0, -75], adem: true, expr: {eyes: open, brows: angry, mouth: shout, sweat: true}}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [0, -1.3, 1.4], dist: 2.0, pitch: 3, yaw: 95}
+    move: punch
+    shake: DUWEN
+
+  - say: "Hij past nog steeds niet door de deur."
+    scene: deur
+    chars:
+      vader: {pos: [0, -1.55], rot: 180, pose: push, lean: 15, adem: true, expr: {eyes: squeeze, brows: angry, mouth: grimace, sweat: true}}
+      jij: {pos: [0.35, -2.25], rot: 180, pose: push, lean: 15, adem: true, expr: {eyes: half, brows: flat, mouth: grimace}}
+    cam: {target: [0, -0.8, 1.2], dist: 5.6, pitch: 8, yaw: 70}
+    move: push
+    shake: steeds
+    pause: 0.3
+
+  - say: "Ik zei nog: niet te groot!"
+    stem: moeder
+    scene: gangboom
+    talk: {who: moeder, mouth: o}
+    cam: {target: [0.35, 0.3, 1.25], dist: 3.8, pitch: 3, yaw: -4}
+    move: push
+
+  # ---------------------------------------------------------------- de zaag
+  - say: "Je vader pakt de zaag."
+    set: huis
+    light: night
+    props:
+      - {type: tree, pos: [-2.6, -0.3, 0.55], rot: [0, 90, 0], size: 2.6, breed: 0.8, versiering: false}
+    chars:
+      vader: {pos: [0.9, -1.4], rot: -20, pose: hold, hold: {type: zaag}, adem: true, expr: {eyes: wide, brows: raised, mouth: grin}}
+    cam: {target: [0.9, -1.4, 1.3], dist: 2.2, pitch: 3, yaw: -30}
+    move: punch
+    sfx: ["klik@zaag"]
+
+  - say: "Er gaat een meter af. Scheef. Nog een meter. Schever."
+    scene: kamer
+    props:
+      - {type: couch, pos: [-1.5, 0.95, 0], color: "#4E6E8E"}
+      - {type: tree, pos: [0.5, 0.7, 0], size: 1.45, rot: [0, 13, 0], versiering: false}
+    chars:
+      vader: {pos: [1.5, 0.2], rot: -30, pose: hold, hold: {type: zaag}, expr: {eyes: half, brows: worried, mouth: line}}
+    then:
+      - at: Nog
+        scene: kamer
+        props:
+          - {type: couch, pos: [-1.5, 0.95, 0], color: "#4E6E8E"}
+          - {type: tree, pos: [0.4, 0.7, 0], size: 0.95, rot: [0, -24, 0], versiering: false}
+        chars:
+          vader: {pos: [1.5, 0.2], rot: -30, pose: hold, hold: {type: zaag}, expr: {eyes: wide, brows: worried, mouth: grimace, sweat: true}}
+        cam: {target: [0.6, 0.5, 1.1], dist: 4.2, pitch: 6, yaw: -4}
+    cam: {target: [0.6, 0.5, 1.3], dist: 4.6, pitch: 6, yaw: -4}
+    move: push
+    sfx: ["scratch@meter", "scratch@Nog"]
+
+  - say: "Na een uur staat er een boom. Van zestig centimeter. Op een kruk."
+    scene: kamer
+    props:
+      - {type: couch, pos: [-1.5, 0.95, 0], color: "#4E6E8E"}
+      - {type: kruk, pos: [0.3, 0.6, 0]}
+      - {type: tree, pos: [0.3, 0.6, 0.53], size: 0.32}
+    chars:
+      vader: {pos: [-0.75, 0.15], rot: 20, pose: arms_up, expr: happy}
+      moeder: {pos: [1.35, 0.1], rot: -25, pose: cross, expr: {eyes: half, brows: flat, mouth: line}}
+    then:
+      - at: zestig
+        cam: {target: [0.3, 0.6, 0.85], dist: 1.4, pitch: 6, yaw: 0}
+      - at: Op
+        cam: {target: [0.3, 0.4, 1.0], dist: 4.2, pitch: 6, yaw: 0}
+    cam: {target: [0.3, 0.4, 1.1], dist: 4.6, pitch: 6, yaw: 0}
+    move: push
+    pop: "60 CM"
+    pop_at: zestig
+    sfx: ["ding@zestig"]
+    pause: 0.4
+
+  - say: "Gezellig hoor."
+    stem: moeder
+    scene: kamer
+    chars:
+      moeder: {pos: [1.35, 0.1], rot: -25, pose: cross, expr: {eyes: half, brows: flat, mouth: line}}
+    talk: {who: moeder, mouth: o}
+    cam: {target: [1.35, 0.1, 1.5], dist: 1.75, pitch: 3, yaw: -20}
+    move: push
+
+  # ---------------------------------------------------------------- de volgende ochtend
+  - say: "De volgende ochtend. Bij de kerstbomen staat een bord. Gratis."
+    scene: lot_gratis
+    then:
+      - at: Bij
+        cam: {target: [0, 5.2, 1.5], dist: 4.6, pitch: 4, yaw: 8}
+      - at: bord
+        cam: {target: [2.9, 4.3, 1.35], dist: 3.0, pitch: 2, yaw: -6}
+      - at: Gratis
+        cam: {target: [2.9, 4.3, 1.3], dist: 1.55, pitch: 2, yaw: -4}
+    cam: {target: [0, 5.2, 1.2], dist: 7.5, pitch: 6, yaw: -4}
+    move: push
+    pop: "GRATIS"
+    pop_at: Gratis
+    pause: 0.35
+    sfx: ["ding@Gratis"]
+
+  - say: "Volgend jaar gaan we op de vierentwintigste!"
+    stem: vader
+    scene: auto
+    talk: {who: vader, mouth: shout}
+    then:
+      - at: op
+        cam: {target: [-0.15, -0.32, 1.3], dist: 1.0, pitch: 2, yaw: 100}
+    cam: {target: [-0.15, 0.32, 1.28], dist: 1.75, pitch: 2, yaw: 80}
+    move: punch
+    pop: "24 DEC"
+    pop_at: op
+
+  - say: "Het is weer zover."
+    scene: snelweg
+    props:
+      - {type: gezinsauto, pos: [0, -0.85, 0], ramen: false}
+      - {type: tree, pos: [3.4, -0.85, 2.35], rot: [0, -90, 0], size: 3.3, breed: 0.42, versiering: false, net: true}
+      - {type: speedlines, pos: [-2.8, -0.85, 0.1], n: 16}
+    cam: {target: [0.3, -0.85, 1.6], dist: 8.2, pitch: 10, yaw: -55}
+    move: push
+    pop: "VOLGEND JAAR"
+    pop_at: Het

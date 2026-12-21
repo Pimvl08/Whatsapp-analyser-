@@ -174,7 +174,8 @@ Handige extra's:
 - `intonatie: 2.0` per shot: deze zin extra veel melodie.
 - `chat: {...}`: in plaats van een 3D-beeld een chatscherm (zie `studio/chat.py` voor alle opties:
   berichten, groepsapp, filmpje, foto (`foto: sneeuw` = een straat onder de sneeuw), "Gelezen", typ-puntjes,
-  tekst in het invoerveld). Werkt ook met `then:`.
+  tekst in het invoerveld). Werkt ook met `then:`. `{info: "Papa heeft de groep verlaten"}` = grijze
+  systeemregel in het midden.
 - `tint: "#FF1E1E"`: knipperend gekleurd licht over het beeld (alarm, politie, disco).
 - `flash: true`: witte flits bij de overgang naar deze shot.
 
@@ -233,7 +234,10 @@ schoenzool met paneermeel), mousse (coupe; `jus: true` = glanzend, `toef: false`
 kleur van wat erop ligt), broodje (`beleg: kaas|schnitzel|zool`), bordstapel (`n`).
 kaaswiel (hele kaas met korst en gaatjes; `r`, `korst`, `color`), koekoeksklok (houten klok, wijzerplaat naar -y;
 `vogel: true` = het gele vogeltje springt eruit), vrachtwagen (cabine + oplegger van 6,2 m, rijdt richting +x;
-`cab`, `color`).
+`cab`, `color`), zaag (handzaag, blad langs +x; `color`), paal (rood-witte parkeerpaal; `h`, `scheef` = graden
+schuin na een botsing), kruk (krukje; `h`, `color`).
+tree: `versiering: false` = kale boom zonder ballen en piek, `color` (bv. bruin = dood), `glans: true` = plastic,
+`breed: 0.4` = smal (ingepakt), `net: true` = witte netbanden. Liggend op een autodak: `rot: [0, -90, 0]`.
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
 `steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.

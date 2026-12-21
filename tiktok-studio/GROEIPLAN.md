@@ -55,18 +55,19 @@ Ik heb de video uit elkaar gehaald (98 sec, 46 shots, ~145 woorden):
 
 ## Schema voor de komende weken
 
-Vandaag is het maandag 21 december. Alles hieronder staat al online, behalve wat "klaar" of "idee" heet.
+Bijgewerkt op maandag 21 december (avond). Alles hieronder staat al online, behalve wat "klaar" of "idee" heet.
 
 | Datum | Video | Status |
 |---|---|---|
 | **ma 21 dec** | Wintersport met je ouders, deel 2: de terugweg (`16_terugweg`): "Het is weer zover." Vader wil om vier uur weg "want deze keer staan we er NIET in", de auto zit vol kaas, schnaps en een koekoeksklok, moeder en vader pingpongen over 120 of 80, flits: 150 euro. Bij een tankstation in Duitsland moet jij op je zusje letten. Achterin heb je eindelijk ruimte. Zes uur stilte. Thuis om 12 uur: "Waar is Fleur?" 47 gemiste oproepen en een spraakbericht: ze staat nog bij de wc. In Duitsland. Nog zes uur. Gepost terwijl deel 1 nog rondging | **online** |
+| **di 22 dec, 12:30** | Kerstboom met je vader (`17_kerstboom`): "Het is weer zover." Op 22 december kopen, want dan zijn ze half geld. Er staan er nog drie: een bruine, een plastic en één van vier meter. "Die past makkelijk!" Jullie plafond: twee meter veertig. De boom op het dak, jij houdt hem vast door het raam, op de snelweg, min drie. Thuis past hij niet door de deur ("DUWEN!"), je moeder: "Ik zei nog: niet te groot!" Vader zaagt tot er een boom van zestig centimeter op een kruk staat. De volgende ochtend: alle bomen gratis. "Volgend jaar gaan we op de vierentwintigste!" | **klaar** |
+| **di 22 dec, 19:30** | Autorijden met je vader (`18_autorijden`): "Het is weer zover." Lege parkeerplaats, zondag acht uur, vader rijdt al dertig jaar schadevrij, moeder filmt achterin "voor de familie-app". Vader remt op een rem die er niet is, terwijl je nog stilstaat. De parkeerplaats is leeg op één paal na. Je kijkt naar de paal, je rijdt naar de paal. Boem. Oma reageert in de app. Vader rijdt zelf terug, in zijn achteruit: boem, dezelfde paal. Moeder: "Die heb ik OOK!" Slot: "Papa heeft de groep verlaten." | **klaar** |
 | do 24 dec | Kerst met je ouders (bijv. gourmetten: vader verbrandt alles, oom politiek, oma op de familie-app) | idee |
 | wo 30 dec | Oud en nieuw met je ouders (vader en het vuurwerk, moeder en de oliebollen) | idee |
 | **do 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 3): "Het is weer zover." Oud en nieuw met je vrienden. Bram belooft dat het legendarisch wordt (vorig jaar lag hij om tien uur in de bosjes). Je moeder: "Doe je wel een jas aan?" Nee. Overhemd, min vijf, zestig euro voor een loods, muntjes, om twaalf uur sta je bij het urinoir met een dronken gast die wil knuffelen, en Bram zoent jouw crush. Thuis: Bram post een story met jou en die gast op de achtergrond. Tweeduizend views. Eén ervan: je moeder. "En? Was het leuk?" Post op oudejaarsdag rond de lunch, als iedereen zijn avond plant | **klaar, als enige nog niet online** |
-| jan | Je vader leert je autorijden (rijexamen + ouders: twee hits in één) | idee |
 | jan | Wintersport met je ouders, deel 3 (skiles van je vader) als deel 2 goed loopt | idee |
 
-Online: alles behalve Legendarisch. Zelf geboekt (ep 12) is weer offline gehaald.
+Online: alles behalve Legendarisch, Kerstboom en Autorijden. Zelf geboekt (ep 12) is weer offline gehaald.
 
 Wil je de "idee"-video's ook? Stuur me een berichtje, dan schrijf en render ik ze. Hoe eerder, hoe beter:
 kerstvideo's na 26 december hebben weinig zin meer. Kies eerst de ideeën met je ouders: die scoren het best.
