@@ -35,7 +35,7 @@ Ik heb de video uit elkaar gehaald (98 sec, 46 shots, ~145 woorden):
 | Wintersport met je ouders (`11_wintersport`) | **32.800** |
 | Je vierde rijexamen (`10_rijexamen`) | **9.334** |
 | Oma wordt 80 (`05_oma_80`) | **8.533** |
-| Zelf geboekt (`12_geen_sneeuw`, v2) | 4.546 |
+| Zelf geboekt (`12_geen_sneeuw`, v2) | 4.546, daarna offline gehaald |
 | Wie is Karin?! (`08_karin`) | 3.830 |
 | Eén biertje op maandag (`07_maandag`) | 1.790 |
 | Ben er over 5 min (`09_over_5_min`) | 1.699 |
@@ -59,15 +59,14 @@ Vandaag is het maandag 21 december. Alles hieronder staat al online, behalve wat
 
 | Datum | Video | Status |
 |---|---|---|
-| **di 22 dec, 19:30** | Wintersport met je ouders, deel 2: de terugweg (`16_terugweg`): "Het is weer zover." Vader wil om vier uur weg "want deze keer staan we er NIET in", de auto zit vol kaas, schnaps en een koekoeksklok, moeder en vader pingpongen over 120 of 80, flits: 150 euro. Bij een tankstation in Duitsland moet jij op je zusje letten. Achterin heb je eindelijk ruimte. Zes uur stilte. Thuis om 12 uur: "Waar is Fleur?" 47 gemiste oproepen en een spraakbericht: ze staat nog bij de wc. In Duitsland. Nog zes uur. Post zo snel mogelijk, terwijl deel 1 nog rondgaat | **klaar** |
+| **ma 21 dec** | Wintersport met je ouders, deel 2: de terugweg (`16_terugweg`): "Het is weer zover." Vader wil om vier uur weg "want deze keer staan we er NIET in", de auto zit vol kaas, schnaps en een koekoeksklok, moeder en vader pingpongen over 120 of 80, flits: 150 euro. Bij een tankstation in Duitsland moet jij op je zusje letten. Achterin heb je eindelijk ruimte. Zes uur stilte. Thuis om 12 uur: "Waar is Fleur?" 47 gemiste oproepen en een spraakbericht: ze staat nog bij de wc. In Duitsland. Nog zes uur. Gepost terwijl deel 1 nog rondging | **online** |
 | do 24 dec | Kerst met je ouders (bijv. gourmetten: vader verbrandt alles, oom politiek, oma op de familie-app) | idee |
 | wo 30 dec | Oud en nieuw met je ouders (vader en het vuurwerk, moeder en de oliebollen) | idee |
-| **do 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 2, cover nu "Oud en nieuw met je vrienden"): Bram belooft dat oud en nieuw legendarisch wordt, jij staat om twaalf uur bij het urinoir en Bram zoent jouw crush. Post op oudejaarsdag rond de lunch | **klaar** |
-| **zo 3 jan, 20:30** | Nachtje doorhalen voor je tentamen (`06_tentamen`): zondagavond voordat school weer begint | **klaar** |
+| **do 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 3): "Het is weer zover." Oud en nieuw met je vrienden. Bram belooft dat het legendarisch wordt (vorig jaar lag hij om tien uur in de bosjes). Je moeder: "Doe je wel een jas aan?" Nee. Overhemd, min vijf, zestig euro voor een loods, muntjes, om twaalf uur sta je bij het urinoir met een dronken gast die wil knuffelen, en Bram zoent jouw crush. Thuis: Bram post een story met jou en die gast op de achtergrond. Tweeduizend views. Eén ervan: je moeder. "En? Was het leuk?" Post op oudejaarsdag rond de lunch, als iedereen zijn avond plant | **klaar, als enige nog niet online** |
 | jan | Je vader leert je autorijden (rijexamen + ouders: twee hits in één) | idee |
 | jan | Wintersport met je ouders, deel 3 (skiles van je vader) als deel 2 goed loopt | idee |
 
-Online, al eerder gepost: ep 1, 2, 4, 5, 7 tot en met 13 en 15 (zie de tabel hierboven).
+Online: alles behalve Legendarisch. Zelf geboekt (ep 12) is weer offline gehaald.
 
 Wil je de "idee"-video's ook? Stuur me een berichtje, dan schrijf en render ik ze. Hoe eerder, hoe beter:
 kerstvideo's na 26 december hebben weinig zin meer. Kies eerst de ideeën met je ouders: die scoren het best.
@@ -158,6 +157,8 @@ het verhaal naspeelt in plaats van voorleest. Schrijf daarom:
 
 Kijk na 48 uur in TikTok Studio naar:
 - **Kijkers na 2 seconden.** Onder de 60%? Dan is de hook te zwak. Begin eerder in de actie.
+  Ijkpunt, Wintersport met je ouders (34K): op 0:03 kijkt nog 54%, gemiddeld 27 s (31%), 20% kijkt hem af.
+  De grootste uitval zit op 0:01: het eerste beeld en de POV-tekst bepalen of de helft blijft.
 - **Gemiddelde kijktijd / % helemaal bekeken.** Zie je een dip op een vast moment? Daar zakt het verhaal in.
 - **Delen + opslaan.** Dit zegt het meest over herkenbaarheid.
 

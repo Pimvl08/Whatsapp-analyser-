@@ -1,14 +1,14 @@
 title: "Legendarisch"
-hook: "POV: je vriend zegt dat\noud en nieuw\nLEGENDARISCH wordt"
+hook: "POV: oud en nieuw\nmet je vrienden"
 stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/14_legendarisch/*.txt)
-  verteller: stemmen/14_legendarisch/verteller.mp3   # Rachid, take 2 (versie 2: strakker, met Brams story)
+  verteller: stemmen/14_legendarisch/verteller.mp3   # Rachid, take 2 (versie 3: met je moeder)
   bram: stemmen/14_legendarisch/bram.mp3             # Dex, take 2
   gast: stemmen/14_legendarisch/gast.mp3             # Marvin, take 2
-  moeder: stemmen/14_legendarisch/moeder.mp3         # Julia, take 1
+  moeder: stemmen/14_legendarisch/moeder.mp3         # Julia, take 2 (versie 3: met de jas)
 max_stilte: 0.42
 music: playful
 music_db: -21
-cover: {shot: 14, variant: 0, text: "Oud en nieuw\nmet je vrienden", y: 0.6}
+cover: {shot: 15, variant: 0, text: "Oud en nieuw\nmet je vrienden", y: 0.6}
 post: |
   "Dit jaar wordt het LEGENDARISCH" 🎆💀 Tag je Bram 👇
   #oudennieuw #oudjaarsavond #uitgaan #vrienden #herkenbaar #fyp
@@ -207,21 +207,56 @@ shots:
     pop_at: zestig
     sfx: ["pop@zestig"]
 
-  - say: "Jij, in een overhemd. Het is min vijf."
-    set: loods
-    light: night
+  - say: "Doe je wel een jas aan?"
+    stem: moeder
+    set: gang
+    light: warm
     chars:
-      jij: {pos: [0, -1.2], pose: hips, expr: smug}
+      moeder: {pos: [0.45, 0.2], rot: -25, pose: point, expr: {eyes: open, brows: worried, mouth: o}}
+      jij: {pos: [-0.45, -0.1], rot: 20, pose: idle, expr: smug}
     props:
-      - {type: snow, pos: [0, -1.4, 0], n: 90}
+      - {type: kapstok, pos: [-1.05, 0.9, 0]}
+    talk: {who: moeder, mouth: o}
+    cam: {target: [0, 0, 1.35], dist: 3.0, pitch: 3, yaw: -6}
+    move: push
+
+  - say: "Nee. Jij, in een overhemd. Het is min vijf."
+    set: gang
+    light: warm
+    chars:
+      moeder: {pos: [0.45, 0.2], rot: -25, pose: cross, expr: {eyes: open, brows: worried, mouth: line}}
+      jij: {pos: [-0.45, -0.1], rot: 20, pose: idle, expr: smug}
+    props:
+      - {type: kapstok, pos: [-1.05, 0.9, 0]}
     then:
+      - at: Jij
+        set: loods
+        light: night
+        chars:
+          moeder: null
+          jij: {pos: [0, -1.2], pose: hips, expr: smug}
+        props:
+          - {type: snow, pos: [0, -1.4, 0], n: 90}
+        cam: {target: jij, frame: full, pitch: 4, yaw: -10}
       - at: overhemd
+        set: loods
+        light: night
+        chars:
+          moeder: null
+          jij: {pos: [0, -1.2], pose: hips, expr: smug}
+        props:
+          - {type: snow, pos: [0, -1.4, 0], n: 90}
         cam: {target: jij, frame: bust, dist: 2.2, pitch: 2, yaw: -4}
       - at: min
+        set: loods
+        light: night
         chars:
+          moeder: null
           jij: {pos: [0, -1.2], pose: cross, adem: true, expr: {eyes: squeeze, brows: worried, mouth: wavy}}
+        props:
+          - {type: snow, pos: [0, -1.4, 0], n: 90}
         cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: 10}
-    cam: {target: jij, frame: full, pitch: 4, yaw: -10}
+    cam: {target: [-0.45, -0.1, 1.3], dist: 1.75, pitch: 3, yaw: 14}
     move: push
     pop: "-5°"
     pop_at: min
@@ -516,6 +551,8 @@ shots:
     then:
       - at: jij
         cam: {target: [0.6, 0.35, 1.3], dist: 1.9, pitch: 4, yaw: -12}
+      - at: Bij
+        cam: {target: [0.52, 0.35, 1.42], dist: 1.15, pitch: 2, yaw: -30}
       - at: Tweeduizend
         cam: {target: [0.05, -0.3, 1.3], dist: 4.2, pitch: 4, yaw: -4}
     cam: {target: [-0.45, -0.92, 1.45], dist: 1.9, pitch: 3, yaw: 0}
@@ -523,6 +560,26 @@ shots:
     pop: "2.000 VIEWS"
     pop_at: Tweeduizend
     sfx: ["scratch@jij", "ding@Tweeduizend"]
+
+  - say: "Eén ervan... je moeder."
+    set: kamer
+    light: film
+    chars:
+      jij: {pos: [0, 0.2], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 4}, expr: {eyes: wide, brows: worried, mouth: o}}
+    then:
+      - at: moeder
+        set: gang
+        light: film
+        chars:
+          jij: null
+          moeder: {pos: [0, 0.2], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 4}, expr: {eyes: half, brows: raised, mouth: smile}}
+        props: []
+        cam: {target: moeder, frame: bust, dist: 2.2, pitch: 3, yaw: -6}
+    cam: {target: jij, frame: xclose, dist: 1.05, pitch: 2, yaw: 0}
+    move: push
+    pop: "MAMA"
+    pop_at: moeder
+    sfx: ["ding@moeder"]
 
   - say: "En? Was het leuk?"
     stem: moeder

@@ -232,6 +232,8 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 ### Overig
 - **Cover:** `cover: {shot: N, ...}` telt vanaf 0, over de shots **na** `cut: true`. Kies een herkenbaar beeld met twee
   personages en niet te veel tekst. De cover is het **laatste** beeld van de shot; wil je het eerste, zet dan `variant: 0`.
+  Voeg je een shot toe of haal je er een weg, dan schuift het nummer van de cover mee: controleer de cover altijd
+  opnieuw (ep 14 versie 3, ep 16).
 - **Covertekst op `y: 0.55`-`0.7`, nooit bovenaan.** Het profielraster van TikTok snijdt de cover bij tot 3:4: alleen
   ongeveer y 0.125-0.875 is zichtbaar. Bij ep 12, 13 en 15 stond de tekst op y 0.05 en viel hij in het raster weg.
   De hits (ep 10, 11) hadden hem op 0.68.
@@ -255,19 +257,20 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 3 | – | Kerst kater | **geschrapt** (saai), niet opnieuw maken |
 | 4 | `04_ex_appen` | Oud en nieuw: niet je ex appen (Daan) | online, **niet opnieuw maken** |
 | 5 | `05_oma_80` | Drank en om 7 uur op voor oma's verjaardag (Milan) | online: **8.533 views** |
-| 6 | `06_tentamen` | Nachtje doorhalen voor je tentamen | klaar, **nog niet online** |
+| 6 | `06_tentamen` | Nachtje doorhalen voor je tentamen | online |
 | 7 | `07_maandag` | Maandag zuipen, 6 uur werken, blut, vriendin boos, ontslagen | online: 1.790 views |
 | 8 | `08_karin` | Filmavond, de boys appen, scharrel Karin, vriendin komt erachter | online: 3.830 views |
 | 9 | `09_over_5_min` | "Ben er over 5 min" (absurd, eigen verhaal) | online: 1.699 views |
 | 10 | `10_rijexamen` | Je vierde rijexamen, examinator Gerard (Rachid) | online: **9.334 views** |
 | 11 | `11_wintersport` | "Het is weer zover": 14 uur in de auto met je ouders, skis vergeten (Rachid) | online: **32.800 views (grootste hit)** |
-| 12 | `12_geen_sneeuw` | "Zelf geboekt" (versie 2, v1 was saai): je vader boekt zelf voor 400 euro, de koelbox heeft een eigen gordel, 16 graden en vader in zwembroek met skibril, hij maakt een eigen piste van ijs en melk, jij glijdt door het hek en de après-ski de koeienstront in; Nederland is wit en thuis ligt er een meter sneeuw in jullie dorp (Rachid) | online (v2): 4.546 views |
+| 12 | `12_geen_sneeuw` | "Zelf geboekt" (versie 2, v1 was saai): je vader boekt zelf voor 400 euro, de koelbox heeft een eigen gordel, 16 graden en vader in zwembroek met skibril, hij maakt een eigen piste van ijs en melk, jij glijdt door het hek en de après-ski de koeienstront in; Nederland is wit en thuis ligt er een meter sneeuw in jullie dorp (Rachid) | **offline gehaald** door de gebruiker (deed het niet goed). Geen deel 2 van maken |
 | 13 | `13_kevin` | "Het is weer zover": kerstdiner bij de schoonfamilie, demente oma noemt je Kevin (de ex), zet je als Kevin in de familie-app; twist: je vriendin zegt het ook. Versie 2: opent met jou in de KEVIN-glittertrui (Rachid) | online (v2), net gepost |
-| 14 | `14_legendarisch` | "Het is weer zover": oud en nieuw in een loods, Bram belooft "legendarisch" (lag vorig jaar om 10 uur in de bosjes); urinoir om 12 uur, Bram zoent je crush; slot: Bram post een story met jou bij het urinoir, 2.000 views. Versie 2: opent met de knuffelende gast (Rachid). Cover sinds 21 dec: "Oud en nieuw met je vrienden" | klaar, **nog niet online** (post 31 dec) |
+| 14 | `14_legendarisch` | "Het is weer zover": oud en nieuw in een loods, Bram belooft "legendarisch" (lag vorig jaar om 10 uur in de bosjes); urinoir om 12 uur, Bram zoent je crush; slot: Bram post een story met jou bij het urinoir, 2.000 views. Versie 2: opent met de knuffelende gast. Versie 3 (21 dec, naar wat werkt): POV "oud en nieuw met je vrienden", je moeder vraagt of je een jas aandoet (jij: "Nee."), en de klap aan het eind: één van die 2.000 views is je moeder. Cover "Oud en nieuw met je vrienden" (Rachid, Julia) | klaar (v3), **als enige nog niet online** (post 31 dec) |
 | 15 | `15_buffet` | "Kan beter": all-in op wintersport, plastic kaas, schnitzel = schoenzool; twist: de mousse is jus; je vader smokkelt broodjes (Rachid) | online: 848 views |
-| 16 | `16_terugweg` | "Wintersport met je ouders, deel 2: de terugweg": vader wil de file voor zijn, de auto vol kaas, schnaps en een koekoeksklok, flitser (150 euro), op een tankstation in Duitsland moet jij op je zusje letten; de ouders rijden weg zonder haar en thuis om 12 uur blijkt Fleur nog bij de wc te staan. Slot: nog zes uur, "Het is weer zover" (Rachid) | klaar, **zo snel mogelijk posten** |
+| 16 | `16_terugweg` | "Wintersport met je ouders, deel 2: de terugweg": vader wil de file voor zijn, de auto vol kaas, schnaps en een koekoeksklok, flitser (150 euro), op een tankstation in Duitsland moet jij op je zusje letten; de ouders rijden weg zonder haar en thuis om 12 uur blijkt Fleur nog bij de wc te staan. Slot: nog zes uur, "Het is weer zover" (Rachid) | online sinds 21 dec |
 
 Views zoals ze op 21 december in het profielraster stonden. Ep 1, 2 en 4 vielen buiten de screenshot.
+Volgens de gebruiker staat op 21 december alles online behalve Legendarisch (ep 12 is weer offline gehaald).
 De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan voordat je het schema aanpast.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
@@ -299,11 +302,21 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
   - Timing helpt: wintersport scoorde in de kerstvakantie.
   - Plaats de covertekst in het midden (zie §5, Overig).
   - Daarom is ep 16 een deel 2 van de wintersport-hit, met dezelfde familie en stemmen.
+  - "Zelf geboekt" (ep 12, groene piste) haalde 4.500 views en is door de gebruiker offline gehaald: dat telt niet
+    als succes. Mik op de hit-categorie (10K+).
+- **TikTok Studio, Wintersport met je ouders (ep 11), na 31 uur:**
+  - 34K weergaven, 97,9% via "Voor jou", 31 nieuwe volgers;
+  - gemiddelde kijktijd 27,2 s (31% van 87 s), 20,4% kijkt hem helemaal af;
+  - **de meeste kijkers haken af op 0:01; op 0:03 kijkt nog 54%.** Daarna is de lijn bijna vlak;
+  - na ~18 uur kwam er een tweede golf views (TikTok duwt hem opnieuw).
+  - Les: de eerste 1-3 seconden beslissen alles. Het eerste beeld (ep 11 opende met een rustige auto op de weg)
+    moet het gekste beeld zijn, met een korte POV-tekst die je in één blik leest. Wie blijft na 3 s, kijkt door:
+    80-90 seconden is dus prima.
 
 ## 8. Openstaand
 
 - Feedback van de gebruiker op verteller Rachid (ep 10-16) is nog niet binnen. De views wel (zie §6 en §7).
-  Vraag nog om de cijfers uit TikTok Studio: kijkers na 2 s en gemiddelde kijktijd, vooral van ep 11 en 16.
+  De cijfers uit TikTok Studio van ep 11 staan in §7. Vraag na 48 uur om dezelfde screenshots van ep 16.
 - Volgende ideeën in de familieformule staan in `GROEIPLAN.md`.
 - Ep 12, 13 en 14 zijn opnieuw gemaakt (versie 2) na de feedback "saai en niet leuk om af te kijken". Alle drie
   openen nu met het gekste beeld en hebben om de paar seconden een klapper. Het verschil in views tussen v1 en v2
