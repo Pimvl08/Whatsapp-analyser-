@@ -231,6 +231,9 @@ broodjes, friet, erwten, worst, kool]`, vlaggetjes met de naam (`namen: {mousse:
 `n` = stapel), vlaggetje (prikker met `text`), schnitzel (`hap: true`, `vlag: "SCHNITZEL"`, `zool: true` = een
 schoenzool met paneermeel), mousse (coupe; `jus: true` = glanzend, `toef: false`, `lepel: true`), lepel (`vol` =
 kleur van wat erop ligt), broodje (`beleg: kaas|schnitzel|zool`), bordstapel (`n`).
+kaaswiel (hele kaas met korst en gaatjes; `r`, `korst`, `color`), koekoeksklok (houten klok, wijzerplaat naar -y;
+`vogel: true` = het gele vogeltje springt eruit), vrachtwagen (cabine + oplegger van 6,2 m, rijdt richting +x;
+`cab`, `color`).
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
 `steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.
@@ -250,6 +253,9 @@ alpen (sneeuw, bergen, een chalet met verlichte ramen op `chalet: [x, y]`, denne
 overdag, zonder maan: gebruik dan `light: day`),
 eetzaal (eetzaal van een skihotel: blokhutwanden, ramen met sneeuw en geruite gordijnen op `windows: [x, ...]`,
 gewei `gewei_x`, bord `tekst` (`tekst_w`, `tekst_z`), hanglampen `lamps: [[x, y], ...]`; achterwand op `back`).
+tankstation (snelwegtankstation: luifel met lichtgevende onderkant op 4 pilaren, twee pompen op x ±2,2,
+winkeltje met verlicht raam, wc-deur met bord "WC  1 €" op x 3,6, groen naambord `name` (standaard
+"TANKSTATION"), dennen erachter; `back` (standaard 7), `kleur`, `wall`).
 `road` met `sneeuw: true` = alles wit (Nederland onder de sneeuw); `exterior_night` met `sneeuw: false` =
 het huis zonder sneeuw (nat gras, stoep), mooi met `light: morning`.
 Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten), film (donker

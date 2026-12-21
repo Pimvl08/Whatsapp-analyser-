@@ -1199,6 +1199,37 @@ def prop(kind, q, parent=None):
             box((0.07, 0.012, 0.62), (0, -0.19, 0.2), "#2A2A30", 0, root, rot=(0, 38, 0))
             box((0.07, 0.38, 0.012), (0.17, 0, 0.415), "#2A2A30", 0, root, rot=(0, 0, 0))
             box((0.07, 0.025, 0.05), (-0.12, -0.2, 0.05), "#C9CDD2", 0.2, root, rough=0.2, spec=1.0)
+    elif k == "kaaswiel":  # heel wiel kaas (korst + lichte bovenkant met gaatjes)
+        r = q.get("r", 0.22)
+        cyl(r, 0.13, (0, 0, 0.065), q.get("korst", "#C98E1E"), root, seg=18, rough=0.45)
+        cyl(r * 0.93, 0.132, (0, 0, 0.066), q.get("color", "#F2C94C"), root, seg=18, rough=0.5)
+        rnd = random.Random(q.get("seed", 5))
+        for i in range(5):
+            a, d = rnd.uniform(0, math.tau), rnd.uniform(0.03, r * 0.7)
+            cyl(0.022, 0.01, (math.cos(a) * d, math.sin(a) * d, 0.132), "#D9A830", root, seg=8)
+    elif k == "koekoeksklok":  # houten huisje met wijzerplaat (voorkant -y); vogel: true = koekoek komt eruit
+        wood, dark = q.get("color", "#6B4226"), "#3E2614"
+        box((0.3, 0.14, 0.3), (0, 0, 0.15), wood, 0.15, root, name="klok")
+        box((0.2, 0.17, 0.03), (-0.09, 0, 0.33), dark, 0.1, root, rot=(0, -38, 0))
+        box((0.2, 0.17, 0.03), (0.09, 0, 0.33), dark, 0.1, root, rot=(0, 38, 0))
+        cyl(0.085, 0.02, (0, -0.075, 0.13), "#F4EEDD", root, rot=(90, 0, 0), seg=16)
+        box((0.012, 0.01, 0.065), (0, -0.088, 0.155), "#1A1A1A", 0, root)
+        box((0.05, 0.01, 0.012), (0.022, -0.088, 0.13), "#1A1A1A", 0, root)
+        box((0.07, 0.01, 0.06), (0, -0.075, 0.26), dark, 0.1, root, name="deurtje")
+        for x in (-0.06, 0.06):
+            box((0.006, 0.006, 0.22), (x, 0, -0.11), "#B08A3A", 0, root)
+            cyl(0.025, 0.09, (x, 0, -0.26), dark, root, seg=8)
+        if q.get("vogel"):
+            sphere(0.035, (0, -0.13, 0.26), "#F2C230", root, seg=(8, 6))
+            box((0.02, 0.03, 0.015), (0, -0.17, 0.26), "#E86A1B", 0.2, root)
+    elif k == "vrachtwagen":  # truck met oplegger, rijrichting +x
+        for x in (-3.4, -2.6, 0.2, 2.2):
+            for y in (-0.95, 0.95):
+                cyl(0.42, 0.3, (x, y, 0.42), "#1A1A1E", root, rot=(90, 0, 0), seg=14, rough=0.8)
+        box((1.4, 2.2, 2.2), (2.5, 0, 1.6), q.get("cab", "#D8202A"), 0.12, root, name="cabine")
+        box((0.05, 1.9, 0.8), (3.21, 0, 2.05), "#1E2633", 0.1, root, rough=0.1)
+        box((6.2, 2.3, 2.6), (-1.4, 0, 2.05), q.get("color", "#EEF1F4"), 0.05, root, name="oplegger")
+        box((6.22, 2.32, 0.25), (-1.4, 0, 0.82), "#5A5F68", 0.05, root)
     elif k == "melkpak":  # pak melk (wit met blauw); giet: true = er komt een witte straal uit (naar -z)
         box((0.09, 0.09, 0.2), (0, 0, 0.1), "#F6F6F2", 0.1, root)
         box((0.092, 0.092, 0.06), (0, 0, 0.09), q.get("band", "#3C7DD9"), 0.05, root)
@@ -2058,6 +2089,40 @@ def build_set(s):
             cyl(0.008, 1.2, (x, y, 3.6), "#1E1E22", None, seg=5)
             cyl(0.22, 0.22, (x, y, 2.95), "#C8202A", None, r2=0.06, seg=12)
             point((x, y, 2.75), 60, "#FFC98A", 0.25)
+    elif t == "tankstation":  # tankstation langs de snelweg, 's avonds: overkapping op y 0, winkel met wc op y = back
+        back = s.get("back", 7.0)
+        box((60, 60, 0.1), (0, 0, -0.05), "#2C2F36", 0, name="asphalt", rough=0.35)
+        for x in (-4.6, 4.6):
+            for y in (-2.0, 2.0):
+                box((0.3, 0.3, 4.2), (x, y, 2.1), "#C9CDD2", 0.1)
+        box((10.4, 5.4, 0.5), (0, 0, 4.45), "#EEF1F4", 0.05, name="kap")
+        box((10.42, 5.42, 0.18), (0, 0, 4.6), s.get("kleur", "#2E8C4F"), 0.05)
+        box((9.8, 4.8, 0.02), (0, 0, 4.19), "#FFFFFF", 0, emit=6, name="kaplicht")
+        for x in (-2.2, 2.2):
+            box((1.2, 0.6, 0.2), (x, 0, 0.1), "#9AA0A8", 0.05)
+            box((0.6, 0.4, 1.5), (x, 0, 0.95), "#F4F4F4", 0.1, name="pomp")
+            box((0.42, 0.42, 0.35), (x, 0, 1.4), s.get("kleur", "#2E8C4F"), 0.1)
+            box((0.3, 0.02, 0.18), (x, -0.21, 1.4), "#101820", 0, emit=3)
+            box((0.06, 0.06, 0.5), (x + 0.33, -0.1, 0.9), "#1A1A1E", 0.2)
+        box((12, 4, 3.6), (0, back + 2.0, 1.8), s.get("wall", "#D9D4CB"), 0.02, name="winkel")
+        box((5.0, 0.1, 2.2), (-2.0, back, 1.3), "#FFE9B8", 0, emit=2.5, name="etalage")
+        box((1.0, 0.12, 2.1), (3.6, back, 1.05), "#3C4A5A", 0.05, name="wcdeur")
+        wc = prop("sign", {"text": "WC  1 €", "w": 1.2, "h": 0.4, "size": 0.22, "color": "#1E5BB8", "ink": "#FFFFFF",
+                           "glow": 1.0, "ink_glow": 4}, None)
+        wc.location = (3.6, back - 0.08, 2.45)
+        sg = prop("sign", {"text": s.get("name", "TANKSTATION"), "w": 5.0, "h": 0.8, "size": 0.5, "color": s.get("kleur", "#2E8C4F"),
+                           "ink": "#FFFFFF", "glow": 1.2, "ink_glow": 6}, None)
+        sg.location = (-2.0, back - 0.1, 3.1)
+        point((0, 0, 3.8), 260, "#FFFFFF", 1.5)
+        point((-2.0, back - 1.5, 2.2), 120, "#FFE0A8", 1.0)
+        point((3.6, back - 1.2, 2.4), 60, "#FFE0A8", 0.6)
+        rnd = random.Random(3)
+        for i in range(14):  # donkere dennen rondom
+            x, y = rnd.uniform(-22, 22), rnd.uniform(back + 5, back + 14)
+            sz = rnd.uniform(2.0, 3.2)
+            cyl(0.12 * sz, 0.5 * sz, (x, y, 0.25 * sz), "#3A2A1C", None, seg=6)
+            for (r_, z_) in ((0.7, 0.9), (0.55, 1.5), (0.38, 2.0)):
+                cyl(r_ * sz, 0.8 * sz, (x, y, z_ * sz), "#1E3B2A", None, r2=0.0, seg=7, rough=0.9)
     elif t == "snackbar":
         box((40, 40, 0.1), (0, 0, -0.05), "#2C2F36", 0, name="asphalt", rough=0.35)
         box((40, 1.6, 0.16), (0, 1.9, 0.08), "#6B6E75", 0.05, name="stoep")

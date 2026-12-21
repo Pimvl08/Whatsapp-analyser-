@@ -82,15 +82,15 @@ vooraf goedgekeurd te worden.
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-15 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Verteller ep 10-16 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
 | Oma | Johanna | `F6nGuJbivpy6qJE45XFS` |
 | Vriendin | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard | John | `g02xX6ZwDQb1FkIzlRx9` |
-| Vader (ep 11, 12, 15) | Ridge | `F3GlMntvm6GTykIglZ1K` |
-| Moeder (ep 11, 12, 14, 15) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
-| Zusje (ep 11, 12, 15) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
+| Vader (ep 11, 12, 15, 16) | Ridge | `F3GlMntvm6GTykIglZ1K` |
+| Moeder (ep 11, 12, 14, 15, 16) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
+| Zusje (ep 11, 12, 15, 16) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
 | Schoonvader (ep 13) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
 | Vriend Bram, hype (ep 14) | Dex | `SpRzmdV0YTgetjcWNbpH` |
 | Dronken gast bij het urinoir (ep 14) | Marvin | `XWw6BayktH5jsnELw9Bc` |
@@ -232,6 +232,9 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 ### Overig
 - **Cover:** `cover: {shot: N, ...}` telt vanaf 0, over de shots **na** `cut: true`. Kies een herkenbaar beeld met twee
   personages en niet te veel tekst. De cover is het **laatste** beeld van de shot; wil je het eerste, zet dan `variant: 0`.
+- **Covertekst op `y: 0.55`-`0.7`, nooit bovenaan.** Het profielraster van TikTok snijdt de cover bij tot 3:4: alleen
+  ongeveer y 0.125-0.875 is zichtbaar. Bij ep 12, 13 en 15 stond de tekst op y 0.05 en viel hij in het raster weg.
+  De hits (ep 10, 11) hadden hem op 0.68.
 - **Ondertitels:** staan op ~68% hoogte. Zet tekst in beeld (zoals KEVIN op de trui) dus hoger, anders valt hij weg.
 - **Ondertitels (lengte):** te lange woorden worden automatisch kleiner gezet ("NEGENTIENACHTENNEGENTIG").
 - **Whisper** verhoort zich soms ("Tering" wordt "Dering"). Dat is niet erg zolang de echte opname klopt.
@@ -251,18 +254,20 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 2 | `02_oud_en_nieuw` | Oudejaarsavond: jouw vuurwerk | online (met betaalde views) |
 | 3 | – | Kerst kater | **geschrapt** (saai), niet opnieuw maken |
 | 4 | `04_ex_appen` | Oud en nieuw: niet je ex appen (Daan) | online, **niet opnieuw maken** |
-| 5 | `05_oma_80` | Drank en om 7 uur op voor oma's verjaardag (Milan) | online |
-| 6 | `06_tentamen` | Nachtje doorhalen voor je tentamen | klaar |
-| 7 | `07_maandag` | Maandag zuipen, 6 uur werken, blut, vriendin boos, ontslagen | klaar |
-| 8 | `08_karin` | Filmavond, de boys appen, scharrel Karin, vriendin komt erachter | klaar |
-| 9 | `09_over_5_min` | "Ben er over 5 min" (absurd, eigen verhaal) | klaar |
-| 10 | `10_rijexamen` | Je vierde rijexamen, examinator Gerard (Rachid) | klaar |
-| 11 | `11_wintersport` | "Het is weer zover": 14 uur in de auto met je ouders, skis vergeten (Rachid) | klaar |
-| 12 | `12_geen_sneeuw` | "Zelf geboekt" (versie 2, v1 was saai): je vader boekt zelf voor 400 euro, de koelbox heeft een eigen gordel, 16 graden en vader in zwembroek met skibril, hij maakt een eigen piste van ijs en melk, jij glijdt door het hek en de après-ski de koeienstront in; Nederland is wit en thuis ligt er een meter sneeuw in jullie dorp (Rachid) | klaar (v2)
-| 13 | `13_kevin` | "Het is weer zover": kerstdiner bij de schoonfamilie, demente oma noemt je Kevin (de ex), zet je als Kevin in de familie-app; twist: je vriendin zegt het ook. Versie 2: opent met jou in de KEVIN-glittertrui (Rachid) | klaar (v2)
-| 14 | `14_legendarisch` | "Het is weer zover": oud en nieuw in een loods, Bram belooft "legendarisch" (lag vorig jaar om 10 uur in de bosjes); urinoir om 12 uur, Bram zoent je crush; slot: Bram post een story met jou bij het urinoir, 2.000 views. Versie 2: opent met de knuffelende gast (Rachid) | klaar (v2)
-| 15 | `15_buffet` | "Kan beter": all-in op wintersport, plastic kaas, schnitzel = schoenzool; twist: de mousse is jus; je vader smokkelt broodjes (Rachid) | klaar |
+| 5 | `05_oma_80` | Drank en om 7 uur op voor oma's verjaardag (Milan) | online: **8.533 views** |
+| 6 | `06_tentamen` | Nachtje doorhalen voor je tentamen | klaar, **nog niet online** |
+| 7 | `07_maandag` | Maandag zuipen, 6 uur werken, blut, vriendin boos, ontslagen | online: 1.790 views |
+| 8 | `08_karin` | Filmavond, de boys appen, scharrel Karin, vriendin komt erachter | online: 3.830 views |
+| 9 | `09_over_5_min` | "Ben er over 5 min" (absurd, eigen verhaal) | online: 1.699 views |
+| 10 | `10_rijexamen` | Je vierde rijexamen, examinator Gerard (Rachid) | online: **9.334 views** |
+| 11 | `11_wintersport` | "Het is weer zover": 14 uur in de auto met je ouders, skis vergeten (Rachid) | online: **32.800 views (grootste hit)** |
+| 12 | `12_geen_sneeuw` | "Zelf geboekt" (versie 2, v1 was saai): je vader boekt zelf voor 400 euro, de koelbox heeft een eigen gordel, 16 graden en vader in zwembroek met skibril, hij maakt een eigen piste van ijs en melk, jij glijdt door het hek en de après-ski de koeienstront in; Nederland is wit en thuis ligt er een meter sneeuw in jullie dorp (Rachid) | online (v2): 4.546 views |
+| 13 | `13_kevin` | "Het is weer zover": kerstdiner bij de schoonfamilie, demente oma noemt je Kevin (de ex), zet je als Kevin in de familie-app; twist: je vriendin zegt het ook. Versie 2: opent met jou in de KEVIN-glittertrui (Rachid) | online (v2), net gepost |
+| 14 | `14_legendarisch` | "Het is weer zover": oud en nieuw in een loods, Bram belooft "legendarisch" (lag vorig jaar om 10 uur in de bosjes); urinoir om 12 uur, Bram zoent je crush; slot: Bram post een story met jou bij het urinoir, 2.000 views. Versie 2: opent met de knuffelende gast (Rachid). Cover sinds 21 dec: "Oud en nieuw met je vrienden" | klaar, **nog niet online** (post 31 dec) |
+| 15 | `15_buffet` | "Kan beter": all-in op wintersport, plastic kaas, schnitzel = schoenzool; twist: de mousse is jus; je vader smokkelt broodjes (Rachid) | online: 848 views |
+| 16 | `16_terugweg` | "Wintersport met je ouders, deel 2: de terugweg": vader wil de file voor zijn, de auto vol kaas, schnaps en een koekoeksklok, flitser (150 euro), op een tankstation in Duitsland moet jij op je zusje letten; de ouders rijden weg zonder haar en thuis om 12 uur blijkt Fleur nog bij de wc te staan. Slot: nog zes uur, "Het is weer zover" (Rachid) | klaar, **zo snel mogelijk posten** |
 
+Views zoals ze op 21 december in het profielraster stonden. Ep 1, 2 en 4 vielen buiten de screenshot.
 De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan voordat je het schema aanpast.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
@@ -283,10 +288,23 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 - **De ex-video bleef op ~16 views hangen.** Gevraagd is om in TikTok Studio de verkeersbronnen en de accountstatus te
   checken. Die cijfers zijn nog niet binnen.
 - Een video die goed loopt krijgt een **deel 2**. Reacties zijn gratis ideeën voor nieuwe video's.
+- **Wat werkt (views op 21 december):**
+  - De hits gaan over **familie of een gezagsfiguur** in een situatie die iedereen kent: wintersport met je ouders
+    (32,8K), je vierde rijexamen (9,3K), oma wordt 80 (8,5K), je vader boekt zelf (4,5K).
+  - Verhalen over vrienden en relaties scoren lager: Karin (3,8K), één biertje op maandag (1,8K),
+    ben er over 5 min (1,7K), het buffet (848).
+  - Werkende covertekst = **de situatie in 3-4 woorden**: "WINTERSPORT MET JE OUDERS", "JE VIERDE RIJEXAMEN",
+    "OMA WORDT 80". Vragen of vage teksten ("WIE IS KARIN?!") werken minder.
+  - Veel pingpong tussen de ouders, en de klap komt bij **jou** terecht.
+  - Timing helpt: wintersport scoorde in de kerstvakantie.
+  - Plaats de covertekst in het midden (zie §5, Overig).
+  - Daarom is ep 16 een deel 2 van de wintersport-hit, met dezelfde familie en stemmen.
 
 ## 8. Openstaand
 
-- Feedback van de gebruiker op verteller Rachid (ep 10-15) en de TikTok-cijfers zijn nog niet binnen. Vraag ernaar.
+- Feedback van de gebruiker op verteller Rachid (ep 10-16) is nog niet binnen. De views wel (zie §6 en §7).
+  Vraag nog om de cijfers uit TikTok Studio: kijkers na 2 s en gemiddelde kijktijd, vooral van ep 11 en 16.
+- Volgende ideeën in de familieformule staan in `GROEIPLAN.md`.
 - Ep 12, 13 en 14 zijn opnieuw gemaakt (versie 2) na de feedback "saai en niet leuk om af te kijken". Alle drie
   openen nu met het gekste beeld en hebben om de paar seconden een klapper. Het verschil in views tussen v1 en v2
   is nog niet bekend.

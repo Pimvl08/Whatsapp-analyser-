@@ -28,32 +28,49 @@ Ik heb de video uit elkaar gehaald (98 sec, 46 shots, ~145 woorden):
 
 **Profielfoto:** close-up van "jij" (oranje hoodie). Die maak ik met de studio.
 
+## Wat werkt: de views (21 december)
+
+| Video | Views |
+|---|---|
+| Wintersport met je ouders (`11_wintersport`) | **32.800** |
+| Je vierde rijexamen (`10_rijexamen`) | **9.334** |
+| Oma wordt 80 (`05_oma_80`) | **8.533** |
+| Zelf geboekt (`12_geen_sneeuw`, v2) | 4.546 |
+| Wie is Karin?! (`08_karin`) | 3.830 |
+| Eén biertje op maandag (`07_maandag`) | 1.790 |
+| Ben er over 5 min (`09_over_5_min`) | 1.699 |
+| Kan beter (`15_buffet`) | 848 |
+| Je heet Kevin (`13_kevin`, v2) | net gepost, telt nog niet mee |
+
+**Lessen:**
+1. **Familie of een gezagsfiguur + een situatie die iedereen kent** wint: je ouders, de examinator, oma.
+   Vrienden en relaties (Karin, maandag, over 5 min) scoren de helft of minder.
+2. **Covertekst = de situatie in 3-4 woorden**, het liefst "[situatie] met je [ouders/vrienden]":
+   "WINTERSPORT MET JE OUDERS", "JE VIERDE RIJEXAMEN", "OMA WORDT 80". Geen vraag en niks vaags.
+3. **Covertekst in het midden** (`y: 0.55`-`0.7`). Het profielraster snijdt boven en onder een stuk af:
+   bij Zelf geboekt, Kevin en Kan beter viel de tekst bovenaan weg.
+4. **Pingpong tussen de ouders** en de klap komt bij **jou** terecht ("Jij zou ze meenemen").
+5. **Timing:** wintersport scoorde in de week dat half Nederland zelf in de auto zat.
+6. **Een hit krijgt een deel 2**, met dezelfde familie, stemmen en het zinnetje "Het is weer zover".
+
 ## Schema voor de komende weken
 
-Vandaag is het 18 december. Kerst en oud & nieuw zijn de grootste gesprekken van het jaar: daar meteen op inspringen.
+Vandaag is het maandag 21 december. Alles hieronder staat al online, behalve wat "klaar" of "idee" heet.
 
 | Datum | Video | Status |
 |---|---|---|
-| **vr 19 dec, 18:00** | Eerste kerst bij haar ouders (`01_kerst_schoonouders`) | **online** (met betaalde views) |
-| **za 20 dec, 20:30** | Wie is Karin?! (`08_karin`): filmavond met je vriendin, de boys appen, je scharrel belt en je vriendin zet hem op de luidspreker. Drama + twist aan het eind | **klaar** |
-| **zo 21 dec, 19:30** | Het is weer zover (`11_wintersport`): veertien uur in de auto met je ouders. Ruzie over het gas, de weg en wie er rijdt, je zusje kotst in je capuchon en bij het chalet blijken de ski's nog thuis in de gang te staan. Jij zou ze meenemen. Post op de eerste zondag van de kerstvakantie: half Nederland zit dit weekend zelf in de auto naar de sneeuw | **klaar** |
-| zo 21 dec | Kerstcadeau van je schoonmoeder | idee |
-| **ma 22 dec, 18:00** | Eén biertje op maandag (`07_maandag`): om 6 uur werken, blut van de rondjes, vriendin boos, ontslagen. Post op een maandag | **klaar** |
-| **wo 24 dec, 20:30** | Je heet Kevin (`13_kevin`): "Het is weer zover." Kerstdiner bij haar familie. Haar demente oma weet niks meer, behalve de naam van de ex: Kevin. Naamkaartje met hartje, een kalkoenpoot in oma's glas, oma zet je als Kevin in de familie-app, een gebreide KEVIN-trui in glitters, en dan zegt je vriendin het ook. Slot: een jaar later weet oma eindelijk je naam, bij haar nieuwe vriendje. Versie 2 opent met jou in die trui. Post op kerstavond: morgen zit iedereen zelf bij de schoonfamilie | **klaar** |
-| **do 25 dec, 12:30** | Oma wordt 80 (`05_oma_80`): drank, om 7 uur op en een oma die harder gaat dan jij. Kerstochtend zit half Nederland brak bij familie | **online sinds 18 dec** |
-| **vr 26 dec, 20:30** | Zelf geboekt (`12_geen_sneeuw`, versie 2): "Het is weer zover." Je vader boekt de wintersport zelf. Vierhonderd euro, de koelbox krijgt een eigen gordel, alles is groen en het is 16 graden. Vader ligt in zijn zwembroek met skibril op, gooit ijs en melk op het gras "voor de kleur", en jij glijdt door het hek en de après-ski de koeienstront in. Oma appt: Nederland is wit. Thuis op het journaal: een meter sneeuw in jullie dorp. Vader: "Volgend jaar boek ik gewoon weer zelf!" Tweede kerstdag ligt iedereen op de bank te scrollen en vertrekt half Nederland de dag erna naar de sneeuw | **klaar** |
-| **za 27 dec, 19:55** | Ben er over 5 min (`09_over_5_min`): je appt dat je onderweg bent terwijl je nog in bed ligt. Fiets van je zusje, een brug die opengaat, oma op de scootmobiel en een twist. Post om 19:55, net als het eerste appje | **klaar** |
-| **zo 28 dec, 18:00** | Kan beter (`15_buffet`): "Het is weer zover." All-in op wintersport. Plastic kaas die niet buigt, een schnitzel die niet te bikken is (een schoenzool met paneermeel, hij piept), je vader op zijn vierde bord: "Het is allemaal GRATIS!" Twist: de chocolademousse is jus. De volgende ochtend smokkelt je vader twaalf broodjes in zijn skijas. Slot: "Kan beter." Post om 18:00, als de eetzaal opengaat: het eerste weekend van de kerstvakantie zit half Nederland zelf aan dat buffet | **klaar** |
-| **ma 29 dec, 18:00** | Oudejaarsavond: jouw vuurwerk (`02_oud_en_nieuw`) | **online** (met betaalde views) |
-| **di 30 dec, 19:30** | Je vierde rijexamen (`10_rijexamen`): examinator Gerard lacht nooit. Auto slaat af, ruitenwissers in plaats van richting, drie rondjes op de rotonde, perfect fileparkeren en dan recht in de auto van Gerard. Nieuwe verteller (Rachid) die echt chagrijnig vloekt. Post op een dinsdag, net als in het verhaal | **klaar** |
-| **wo 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 2): "Het is weer zover." Bram belooft dat oud en nieuw legendarisch wordt (vorig jaar lag hij om tien uur in de bosjes). Zestig euro voor een loods, overhemd bij min vijf, muntjes, om twaalf uur sta je bij het urinoir met een dronken gast die wil knuffelen, en Bram zoent jouw crush. Thuis: Bram post een story, met jou en die gast op de achtergrond. Tweeduizend views. Post op oudejaarsdag rond de lunch, als iedereen zijn avond plant | **klaar** |
-| **do 1 jan, 12:30** | Oud en nieuw: niet je ex appen (`04_ex_appen`): iedereen ligt dan brak in bed te scrollen | **online** |
-| vr 2 jan | Goede voornemens: dag 1 in de sportschool | idee |
-| **zo 4 jan, 20:30** | Nachtje doorhalen voor je tentamen (`06_tentamen`): zondagavond voor school weer begint; in de tentamenweken van januari nog een keer pushen | **klaar** |
-| ma 5 jan | Eerste werkdag na de vakantie | idee |
+| **di 22 dec, 19:30** | Wintersport met je ouders, deel 2: de terugweg (`16_terugweg`): "Het is weer zover." Vader wil om vier uur weg "want deze keer staan we er NIET in", de auto zit vol kaas, schnaps en een koekoeksklok, moeder en vader pingpongen over 120 of 80, flits: 150 euro. Bij een tankstation in Duitsland moet jij op je zusje letten. Achterin heb je eindelijk ruimte. Zes uur stilte. Thuis om 12 uur: "Waar is Fleur?" 47 gemiste oproepen en een spraakbericht: ze staat nog bij de wc. In Duitsland. Nog zes uur. Post zo snel mogelijk, terwijl deel 1 nog rondgaat | **klaar** |
+| do 24 dec | Kerst met je ouders (bijv. gourmetten: vader verbrandt alles, oom politiek, oma op de familie-app) | idee |
+| wo 30 dec | Oud en nieuw met je ouders (vader en het vuurwerk, moeder en de oliebollen) | idee |
+| **do 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 2, cover nu "Oud en nieuw met je vrienden"): Bram belooft dat oud en nieuw legendarisch wordt, jij staat om twaalf uur bij het urinoir en Bram zoent jouw crush. Post op oudejaarsdag rond de lunch | **klaar** |
+| **zo 3 jan, 20:30** | Nachtje doorhalen voor je tentamen (`06_tentamen`): zondagavond voordat school weer begint | **klaar** |
+| jan | Je vader leert je autorijden (rijexamen + ouders: twee hits in één) | idee |
+| jan | Wintersport met je ouders, deel 3 (skiles van je vader) als deel 2 goed loopt | idee |
+
+Online, al eerder gepost: ep 1, 2, 4, 5, 7 tot en met 13 en 15 (zie de tabel hierboven).
 
 Wil je de "idee"-video's ook? Stuur me een berichtje, dan schrijf en render ik ze. Hoe eerder, hoe beter:
-kerstvideo's na 26 december hebben weinig zin meer.
+kerstvideo's na 26 december hebben weinig zin meer. Kies eerst de ideeën met je ouders: die scoren het best.
 
 Daarna **4-5 video's per week**. In het begin is volume het belangrijkste: elke video is een lot in de loterij van de For You-pagina.
 
@@ -85,6 +102,14 @@ het verhaal naspeelt in plaats van voorleest. Schrijf daarom:
 - Mik op 60-90 seconden en 180-300 woorden.
 
 ## Ideeën-voorraad (verhalen die bijna iedereen kent)
+
+**Met je ouders (scoort het best, eerst deze)**
+- Gourmetten met je ouders: vader verbrandt alles, het pannetje van oma vat vlam
+- Oud en nieuw met je ouders: vader en het vuurwerk, moeder en de oliebollen
+- Je vader leert je autorijden op een lege parkeerplaats
+- Je moeder op de familie-app: spraakberichten van vier minuten
+- Wintersport met je ouders, deel 3: skiles van je vader
+- Je ouders komen je ophalen van een feestje, en ze komen binnen
 
 **Jong & uitgaan (nieuw)**
 - Je eerste keer in de kroeg met je nep-ID
