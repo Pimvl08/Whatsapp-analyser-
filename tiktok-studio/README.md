@@ -173,14 +173,15 @@ Handige extra's:
   en verder wisselt het tempo en de toonhoogte per zin, zodat de stem niet vlak klinkt.
 - `intonatie: 2.0` per shot: deze zin extra veel melodie.
 - `chat: {...}`: in plaats van een 3D-beeld een chatscherm (zie `studio/chat.py` voor alle opties:
-  berichten, groepsapp, filmpje, foto (`foto: sneeuw` = een straat onder de sneeuw), "Gelezen", typ-puntjes,
-  tekst in het invoerveld). Werkt ook met `then:`. `{info: "Papa heeft de groep verlaten"}` = grijze
+  berichten, groepsapp, filmpje, foto (`foto: sneeuw` = een straat onder de sneeuw; `foto: "afleveringen/beelden/x.jpg"`
+  = een echt plaatje, bv. een beeld uit de video zelf, met `foto_y` (0-1) voor welk stuk je ziet), "Gelezen", typ-puntjes,
+  tekst in het invoerveld). Werkt ook met `then:`. Wordt het plaatje later vervangen, dan tekent de chat zichzelf opnieuw. `{info: "Papa heeft de groep verlaten"}` = grijze
   systeemregel in het midden.
 - `tint: "#FF1E1E"`: knipperend gekleurd licht over het beeld (alarm, politie, disco).
 - `flash: true`: witte flits bij de overgang naar deze shot.
 
 **Personages:** `jij`, `vriendin`, `vader`, `moeder`, `oma`, `vriend`, `vriend2`, `broertje`, `tante`, `baas`,
-`buurman`, `hond`. Aanpassen per aflevering via `cast:` (bv. `moeder: {hat: santa}`). Een nieuw personage op basis
+`buurman`, `hond` (kersttruitje: `trui: "#C8202A"`). Aanpassen per aflevering via `cast:` (bv. `moeder: {hat: santa}`). Een nieuw personage op basis
 van een bestaand: `cast: {daan: {preset: vriend, top: "#2D5BA8", hat: party}}`. Hoeden: santa, party, cap,
 muts (`hat_color`, `pompon: "#E8459A"`). Skibril op de muts: `skibril: true`.
 
@@ -235,7 +236,9 @@ kleur van wat erop ligt), broodje (`beleg: kaas|schnitzel|zool`), bordstapel (`n
 kaaswiel (hele kaas met korst en gaatjes; `r`, `korst`, `color`), koekoeksklok (houten klok, wijzerplaat naar -y;
 `vogel: true` = het gele vogeltje springt eruit), vrachtwagen (cabine + oplegger van 6,2 m, rijdt richting +x;
 `cab`, `color`), zaag (handzaag, blad langs +x; `color`), paal (rood-witte parkeerpaal; `h`, `scheef` = graden
-schuin na een botsing), kruk (krukje; `h`, `color`).
+schuin na een botsing), kruk (krukje; `h`, `color`), kerstbal (`r`, `color`), boeken (stapel van `n` boeken),
+theedoek (geruit, hangt naar beneden; vasthouden met `hold: {type: theedoek, scale: 1.1}`), garnaal (rauw = grijs,
+`color` voor gaar), pizzadoos (`text`, `open: true` = met pizza), vlammen (`size`, `n`).
 tree: `versiering: false` = kale boom zonder ballen en piek, `color` (bv. bruin = dood), `glans: true` = plastic,
 `breed: 0.4` = smal (ingepakt), `net: true` = witte netbanden. Liggend op een autodak: `rot: [0, -90, 0]`.
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).

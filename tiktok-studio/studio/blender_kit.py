@@ -578,6 +578,14 @@ def dog(spec, loc=(0, 0, 0), rot=0.0):
             sphere(0.01, (sx * 0.08 + 0.012, -0.178, 0.07), "#FFFFFF", h, emit=0.5)
     if spec.get("mouth") == "tongue":
         box((0.07, 0.05, 0.1), (0.02, -0.27, -0.16), "#E0606A", 0.3, h)
+    if spec.get("trui"):  # kersttruitje (kleur), met witte band en glitters
+        tc = spec["trui"]
+        box((0.38, 0.5, 0.33), (0, -0.02, 0.43), tc, 0.3, root, name="truitje")
+        box((0.39, 0.12, 0.34), (0, -0.04, 0.43), "#F2F2F2", 0.3, root, name="truiband")
+        rnd = random.Random(8)
+        for i in range(18):
+            sphere(0.008, (rnd.choice((-1, 1)) * 0.195, rnd.uniform(-0.25, 0.2), rnd.uniform(0.3, 0.58)),
+                   rnd.choice(["#FFD34D", "#FFFFFF"]), root, emit=4, seg=(5, 3))
     return root
 
 # ---------------------------------------------------------------- props
@@ -1224,6 +1232,61 @@ def prop(kind, q, parent=None):
         cyl(0.2, 0.05, (0, 0, h), c, root, seg=12)
         for a in (45, 135, 225, 315):
             cyl(0.025, h, (math.cos(math.radians(a)) * 0.13, math.sin(math.radians(a)) * 0.13, h / 2), c, root, seg=6)
+    elif k == "kerstbal":  # glimmende kerstbal met dopje; r = straal
+        r = q.get("r", 0.08)
+        sphere(r, (0, 0, r), q.get("color", "#D8202A"), root, seg=(14, 10), rough=0.15, spec=1.0)
+        cyl(r * 0.25, r * 0.25, (0, 0, r * 2.05), "#D9B23A", root, seg=8, rough=0.2, spec=0.9)
+    elif k == "boeken":  # stapel boeken (n), om een fototoestel op te zetten
+        rnd = random.Random(q.get("seed", 3))
+        z = 0.0
+        for i in range(q.get("n", 4)):
+            th = rnd.uniform(0.04, 0.07)
+            w, d = rnd.uniform(0.26, 0.34), rnd.uniform(0.19, 0.24)
+            c = rnd.choice(["#7A2E2E", "#2E4F7A", "#3F6B3A", "#B8862E", "#5A3A6E", "#2B2B30"])
+            box((w, d, th), (rnd.uniform(-0.02, 0.02), 0, z + th / 2), c, 0.1, root, rot=(0, 0, rnd.uniform(-8, 8)))
+            box((w - 0.02, d + 0.004, th * 0.7), (0.012, 0, z + th / 2), "#F2EBDD", 0.05, root, rot=(0, 0, 0))
+            z += th
+        root["top"] = z
+    elif k == "theedoek":  # geruite theedoek die naar beneden hangt (vasthouden met hold)
+        c = q.get("color", "#C8202A")
+        w, h = q.get("w", 0.42), q.get("h", 0.55)
+        box((w, 0.012, h), (0, 0, -h / 2), "#F4F1EA", 0.05, root, name="doek")
+        for i in range(3):
+            zz = -h * (0.2 + 0.3 * i)
+            box((w + 0.004, 0.016, 0.045), (0, 0, zz), c, 0, root)
+        for xx in (-w * 0.3, 0, w * 0.3):
+            box((0.045, 0.016, h + 0.004), (xx, 0, -h / 2), c, 0, root)
+    elif k == "garnaal":  # garnaal in een boogje; rauw = grijs (standaard), gaar = roze (color)
+        c = q.get("color", "#A9B4BC")
+        for i in range(7):
+            a = math.radians(-20 + i * 32)
+            rr = 0.055 * (1 - i * 0.09)
+            sphere(rr, (math.cos(a) * 0.075, 0, math.sin(a) * 0.075 + 0.06), c, root, scale=(1, 0.85, 1),
+                   seg=(8, 6), rough=0.25, spec=0.7)
+        for sx in (-0.02, 0.02):  # staartvin
+            box((0.05, 0.012, 0.03), (0.07 + sx, 0, -0.005), _shade(c, 0.85), 0.1, root, rot=(0, -12 if sx > 0 else -48, 0))
+        sphere(0.012, (-0.02, -0.04, 0.16), "#1A1A1A", root, seg=(6, 4))
+    elif k == "pizzadoos":  # platte doos met PIZZA erop; open: true = deksel omhoog met pizza erin
+        w = q.get("w", 0.42)
+        box((w, w, 0.05), (0, 0, 0.025), "#E7D3A8", 0.05, root)
+        if q.get("open"):
+            cyl(w * 0.45, 0.02, (0, 0, 0.055), "#E8B04A", root, seg=20)
+            cyl(w * 0.4, 0.021, (0, 0, 0.058), "#C8382A", root, seg=20)
+            rnd = random.Random(2)
+            for i in range(7):
+                a, d = rnd.uniform(0, math.tau), rnd.uniform(0.02, w * 0.33)
+                cyl(0.025, 0.01, (math.cos(a) * d, math.sin(a) * d, 0.07), "#8E2A22", root, seg=8)
+            box((w, 0.01, w), (0, w / 2, w / 2 + 0.05), "#E7D3A8", 0.05, root, name="deksel")
+        else:
+            text3d(q.get("text", "PIZZA"), 0.085, (0, 0, 0.052), q.get("ink", "#C8202A"), root, rot=(0, 0, 0), extrude=0.003)
+    elif k == "vlammen":  # vlammetjes (oranje/geel, gloeiend); n, size
+        rnd = random.Random(q.get("seed", 6))
+        s = q.get("size", 0.3)
+        for i in range(q.get("n", 7)):
+            x, y = rnd.uniform(-1, 1) * s, rnd.uniform(-0.4, 0.4) * s
+            hh = rnd.uniform(0.6, 1.4) * s
+            cyl(0.32 * s, hh, (x, y, hh / 2), "#FF6A1A", root, r2=0.0, seg=7, emit=14)
+            cyl(0.18 * s, hh * 0.65, (x, y - 0.02, hh * 0.33), "#FFD34D", root, r2=0.0, seg=7, emit=20)
     elif k == "kaaswiel":  # heel wiel kaas (korst + lichte bovenkant met gaatjes)
         r = q.get("r", 0.22)
         cyl(r, 0.13, (0, 0, 0.065), q.get("korst", "#C98E1E"), root, seg=18, rough=0.45)

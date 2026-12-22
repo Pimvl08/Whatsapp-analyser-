@@ -287,6 +287,11 @@ def render_all(shots, cache, preview):
     def need(spec):
         fn, w, h, smp = spec_file(spec, preview)
         if "chat" in spec:  # chatscherm: direct met Pillow tekenen op volle resolutie
+            # een foto uit een bestand telt mee in de naam: is het plaatje nieuw, dan wordt de chat opnieuw getekend
+            fotos = [m["foto"] for m in spec["chat"].get("msgs", []) if isinstance(m.get("foto"), str)]
+            stamps = [os.path.getmtime(os.path.join(ROOT, f)) for f in fotos if os.path.isfile(os.path.join(ROOT, f))]
+            if stamps:
+                fn = spec_file(dict(spec, _fotos=stamps), preview)[0]
             fn = "c_" + fn[2:]
             if not os.path.exists(os.path.join(rdir, fn)):
                 chat.draw(spec["chat"], SRC_W, SRC_H, os.path.join(rdir, fn))

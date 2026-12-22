@@ -82,15 +82,15 @@ vooraf goedgekeurd te worden.
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-18 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Verteller ep 10-20 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
 | Oma | Johanna | `F6nGuJbivpy6qJE45XFS` |
 | Vriendin | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard | John | `g02xX6ZwDQb1FkIzlRx9` |
-| Vader (ep 11, 12, 15-18) | Ridge | `F3GlMntvm6GTykIglZ1K` |
-| Moeder (ep 11, 12, 14-18) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
-| Zusje (ep 11, 12, 15, 16) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
+| Vader (ep 11, 12, 15-20) | Ridge | `F3GlMntvm6GTykIglZ1K` |
+| Moeder (ep 11, 12, 14-20) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
+| Zusje (ep 11, 12, 15, 16, 19) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
 | Schoonvader (ep 13) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
 | Vriend Bram, hype (ep 14) | Dex | `SpRzmdV0YTgetjcWNbpH` |
 | Dronken gast bij het urinoir (ep 14) | Marvin | `XWw6BayktH5jsnELw9Bc` |
@@ -270,6 +270,8 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 16 | `16_terugweg` | "Wintersport met je ouders, deel 2: de terugweg": vader wil de file voor zijn, de auto vol kaas, schnaps en een koekoeksklok, flitser (150 euro), op een tankstation in Duitsland moet jij op je zusje letten; de ouders rijden weg zonder haar en thuis om 12 uur blijkt Fleur nog bij de wc te staan. Slot: nog zes uur, "Het is weer zover" (Rachid) | online sinds 21 dec |
 | 17 | `17_kerstboom` | "Kerstboom met je vader": op 22 december half geld, de laatste boom is vier meter, op het dak (jij houdt hem vast door het raam), past niet door de deur, vader zaagt tot zestig centimeter op een kruk; de volgende ochtend zijn alle bomen gratis (Rachid, Ridge, Julia) | klaar, post di 22 dec 12:30 |
 | 18 | `18_autorijden` | "Autorijden met je vader": lege parkeerplaats met één paal, vader dertig jaar schadevrij, moeder filmt voor de familie-app; jij rijdt tegen de paal, vader rijdt achteruit tegen dezelfde paal; slot: "Papa heeft de groep verlaten" (Rachid, Ridge, Julia) | klaar, post di 22 dec 19:30 |
+| 19 | `19_kerstfoto` | "Kerstfoto met je moeder": iedereen in dezelfde glittertrui (ook de hond), camera op een stapel boeken met de timer; foto 1 vader in de boom, foto 2 Fleur op haar telefoon, foto 3 jij knippert, je "normale lach", de hond eet een kerstbal; foto 47 is perfect maar mama knippert, dus ze zet het chaoskiekje in de familie-app ("Spontaan kiekje"). Opent met dat kiekje; slot: volgend jaar in pyjama's (Rachid, Julia, Ridge, Esmee) | klaar, post wo 23 dec 12:30 |
+| 20 | `20_gourmetten` | "Gourmetten met je vader": GRILLMEESTER-shirt (zelf gedrukt), de grillplaat is van hem, jouw garnaal blijft rauw, zijn biefstuk is zwart ("een korstje"), rookalarm en theedoeken, oma wappert mee; vader eet jouw garnaal op, de buurvrouw appt over de brandweer, pizza; slot: "Volgend jaar koop ik een GROTERE!" (Rachid, Ridge, Julia, Johanna) | klaar, post wo 23 dec 19:30 |
 
 Views zoals ze op 21 december in het profielraster stonden. Ep 1, 2 en 4 vielen buiten de screenshot.
 Volgens de gebruiker staat op 21 december alles online behalve Legendarisch (ep 12 is weer offline gehaald). Ep 17 en 18 zijn die avond gemaakt voor dinsdag 22 december.
@@ -323,7 +325,7 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 
 ## 8. Openstaand
 
-- Feedback van de gebruiker op verteller Rachid (ep 10-18) is nog niet binnen. De views wel (zie §6 en §7).
+- Feedback van de gebruiker op verteller Rachid (ep 10-20) is nog niet binnen. De views wel (zie §6 en §7).
   De cijfers uit TikTok Studio van ep 11 staan in §7. Vraag na 48 uur om dezelfde screenshots van ep 16.
 - Volgende ideeën in de familieformule staan in `GROEIPLAN.md`.
 - Ep 12, 13 en 14 zijn opnieuw gemaakt (versie 2) na de feedback "saai en niet leuk om af te kijken". Alle drie
