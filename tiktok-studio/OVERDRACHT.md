@@ -314,6 +314,12 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
   - Les: de eerste 1-3 seconden beslissen alles. Het eerste beeld (ep 11 opende met een rustige auto op de weg)
     moet het gekste beeld zijn, met een korte POV-tekst die je in één blik leest. Wie blijft na 3 s, kijkt door:
     80-90 seconden is dus prima.
+- **TikTok Studio, Kerstboom met je vader (ep 17), ~3 uur na posten (di 22 dec 12:52):**
+  - 22 weergaven, 1 like, 0 nieuwe volgers; het eerste uur 0 weergaven;
+  - gemiddelde kijktijd 19,7 s (33% van 60 s), 19% kijkt hem helemaal af: net zo goed als de hit (31% en 20%);
+  - les: de video houdt kijkers net zo goed vast, maar TikTok liet hem bijna niet zien. Net als de ex-video
+    (bleef op ~16 hangen). Gevraagd om verkeersbronnen ("Voor jou") en de accountstatus te checken, en de video
+    niet te verwijderen.
 
 ## 8. Openstaand
 
