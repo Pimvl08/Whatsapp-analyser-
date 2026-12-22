@@ -307,7 +307,7 @@ def render_all(shots, cache, preview):
         s.talk_files = [need(o) for o in s.talk] if s.talk else None
     if jobs:
         print(f"> Blender: {len(jobs)} shots renderen ...", flush=True)
-        jf = os.path.join(cache, "jobs.json")
+        jf = os.path.join(cache, f"jobs_{os.getpid()}.json")  # eigen bestand: twee renders tegelijk zitten elkaar niet in de weg
         json.dump(jobs, open(jf, "w"))
         p = subprocess.Popen([find_blender(), "-b", "--factory-startup", "-P", os.path.join(HERE, "blender_kit.py"), "--", jf, rdir],
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
