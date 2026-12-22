@@ -95,7 +95,7 @@ shots:
     cam: {target: [0.25, 0.2, 1.2], dist: 5.0, pitch: 6, yaw: 0}
     move: push
     tint: "#FF1E1E"
-    sfx: ["alarm@zover*0.6"]
+    sfx: ["alarm*0.6@zover"]
 
   - say: "Gourmetten. Met je vader."
     scene: tafel
@@ -118,13 +118,13 @@ shots:
   - say: "Het staat op zijn shirt. Hij heeft het zelf laten drukken."
     scene: tafel
     chars:
-      vader: {pos: [1.25, -0.15], rot: -55, pose: hips, expr: smug}
+      vader: {pos: [1.55, -0.45], rot: -55, pose: hips, expr: smug}
     then:
       - at: Hij
         chars:
           jij: {pos: [0, 0.66], sit: true, pose: table, head: [0, 0, -40], expr: deadpan}
         cam: {target: [0, 0.66, 1.15], dist: 1.4, pitch: 2, yaw: 0}
-    cam: {target: [1.25, -0.15, 1.02], dist: 1.35, pitch: 0, yaw: -55}
+    cam: {target: [1.55, -0.45, 0.84], dist: 1.6, pitch: 0, yaw: -62}
     move: push
     pop: "ZELF GEDRUKT"
     pop_at: drukken
@@ -358,7 +358,7 @@ shots:
     then:
       - at: zesde
         cam: {target: alarm, dist: 1.2, pitch: -6, yaw: -10}
-    sfx: ["alarm@rookalarm*0.6"]
+    sfx: ["alarm*0.6@rookalarm"]
 
   - say: "De buurvrouw appt."
     chat:
@@ -438,4 +438,4 @@ shots:
     tint: "#FF1E1E"
     pop: "VOLGEND JAAR"
     pop_at: Het
-    sfx: ["alarm@zover*0.6"]
+    sfx: ["alarm*0.6@zover"]
