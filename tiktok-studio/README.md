@@ -58,7 +58,7 @@ python studio/make_video.py afleveringen/01_kerst_schoonouders.yaml
 
 Resultaat in `output/`: `<naam>.mp4`, `<naam>_cover.jpg` en `<naam>_post.txt` (bijschrift + hashtags).
 Cover: `cover: {shot: 16, text: "Ben er over\n5 min", y: 0.64}` (shotnummer telt vanaf 0, `\n` = nieuwe regel,
-`y` = hoogte van de tekst; standaard 0.2 = bovenin). Heeft de shot `then:`-wissels, dan is de cover het laatste beeld;
+`y` = hoogte van de bovenkant van de tekst; standaard 0.2 = bovenin, gebruik 0.5). Heeft de shot `then:`-wissels, dan is de cover het laatste beeld;
 kies een ander met `variant: 0` (het eerste beeld).
 
 Alles wordt gecachet: pas je één zin aan, dan wordt alleen die zin opnieuw ingesproken en alleen die shot opnieuw gerenderd.

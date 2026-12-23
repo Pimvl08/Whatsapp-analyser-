@@ -234,9 +234,10 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
   personages en niet te veel tekst. De cover is het **laatste** beeld van de shot; wil je het eerste, zet dan `variant: 0`.
   Voeg je een shot toe of haal je er een weg, dan schuift het nummer van de cover mee: controleer de cover altijd
   opnieuw (ep 14 versie 3, ep 16).
-- **Covertekst op `y: 0.55`-`0.7`, nooit bovenaan.** Het profielraster van TikTok snijdt de cover bij tot 3:4: alleen
-  ongeveer y 0.125-0.875 is zichtbaar. Bij ep 12, 13 en 15 stond de tekst op y 0.05 en viel hij in het raster weg.
-  De hits (ep 10, 11) hadden hem op 0.68.
+- **Covertekst op `y: 0.5`, nooit bovenaan en niet lager dan 0.55.** Het profielraster van TikTok laat alleen
+  ongeveer y 0.16-0.84 van de cover zien (tegel 306x372 op een iPhone). Bij ep 12, 13 en 15 stond de tekst op y 0.05
+  en viel hij bovenaan weg. Op y 0.6-0.68 (ep 10, 11, 16, 19) valt het aantal views over de onderste regel
+  ("DEEL 2", "RIJEXAMEN", "MET JE MOEDER"). `y` is de bovenkant van de eerste regel; elke regel is 170 px hoog.
 - **Ondertitels:** staan op ~68% hoogte. Zet tekst in beeld (zoals KEVIN op de trui) dus hoger, anders valt hij weg.
 - **Ondertitels (lengte):** te lange woorden worden automatisch kleiner gezet ("NEGENTIENACHTENNEGENTIG").
 - **Whisper** verhoort zich soms ("Tering" wordt "Dering"). Dat is niet erg zolang de echte opname klopt.
@@ -304,7 +305,7 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
     "OMA WORDT 80". Vragen of vage teksten ("WIE IS KARIN?!") werken minder.
   - Veel pingpong tussen de ouders, en de klap komt bij **jou** terecht.
   - Timing helpt: wintersport scoorde in de kerstvakantie.
-  - Plaats de covertekst in het midden (zie §5, Overig).
+  - Plaats de covertekst in het midden, op `y: 0.5` (zie §5, Overig).
   - Daarom is ep 16 een deel 2 van de wintersport-hit, met dezelfde familie en stemmen.
   - "Zelf geboekt" (ep 12, groene piste) haalde 4.500 views en is door de gebruiker offline gehaald: dat telt niet
     als succes. Mik op de hit-categorie (10K+).
@@ -322,6 +323,36 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
   - les: de video houdt kijkers net zo goed vast, maar TikTok liet hem bijna niet zien. Net als de ex-video
     (bleef op ~16 hangen). Gevraagd om verkeersbronnen ("Voor jou") en de accountstatus te checken, en de video
     niet te verwijderen.
+  - **Na een dag (23 dec): 902 views.** De trage start zei dus niks. Beoordeel een video pas na 24-48 uur.
+- **Profiel op woensdag 23 december, 16:35** (screenshots van de gebruiker; likes/views tussen haakjes):
+
+  | Video | Online | Views | Likes | Reacties | Opgeslagen |
+  |---|---|---|---|---|---|
+  | Wintersport met je ouders (ep 11) | 3 d | **49,1K** (was 32,8K op 21 dec) | 3.499 (7,1%) | 16 | 150 |
+  | Je vierde rijexamen (ep 10) | 3 d | ~11K (was 9,3K) | 488 (~4,4%) | 0 | 28 |
+  | Zelf geboekt (ep 12 v2) | 2 d | 5.372 (staat weer online) | 174 (3,2%) | 1 | 7 |
+  | Wintersport deel 2: de terugweg (ep 16) | 1 d | 4.913 | 297 (6,0%) | 0 | 20 |
+  | Autorijden met je vader (ep 18) | 21 u | 1.807 | 86 (4,8%) | 1 | 5 |
+  | All-in / Kan beter (ep 15) | 2 d | 1.259 (was 848) | 50 (4,0%) | 0 | 4 |
+  | Kerstfoto met je moeder (ep 19) | 7 u | 1.123 | 58 (5,2%) | 0 | 2 |
+  | Kerstboom met je vader (ep 17) | 1 d | 902 (was 22 na 3 uur) | 24 (2,7%) | 0 | 5 |
+  | Gourmetten met je vader (ep 20) | net | 0 | | | |
+  | Wie is Karin?! / Eén biertje / Ben er over 5 min | 4 d | (niet zichtbaar) | 168 / 68 / 52 | 0 / 2 / 0 | 16 / 8 / 3 |
+
+  "1e" bij reacties in de app = nog geen reacties. Lessen:
+  - **Wintersport is het sterkste onderwerp:** drie van de vier best bekeken video's (49K, 5,4K, 4,9K), en deel 1
+    groeit nog (+16K in twee dagen). Het is nu wintersportseizoen (kerstvakantie, daarna de krokusvakantie).
+  - TikTok zet zoekwoorden boven de video's ("wintersport edits", "ski", "kerstboom", "autorijden"): de video's
+    komen dus ook via **zoeken** binnen. Zet het zoekwoord in de POV-tekst, de cover en het bijschrift.
+  - **Reacties zijn het zwakke punt:** 16 reacties op 49K views, bij de rest 0-2. "Tag degene die..." levert bijna
+    niks op. Vraag in het bijschrift iets wat je met één woord of getal beantwoordt ("Hoeveel foto's hadden jullie
+    nodig? 👇"), pin zelf een reactie met die vraag, en reageer op reacties (ook met een video).
+  - **"Het is weer zover" slaat aan:** een kijker plakte het als sticker onder Zelf geboekt. Blijf ermee openen.
+  - Kerstfoto had de snelste start van de week (1.123 in 7 uur). Familie in een kerstsituatie werkt.
+  - Kerstboom heeft de laagste likes per view (2,7%). Mogelijk is het verhaal minder herkenbaar (wie zet de boom
+    op het dak?) dan een kerstfoto of autorijden met je vader.
+  - De views vallen op de cover over de onderste regel: covertekst voortaan op `y: 0.5` (Legendarisch is aangepast).
+  - TikTok biedt promoten aan (6 euro voor ~9.300 weergaven). Advies blijft: niet doen (zie boven).
 
 ## 8. Openstaand
 

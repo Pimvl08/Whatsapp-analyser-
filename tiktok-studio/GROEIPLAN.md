@@ -28,47 +28,56 @@ Ik heb de video uit elkaar gehaald (98 sec, 46 shots, ~145 woorden):
 
 **Profielfoto:** close-up van "jij" (oranje hoodie). Die maak ik met de studio.
 
-## Wat werkt: de views (21 december)
+## Wat werkt: de views (bijgewerkt woensdag 23 december, 16:35)
 
 | Video | Views |
 |---|---|
-| Wintersport met je ouders (`11_wintersport`) | **32.800** |
-| Je vierde rijexamen (`10_rijexamen`) | **9.334** |
-| Oma wordt 80 (`05_oma_80`) | **8.533** |
-| Zelf geboekt (`12_geen_sneeuw`, v2) | 4.546, daarna offline gehaald |
-| Wie is Karin?! (`08_karin`) | 3.830 |
-| Eén biertje op maandag (`07_maandag`) | 1.790 |
-| Ben er over 5 min (`09_over_5_min`) | 1.699 |
-| Kan beter (`15_buffet`) | 848 |
-| Je heet Kevin (`13_kevin`, v2) | net gepost, telt nog niet mee |
+| Wintersport met je ouders (`11_wintersport`) | **49.100** (21 dec: 32.800) |
+| Je vierde rijexamen (`10_rijexamen`) | **~11.000** (21 dec: 9.334) |
+| Oma wordt 80 (`05_oma_80`) | **8.533** (21 dec) |
+| Zelf geboekt (`12_geen_sneeuw`, v2) | 5.372, staat weer online |
+| Wintersport met je ouders, deel 2 (`16_terugweg`) | 4.913 na 1 dag |
+| Wie is Karin?! (`08_karin`) | 3.830 (21 dec) |
+| Autorijden met je vader (`18_autorijden`) | 1.807 na 21 uur |
+| Eén biertje op maandag (`07_maandag`) | 1.790 (21 dec) |
+| Ben er over 5 min (`09_over_5_min`) | 1.699 (21 dec) |
+| Kan beter (`15_buffet`) | 1.259 |
+| Kerstfoto met je moeder (`19_kerstfoto`) | 1.123 na 7 uur (snelste start van de week) |
+| Kerstboom met je vader (`17_kerstboom`) | 902 na 1 dag (na 3 uur nog maar 22) |
+| Je heet Kevin (`13_kevin`, v2) | niet zichtbaar in de screenshots |
 
 **Lessen:**
 1. **Familie of een gezagsfiguur + een situatie die iedereen kent** wint: je ouders, de examinator, oma.
    Vrienden en relaties (Karin, maandag, over 5 min) scoren de helft of minder.
 2. **Covertekst = de situatie in 3-4 woorden**, het liefst "[situatie] met je [ouders/vrienden]":
    "WINTERSPORT MET JE OUDERS", "JE VIERDE RIJEXAMEN", "OMA WORDT 80". Geen vraag en niks vaags.
-3. **Covertekst in het midden** (`y: 0.55`-`0.7`). Het profielraster snijdt boven en onder een stuk af:
-   bij Zelf geboekt, Kevin en Kan beter viel de tekst bovenaan weg.
+3. **Covertekst in het midden, op `y: 0.5`.** Het profielraster snijdt boven en onder een stuk af:
+   bij Zelf geboekt, Kevin en Kan beter viel de tekst bovenaan weg, en op y 0.6-0.68 valt het aantal views over
+   de onderste regel ("DEEL 2", "RIJEXAMEN").
 4. **Pingpong tussen de ouders** en de klap komt bij **jou** terecht ("Jij zou ze meenemen").
 5. **Timing:** wintersport scoorde in de week dat half Nederland zelf in de auto zat.
 6. **Een hit krijgt een deel 2**, met dezelfde familie, stemmen en het zinnetje "Het is weer zover".
+7. **Wintersport is ons sterkste onderwerp** (49K, 5,4K en 4,9K) en het is nu het seizoen: maak er een serie van.
+8. **Reacties zijn het zwakke punt** (bijna overal 0). Vraag in het bijschrift iets wat je met één woord of getal
+   beantwoordt, pin die vraag als eigen reactie en reageer op reacties.
+9. **Oordeel pas na 24-48 uur:** Kerstboom stond na 3 uur op 22 views en na een dag op 902.
 
 ## Schema voor de komende weken
 
-Bijgewerkt op dinsdag 22 december (avond). Alles hieronder staat al online, behalve wat "klaar" of "idee" heet.
+Bijgewerkt op woensdag 23 december (middag). Alles hieronder staat al online, behalve wat "klaar" of "idee" heet.
 
 | Datum | Video | Status |
 |---|---|---|
 | **ma 21 dec** | Wintersport met je ouders, deel 2: de terugweg (`16_terugweg`): "Het is weer zover." Vader wil om vier uur weg "want deze keer staan we er NIET in", de auto zit vol kaas, schnaps en een koekoeksklok, moeder en vader pingpongen over 120 of 80, flits: 150 euro. Bij een tankstation in Duitsland moet jij op je zusje letten. Achterin heb je eindelijk ruimte. Zes uur stilte. Thuis om 12 uur: "Waar is Fleur?" 47 gemiste oproepen en een spraakbericht: ze staat nog bij de wc. In Duitsland. Nog zes uur. Gepost terwijl deel 1 nog rondging | **online** |
-| **di 22 dec, 12:30** | Kerstboom met je vader (`17_kerstboom`): "Het is weer zover." Op 22 december kopen, want dan zijn ze half geld. Er staan er nog drie: een bruine, een plastic en één van vier meter. "Die past makkelijk!" Jullie plafond: twee meter veertig. De boom op het dak, jij houdt hem vast door het raam, op de snelweg, min drie. Thuis past hij niet door de deur ("DUWEN!"), je moeder: "Ik zei nog: niet te groot!" Vader zaagt tot er een boom van zestig centimeter op een kruk staat. De volgende ochtend: alle bomen gratis. "Volgend jaar gaan we op de vierentwintigste!" | **online** (na 3 uur pas 22 views, zie OVERDRACHT §7) |
-| **di 22 dec, 19:30** | Autorijden met je vader (`18_autorijden`): "Het is weer zover." Lege parkeerplaats, zondag acht uur, vader rijdt al dertig jaar schadevrij, moeder filmt achterin "voor de familie-app". Vader remt op een rem die er niet is, terwijl je nog stilstaat. De parkeerplaats is leeg op één paal na. Je kijkt naar de paal, je rijdt naar de paal. Boem. Oma reageert in de app. Vader rijdt zelf terug, in zijn achteruit: boem, dezelfde paal. Moeder: "Die heb ik OOK!" Slot: "Papa heeft de groep verlaten." | **klaar** (gepland voor 19:30) |
-| **wo 23 dec, 12:30** | Kerstfoto met je moeder (`19_kerstfoto`): "Het is weer zover." Moeder: "Dit jaar wordt hij PERFECT!" Ze heeft voor iedereen dezelfde glittertrui gekocht, ook voor de hond. Vader zet de camera op een stapel boeken, timer tien seconden. "Ik ben er AL!" Foto één: vader in de kerstboom. Foto twee: Fleur op haar telefoon ("Ik keek GEWOON!"). Foto drie: jij knippert. "Lach eens NORMAAL!" Dit is je normale lach. "Niet ZO!" Foto zeventien: de hond eet een kerstbal, foto dertig: de hond is weg. Foto zevenenveertig is perfect, maar mama knippert. In de familie-app zet ze de foto waar ZIJ mooi op staat: jij knippert, papa ligt in de boom, Fleur zit op haar telefoon. "Spontaan kiekje." Slot: volgend jaar in pyjama's, en papa ligt weer in de boom | **klaar** |
-| **wo 23 dec, 19:30** | Gourmetten met je vader (`20_gourmetten`): "Het is weer zover." "Ik ben de GRILLMEESTER!" Het staat op zijn shirt, zelf laten drukken. Zes pannetjes en één grillplaat: die is van hem. Jouw garnaal is na twintig minuten nog rauw ("Die moet nog even!"), zijn biefstuk is na tien seconden zwart ("Dat is een KORSTJE!"). Rookalarm, "Deur open!", moeder wappert met een theedoek, oma wappert mee en weet niet waarom ("Gezellig hè!"). Een stukje vlees ligt er al sinds zes uur. Jouw garnaal is weg: vader kauwt nog ("Oh, was die van jou?"). Om tien uur het zesde alarm, de buurvrouw appt of ze de brandweer moet bellen. Iedereen heeft nog honger: pizza. "Volgend jaar koop ik een GROTERE!" | **klaar** |
+| **di 22 dec, 12:30** | Kerstboom met je vader (`17_kerstboom`): "Het is weer zover." Op 22 december kopen, want dan zijn ze half geld. Er staan er nog drie: een bruine, een plastic en één van vier meter. "Die past makkelijk!" Jullie plafond: twee meter veertig. De boom op het dak, jij houdt hem vast door het raam, op de snelweg, min drie. Thuis past hij niet door de deur ("DUWEN!"), je moeder: "Ik zei nog: niet te groot!" Vader zaagt tot er een boom van zestig centimeter op een kruk staat. De volgende ochtend: alle bomen gratis. "Volgend jaar gaan we op de vierentwintigste!" | **online**: 902 views na 1 dag (na 3 uur pas 22) |
+| **di 22 dec, 19:30** | Autorijden met je vader (`18_autorijden`): "Het is weer zover." Lege parkeerplaats, zondag acht uur, vader rijdt al dertig jaar schadevrij, moeder filmt achterin "voor de familie-app". Vader remt op een rem die er niet is, terwijl je nog stilstaat. De parkeerplaats is leeg op één paal na. Je kijkt naar de paal, je rijdt naar de paal. Boem. Oma reageert in de app. Vader rijdt zelf terug, in zijn achteruit: boem, dezelfde paal. Moeder: "Die heb ik OOK!" Slot: "Papa heeft de groep verlaten." | **online**: 1.807 views na 21 uur |
+| **wo 23 dec, 12:30** | Kerstfoto met je moeder (`19_kerstfoto`): "Het is weer zover." Moeder: "Dit jaar wordt hij PERFECT!" Ze heeft voor iedereen dezelfde glittertrui gekocht, ook voor de hond. Vader zet de camera op een stapel boeken, timer tien seconden. "Ik ben er AL!" Foto één: vader in de kerstboom. Foto twee: Fleur op haar telefoon ("Ik keek GEWOON!"). Foto drie: jij knippert. "Lach eens NORMAAL!" Dit is je normale lach. "Niet ZO!" Foto zeventien: de hond eet een kerstbal, foto dertig: de hond is weg. Foto zevenenveertig is perfect, maar mama knippert. In de familie-app zet ze de foto waar ZIJ mooi op staat: jij knippert, papa ligt in de boom, Fleur zit op haar telefoon. "Spontaan kiekje." Slot: volgend jaar in pyjama's, en papa ligt weer in de boom | **online**: 1.123 views na 7 uur |
+| **wo 23 dec, 19:30** | Gourmetten met je vader (`20_gourmetten`): "Het is weer zover." "Ik ben de GRILLMEESTER!" Het staat op zijn shirt, zelf laten drukken. Zes pannetjes en één grillplaat: die is van hem. Jouw garnaal is na twintig minuten nog rauw ("Die moet nog even!"), zijn biefstuk is na tien seconden zwart ("Dat is een KORSTJE!"). Rookalarm, "Deur open!", moeder wappert met een theedoek, oma wappert mee en weet niet waarom ("Gezellig hè!"). Een stukje vlees ligt er al sinds zes uur. Jouw garnaal is weg: vader kauwt nog ("Oh, was die van jou?"). Om tien uur het zesde alarm, de buurvrouw appt of ze de brandweer moet bellen. Iedereen heeft nog honger: pizza. "Volgend jaar koop ik een GROTERE!" | **klaar**, staat in het profiel (0 views om 16:35) |
 | wo 30 dec | Oud en nieuw met je ouders (vader en het vuurwerk, moeder en de oliebollen) | idee |
 | **do 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 3): "Het is weer zover." Oud en nieuw met je vrienden. Bram belooft dat het legendarisch wordt (vorig jaar lag hij om tien uur in de bosjes). Je moeder: "Doe je wel een jas aan?" Nee. Overhemd, min vijf, zestig euro voor een loods, muntjes, om twaalf uur sta je bij het urinoir met een dronken gast die wil knuffelen, en Bram zoent jouw crush. Thuis: Bram post een story met jou en die gast op de achtergrond. Tweeduizend views. Eén ervan: je moeder. "En? Was het leuk?" Post op oudejaarsdag rond de lunch, als iedereen zijn avond plant | **klaar, als enige nog niet online** |
-| jan | Wintersport met je ouders, deel 3 (skiles van je vader) als deel 2 goed loopt | idee |
+| za 26 dec | Wintersport met je ouders, deel 3 (skiles van je vader): deel 2 loopt goed (4,9K na 1 dag) en de kerstvakantie is wintersporttijd | idee, eerst maken |
 
-Online: alles behalve Legendarisch, Autorijden, Kerstfoto en Gourmetten. Zelf geboekt (ep 12) is weer offline gehaald.
+Online: alles behalve Legendarisch. Zelf geboekt (ep 12) staat weer online (5.372 views). Zelf geboekt (ep 12) is weer offline gehaald.
 
 Wil je de "idee"-video's ook? Stuur me een berichtje, dan schrijf en render ik ze. Hoe eerder, hoe beter:
 kerstvideo's na 26 december hebben weinig zin meer. Kies eerst de ideeën met je ouders: die scoren het best.

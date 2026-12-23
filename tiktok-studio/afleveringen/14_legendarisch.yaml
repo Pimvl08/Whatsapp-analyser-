@@ -8,7 +8,7 @@ stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in
 max_stilte: 0.42
 music: playful
 music_db: -21
-cover: {shot: 15, variant: 0, text: "Oud en nieuw\nmet je vrienden", y: 0.6}
+cover: {shot: 15, variant: 0, text: "Oud en nieuw\nmet je vrienden", y: 0.5}
 post: |
   "Dit jaar wordt het LEGENDARISCH" 🎆💀 Tag je Bram 👇
   #oudennieuw #oudjaarsavond #uitgaan #vrienden #herkenbaar #fyp
