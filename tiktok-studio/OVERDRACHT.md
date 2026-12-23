@@ -82,18 +82,19 @@ vooraf goedgekeurd te worden.
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-20 (chagrijnig, vloekt echt) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
-| Oma | Johanna | `F6nGuJbivpy6qJE45XFS` |
+| Verteller ep 10-22 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Oma (ook ep 20 en 21) | Johanna | `F6nGuJbivpy6qJE45XFS` |
 | Vriendin | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard | John | `g02xX6ZwDQb1FkIzlRx9` |
-| Vader (ep 11, 12, 15-20) | Ridge | `F3GlMntvm6GTykIglZ1K` |
+| Vader (ep 11, 12, 15-20, 22) | Ridge | `F3GlMntvm6GTykIglZ1K` |
 | Moeder (ep 11, 12, 14-20) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
 | Zusje (ep 11, 12, 15, 16, 19) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
 | Schoonvader (ep 13) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
 | Vriend Bram, hype (ep 14) | Dex | `SpRzmdV0YTgetjcWNbpH` |
 | Dronken gast bij het urinoir (ep 14) | Marvin | `XWw6BayktH5jsnELw9Bc` |
+| Trump (ep 21), een Nederlandse stem, geen imitatie | Don – Close by & Very enthusiastic | `tAa3p5Wz62k1uTXVrItB` |
 
 Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit je geheugen, alleen uit deze tabel of uit die lijst.
 
@@ -115,8 +116,12 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 - Het **slot pakt terug op het begin** (callback). Dan loopt de video opnieuw en stijgt de kijktijd. Voorbeeld uit
   ep 11: de video begint én eindigt met "Het is weer zover."
 - Het hoeft niet realistisch te zijn, wel herkenbaar en grappig. Vol drama en spanning mag.
-- De lengte is **60-90 seconden** (circa 200-300 woorden). Elke zin krijgt een eigen shot en geen beeld staat langer dan 2,5 s.
+- De lengte is **maximaal 45 seconden** (wens van de gebruiker op 23 december: "lekker weg te kijken"), circa
+  110-130 woorden met de dialoog erbij. Elke zin krijgt een eigen shot en geen beeld staat langer dan 2,6 s.
 - Geen merknamen in beeld of hashtags (dus niet CBR, Albert Heijn enzovoort), en geen echte personen.
+  Uitzondering op verzoek van de gebruiker: Trump in ep 21, als duidelijke karikatuur (satire) met een gewone
+  Nederlandse stem. Nooit zijn echte stem nadoen. TikTok is streng op AI-video's van politici: label
+  "AI-gegenereerd" is dan echt verplicht, en het bereik kan lager uitvallen.
 
 ## 4. Werkwijze per aflevering (stap voor stap)
 
@@ -133,9 +138,9 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 4. **Beste take kiezen.** Draai `python tools/stemcheck.py take1.mp3 take2.mp3`. Dat toont de lengte, de lengte na het
    inkorten van stiltes, pitchSD (hoger is levendiger) en de transcriptie. **Lees de transcriptie na.** In ep 11 zei
    take 2 "Trut" in plaats van "Kut", dus werd het take 1. Zet de gekozen take als `stemmen/NN_naam/<rol>.mp3`.
-5. **Lengte checken.** Bekijk de tijdlijn (snippet hieronder). Is hij langer dan ~90 s, dan heb je deze opties:
+5. **Lengte checken.** Bekijk de tijdlijn (snippet hieronder). Is hij langer dan 45 s, dan heb je deze opties:
    - versnel de verteller licht: `ffmpeg -i take.mp3 -filter:a atempo=1.1 verteller.mp3` (maximaal ~1.12);
-   - zet `max_stilte` lager (0.45);
+   - zet `max_stilte` lager (0.36 in ep 19-22);
    - zet `cut: true` op een minder belangrijke zin. De tekst blijft dan nodig voor het uitlijnen, maar de shot valt eruit.
 
    ```python
@@ -273,6 +278,8 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 18 | `18_autorijden` | "Autorijden met je vader": lege parkeerplaats met één paal, vader dertig jaar schadevrij, moeder filmt voor de familie-app; jij rijdt tegen de paal, vader rijdt achteruit tegen dezelfde paal; slot: "Papa heeft de groep verlaten" (Rachid, Ridge, Julia) | klaar, post di 22 dec 19:30 |
 | 19 | `19_kerstfoto` | "Kerstfoto met je moeder": iedereen in dezelfde glittertrui (ook de hond), camera op een stapel boeken met de timer; foto 1 vader in de boom, foto 2 Fleur op haar telefoon, foto 3 jij knippert, je "normale lach", de hond eet een kerstbal; foto 47 is perfect maar mama knippert, dus ze zet het chaoskiekje in de familie-app ("Spontaan kiekje"). Opent met dat kiekje; slot: volgend jaar in pyjama's (Rachid, Julia, Ridge, Esmee) | klaar, post wo 23 dec 12:30 |
 | 20 | `20_gourmetten` | "Gourmetten met je vader": GRILLMEESTER-shirt (zelf gedrukt), de grillplaat is van hem, jouw garnaal blijft rauw, zijn biefstuk is zwart ("een korstje"), rookalarm en theedoeken, oma wappert mee; vader eet jouw garnaal op, de buurvrouw appt over de brandweer, pizza; slot: "Volgend jaar koop ik een GROTERE!" (Rachid, Ridge, Julia, Johanna) | klaar, post wo 23 dec 19:30 |
+| 21 | `21_trump` | "Kerstavond met Trump" (satire, op verzoek van de gebruiker): je moeder heeft de nieuwe buurman uitgenodigd, het is Trump ("Dit wordt de BESTE kerst ooit!"). Hij noemt de boom fake news, zet 100% tarief op de cadeautjes (je eigen sokken terugkopen voor € 49,99), bouwt een muur om het toetje, oma moet haar paspoort laten zien ("Ik wil alleen een BONBON!"); hij wil Groenland kopen: dat is jullie hond ("Ik geef er een MILJOEN voor!"). Om tien uur gaat hij naar huis met de hond en de kerstboom; volgend jaar komt hij weer, hij heeft het al getekend. 42 s (Rachid 1,1x, Don, Johanna) | klaar, post do 24 dec rond 17:30 |
+| 22 | `22_skiles` | "Wintersport met je ouders, deel 3: de skiles": vader heeft één keer geskied, in 1998 ("Het is net FIETSEN!"); hij zegt pizza en doet frietjes, recht naar beneden ("Zo moet het NIET!"), laat de sleeplift los en glijdt achteruit langs de hele skischool, een kleuter van vier zonder stokken haalt hem in; de rode piste is de zwarte ("Dit is toch de RODE?!"), een uur later komt hij beneden in de slee van de pistedienst. "Morgen gaan we OFF-PISTE!" 40 s (Rachid 1,12x, Ridge) | klaar, post do 24 dec 12:30 |
 
 Views zoals ze op 21 december in het profielraster stonden. Ep 1, 2 en 4 vielen buiten de screenshot.
 Volgens de gebruiker staat op 21 december alles online behalve Legendarisch (ep 12 is weer offline gehaald). Ep 17 en 18 zijn die avond gemaakt voor dinsdag 22 december.

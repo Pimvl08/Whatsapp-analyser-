@@ -64,7 +64,7 @@ Ik heb de video uit elkaar gehaald (98 sec, 46 shots, ~145 woorden):
 
 ## Schema voor de komende weken
 
-Bijgewerkt op woensdag 23 december (middag). Alles hieronder staat al online, behalve wat "klaar" of "idee" heet.
+Bijgewerkt op woensdag 23 december (avond). Alles hieronder staat al online, behalve wat "klaar" of "idee" heet.
 
 | Datum | Video | Status |
 |---|---|---|
@@ -73,9 +73,10 @@ Bijgewerkt op woensdag 23 december (middag). Alles hieronder staat al online, be
 | **di 22 dec, 19:30** | Autorijden met je vader (`18_autorijden`): "Het is weer zover." Lege parkeerplaats, zondag acht uur, vader rijdt al dertig jaar schadevrij, moeder filmt achterin "voor de familie-app". Vader remt op een rem die er niet is, terwijl je nog stilstaat. De parkeerplaats is leeg op één paal na. Je kijkt naar de paal, je rijdt naar de paal. Boem. Oma reageert in de app. Vader rijdt zelf terug, in zijn achteruit: boem, dezelfde paal. Moeder: "Die heb ik OOK!" Slot: "Papa heeft de groep verlaten." | **online**: 1.807 views na 21 uur |
 | **wo 23 dec, 12:30** | Kerstfoto met je moeder (`19_kerstfoto`): "Het is weer zover." Moeder: "Dit jaar wordt hij PERFECT!" Ze heeft voor iedereen dezelfde glittertrui gekocht, ook voor de hond. Vader zet de camera op een stapel boeken, timer tien seconden. "Ik ben er AL!" Foto één: vader in de kerstboom. Foto twee: Fleur op haar telefoon ("Ik keek GEWOON!"). Foto drie: jij knippert. "Lach eens NORMAAL!" Dit is je normale lach. "Niet ZO!" Foto zeventien: de hond eet een kerstbal, foto dertig: de hond is weg. Foto zevenenveertig is perfect, maar mama knippert. In de familie-app zet ze de foto waar ZIJ mooi op staat: jij knippert, papa ligt in de boom, Fleur zit op haar telefoon. "Spontaan kiekje." Slot: volgend jaar in pyjama's, en papa ligt weer in de boom | **online**: 1.123 views na 7 uur |
 | **wo 23 dec, 19:30** | Gourmetten met je vader (`20_gourmetten`): "Het is weer zover." "Ik ben de GRILLMEESTER!" Het staat op zijn shirt, zelf laten drukken. Zes pannetjes en één grillplaat: die is van hem. Jouw garnaal is na twintig minuten nog rauw ("Die moet nog even!"), zijn biefstuk is na tien seconden zwart ("Dat is een KORSTJE!"). Rookalarm, "Deur open!", moeder wappert met een theedoek, oma wappert mee en weet niet waarom ("Gezellig hè!"). Een stukje vlees ligt er al sinds zes uur. Jouw garnaal is weg: vader kauwt nog ("Oh, was die van jou?"). Om tien uur het zesde alarm, de buurvrouw appt of ze de brandweer moet bellen. Iedereen heeft nog honger: pizza. "Volgend jaar koop ik een GROTERE!" | **klaar**, staat in het profiel (0 views om 16:35) |
+| **do 24 dec, 12:30** | Wintersport met je ouders, deel 3: de skiles (`22_skiles`, 40 s): "Het is weer zover." Je vader geeft je skiles. Hij heeft één keer geskied, in 1998. "Het is net FIETSEN!" Hij zegt pizza, jij doet pizza, hij doet frietjes, recht naar beneden. "Zo moet het NIET!" Bij de sleeplift laat hij los en glijdt achteruit langs de hele skischool. Een kleuter van vier haalt hem in, zonder stokken. Dan wil hij naar de rode piste: het is de zwarte. "Dit is toch de RODE?!" Een uur later komt hij beneden, op een slee van de pistedienst. "Morgen gaan we OFF-PISTE!" Deel 1 en 2 zijn de best scorende video's: daarom de middag van kerstavond | **klaar** |
+| **do 24 dec, rond 17:30** | Kerstavond met Trump (`21_trump`, 42 s, satire op verzoek): "Het is weer zover." Je moeder heeft de nieuwe buurman uitgenodigd. Het is Trump. "Dit wordt de BESTE kerst ooit!" Fake news-boom, 100% tarief op de cadeautjes (je eigen sokken terugkopen), een muur om het toetje, oma moet haar paspoort laten zien ("Ik wil alleen een BONBON!"). Hij wil Groenland kopen: Groenland is jullie hond. Om tien uur gaat hij naar huis, met de hond en de kerstboom. Volgend jaar komt hij weer: hij heeft het al getekend. Post vóór het kerstdiner, als iedereen nog op zijn telefoon zit. Label "AI-gegenereerd" is hier echt verplicht | **klaar** |
 | wo 30 dec | Oud en nieuw met je ouders (vader en het vuurwerk, moeder en de oliebollen) | idee |
 | **do 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 3): "Het is weer zover." Oud en nieuw met je vrienden. Bram belooft dat het legendarisch wordt (vorig jaar lag hij om tien uur in de bosjes). Je moeder: "Doe je wel een jas aan?" Nee. Overhemd, min vijf, zestig euro voor een loods, muntjes, om twaalf uur sta je bij het urinoir met een dronken gast die wil knuffelen, en Bram zoent jouw crush. Thuis: Bram post een story met jou en die gast op de achtergrond. Tweeduizend views. Eén ervan: je moeder. "En? Was het leuk?" Post op oudejaarsdag rond de lunch, als iedereen zijn avond plant | **klaar, als enige nog niet online** |
-| za 26 dec | Wintersport met je ouders, deel 3 (skiles van je vader): deel 2 loopt goed (4,9K na 1 dag) en de kerstvakantie is wintersporttijd | idee, eerst maken |
 
 Online: alles behalve Legendarisch. Zelf geboekt (ep 12) staat weer online (5.372 views). Zelf geboekt (ep 12) is weer offline gehaald.
 
@@ -109,14 +110,14 @@ het verhaal naspeelt in plaats van voorleest. Schrijf daarom:
 - **Dialoog als pingpong**: een korte vrouwenstem (oma, vriendin) en dan "je zegt: ..." van de verteller.
 - **Vergelijkingen en details die je ziet**: "als een fucking zeemeeuw", "met één schoen".
 - **Callback aan het eind**: de laatste zin pakt het begin terug ("volgend jaar ga je weer stappen, even.").
-- Mik op 60-90 seconden en 180-300 woorden.
+- Mik op **maximaal 45 seconden** (wens van de gebruiker, 23 december) en zo'n 110-130 woorden.
 
 ## Ideeën-voorraad (verhalen die bijna iedereen kent)
 
 **Met je ouders (scoort het best, eerst deze)**
 - Oud en nieuw met je ouders: vader en het vuurwerk, moeder en de oliebollen
 - Je moeder op de familie-app: spraakberichten van vier minuten
-- Wintersport met je ouders, deel 3: skiles van je vader
+- Wintersport met je ouders, deel 4: de après-ski (vader op de bar)
 - Je ouders komen je ophalen van een feestje, en ze komen binnen
 
 **Jong & uitgaan (nieuw)**
@@ -153,7 +154,7 @@ het verhaal naspeelt in plaats van voorleest. Schrijf daarom:
 ## Checklist per video
 
 1. **Hook in de eerste seconde.** Situatie + spanning: "Eerste kerst bij haar ouders." Plus de POV-tekst bovenin.
-2. **45 tot 75 seconden.** Lang genoeg voor een verhaal, kort genoeg om af te kijken.
+2. **Maximaal 45 seconden.** Kort genoeg om af te kijken (en opnieuw te kijken), lang genoeg voor een verhaal.
 3. **Elke zin een eigen shot.** Nooit langer dan 2,5 sec hetzelfde beeld.
 4. **Twist op 55-70%.** Iets wat je niet ziet aankomen.
 5. **Slotzin van max 5 woorden**, liefst een callback. Dan loopt de video vanzelf opnieuw.

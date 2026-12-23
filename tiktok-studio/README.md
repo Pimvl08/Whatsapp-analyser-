@@ -156,7 +156,8 @@ Handige extra's:
   Ook naar een andere scène: `then: [{at: brommer, scene: flash, chars: {kevin: {...}}}]` (nieuwe personages
   krijgen dan gewoon hun uiterlijk uit `cast:`; `set: naam` en `extra_props` werken ook in een wissel).
 - `aanloop: 1.0` op de eerste shot: laat een zucht of ademhaling vóór het eerste woord staan (standaard 0,12 s).
-  Gebruikt bij "[sighs heavily] Het is weer zover." in aflevering 13 en 14.
+  Gebruikt bij "[sighs heavily] Het is weer zover." in aflevering 13 en 14. Werkt ook op een latere shot,
+  zoals de slotzin "Het is weer zover." (ep 21 en 22): de zucht ervoor wordt dan niet weggeknipt.
   Komt het woord vaker voor, kies dan met `#`: `at: nog#2` is het tweede "nog" (werkt ook in `sfx: ["whoosh@nog#2"]`).
   Een `cam:` in `then` wordt samengevoegd met de camera van de shot. Heeft die een `dist`, geef de nieuwe camera
   met `frame:` dan ook een eigen `dist` (face 1.75, bust 2.7, xclose 1.05), anders blijft hij ver weg.
@@ -198,6 +199,8 @@ ligt het personage (`lie: true`), dan steken de ski's omhoog. Skistokken in de h
 Voorover leunen: `lean: 20`. Een personage weghalen in een `then:`: `chars: {rij3: null}`.
 Kleding: `top_style: overhemd` (kraag en knoopjes) en `top_style: jas` (gewatteerde winterjas met rits).
 Tekst op de trui: `trui_tekst: "KEVIN"` (`tekst_kleur`, `tekst_grootte`, `tekst_z`), met `glitter: true` erbij.
+Pak (`top_style: suit`, zoals `baas`): `tie` = kleur van de das, `tie_len: 0.62` = lange das tot over de broek.
+Kapsel `hair_style: kuif` = hoge geföhnde kuif die over het voorhoofd zwiept (de Trump-karikatuur in ep 21).
 Gouden ketting: `ketting: true`. Enkelband met groen lampje: `enkelband: true`. Adem in de kou: `adem: true`.
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
@@ -239,6 +242,10 @@ kaaswiel (hele kaas met korst en gaatjes; `r`, `korst`, `color`), koekoeksklok (
 schuin na een botsing), kruk (krukje; `h`, `color`), kerstbal (`r`, `color`), boeken (stapel van `n` boeken),
 theedoek (geruit, hangt naar beneden; vasthouden met `hold: {type: theedoek, scale: 1.1}`), garnaal (rauw = grijs,
 `color` voor gaar), pizzadoos (`text`, `open: true` = met pizza), vlammen (`size`, `n`).
+muur (bakstenen muurtje; `w`, `rijen`, `dikte`, `color`, `ring: true` = vierkant om iets heen, bv. om een toetje),
+paspoort (rood boekje met gouden embleem), besluit (zwarte map met goud zegel, vel met `text` en `size`, en een
+krabbel als handtekening), slee (oranje reddingsslee van de pistedienst, 2 m lang langs y, trekstangen naar -y),
+pistebord (paaltje met bord; `text`, `color`, `ink`, `size`, en een tweede bord met `text2`/`color2`).
 tree: `versiering: false` = kale boom zonder ballen en piek, `color` (bv. bruin = dood), `glans: true` = plastic,
 `breed: 0.4` = smal (ingepakt), `net: true` = witte netbanden. Liggend op een autodak: `rot: [0, -90, 0]`.
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
@@ -257,7 +264,8 @@ alpen (sneeuw, bergen, een chalet met verlichte ramen op `chalet: [x, y]`, denne
 `groen: true` = wintersport zonder sneeuw: gras, groene bergen met een miezerig wit topje, zon `zon: 2.2`;
 `piste: true` = groene helling met één witte streep kunstsneeuw en een sleeplift, onderaan op
 `piste_pos: [x, y]`, met `helling` (graden), `piste_breed` en `piste_uitloop`; `dag: true` = sneeuw maar
-overdag, zonder maan: gebruik dan `light: day`),
+overdag, zonder maan: gebruik dan `light: sneeuw` (zachter dan `day`, anders wordt de sneeuw spierwit);
+`helling_kleur` = kleur van de helling, `zon: 1.3` = sterkte van de zon),
 eetzaal (eetzaal van een skihotel: blokhutwanden, ramen met sneeuw en geruite gordijnen op `windows: [x, ...]`,
 gewei `gewei_x`, bord `tekst` (`tekst_w`, `tekst_z`), hanglampen `lamps: [[x, y], ...]`; achterwand op `back`).
 tankstation (snelwegtankstation: luifel met lichtgevende onderkant op 4 pilaren, twee pompen op x ±2,2,
@@ -265,7 +273,8 @@ winkeltje met verlicht raam, wc-deur met bord "WC  1 €" op x 3,6, groen naambo
 "TANKSTATION"), dennen erachter; `back` (standaard 7), `kleur`, `wall`).
 `road` met `sneeuw: true` = alles wit (Nederland onder de sneeuw); `exterior_night` met `sneeuw: false` =
 het huis zonder sneeuw (nat gras, stoep), mooi met `light: morning`.
-Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten), film (donker
+Licht: warm, night, studio, alarm, newyear, spot, party, club, morning, day (zonnig buiten), sneeuw (zonnig in
+de sneeuw, zachter), film (donker
 met blauw tv-licht), romantic (roze, mooi voor een herinnering).
 
 ## Bij het posten

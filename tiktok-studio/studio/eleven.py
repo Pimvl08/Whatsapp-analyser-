@@ -141,6 +141,9 @@ class Takes:
                 if gap > self.max_gap:  # lange stilte: inkorten (ruimte voor een ander personage)
                     end = _quiet_point(a, e1 + 0.05, e1 + self.max_gap / 2 + 0.1)
                     nxt = _quiet_point(a, s_next - self.max_gap / 2 - 0.1, s_next - 0.05)
+                    aan = shots[idx[n + 1]].get("aanloop")
+                    if aan:  # houd de zucht vóór deze zin (bv. het slot "Het is weer zover.")
+                        nxt = max(end, min(nxt, s_next - float(aan)))
                 else:
                     end = nxt = _quiet_point(a, e1 - 0.06, s_next + 0.06)
             else:

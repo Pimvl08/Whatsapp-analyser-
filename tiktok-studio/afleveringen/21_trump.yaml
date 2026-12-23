@@ -1,0 +1,363 @@
+title: "Kerstavond met Trump"
+hook: "POV: Trump komt\nkerstavond eten"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/21_trump/*.txt)
+  verteller: stemmen/21_trump/verteller.mp3   # Rachid, take 2, 1,1x versneld
+  trump: stemmen/21_trump/trump.mp3           # Don (Nederlandse stem, geen nadoen van Trump), take 1
+  oma: stemmen/21_trump/oma.mp3               # Johanna, take 2
+max_stilte: 0.36
+music: xmas
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Kerstavond\nmet Trump", y: 0.5}
+post: |
+  Kerstavond met Trump 🎄🧱 Wat had jij teruggekocht: je sokken of de hond? 👇
+  #trump #kerst #kerstavond #satire #parodie #humor #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader}
+  moeder: {preset: moeder, top: "#2E8C83"}
+  oma: {preset: oma, hat: santa}
+  # karikatuur: oranje huid, blonde kuif, donkerblauw pak, lange rode das
+  trump: {preset: baas, skin: "#F2A15A", hair: "#F4D66C", hair_style: kuif, top: "#1E2A44", tie: "#D8202A", tie_len: 0.62,
+          pants: "#1E2A44", shoes: "#141414", glasses: null, scale: 1.12, wide: 1.25}
+  hond: {color: "#B07A45", trui: "#C8202A"}
+
+sets:
+  kamer:             # woonkamer met kerstboom, cadeautjes en de hondenmand met naambord
+    type: room
+    wall: "#2F5A4A"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.7
+    lights: true
+    picture: true
+    picture_x: -0.4
+    props:
+      - {type: tree, pos: [-2.4, 1.15, 0], size: 1.3}
+      - {type: gift, pos: [-2.0, 0.6, 0], color: "#C8202A"}
+      - {type: gift, pos: [-2.55, 0.5, 0], color: "#2E6FB8", ribbon: "#F4F4F4"}
+      - {type: gift, pos: [-2.25, 0.2, 0], color: "#2E8C4F"}
+      - {type: box, pos: [-1.3, 1.35, 0], size: [0.75, 0.55, 0.14], color: "#8A5A3B"}
+      - {type: box, pos: [-1.3, 1.35, 0.08], size: [0.62, 0.44, 0.08], color: "#C8202A"}
+      - {type: sign, pos: [-1.3, 1.74, 1.25], w: 1.05, h: 0.32, text: "GROENLAND", size: 0.17, color: "#F4E4C0", ink: "#3A2A20"}
+  kaal:              # dezelfde kamer na tienen: geen boom, geen hond, geen cadeautjes
+    type: room
+    wall: "#2F5A4A"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.7
+    lights: true
+    picture: true
+    picture_x: -0.4
+    props:
+      - {type: box, pos: [-1.3, 1.35, 0], size: [0.75, 0.55, 0.14], color: "#8A5A3B"}
+      - {type: box, pos: [-1.3, 1.35, 0.08], size: [0.62, 0.44, 0.08], color: "#C8202A"}
+      - {type: sign, pos: [-1.3, 1.74, 1.25], w: 1.05, h: 0.32, text: "GROENLAND", size: 0.17, color: "#F4E4C0", ink: "#3A2A20"}
+  buiten: {type: exterior_night, door_open: 75}
+
+scenes:
+  tafel:             # kerstdiner: het toetje staat midden op tafel
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.7, 0.66, 0]}
+      - {type: chair, pos: [-0.23, 0.66, 0]}
+      - {type: chair, pos: [0.23, 0.66, 0]}
+      - {type: chair, pos: [0.7, 0.66, 0]}
+      - {type: plate, pos: [-0.7, 0.3, 0.81]}
+      - {type: plate, pos: [-0.23, 0.3, 0.81]}
+      - {type: plate, pos: [0.23, 0.3, 0.81]}
+      - {type: plate, pos: [0.7, 0.3, 0.81]}
+      - {type: mousse, pos: [0, -0.1, 0.81], scale: 2.6}
+    chars:
+      vader: {pos: [-0.7, 0.66], sit: true, pose: table, expr: neutral}
+      moeder: {pos: [-0.23, 0.66], sit: true, pose: table, expr: smile}
+      jij: {pos: [0.23, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.7, 0.66], sit: true, pose: table, expr: happy}
+  muur:              # dezelfde tafel, nu met een bakstenen muur om het toetje
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.7, 0.66, 0]}
+      - {type: chair, pos: [-0.23, 0.66, 0]}
+      - {type: chair, pos: [0.23, 0.66, 0]}
+      - {type: chair, pos: [0.7, 0.66, 0]}
+      - {type: plate, pos: [-0.7, 0.3, 0.81]}
+      - {type: plate, pos: [-0.23, 0.3, 0.81]}
+      - {type: plate, pos: [0.23, 0.3, 0.81]}
+      - {type: plate, pos: [0.7, 0.3, 0.81]}
+      - {type: mousse, pos: [0, -0.1, 0.81], scale: 2.6}
+      - {type: muur, pos: [0, -0.1, 0.81], w: 0.56, rijen: 4, ring: true}
+    chars:
+      vader: {pos: [-0.7, 0.66], sit: true, pose: table, expr: shocked}
+      moeder: {pos: [-0.23, 0.66], sit: true, pose: table, expr: shocked}
+      jij: {pos: [0.23, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.7, 0.66], sit: true, pose: table, expr: angry}
+      trump: {pos: [1.38, -0.15], rot: -55, pose: cross, expr: smug}
+  hoek:              # de hoek met de boom, de cadeautjes en de hond in zijn mand
+    set: kamer
+    light: warm
+    chars:
+      hond: {pos: [-1.3, 1.35, 0.12], tilt: 10}
+  buiten:
+    set: buiten
+    light: night
+
+shots:
+  # ---------------------------------------------------------------- opening: muur om het toetje, oma met paspoort
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: muur
+    chars:
+      oma: {pos: [0.62, -0.78], sit: false, rot: 35, pose: hold_up, expr: angry}
+      trump: {pos: [1.3, -0.25], rot: -60, pose: cross, expr: smug}
+    extra_props:
+      - {type: paspoort, pos: [1.0, -0.98, 1.0], rot: [0, 0, 35], scale: 2.6}
+    cam: {target: [0.55, -0.4, 1.15], dist: 3.4, pitch: 8, yaw: -5}
+    move: push
+    sfx: ["thud@zover"]
+
+  - say: "Kerstavond."
+    scene: tafel
+    cam: {target: [-0.9, 0.5, 1.1], dist: 5.6, pitch: 8, yaw: 4}
+    move: push
+
+  - say: "Je moeder heeft de nieuwe buurman uitgenodigd."
+    scene: buiten
+    chars:
+      moeder: {pos: [0, 0.85], pose: wave, expr: happy}
+    then:
+      - at: buurman
+        cam: {target: [0, 0.85, 1.4], dist: 2.2, pitch: 3, yaw: 0}
+    cam: {target: [0, 0.6, 1.5], dist: 5.0, pitch: 6, yaw: 0}
+    move: push
+    sfx: ["bell*0.7@buurman"]
+
+  - say: "Het is Trump."
+    scene: tafel
+    chars:
+      trump: {pos: [0.0, -1.1], rot: 0, pose: point, expr: smug}
+    cam: {target: trump, frame: bust, pitch: 2, yaw: 0}
+    move: punch
+    shake: Trump
+    sfx: ["boom*0.7@Trump"]
+
+  - say: "Dit wordt de BESTE kerst ooit! Iedereen zegt het!"
+    stem: trump
+    scene: tafel
+    chars:
+      trump: {pos: [0.0, -1.1], rot: 0, pose: arms_up, expr: happy}
+    talk: {who: trump, mouth: shout}
+    then:
+      - at: kerst
+        cam: {target: [0, -0.7, 1.25], dist: 3.6, pitch: 4, yaw: 15}
+      - at: Iedereen
+        chars:
+          trump: null
+          vader: {expr: deadpan}
+          moeder: {expr: awkward}
+          oma: {expr: deadpan}
+        cam: {target: [0, 0.6, 1.05], dist: 3.0, pitch: 6, yaw: 0}
+    cam: {target: trump, frame: bust, pitch: 2, yaw: -10}
+    move: push
+    shake: BESTE
+
+  # ---------------------------------------------------------------- de boom, de cadeautjes, de sokken
+  - say: "Hij noemt de kerstboom fake news."
+    scene: hoek
+    chars:
+      trump: {pos: [-1.05, 0.25], rot: -60, pose: point, expr: angry}
+    cam: {target: [-1.6, 0.6, 1.2], dist: 4.2, pitch: 6, yaw: 8}
+    move: push
+    pop: "FAKE NEWS"
+    pop_at: fake
+    sfx: ["buzz@fake"]
+
+  - say: "FAKE boom! Heel oneerlijk!"
+    stem: trump
+    scene: hoek
+    chars:
+      trump: {pos: [-1.05, 0.25], rot: -25, pose: fists, expr: furious}
+    talk: {who: trump, mouth: shout}
+    then:
+      - at: oneerlijk
+        cam: {target: [-1.7, 0.6, 1.25], dist: 3.6, pitch: 5, yaw: 12}
+    cam: {target: trump, frame: bust, pitch: 2, yaw: 18}
+    move: punch
+    shake: FAKE
+
+  - say: "Hij zet een tarief op de cadeautjes."
+    scene: hoek
+    props:
+      - {type: sign, pos: [-2.25, 0.08, 0.5], w: 0.5, h: 0.3, text: "TARIEF\n100%", size: 0.11, color: "#FFD21F", ink: "#C21818"}
+    chars:
+      trump: {pos: [-1.5, 0.75], rot: -40, pose: reach, expr: smug}
+    cam: {target: [-1.95, 0.3, 0.75], dist: 3.0, pitch: 9, yaw: 6}
+    move: push
+    sfx: ["klik@tarief"]
+
+  - say: "Honderd procent."
+    scene: hoek
+    props:
+      - {type: sign, pos: [-2.25, 0.08, 0.5], w: 0.5, h: 0.3, text: "TARIEF\n100%", size: 0.11, color: "#FFD21F", ink: "#C21818"}
+    cam: {target: [-2.25, 0.08, 0.5], dist: 1.25, pitch: 4, yaw: 0}
+    move: punch
+    sfx: ["ding@Honderd"]
+
+  - say: "Je moet je eigen sokken terugkopen."
+    scene: hoek
+    chars:
+      hond: null
+      jij: {pos: [-1.95, -0.1], rot: 35, pose: reach, expr: deadpan}
+      trump: {pos: [-1.0, -0.1], rot: -40, pose: hold, expr: smug}
+    extra_props:
+      - {type: sock, pos: [-1.5, -0.32, 0.8], rot: [0, 0, -40], scale: 1.3}
+    cam: {target: [-1.45, -0.1, 1.25], dist: 3.2, pitch: 4, yaw: 0}
+    move: push
+    pop: "€ 49,99"
+    pop_at: terugkopen
+    sfx: ["klik@terugkopen"]
+
+  # ---------------------------------------------------------------- de muur en oma
+  - say: "Hij bouwt een muur om het toetje."
+    scene: muur
+    chars:
+      trump: null
+    then:
+      - at: toetje
+        cam: {target: [0, -0.1, 1.0], dist: 1.4, pitch: 14, yaw: 0}
+    cam: {target: [0, 0.1, 1.05], dist: 2.6, pitch: 12, yaw: 0}
+    move: push
+    sfx: ["thud@muur", "thud@toetje"]
+
+  - say: "Oma moet haar paspoort laten zien."
+    scene: muur
+    chars:
+      oma: {pos: [0.62, -0.78], sit: false, rot: 35, pose: hold_up, expr: angry}
+      trump: {pos: [1.3, -0.25], rot: -60, pose: cross, expr: smug}
+    extra_props:
+      - {type: paspoort, pos: [1.0, -0.98, 1.0], rot: [0, 0, 35], scale: 2.6}
+    cam: {target: [0.95, -0.5, 1.3], dist: 2.7, pitch: 4, yaw: -12}
+    move: push
+
+  - say: "Ik wil alleen een BONBON!"
+    stem: oma
+    scene: muur
+    chars:
+      oma: {pos: [0.62, -0.78], sit: false, rot: 35, pose: hold_up, expr: furious}
+      trump: {pos: [1.3, -0.25], rot: -60, pose: cross, expr: smug}
+    extra_props:
+      - {type: paspoort, pos: [1.0, -0.98, 1.0], rot: [0, 0, 35], scale: 2.6}
+    talk: {who: oma, mouth: shout}
+    cam: {target: oma, frame: bust, pitch: 2, yaw: 10}
+    move: punch
+    shake: BONBON
+
+  # ---------------------------------------------------------------- Groenland
+  - say: "Dan wil hij Groenland kopen."
+    scene: muur
+    chars:
+      trump: {pos: [1.38, -0.15], rot: -40, pose: thinking, expr: smug}
+    cam: {target: trump, frame: bust, pitch: 2, yaw: -30}
+    move: push
+    pop: "GROENLAND?"
+    pop_at: Groenland
+
+  - say: "Groenland is jullie hond."
+    scene: hoek
+    cam: {target: [-1.3, 1.4, 0.95], dist: 2.4, pitch: 6, yaw: 0}
+    move: punch
+    sfx: ["ding@hond"]
+
+  - say: "Mooie hond. Heel mooi. Ik geef er een MILJOEN voor!"
+    stem: trump
+    scene: hoek
+    chars:
+      trump: {pos: [-0.55, 0.95], rot: -35, pose: hips, expr: happy}
+    talk: {who: trump, mouth: shout}
+    then:
+      - at: Heel
+        cam: {target: hond, frame: face, pitch: 4, yaw: 0}
+      - at: geef
+        props:
+          - {type: sign, pos: [-0.85, 0.52, 1.12], rot: [0, 0, -35], w: 0.95, h: 0.42, text: "€ 1.000.000", size: 0.13, color: "#F4F4F4", ink: "#2E8C4F"}
+        chars:
+          trump: {pos: [-0.55, 0.95], rot: -35, pose: push, expr: happy}
+        cam: {target: [-0.8, 0.8, 1.15], dist: 2.6, pitch: 3, yaw: -18}
+    cam: {target: [-0.95, 1.15, 1.0], dist: 3.0, pitch: 5, yaw: -12}
+    move: push
+    shake: MILJOEN
+
+  # ---------------------------------------------------------------- om tien uur: weg met de hond en de boom
+  - say: "Om tien uur gaat hij naar huis."
+    scene: buiten
+    chars:
+      moeder: {pos: [0, 0.85], pose: wave, expr: smile}
+      trump: {pos: [0.9, -0.9], rot: 15, pose: idle, expr: smug}
+    cam: {target: [0.4, -0.1, 1.3], dist: 5.4, pitch: 6, yaw: 0}
+    move: push
+    pop: "22:00"
+    pop_at: tien
+
+  - say: "Met de hond."
+    scene: buiten
+    chars:
+      moeder: {pos: [0, 0.85], pose: idle, expr: shocked}
+      trump: {pos: [0.9, -0.9], rot: 15, pose: idle, expr: smug}
+      hond: {pos: [1.5, -1.0], rot: 15, trui: "#C8202A"}
+    cam: {target: [1.2, -0.95, 0.9], dist: 3.4, pitch: 5, yaw: 0}
+    move: punch
+    sfx: ["whoosh@hond"]
+
+  - say: "En de kerstboom."
+    scene: buiten
+    props:
+      - {type: tree, pos: [1.25, -0.75, 0.45], rot: [0, 84, 0], size: 0.8}
+    chars:
+      moeder: {pos: [0, 0.85], pose: panic, expr: shocked}
+      trump: {pos: [0.9, -0.9], rot: 15, pose: idle, expr: happy}
+      hond: {pos: [0.25, -1.1], rot: 10, trui: "#C8202A"}
+    cam: {target: [1.2, -0.6, 1.0], dist: 5.0, pitch: 7, yaw: 0}
+    move: punch
+    sfx: ["whoosh@kerstboom"]
+
+  # ---------------------------------------------------------------- volgend jaar: hij heeft het al getekend
+  - say: "Volgend jaar komt hij weer."
+    set: kaal
+    light: warm
+    chars:
+      jij: {pos: [-1.9, 0.6], rot: 15, pose: idle, expr: deadpan}
+    cam: {target: [-1.7, 0.9, 1.1], dist: 3.6, pitch: 6, yaw: 6}
+    move: push
+
+  - say: "Hij heeft het al getekend."
+    scene: buiten
+    props:
+      - {type: besluit, pos: [0, -1.45, 1.22], scale: 1.15, size: 0.06}
+    chars:
+      moeder: null
+      trump: {pos: [0, -0.95], rot: 0, pose: push, expr: smug}
+    cam: {target: [0, -1.2, 1.35], dist: 2.6, pitch: 3, yaw: 0}
+    move: push
+    sfx: ["ding@getekend"]
+
+  # ---------------------------------------------------------------- slot: jij en het ommuurde toetje
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    scene: muur
+    chars:
+      trump: null
+      vader: {expr: deadpan}
+      moeder: {expr: deadpan}
+      oma: {expr: deadpan}
+    then:
+      - at: zover
+        cam: {target: jij, frame: face, pitch: 3, yaw: 0}
+    cam: {target: [0.15, 0.25, 1.1], dist: 2.4, pitch: 8, yaw: 0}
+    move: push
