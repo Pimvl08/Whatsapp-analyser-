@@ -201,8 +201,6 @@ shots:
       moeder: {pos: [0.45, 0.25], pose: panic, expr: scared}
     cam: {target: [0, 0.3, 1.25], dist: 3.3, pitch: 3, yaw: 0}
     move: push
-    pop: "4 UUR"
-    pop_at: uur
     sfx: ["ticktock*0.7@VIER"]
 
   - say: "Dan maakt hij een filmpje vanuit bed."
