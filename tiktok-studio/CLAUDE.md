@@ -25,6 +25,20 @@ Nieuwe sessie? Lees eerst `OVERDRACHT.md`: opzetten, werkwijze per aflevering, s
 - Nooit de stem van een bestaande verteller of ander account nadoen of klonen.
 - De gratis Microsoft-stem (`flow: true` in `studio/flow.py`) is alleen nog een reserve.
 
+## Checklist vóór elke video (eis van de gebruiker)
+
+Maak een video pas als het antwoord op álle vijf vragen **ja** is. Anders eerst het verhaal verbeteren.
+
+1. Zou ik dit kijken als ik Gen Z ben en weinig geduld heb voor iets wat niet spannend is?
+2. Stop ik met scrollen, of swipe ik binnen een seconde door? Het **eerste beeld** moet meteen raar, grappig
+   of spannend zijn (begin met het gekste beeld van het verhaal), samen met de POV-tekst.
+3. Is het een interessant verhaal, met steeds een nieuw grappig moment (om de paar seconden een klapper)?
+4. Wil ik meer van dit soort video's zien?
+5. Wil ik deze video aan anderen laten zien of iemand taggen?
+
+Elke video begint met **"Het is weer zover."** op een zuchttoon (`[sighs heavily]`, en `aanloop: 1.0` op de
+eerste shot). Feedback op ep 12 (groene piste, eerste versie): "saai en niet leuk om af te kijken".
+
 ## Verhalen
 
 - Kettingzinnen met komma's, losse klapwoorden ("Tering.", "Bijna."), "fucking"/"tering" als kruiding,

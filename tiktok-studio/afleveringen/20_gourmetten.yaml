@@ -1,0 +1,441 @@
+title: "Gourmetten met je vader"
+hook: "POV: gourmetten\nmet je vader"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/20_gourmetten/*.txt)
+  verteller: stemmen/20_gourmetten/verteller.mp3   # Rachid
+  vader: stemmen/20_gourmetten/vader.mp3           # Ridge
+  moeder: stemmen/20_gourmetten/moeder.mp3         # Julia
+  oma: stemmen/20_gourmetten/oma.mp3               # Johanna
+max_stilte: 0.36
+music: xmas
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Gourmetten\nmet je vader", y: 0.62}
+post: |
+  Gourmetten met je vader 🔥🍖 Tag degene wiens vader de grillplaat claimt 👇
+  #gourmetten #kerst #ouders #vader #herkenbaar #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader, top: "#F4F4F4", top_style: tee, trui_tekst: "GRILL\nMEESTER", tekst_grootte: 0.1, tekst_z: 0.33,
+          tekst_kleur: "#C8202A", tekst_glow: 0, scale: 1.05}
+  moeder: {preset: moeder, top: "#2E8C83", top_style: cardigan}
+  oma: {preset: oma, hat: santa}
+
+sets:
+  eetkamer:
+    type: room
+    wall: "#7A3B34"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.6
+    lights: true
+    picture: true
+    picture_x: -0.9
+    props:
+      - {type: tree, pos: [-2.4, 1.15, 0], size: 1.2}
+  close: {type: studio, color: "#5A4030", back: 0.35}
+
+scenes:
+  tafel:
+    set: eetkamer
+    light: warm
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.6, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.6, 0.66, 0]}
+      - {type: gourmet, pos: [0, -0.05, 0.81], id: gourmet}
+      - {type: plate, pos: [-0.6, 0.3, 0.81]}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [0.6, 0.3, 0.81]}
+    chars:
+      moeder: {pos: [-0.6, 0.66], sit: true, pose: table, expr: smile}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.6, 0.66], sit: true, pose: table, expr: happy}
+      vader: {pos: [1.25, -0.15], rot: -55, pose: hips, expr: smug}
+  # je pannetje van dichtbij: met een rauwe garnaal, en later leeg
+  pan_garnaal:
+    set: close
+    light: studio
+    props:
+      - {type: pan, pos: [0, 0, 0.3], scale: 4}
+      - {type: garnaal, pos: [0.02, 0, 0.42], scale: 2.2, rot: [0, 0, 15]}
+  pan_leeg:
+    set: close
+    light: studio
+    props:
+      - {type: pan, pos: [0, 0, 0.3], scale: 4}
+  # grillplaat van dichtbij (studio)
+  plaat:
+    set: close
+    light: studio
+    props:
+      - {type: gourmet, pos: [0, 0, 0.5], id: gourmet, scale: 1.6}
+
+shots:
+  # ---------------------------------------------------------------- opening: brand, rook, alarm, en vader is trots
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: tafel
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.6, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.6, 0.66, 0]}
+      - {type: gourmet, pos: [0, -0.05, 0.81]}
+      - {type: vlammen, pos: [0.15, -0.05, 1.06], size: 0.2, n: 8}
+      - {type: smoke, pos: [0.2, 0.45, 1.85], size: 0.9, n: 12, color: "#4F5258"}
+      - {type: smoke_alarm, pos: [0.4, 1.75, 2.3], scale: 1.2}
+    chars:
+      moeder: {pos: [-0.62, 0.9], rot: 10, pose: wave, hold: {type: theedoek, scale: 1.1}, expr: scared}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.62, 0.9], rot: -10, pose: wave, hold: {type: theedoek, color: "#2E6FB8", scale: 1.1}, expr: happy}
+      vader: {pos: [1.25, -0.15], rot: -55, pose: arms_up, expr: happy}
+    cam: {target: [0.25, 0.2, 1.2], dist: 5.0, pitch: 6, yaw: 0}
+    move: push
+    tint: "#FF1E1E"
+    sfx: ["alarm*0.6@zover"]
+
+  - say: "Gourmetten. Met je vader."
+    scene: tafel
+    then:
+      - at: je
+        cam: {target: [1.25, -0.15, 1.45], dist: 2.0, pitch: 3, yaw: -35}
+    cam: {target: [0.2, 0.2, 1.05], dist: 4.4, pitch: 8, yaw: 0}
+    move: push
+
+  - say: "Ik ben de GRILLMEESTER!"
+    stem: vader
+    scene: tafel
+    chars:
+      vader: {pos: [1.25, -0.15], rot: -55, pose: arms_up, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [1.25, -0.15, 1.4], dist: 2.3, pitch: 3, yaw: -40}
+    move: punch
+    shake: GRILLMEESTER
+
+  - say: "Het staat op zijn shirt. Hij heeft het zelf laten drukken."
+    scene: tafel
+    chars:
+      vader: {pos: [1.55, -0.45], rot: -55, pose: hips, expr: smug}
+    then:
+      - at: Hij
+        chars:
+          jij: {pos: [0, 0.66], sit: true, pose: table, head: [0, 0, -40], expr: deadpan}
+        cam: {target: [0, 0.66, 1.15], dist: 1.4, pitch: 2, yaw: 0}
+    cam: {target: [1.55, -0.45, 0.84], dist: 1.6, pitch: 0, yaw: -62}
+    move: push
+    pop: "ZELF GEDRUKT"
+    pop_at: drukken
+
+  # ---------------------------------------------------------------- de grillplaat is van hem
+  - say: "Er zijn zes pannetjes. En één grillplaat. Die is van hem."
+    scene: plaat
+    chars:
+      vader: {pos: [0.95, 0.2], rot: -60, pose: push, lean: 20, expr: smug}
+    then:
+      - at: En
+        cam: {target: [0, 0, 0.9], dist: 1.7, pitch: 50, yaw: 0}
+      - at: Die
+        cam: {target: [0.45, 0.1, 1.15], dist: 2.6, pitch: 14, yaw: -30}
+    cam: {target: [0, 0, 0.7], dist: 2.2, pitch: 14, yaw: 0}
+    move: push
+    pop: "6 PANNETJES"
+    pop_at: pannetjes
+    sfx: ["pop@zes", "pop@grillplaat"]
+
+  # ---------------------------------------------------------------- de garnaal
+  - say: "Jij legt een garnaal in je pannetje. Na twintig minuten is hij nog steeds fucking rauw."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, head: [20, 0, 0], expr: {eyes: half, brows: flat, mouth: line}}
+    then:
+      - at: garnaal
+        scene: pan_garnaal
+        cam: {target: [0.1, 0, 0.5], dist: 1.6, pitch: 30, yaw: 0}
+      - at: twintig
+        scene: pan_garnaal
+        cam: {target: [0.1, 0, 0.48], dist: 1.1, pitch: 45, yaw: 20}
+      - at: rauw
+        scene: pan_garnaal
+        cam: {target: [0.06, 0, 0.5], dist: 0.6, pitch: 25, yaw: -10}
+    cam: {target: [0, 0.4, 1.0], dist: 1.6, pitch: 20, yaw: 0}
+    move: push
+    pop: "20 MIN"
+    pop_at: twintig
+    sfx: ["ticktock@twintig"]
+
+  - say: "Die moet nog even!"
+    stem: vader
+    scene: tafel
+    chars:
+      vader: {pos: [1.25, -0.15], rot: -55, pose: point, expr: smug}
+    talk: {who: vader, mouth: o}
+    cam: {target: [1.25, -0.15, 1.4], dist: 1.9, pitch: 3, yaw: -50}
+    move: punch
+
+  # ---------------------------------------------------------------- de biefstuk
+  - say: "Je vader legt zijn biefstuk op de plaat. Tien seconden later is hij zwart."
+    scene: plaat
+    props:
+      - {type: gourmet, pos: [0, 0, 0.5], scale: 1.6, food: 4}
+      - {type: steak, pos: [0.05, 0, 0.92], scale: 0.9}
+    then:
+      - at: plaat
+        cam: {target: [0.05, 0, 0.95], dist: 0.8, pitch: 25, yaw: 20}
+      - at: Tien
+        props:
+          - {type: gourmet, pos: [0, 0, 0.5], scale: 1.6, food: 4}
+          - {type: steak, pos: [0.05, 0, 0.92], scale: 0.9, color: "#1E1816"}
+          - {type: smoke, pos: [0.05, 0, 1.1], size: 0.6, color: "#3E4046"}
+          - {type: vlammen, pos: [0.05, 0, 0.95], size: 0.12, n: 6}
+        cam: {target: [0.05, 0, 1.0], dist: 1.5, pitch: 25, yaw: 0}
+    cam: {target: [0.05, 0, 0.95], dist: 1.3, pitch: 40, yaw: 0}
+    move: push
+    pop: "10 SEC"
+    pop_at: Tien
+    sfx: ["fizz@biefstuk", "crackle@zwart"]
+
+  - say: "Hij is VERBRAND!"
+    stem: moeder
+    scene: tafel
+    chars:
+      moeder: {pos: [-0.6, 0.66], sit: true, pose: point, head: [0, 0, 40], expr: furious}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [-0.6, 0.66, 1.15], dist: 1.6, pitch: 2, yaw: 8}
+    move: punch
+    shake: VERBRAND
+
+  - say: "Dat is een KORSTJE!"
+    stem: vader
+    scene: tafel
+    chars:
+      vader: {pos: [1.25, -0.15], rot: -55, pose: point, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [1.25, -0.15, 1.45], dist: 1.8, pitch: 3, yaw: -45}
+    move: punch
+    pop: "KORSTJE"
+    pop_at: KORSTJE
+
+  # ---------------------------------------------------------------- het rookalarm
+  - say: "Het rookalarm gaat."
+    set: {type: studio, color: "#8E9199", back: 0.35}
+    light: studio
+    props:
+      - {type: smoke_alarm, pos: [0, 0.2, 1.5], id: alarm, scale: 1.4}
+      - {type: smoke, pos: [0.1, 0.05, 0.75], size: 0.7, color: "#5F626B"}
+    cam: {target: alarm, dist: 1.7, pitch: -4}
+    tint: "#FF1E1E"
+    move: punch
+    flash: true
+    sfx: ["alarm*0.8"]
+
+  - say: "Deur open! DEUR OPEN!"
+    stem: vader
+    scene: tafel
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.6, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.6, 0.66, 0]}
+      - {type: gourmet, pos: [0, -0.05, 0.81]}
+      - {type: smoke, pos: [0.3, 0.45, 1.85], size: 0.9, n: 12, color: "#55585E"}
+    chars:
+      vader: {pos: [1.25, -0.15], rot: -55, pose: panic, expr: {eyes: wide, brows: angry, mouth: shout, sweat: true}}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [1.15, -0.15, 1.4], dist: 2.4, pitch: 3, yaw: -40}
+    move: punch
+    tint: "#FF1E1E"
+    shake: OPEN
+
+  - say: "Je moeder wappert met een theedoek. Oma wappert mee. Oma weet niet waarom."
+    scene: tafel
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.6, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.6, 0.66, 0]}
+      - {type: gourmet, pos: [0, -0.05, 0.81]}
+      - {type: smoke, pos: [0.0, 0.3, 1.9], size: 1.0, n: 10, color: "#66696F"}
+    chars:
+      moeder: {pos: [-0.62, 0.9], rot: 10, pose: wave, hold: {type: theedoek, scale: 1.1}, expr: {eyes: squeeze, brows: worried, mouth: grimace}}
+      oma: {pos: [0.6, 0.66], sit: true, pose: table, expr: neutral}
+    then:
+      - at: Oma
+        chars:
+          oma: {pos: [0.62, 0.9], rot: -10, pose: wave, hold: {type: theedoek, color: "#2E6FB8", scale: 1.1}, expr: happy}
+        cam: {target: [0.62, 0.9, 1.5], dist: 2.2, pitch: 3, yaw: -10}
+      - at: weet
+        chars:
+          oma: {pos: [0.62, 0.9], rot: -10, pose: wave, hold: {type: theedoek, color: "#2E6FB8", scale: 1.1}, expr: happy}
+        cam: {target: [0.62, 0.9, 1.3], dist: 1.25, pitch: 2, yaw: -10}
+    cam: {target: [-0.62, 0.9, 1.5], dist: 2.2, pitch: 3, yaw: 10}
+    move: push
+    tint: "#FF1E1E"
+    sfx: ["whoosh@wappert", "whoosh@mee"]
+
+  - say: "Gezellig hè!"
+    stem: oma
+    scene: tafel
+    chars:
+      oma: {pos: [0.62, 0.9], rot: -10, pose: wave, hold: {type: theedoek, color: "#2E6FB8", scale: 1.1}, expr: happy}
+    talk: {who: oma, mouth: smile}
+    cam: {target: [0.62, 0.9, 1.3], dist: 1.15, pitch: 2, yaw: -15}
+    move: punch
+    pause: 0.3
+
+  # ---------------------------------------------------------------- het stukje vlees
+  - say: "Er ligt nog een stukje vlees op de plaat. Niemand weet van wie. Het ligt er al sinds zes uur."
+    scene: plaat
+    props:
+      - {type: gourmet, pos: [0, 0, 0.5], scale: 1.6, food: 0}
+      - {type: steak, pos: [-0.25, 0.02, 0.91], scale: 0.42, color: "#9A6A48"}
+      - {type: vlaggetje, pos: [-0.25, 0.02, 0.95], text: "VAN WIE?", scale: 2.2}
+    then:
+      - at: Niemand
+        cam: {target: [-0.25, 0.02, 1.0], dist: 0.9, pitch: 18, yaw: 0}
+      - at: Het
+        cam: {target: [-0.25, 0.02, 0.95], dist: 0.6, pitch: 30, yaw: 10}
+    cam: {target: [0, 0, 0.92], dist: 1.6, pitch: 35, yaw: 0}
+    move: push
+    pop: "SINDS 18:00"
+    pop_at: zes
+
+  # ---------------------------------------------------------------- je garnaal
+  - say: "Je kijkt in je pannetje. Je garnaal is weg."
+    scene: pan_leeg
+    then:
+      - at: garnaal
+        cam: {target: [0.1, 0, 0.35], dist: 0.9, pitch: 45, yaw: 0}
+    cam: {target: [0.1, 0, 0.45], dist: 1.5, pitch: 25, yaw: 0}
+    move: push
+    pop: "WEG"
+    pop_at: weg
+    sfx: ["boom@weg"]
+
+  - say: "Hij kauwt nog."
+    scene: tafel
+    chars:
+      vader: {pos: [1.25, -0.15], rot: -55, pose: hold, expr: {eyes: squint, brows: smug, mouth: wavy}}
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.6, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.6, 0.66, 0]}
+      - {type: gourmet, pos: [0, -0.05, 0.81]}
+    cam: {target: [1.25, -0.15, 1.5], dist: 1.1, pitch: 2, yaw: -55}
+    move: punch
+    sfx: ["kauw@kauwt", "kauw@nog"]
+
+  - say: "Oh, was die van jou?"
+    stem: vader
+    scene: tafel
+    chars:
+      vader: {pos: [1.25, -0.15], rot: -55, pose: shrug, expr: smug}
+      jij: {pos: [0, 0.66], sit: true, pose: table, head: [0, 0, -40], expr: {eyes: half, brows: angry, mouth: frown}}
+    talk: {who: vader, mouth: o}
+    then:
+      - at: jou
+        cam: {target: [0, 0.66, 1.15], dist: 1.2, pitch: 2, yaw: -10}
+    cam: {target: [1.25, -0.15, 1.45], dist: 1.6, pitch: 2, yaw: -50}
+    move: punch
+
+  # ---------------------------------------------------------------- tien uur, de buurvrouw
+  - say: "Om tien uur gaat het rookalarm voor de zesde keer."
+    set: {type: studio, color: "#8E9199", back: 0.35}
+    light: studio
+    props:
+      - {type: smoke_alarm, pos: [0, 0.2, 1.5], id: alarm, scale: 1.4}
+      - {type: smoke, pos: [0.1, 0.05, 0.75], size: 0.9, n: 12, color: "#4F5258"}
+      - {type: clock, pos: [-0.75, 0.25, 1.1]}
+    cam: {target: alarm, dist: 2.0, pitch: -4, yaw: 10}
+    tint: "#FF1E1E"
+    move: punch
+    flash: true
+    pop: "6E KEER"
+    pop_at: zesde
+    then:
+      - at: zesde
+        cam: {target: alarm, dist: 1.2, pitch: -6, yaw: -10}
+    sfx: ["alarm*0.6@rookalarm"]
+
+  - say: "De buurvrouw appt."
+    chat:
+      name: "Buurvrouw"
+      sub: "online"
+      avatar: "#8E6FB8"
+      msgs:
+        - {from: them, text: "Alles goed daar??", time: "22:01"}
+        - {from: them, text: "Moet ik de brandweer bellen? 🚒", time: "22:01"}
+    sfx: ["pop@buurvrouw", "pop@appt"]
+
+  # ---------------------------------------------------------------- pizza
+  - say: "Iedereen heeft nog honger. Je vader bestelt pizza."
+    scene: tafel
+    chars:
+      moeder: {pos: [-0.6, 0.66], sit: true, pose: table, expr: sad}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.6, 0.66], sit: true, pose: table, expr: sad}
+      vader: {pos: [1.25, -0.15], rot: -55, pose: phone, hold: {type: phone}, expr: smug}
+    then:
+      - at: vader
+        cam: {target: [1.25, -0.15, 1.45], dist: 1.7, pitch: 3, yaw: -45}
+      - at: pizza
+        props:
+          - {type: table, w: 2.0, d: 1.0}
+          - {type: chair, pos: [-0.6, 0.66, 0]}
+          - {type: chair, pos: [0, 0.66, 0]}
+          - {type: chair, pos: [0.6, 0.66, 0]}
+          - {type: pizzadoos, pos: [-0.6, 0.05, 0.81]}
+          - {type: pizzadoos, pos: [0.0, -0.05, 0.81], open: true}
+          - {type: pizzadoos, pos: [0.6, 0.05, 0.81]}
+        chars:
+          moeder: {pos: [-0.6, 0.66], sit: true, pose: table, expr: happy}
+          jij: {pos: [0, 0.66], sit: true, pose: table, expr: happy}
+          oma: {pos: [0.6, 0.66], sit: true, pose: table, expr: happy}
+          vader: {pos: [1.25, -0.15], rot: -55, pose: hips, expr: smug}
+        cam: {target: [0, 0.2, 1.0], dist: 2.8, pitch: 25, yaw: 0}
+    cam: {target: [0, 0.4, 1.05], dist: 3.6, pitch: 8, yaw: 0}
+    move: push
+    pop: "PIZZA"
+    pop_at: pizza
+    sfx: ["ding@pizza"]
+
+  - say: "Volgend jaar koop ik een GROTERE!"
+    stem: vader
+    scene: tafel
+    chars:
+      vader: {pos: [1.25, -0.15], rot: -55, pose: arms_up, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [1.25, -0.15, 1.45], dist: 2.0, pitch: 3, yaw: -40}
+    move: punch
+    pop: "GROTER"
+    pop_at: GROTERE
+    shake: GROTERE
+
+  # ---------------------------------------------------------------- volgend jaar: een gourmetstel over de hele tafel
+  - say: "Het is weer zover."
+    scene: tafel
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.6, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.6, 0.66, 0]}
+      - {type: gourmet, pos: [0, -0.05, 0.81], scale: [2.5, 1.9, 1.6], pans: 6}
+      - {type: vlammen, pos: [0.0, -0.05, 1.22], size: 0.35, n: 10}
+      - {type: smoke, pos: [0.2, 0.5, 1.9], size: 1.1, n: 14, color: "#45484E"}
+    chars:
+      moeder: {pos: [-0.62, 0.9], rot: 10, pose: wave, hold: {type: theedoek, scale: 1.1}, expr: scared}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.62, 0.9], rot: -10, pose: wave, hold: {type: theedoek, color: "#2E6FB8", scale: 1.1}, expr: happy}
+      vader: {pos: [1.25, -0.15], rot: -55, pose: arms_up, expr: happy}
+    then:
+      - at: zover
+        cam: {target: [0.8, 0.1, 1.3], dist: 3.0, pitch: 6, yaw: -20}
+    cam: {target: [0.25, 0.2, 1.2], dist: 5.2, pitch: 6, yaw: 0}
+    move: push
+    tint: "#FF1E1E"
+    pop: "VOLGEND JAAR"
+    pop_at: Het
+    sfx: ["alarm*0.6@zover"]

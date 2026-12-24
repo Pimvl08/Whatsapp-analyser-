@@ -214,7 +214,102 @@ def afslaan(d=1.1):
     return 0.8 * out
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots)}
+def boe(d=1.6):
+    """Koe die loeit: lage zaagtand die aanzwelt, iets omhoog gaat en wegzakt, door een 'oe'-filter."""
+    t = _t(d)
+    f = 92 + 42 * np.sin(np.pi * np.clip(t / 1.35, 0, 1)) ** 1.3 - 8 * t + 2.5 * np.sin(2 * np.pi * 5.5 * t)
+    ph = np.cumsum(f) / SR
+    saw = 2 * (ph % 1) - 1
+    voice = 0.7 * _lowpass(saw, 45) + 0.3 * _lowpass(saw, 14)
+    adem = _lowpass(_noise(len(t), 12), 30) * 0.15
+    env = np.clip(t / 0.18, 0, 1) * np.clip((1.45 - t) / 0.3, 0, 1)
+    return 0.7 * (voice + adem) * env
+
+
+def plets(d=0.5):
+    """Natte plets (in de koeienvlaai)."""
+    t = _t(d)
+    n = _noise(len(t), 21)
+    nat = _lowpass(n, 6) - _lowpass(n, 60)
+    low = np.sin(2 * np.pi * 70 * t) * np.exp(-t * 18)
+    return 0.8 * nat * np.exp(-t * 11) + 0.6 * low
+
+
+def klik(d=0.35):
+    """Fototoestel: korte mechanische klik plus het oplaadpiepje van de flits."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    for at, amp in ((0.0, 1.0), (0.045, 0.7)):
+        i = int(at * SR)
+        m = int(0.02 * SR)
+        out[i:i + m] += amp * _noise(m, 11 + i) * np.exp(-np.arange(m) / SR * 260)
+    f = 2400 + 1800 * t / d
+    out += 0.12 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (t > 0.08) * np.exp(-(t - 0.08) * 8)
+    return 0.6 * out
+
+
+def smak(d=0.3):
+    """Natte zoen: zuigend ploppie."""
+    t = _t(d)
+    f = 420 * np.exp(-t * 18) + 160
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    body = np.sin(ph) * np.exp(-t * 26)
+    lip = _lowpass(_noise(len(t), 5), 3) * np.exp(-t * 60) * 0.5
+    return 0.6 * (body + lip)
+
+
+def juich(d=1.8):
+    """Juichende menigte (aftellen, nieuwjaar)."""
+    t = _t(d)
+    rng = np.random.default_rng(9)
+    out = 0.5 * _lowpass(rng.standard_normal(len(t)), 9)
+    for k in range(18):  # losse stemmen: 'woo' met een stijgende toon
+        f0 = rng.uniform(220, 520)
+        st = rng.uniform(0, 0.5)
+        f = f0 * (1 + 0.35 * np.clip((t - st) / 0.4, 0, 1))
+        env = np.clip((t - st) / 0.08, 0, 1) * np.exp(-np.clip(t - st - 0.5, 0, None) * 2.2)
+        out += 0.12 * np.sin(2 * np.pi * np.cumsum(f) / SR) * env * (1 + 0.3 * np.sin(2 * np.pi * 6 * t + k))
+    return 0.5 * out * np.minimum(1, t / 0.15) * np.minimum(1, (d - t) / 0.4)
+
+
+def tril(d=0.8):
+    """Telefoon die trilt op tafel (twee keer)."""
+    t = _t(d)
+    gate = ((t % 0.4) < 0.25).astype(float)
+    return 0.55 * np.sign(np.sin(2 * np.pi * 150 * t)) * _lowpass(gate, 200) * 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 12 * t))
+
+
+def piep(d=0.5):
+    """Rubber dat piept (een schoenzool, of vlees dat geen vlees is): twee korte piepjes."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    for st, f0 in ((0.0, 1150), (0.24, 1350)):
+        tt = t - st
+        on = (tt >= 0) & (tt < 0.17)
+        f = f0 + 260 * np.sin(np.pi * np.clip(tt, 0, 0.17) / 0.17) + 40 * np.sin(2 * np.pi * 38 * t)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        env = np.sin(np.pi * np.clip(tt, 0, 0.17) / 0.17) * on
+        out += (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env
+    return 0.5 * out
+
+
+def kauw(d=0.4):
+    """Kauwen op iets taais: één natte, rubberachtige knauw (zet er per 'kauwt' één neer)."""
+    t = _t(d)
+    out = np.zeros(len(t))
+    rng = np.random.default_rng(12)
+    for st in (0.0,):
+        tt = t - st
+        on = (tt >= 0) & (tt < 0.3)
+        env = np.sin(np.pi * np.clip(tt, 0, 0.3) / 0.3) * on
+        f = 140 + 60 * np.sin(np.pi * np.clip(tt, 0, 0.3) / 0.3)
+        body = np.sin(2 * np.pi * np.cumsum(f) / SR)
+        squish = _lowpass(rng.standard_normal(len(t)), 6)
+        out += env * (0.6 * body + 0.7 * squish)
+    return 0.6 * out
+
+
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots, boe, plets, klik, smak, juich, tril, piep, kauw)}
 
 
 def get(name):

@@ -190,13 +190,30 @@ def build_timeline(ep, cache):
         for th in raw.get("then", []) or []:
             th = dict(th)
             at = th.pop("at", 0.5)
-            s.variants.append(("then", resolve_time(at, s), deep_merge(spec, th)))
+            vbase = spec
+            if th.get("scene"):  # wissel naar een andere scène midden in de zin
+                sc = scenes[th.pop("scene")]
+                sset = sc.get("set", cur_set)
+                vbase = {"set": sets.get(sset, {"type": sset}) if isinstance(sset, str) else sset,
+                         "light": sc.get("light", cur_light), "props": list(sc.get("props", [])), "cam": spec.get("cam", {}),
+                         "chars": {nm: deep_merge(cast.get(nm, {}), c) for nm, c in (sc.get("chars") or {}).items() if c is not None}}
+            if isinstance(th.get("set"), str):
+                th["set"] = sets.get(th["set"], {"type": th["set"]})
+            if th.get("extra_props"):
+                th["props"] = list(th.get("props", vbase.get("props", []))) + list(th.pop("extra_props"))
+            if th.get("chars"):  # nieuwe personages in een wissel krijgen ook hun cast-uiterlijk
+                th["chars"] = {nm: (deep_merge(cast.get(nm, {}), c) if c is not None and nm not in vbase.get("chars", {}) else c)
+                               for nm, c in th["chars"].items()}
+            s.variants.append(("then", resolve_time(at, s), deep_merge(vbase, th)))
         s.talk = None
         if raw.get("talk"):
             tk = raw["talk"] if isinstance(raw["talk"], dict) else {"who": raw["talk"]}
             mouth = tk.get("mouth", "o")
             open_specs = []
             for (_, _, vs) in s.variants:
+                if not (vs.get("chars") or {}).get(tk["who"]):  # spreker niet in beeld (bv. na een scènewissel)
+                    open_specs.append(vs)
+                    continue
                 o = deep_merge(vs, {"chars": {tk["who"]: {"expr_mod": {"mouth": mouth}}}})
                 open_specs.append(o)
             s.talk = open_specs
@@ -270,6 +287,11 @@ def render_all(shots, cache, preview):
     def need(spec):
         fn, w, h, smp = spec_file(spec, preview)
         if "chat" in spec:  # chatscherm: direct met Pillow tekenen op volle resolutie
+            # een foto uit een bestand telt mee in de naam: is het plaatje nieuw, dan wordt de chat opnieuw getekend
+            fotos = [m["foto"] for m in spec["chat"].get("msgs", []) if isinstance(m.get("foto"), str)]
+            stamps = [os.path.getmtime(os.path.join(ROOT, f)) for f in fotos if os.path.isfile(os.path.join(ROOT, f))]
+            if stamps:
+                fn = spec_file(dict(spec, _fotos=stamps), preview)[0]
             fn = "c_" + fn[2:]
             if not os.path.exists(os.path.join(rdir, fn)):
                 chat.draw(spec["chat"], SRC_W, SRC_H, os.path.join(rdir, fn))
@@ -285,7 +307,7 @@ def render_all(shots, cache, preview):
         s.talk_files = [need(o) for o in s.talk] if s.talk else None
     if jobs:
         print(f"> Blender: {len(jobs)} shots renderen ...", flush=True)
-        jf = os.path.join(cache, "jobs.json")
+        jf = os.path.join(cache, f"jobs_{os.getpid()}.json")  # eigen bestand: twee renders tegelijk zitten elkaar niet in de weg
         json.dump(jobs, open(jf, "w"))
         p = subprocess.Popen([find_blender(), "-b", "--factory-startup", "-P", os.path.join(HERE, "blender_kit.py"), "--", jf, rdir],
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -649,7 +671,8 @@ def cover(ep, shots, out_jpg):
     c = ep.get("cover", {})
     si = c.get("shot", 0)
     s = shots[min(si, len(shots) - 1)]
-    im = frame_from(Image.open(s.files[-1]).convert("RGB").resize((SRC_W, SRC_H)), 1.05, 0, 0)
+    vi = c.get("variant", -1)  # welk beeld van de shot: 0 = het eerste, -1 = het laatste (standaard)
+    im = frame_from(Image.open(s.files[vi]).convert("RGB").resize((SRC_W, SRC_H)), 1.05, 0, 0)
     title = c.get("text", ep.get("title", ""))
     if title:
         f = ImageFont.truetype(FONT_CAP, 150)

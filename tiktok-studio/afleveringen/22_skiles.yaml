@@ -1,0 +1,342 @@
+title: "Wintersport met je ouders, deel 3"
+hook: "POV: wintersport met je ouders\ndeel 3: de skiles"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/22_skiles/*.txt)
+  verteller: stemmen/22_skiles/verteller.mp3   # Rachid, take 1, 1,12x versneld (net als deel 1 en 2)
+  vader: stemmen/22_skiles/vader.mp3            # Ridge, take 1
+max_stilte: 0.36
+music: playful
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Wintersport\nmet je ouders\ndeel 3", y: 0.42}
+post: |
+  Wintersport met je ouders, deel 3: de skiles 🎿💀 Wie skiet er beter dan je vader: jij of de kleuter? 👇
+  #wintersport #skiën #ouders #skiles #deel3 #herkenbaar #fyp
+
+cast:
+  jij: {hat: muts, hat_color: "#2F7FD0", skibril: true, ski_aan: true, stokken: true}
+  vader: {preset: vader, top: "#2F7FD0", top_style: hoodie, scale: 1.05, hat: muts, hat_color: "#D8202A", skibril: true,
+          ski_aan: true, stokken: true}
+  moeder: {preset: moeder, top: "#E8459A", top_style: hoodie, hat: muts, hat_color: "#F4F4F4", pompon: "#E8459A"}
+  # de skischool: kleuters van vier
+  k1: {preset: broertje, scale: 0.5, top: "#E8459A", top_style: jas, hat: muts, hat_color: "#F2C230", ski_aan: true}
+  k2: {preset: vriendin, scale: 0.48, top: "#3CC8F0", top_style: jas, hat: muts, hat_color: "#F26A1B", ski_aan: true, ski_kleur: "#2F7FD0"}
+  k3: {preset: vriend, scale: 0.5, top: "#2E8C4F", top_style: jas, hat: muts, hat_color: "#D8202A", skibril: true, ski_aan: true}
+  k4: {preset: karin, scale: 0.47, top: "#F2C230", top_style: jas, hat: muts, hat_color: "#7A4FB8", ski_aan: true, ski_kleur: "#F4F4F4"}
+  kleuter: {preset: broertje, scale: 0.5, top: "#F26A1B", top_style: jas, hat: muts, hat_color: "#2F7FD0", skibril: "#F2C230",
+            ski_aan: true, ski_kleur: "#F2C230"}
+  pistedienst: {preset: vriend, top: "#D8202A", top_style: jas, trui_tekst: "PISTE", tekst_grootte: 0.16, tekst_kleur: "#F4F4F4",
+                tekst_glow: 0, tekst_z: 0.36, hat: muts, hat_color: "#D8202A", skibril: true, ski_aan: true}
+
+sets:
+  dorp: {type: alpen, dag: true, zon: 1.3, chalet: [0, 6]}
+  piste: {type: alpen, dag: true, zon: 1.3, chalet: [-17, 5], piste: true, piste_pos: [0, 9], helling: 14, piste_breed: 6}
+  zwart: {type: alpen, dag: true, zon: 1.3, chalet: [-17, -8], piste: true, piste_pos: [0, 4], helling: 30, piste_breed: 5}
+
+scenes:
+  dorp:              # voor het chalet: het gezin in skikleren
+    set: dorp
+    light: sneeuw
+    props:
+      - {type: snow, pos: [0, -1, 0], n: 60}
+    chars:
+      vader: {pos: [-1.3, -0.6], pose: arms_up, expr: happy}
+      moeder: {pos: [-0.4, -0.3], pose: hips, expr: smile}
+      jij: {pos: [0.6, -0.9], pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+  les:               # onderaan de beginnersheuvel: vader geeft les
+    set: piste
+    light: sneeuw
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+    chars:
+      vader: {pos: [0.6, 5.6, 0.18], rot: -20, pose: hips, expr: smug}
+      jij: {pos: [-0.6, 5.2, 0.18], rot: 20, pose: idle, expr: deadpan}
+  school:            # de skischool op een rij, vader glijdt achteruit voorbij
+    set: piste
+    light: sneeuw
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: speedlines, pos: [0.4, 6.6, 0.7], rot: [0, 0, 90], n: 12}
+    chars:
+      vader: {pos: [0.4, 5.2, 0.18], rot: 180, pose: panic, lean: -12, expr: scared}
+      k1: {pos: [-1.3, 3.4, 0.18], rot: 120, pose: arms_up, expr: happy}
+      k2: {pos: [-1.3, 4.3, 0.18], rot: 120, pose: point, expr: happy}
+      k3: {pos: [-1.3, 5.2, 0.18], rot: 120, pose: idle, expr: shocked}
+      k4: {pos: [-1.3, 6.1, 0.18], rot: 120, pose: wave, expr: happy}
+  top:               # bovenaan de zwarte piste
+    set: zwart
+    light: sneeuw
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: box, pos: [0.6, 11.4, 3.9], size: [1.8, 1.4, 0.45], color: "#F4F7FB", bevel: 0.1}
+      - {type: pistebord, pos: [-0.25, 11.35, 4.3], text: "ZWART", size: 0.16, color: "#141414"}
+  beneden:           # een uur later, onderaan
+    set: piste
+    light: sneeuw
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+    chars:
+      moeder: {pos: [-0.8, 3.4, 0.18], rot: 10, pose: phone, expr: deadpan}
+      jij: {pos: [0.2, 3.2, 0.18], rot: -5, pose: idle, expr: deadpan}
+
+shots:
+  # ---------------------------------------------------------------- opening: vader glijdt achteruit langs de skischool
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: school
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: speedlines, pos: [0.4, 6.6, 0.7], rot: [0, 0, 90], n: 12}
+      - {type: speedlines, pos: [0.9, 4.8, 0.4], rot: [0, 0, 90], n: 8}
+    chars:
+      kleuter: {pos: [0.9, 3.6, 0.18], rot: 0, pose: push, lean: 15, expr: happy}
+    cam: {target: [-0.3, 4.6, 0.8], dist: 4.6, pitch: 10, yaw: 150}
+    move: push
+    sfx: ["whoosh@zover"]
+
+  - say: "Wintersport met je ouders."
+    scene: dorp
+    cam: {target: [0, -0.6, 1.1], dist: 5.4, pitch: 6, yaw: -6}
+    move: push
+
+  - say: "Deel drie."
+    scene: dorp
+    cam: {target: jij, frame: face, pitch: 2, yaw: -4}
+    move: push
+    pop: "DEEL 3"
+    pop_at: Deel
+    sfx: ["ding@Deel"]
+
+  # ---------------------------------------------------------------- de les
+  - say: "Je vader geeft je skiles."
+    scene: les
+    then:
+      - at: skiles
+        cam: {target: vader, frame: bust, pitch: 3, yaw: -12}
+    cam: {target: [0, 5.4, 1.1], dist: 4.0, pitch: 6, yaw: 0}
+    move: push
+
+  - say: "Hij heeft één keer geskied."
+    scene: les
+    cam: {target: vader, frame: bust, pitch: 2, yaw: -18}
+    move: push
+    pop: "1 KEER"
+    pop_at: keer
+
+  - say: "In 1998."
+    scene: les
+    cam: {target: vader, frame: face, pitch: 2, yaw: -10}
+    move: punch
+    tint: "#C8A060"
+    pop: "1998"
+    pop_at: "1998"
+    sfx: ["scratch@1998"]
+
+  - say: "Het is net FIETSEN!"
+    stem: vader
+    scene: les
+    chars:
+      vader: {pos: [0.6, 5.6, 0.18], rot: -20, pose: arms_up, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: bust, pitch: 2, yaw: -14}
+    move: punch
+    shake: FIETSEN
+
+  - say: "Hij zegt pizza."
+    scene: les
+    chars:
+      vader: {pos: [0.6, 5.6, 0.18], rot: -40, pose: shrug, expr: smug}
+    cam: {target: [0.1, 5.4, 1.1], dist: 3.4, pitch: 5, yaw: 0}
+    move: push
+    pop: "PIZZA"
+    pop_at: pizza
+
+  - say: "Jij doet pizza."
+    scene: les
+    chars:
+      jij: {pos: [-0.6, 5.2, 0.18], rot: 10, pose: push, lean: 8, expr: nervous}
+    cam: {target: jij, frame: bust, pitch: 3, yaw: 8}
+    move: push
+    sfx: ["pop@pizza"]
+
+  - say: "Hij doet frietjes."
+    scene: les
+    chars:
+      jij: null
+      vader: {pos: [0.3, 11.5, 0.7], rot: 0, pose: push, lean: 20, expr: happy}
+    cam: {target: [0.3, 11.3, 1.4], dist: 3.0, pitch: 8, yaw: 20}
+    move: push
+    pop: "FRIETJES"
+    pop_at: frietjes
+
+  - say: "Recht naar beneden."
+    scene: les
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: speedlines, pos: [0.3, 9.0, 0.6], rot: [0, 0, 90], n: 14}
+    chars:
+      jij: null
+      vader: {pos: [0.3, 7.5, 0.18], rot: 0, pose: panic, lean: 25, expr: scared}
+    cam: {target: [0.3, 7.5, 1.0], dist: 3.4, pitch: 3, yaw: 0}
+    move: punch
+    sfx: ["whoosh@Recht"]
+
+  - say: "Zo moet het NIET!"
+    stem: vader
+    scene: les
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: speedlines, pos: [0.3, 9.0, 0.6], rot: [0, 0, 90], n: 14}
+    chars:
+      jij: null
+      vader: {pos: [0.3, 7.5, 0.18], rot: 0, pose: panic, lean: 25, expr: scared}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: face, pitch: 2, yaw: 0}
+    move: punch
+    shake: NIET
+
+  # ---------------------------------------------------------------- de sleeplift en de skischool
+  - say: "Bij de sleeplift laat hij los."
+    scene: les
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: box, pos: [3.5, 12.5, 2.88], size: [0.03, 0.03, 3.8], color: "#2A2A30", bevel: 0}
+      - {type: box, pos: [3.5, 12.5, 2.84], size: [0.8, 0.07, 0.07], color: "#D8202A", bevel: 0.2}
+    chars:
+      jij: null
+      vader: {pos: [3.5, 12.5, 0.87], rot: 180, pose: arms_up, expr: happy}
+    then:
+      - at: los
+        chars:
+          vader: {pos: [3.5, 12.3, 0.82], rot: 180, pose: panic, lean: -10, expr: shocked}
+    cam: {target: [3.5, 12.5, 2.0], dist: 4.2, pitch: 14, yaw: 180}
+    move: push
+    sfx: ["klik@los"]
+
+  - say: "Hij glijdt achteruit de berg af."
+    scene: les
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: speedlines, pos: [0.5, 15.2, 2.0], rot: [0, 0, 90], n: 12}
+    chars:
+      jij: null
+      vader: {pos: [0.5, 14.0, 1.33], rot: 180, pose: panic, lean: -12, expr: scared}
+    cam: {target: [0.5, 14.0, 2.3], dist: 4.6, pitch: 15, yaw: 180}
+    move: punch
+    sfx: ["whoosh@achteruit"]
+
+  - say: "Langs de hele skischool."
+    scene: school
+    chars:
+      vader: {pos: [-0.6, 4.2, 0.18], rot: 150, pose: panic, lean: -12, expr: scared}
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+    cam: {target: [-1.04, 4.97, 1.15], dist: 4.8, pitch: 5, yaw: 130}
+    move: push
+
+  - say: "Een kleuter van vier haalt hem in."
+    scene: school
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: speedlines, pos: [0.6, 6.6, 0.4], rot: [0, 0, 90], n: 10}
+    chars:
+      vader: {pos: [-0.5, 6.8, 0.18], rot: 160, pose: panic, lean: -12, expr: scared}
+      kleuter: {pos: [0.6, 5.2, 0.18], rot: 0, pose: push, lean: 15, expr: happy}
+    cam: {target: [0.5, 5.0, 0.6], dist: 2.7, pitch: 4, yaw: 0}
+    move: push
+    pop: "4 JAAR"
+    pop_at: vier
+
+  - say: "Zonder stokken."
+    scene: school
+    chars:
+      vader: null
+      kleuter: {pos: [0.6, 5.2, 0.18], rot: 0, pose: arms_up, expr: happy}
+    cam: {target: [0.6, 5.2, 0.62], dist: 1.6, pitch: 3, yaw: 6}
+    move: punch
+    sfx: ["ding@stokken"]
+
+  # ---------------------------------------------------------------- de rode piste is de zwarte
+  - say: "Dan wil hij naar de rode piste."
+    scene: les
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: pistebord, pos: [-0.3, 5.6, 0.1], text: "ROOD", size: 0.2, color: "#D8202A"}
+    chars:
+      jij: null
+      vader: {pos: [0.7, 5.3, 0.18], rot: -35, pose: point, expr: happy}
+    cam: {target: [0.2, 5.3, 1.2], dist: 3.6, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Het is de zwarte."
+    scene: top
+    chars:
+      vader: {pos: [0.6, 11.2, 4.45], rot: 0, pose: idle, expr: scared}
+    cam: {target: [0.3, 11.2, 5.3], dist: 3.9, pitch: -14, yaw: 0}
+    move: push
+    sfx: ["boom*0.7@zwarte"]
+
+  - say: "Dit is toch de RODE?!"
+    stem: vader
+    scene: top
+    chars:
+      vader: {pos: [0.6, 11.2, 4.45], rot: 0, pose: panic, expr: nervous}
+    talk: {who: vader, mouth: o}
+    cam: {target: vader, frame: bust, pitch: 0, yaw: 0}
+    move: punch
+    shake: RODE
+
+  # ---------------------------------------------------------------- een uur later: de slee van de pistedienst
+  - say: "Een uur later komt hij beneden."
+    scene: beneden
+    cam: {target: [-0.3, 3.4, 1.1], dist: 3.6, pitch: 5, yaw: 0}
+    move: push
+    pop: "1 UUR LATER"
+    pop_at: uur
+
+  - say: "Op een slee."
+    scene: beneden
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: slee, pos: [1.4, 6.6, 0.1]}
+    chars:
+      vader: {pos: [1.4, 5.85, 0.24], lie: true, pose: idle, expr: pain}
+      pistedienst: {pos: [1.4, 4.45, 0.18], rot: 0, pose: idle, expr: deadpan}
+    cam: {target: [1.4, 6.0, 0.6], dist: 4.2, pitch: 30, yaw: 165}
+    move: punch
+    sfx: ["whoosh@slee"]
+
+  - say: "Van de pistedienst."
+    scene: beneden
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: slee, pos: [1.4, 6.6, 0.1]}
+    chars:
+      vader: {pos: [1.4, 5.85, 0.24], lie: true, pose: idle, expr: pain}
+      pistedienst: {pos: [1.4, 4.45, 0.18], rot: 0, pose: idle, expr: deadpan}
+    cam: {target: pistedienst, frame: bust, pitch: 3, yaw: 10}
+    move: push
+
+  - say: "Morgen gaan we OFF-PISTE!"
+    stem: vader
+    scene: beneden
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: slee, pos: [1.4, 6.6, 0.1]}
+    chars:
+      vader: {pos: [1.4, 6.9, 0.14], sit: true, pose: arms_up, expr: happy}
+      pistedienst: {pos: [1.4, 4.45, 0.18], rot: 0, pose: idle, expr: deadpan}
+      moeder: {pos: [0.2, 5.6, 0.18], rot: 20, pose: facepalm, expr: deadpan}
+      jij: null
+    talk: {who: vader, mouth: shout}
+    cam: {target: [1.3, 6.6, 0.9], dist: 3.4, pitch: 10, yaw: 42}
+    move: punch
+    shake: OFF
+
+  # ---------------------------------------------------------------- slot
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    scene: beneden
+    then:
+      - at: zover
+        cam: {target: jij, frame: face, pitch: 2, yaw: 0}
+    cam: {target: jij, frame: bust, pitch: 3, yaw: 0}
+    move: push

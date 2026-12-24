@@ -1,0 +1,494 @@
+title: "Kan beter"
+hook: "POV: all-in op wintersport\nmet je vader"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/15_buffet/*.txt)
+  verteller: stemmen/15_buffet/verteller.mp3   # Rachid, take 2
+  vader: stemmen/15_buffet/vader.mp3           # Ridge, take 2
+  moeder: stemmen/15_buffet/moeder.mp3         # Julia, take 1
+  zusje: stemmen/15_buffet/zusje.mp3           # Esmee, take 2
+max_stilte: 0.42
+music: playful
+music_db: -21
+cover: {shot: 0, variant: 0, text: "All-in\nvolgens je vader", y: 0.05}
+post: |
+  All-in op wintersport. Kan beter. 🧀💀 Tag degene die altijd broodjes smokkelt 👇
+  #wintersport #allin #buffet #vader #skivakantie #herkenbaar #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader, top: "#2F7FD0", top_style: jas, scale: 1.05}
+  moeder: {preset: moeder, top: "#E8459A", top_style: hoodie}
+  zusje: {preset: vriendin, hair: "#D9B25A", top: "#7A4FB8", top_style: hoodie, scale: 0.78}
+  g1: {preset: karin, top: "#3CC8F0", top_style: jas}
+  g2: {preset: baas, top: "#2E8C4F", top_style: hoodie}
+  g3: {preset: tante, top: "#F26A1B", top_style: jas}
+  g4: {preset: vriend2, top: "#D8202A", top_style: hoodie}
+  g5: {preset: vader, top: "#F2C230", top_style: jas, mustache: "#5A3A22", hair: "#5A3A22", hair_style: short}
+  g6: {preset: oma, top: "#2E8C83"}
+
+sets:
+  eetzaal: {type: eetzaal, back: 2.0, windows: [-2.3, 2.3], tekst: "ALLES INBEGREPEN", tekst_w: 3.2, tekst_z: 3.3}
+  ochtend: {type: eetzaal, back: 2.0, windows: [-2.3, 2.3], tekst: "ONTBIJT 7:00 - 10:00", tekst_w: 3.4, tekst_z: 3.3}
+  berg: {type: alpen, dag: true, chalet: [6, 14]}
+
+scenes:
+  buffet:            # het dinerbuffet; let op: de vlaggetjes van de mousse en de jus zijn omgewisseld
+    set: eetzaal
+    light: warm
+    props:
+      - {type: buffet, pos: [0, 0.9, 0], w: 3.4, bakken: [kaas, schnitzel, aardappel, mousse, jus], namen: {mousse: "JUS", jus: "MOUSSE"}}
+      - {type: box, pos: [-2.15, 0.9, 0], size: [0.6, 0.7, 0.93], color: "#6B4325"}
+      - {type: bordstapel, pos: [-2.15, 0.9, 0.93], n: 10}
+  deur:              # zes uur: de deur gaat open en heel Nederland stormt naar binnen, met een bord
+    set: eetzaal
+    light: warm
+    props:
+      - {type: door, pos: [0, 1.93, 0], open: 95, color: "#6B4325"}
+      - {type: sign, pos: [0, 1.92, 1.08], w: 0.96, h: 2.15, color: "#FFE2B0", glow: 1.2, text: " "}
+    chars:
+      g1: {pos: [0, 0.95], pose: hold, hold: {type: plate, scale: 1.0}, expr: determined}
+      g2: {pos: [-0.75, 1.25], rot: 10, pose: hold, hold: {type: plate, scale: 1.0}, expr: happy}
+      g3: {pos: [0.75, 1.2], rot: -10, pose: hold, hold: {type: plate, scale: 1.0}, expr: determined}
+      g4: {pos: [-1.35, 0.55], rot: 20, pose: hold_up, hold: {type: plate, scale: 1.0}, expr: happy}
+      g5: {pos: [1.35, 0.6], rot: -20, pose: hold, hold: {type: plate, scale: 1.0}, expr: smug}
+      g6: {pos: [-0.25, 1.6], pose: hold, hold: {type: plate, scale: 1.0}, expr: determined}
+  tafel:             # aan tafel: jij, je zusje, je vader en je moeder (aan de kop)
+    set: eetzaal
+    light: warm
+    chars:
+      zusje: {pos: [-0.85, 0.66], sit: true, pose: table, expr: neutral}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: deadpan}
+      vader: {pos: [0.85, 0.66], sit: true, pose: table, expr: happy}
+      moeder: {pos: [1.62, 0], rot: -90, sit: true, pose: table, expr: deadpan}
+    props:
+      - {type: table, w: 2.6, d: 1.0, cloth_color: "#F4F1EA"}
+      - {type: chair, pos: [-0.85, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.85, 0.66, 0]}
+      - {type: chair, pos: [1.62, 0, 0], rot: [0, 0, -90]}
+      - {type: plate, pos: [-0.85, 0.3, 0.81]}
+      - {type: schnitzel, pos: [-0.85, 0.3, 0.83], scale: 0.8, seed: 2}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: schnitzel, pos: [0, 0.3, 0.83], scale: 0.8, hap: true}
+      - {type: plate, pos: [0.85, 0.3, 0.81]}
+      - {type: schnitzel, pos: [0.8, 0.28, 0.83], scale: 0.8, seed: 3}
+      - {type: schnitzel, pos: [0.92, 0.34, 0.86], scale: 0.8, seed: 4}
+      - {type: bordstapel, pos: [1.12, 0.12, 0.81], n: 3}
+      - {type: plate, pos: [1.2, 0, 0.81]}
+      - {type: wijnglas, pos: [0.42, 0.18, 0.81], scale: 1.4, vol: 0.6}
+      - {type: beer, pos: [-0.45, 0.18, 0.81], scale: 0.8}
+  ontbijt:           # de volgende ochtend: ontbijtbuffet
+    set: ochtend
+    light: morning
+    props:
+      - {type: buffet, pos: [0, 0.9, 0], w: 3.4, bakken: [broodjes, kaas, worst, broodjes, erwten], namen: {erwten: "GROENTE?"}, lampen: false}
+  berg:              # twaalf uur, bovenop de berg
+    set: berg
+    light: day
+    chars:
+      jij: {pos: [-0.55, 0.1], rot: 15, pose: idle, hat: muts, hat_color: "#F26A1B", skibril: true, top_style: jas, ski_aan: true, expr: deadpan}
+      zusje: {pos: [0.15, 0.45], rot: -5, pose: idle, hat: muts, hat_color: "#7A4FB8", top_style: jas, ski_aan: true, ski_kleur: "#E8459A", expr: sad}
+      moeder: {pos: [0.75, 0.35], rot: -25, pose: hips, hat: muts, hat_color: "#F4F4F4", top_style: jas, ski_aan: true, expr: deadpan}
+      vader: {pos: [0.55, -0.45], rot: 30, pose: hold_up, hold: {type: broodje, scale: 1.3, beleg: kaas}, hat: muts, hat_color: "#D8202A",
+              skibril: true, ski_aan: true, expr: happy}
+
+shots:
+  # ---------------------------------------------------------------- het hotel
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: buffet
+    chars:   # eerste beeld = het gekste beeld: je vader met zijn skijas vol gesmokkelde broodjes
+      vader: {pos: [0.1, -0.5], pose: cross, head: [0, 0, 15], expr: {eyes: side, brows: smug, mouth: smirk, sweat: true}}
+    extra_props:
+      - {type: broodje, pos: [0.02, -0.8, 0.98], rot: [80, 0, 10], scale: 1.1}
+      - {type: broodje, pos: [0.24, -0.8, 0.86], rot: [80, 0, -15], scale: 1.1}
+      - {type: broodje, pos: [-0.04, -0.82, 0.78], rot: [80, 0, 30], scale: 1.0}
+      - {type: broodje, pos: [0.3, -0.8, 1.06], rot: [80, 0, -30], scale: 1.0}
+    then:
+      - at: zover
+        props:
+          - {type: buffet, pos: [0, 0.9, 0], w: 3.4, bakken: [kaas, schnitzel, aardappel, mousse, jus], namen: {mousse: "JUS", jus: "MOUSSE"}}
+        chars:
+          vader: null
+          jij: {pos: [0, -0.5], pose: hold, hold: {type: plate, scale: 1.0}, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+        cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: 6}
+    cam: {target: vader, frame: bust, dist: 2.1, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Wintersport. All-in."
+    set: berg
+    light: day
+    props:
+      - {type: snow, pos: [6, 7, 0], n: 80}
+    then:
+      - at: All-in
+        cam: {target: [6, 11, 2.6], dist: 14, pitch: 8, yaw: -12}
+    cam: {target: [3, 30, 10], dist: 40, pitch: 8, yaw: -6}
+    move: push
+    pop: "ALL-IN"
+    pop_at: All-in
+    sfx: ["whoosh@Wintersport", "ding@All-in"]
+
+  - say: "Alles inbegrepen, jongens! Eten, drinken, ALLES!"
+    stem: vader
+    scene: buffet
+    chars:
+      vader: {pos: [0.2, -0.5], pose: arms_up, expr: happy}
+      jij: {pos: [-0.75, -0.35], rot: 20, pose: hold, hold: {type: plate, scale: 1.0}, expr: deadpan}
+      zusje: {pos: [1.05, -0.3], rot: -20, pose: idle, expr: neutral}
+    talk: {who: vader, mouth: grin}
+    then:
+      - at: Eten
+        cam: {target: vader, frame: face, dist: 1.75, pitch: 3, yaw: -6}
+      - at: ALLES#2
+        chars:
+          vader: {pos: [0.2, -0.5], pose: arms_up, expr: {eyes: happy, brows: raised, mouth: shout}}
+        cam: {target: vader, frame: xclose, dist: 1.05, pitch: 2, yaw: 4}
+    cam: {target: [0.15, -0.4, 1.3], dist: 3.6, pitch: 4, yaw: -4}
+    move: push
+    pop: "ALLES!"
+    pop_at: ALLES#2
+    shake: ALLES#2
+
+  - say: "Zes uur. De eetzaal gaat open."
+    set: eetzaal
+    light: warm
+    props:
+      - {type: clock, pos: [0, 0, 1.0], time: "18:00"}
+    then:
+      - at: eetzaal
+        scene: deur
+        cam: {target: [0, 1.0, 1.4], dist: 4.6, pitch: 5, yaw: 0}
+    cam: {target: [0, -0.18, 1.22], dist: 1.1, pitch: 2, yaw: 0}
+    move: push
+    sfx: ["ticktock@Zes", "whoosh@open"]
+
+  - say: "Heel Nederland staat al klaar. Met een bord."
+    scene: deur
+    then:
+      - at: klaar
+        cam: {target: [0.3, 0.6, 1.5], dist: 3.2, pitch: 4, yaw: 12}
+      - at: Met
+        chars:
+          g1: {pos: [0, -0.3], pose: hold_up, hold: {type: plate, scale: 1.2}, expr: determined}
+        cam: {target: g1, frame: face, dist: 1.6, pitch: 2, yaw: -4}
+    cam: {target: [0, 0.4, 1.4], dist: 5.0, pitch: 5, yaw: -6}
+    move: push
+    pop: "MET EEN BORD"
+    pop_at: Met
+    sfx: ["boe@Nederland", "pop@bord"]
+
+  # ---------------------------------------------------------------- de kaas
+  - say: "Het eerste wat je ziet... kaas."
+    scene: buffet
+    chars:
+      jij: {pos: [-1.0, -0.35], rot: 180, pose: hold, hold: {type: plate, scale: 1.0}, expr: neutral}
+    then:
+      - at: kaas
+        cam: {target: [-1.36, 0.85, 1.06], dist: 0.95, pitch: 32, yaw: -6}
+    cam: {target: [-0.6, 0.6, 1.2], dist: 3.2, pitch: 14, yaw: 0}
+    move: push
+    pop: "KAAS"
+    pop_at: kaas
+    sfx: ["ding@kaas"]
+
+  - say: "Plastic kaas. Zo'n oranje plak die niet smelt, niet buigt, niks."
+    set: eetzaal
+    light: warm
+    props:
+      - {type: plate, pos: [0, 0, 0.9], scale: 1.3}
+      - {type: kaasplak, pos: [0, 0, 0.93], n: 4, scale: 1.6}
+      - {type: table, w: 1.2, d: 0.8, h: 0.87, cloth: false}
+    then:
+      - at: oranje
+        scene: buffet
+        chars:
+          jij: {pos: [-0.2, -0.4], pose: hold_up, hold: {type: kaasplak, scale: 2.4, at: [0, 0.1, -0.08], rot: [0, 0, 0]}, head: [-12, 0, 0], expr: deadpan}
+        cam: {target: [-0.2, -0.45, 1.45], dist: 2.0, pitch: 3, yaw: -12}
+      - at: buigt
+        chars:
+          jij: {pos: [-0.2, -0.4], pose: hold_up, hold: {type: kaasplak, scale: 2.4, at: [0, 0.1, -0.08], rot: [0, 0, 0]}, head: [-12, 0, 0], expr: side_eye}
+        cam: {target: [-0.2, -0.45, 1.5], dist: 1.2, pitch: 2, yaw: 10}
+      - at: niks
+        cam: {target: [0, 0, 0.95], dist: 0.5, pitch: 12, yaw: 0}
+    cam: {target: [0, 0, 0.98], dist: 0.65, pitch: 28, yaw: 0}
+    move: push
+    pop: "PLASTIC"
+    pop_at: Plastic
+    sfx: ["klik@niks"]
+
+  - say: "Kan beter, denk je meteen."
+    scene: buffet
+    chars:
+      jij: {pos: [-0.2, -0.4], pose: idle, head: [0, 0, 18], expr: {eyes: side, brows: flat, mouth: smirk}}
+    cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: -8}
+    move: punch
+    pop: "KAN BETER"
+    pop_at: Kan
+
+  # ---------------------------------------------------------------- het vlees
+  - say: "Dan het vlees. Een bordje met een vlaggetje: schnitzel."
+    scene: buffet
+    then:
+      - at: vlaggetje
+        cam: {target: [-0.68, 0.66, 1.17], dist: 0.55, pitch: 4, yaw: -4}
+      - at: schnitzel
+        cam: {target: [-0.68, 0.88, 1.05], dist: 0.85, pitch: 36, yaw: 8}
+    cam: {target: [-0.68, 0.8, 1.1], dist: 1.6, pitch: 22, yaw: -10}
+    move: push
+    pop: "SCHNITZEL"
+    pop_at: schnitzel
+    sfx: ["pop@vlaggetje"]
+
+  - say: "Je neemt een hap."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: hold_up, hold: {type: schnitzel, scale: 0.6, rot: [0, 0, 0], citroen: false}, expr: {eyes: open, brows: raised, mouth: o}}
+    cam: {target: jij, frame: bust, dist: 2.2, pitch: 4, yaw: -6}
+    move: push
+
+  - say: "NIET te bikken."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: squeeze, brows: worried, mouth: grimace}}
+    cam: {target: jij, frame: xclose, dist: 1.05, pitch: 2, yaw: 0}
+    move: punch
+    pop: "NIET TE BIKKEN"
+    pop_at: NIET
+    shake: NIET
+    sfx: ["thud@NIET"]
+
+  - say: "Je kauwt. En kauwt. En kauwt."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: half, brows: flat, mouth: wavy}}
+    then:
+      - at: kauwt#2
+        chars:
+          jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: half, brows: worried, mouth: wavy}}
+        cam: {target: jij, frame: face, dist: 1.4, pitch: 2, yaw: 30}
+      - at: kauwt#3
+        chars:
+          jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: squeeze, brows: worried, mouth: wavy, sweat: true}}
+        cam: {target: jij, frame: xclose, dist: 1.0, pitch: 2, yaw: -25}
+    cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: -6}
+    move: push
+    sfx: ["kauw*0.6@kauwt", "kauw*0.6@kauwt#2", "kauw*0.6@kauwt#3"]
+
+  - say: "Gadverdamme."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: squeeze, brows: angry, mouth: wavy, green: true}}
+    cam: {target: jij, frame: xclose, dist: 1.0, pitch: 2, yaw: 4}
+    move: punch
+    pop: "GADVERDAMME"
+    pop_at: Gadverdamme
+    shake: Gadverdamme
+    sfx: ["kots@Gadverdamme"]
+
+  - say: "Het is geen vlees. Het is een fucking schoenzool. Met paneermeel."
+    scene: tafel
+    cam: {target: [0, 0.3, 0.86], dist: 0.8, pitch: 38, yaw: 0}
+    then:
+      - at: schoenzool
+        props:
+          - {type: table, w: 2.6, d: 1.0, cloth_color: "#F4F1EA"}
+          - {type: plate, pos: [0, 0.3, 0.81]}
+          - {type: schnitzel, pos: [0, 0.3, 0.83], scale: 0.8, zool: true}
+        cam: {target: [0, 0.3, 0.86], dist: 0.7, pitch: 40, yaw: 10}
+      - at: paneermeel
+        props:
+          - {type: table, w: 2.6, d: 1.0, cloth_color: "#F4F1EA"}
+          - {type: plate, pos: [0, 0.3, 0.81]}
+          - {type: schnitzel, pos: [0, 0.3, 0.83], scale: 0.8, zool: true}
+        cam: {target: [0.05, 0.3, 0.86], dist: 0.42, pitch: 30, yaw: -12}
+    move: push
+    pop: "SCHOENZOOL"
+    pop_at: schoenzool
+    sfx: ["piep@schoenzool"]
+
+  - say: "Het piept als ik erop kauw!"
+    stem: zusje
+    scene: tafel
+    chars:
+      zusje: {pos: [-0.85, 0.66], sit: true, pose: table, expr: {eyes: squint, brows: worried, mouth: wavy, green: true}}
+    talk: {who: zusje, mouth: wavy}
+    cam: {target: zusje, frame: face, dist: 1.5, pitch: 3, yaw: 10}
+    move: punch
+    sfx: ["piep@piept"]
+
+  # ---------------------------------------------------------------- je vader
+  - say: "Je vader vindt het prima. Hij zit al aan zijn vierde bord."
+    scene: tafel
+    chars:
+      vader: {pos: [0.85, 0.66], sit: true, pose: table, expr: {eyes: happy, brows: raised, mouth: wavy}}
+    then:
+      - at: zit
+        cam: {target: [1.0, 0.25, 0.95], dist: 1.4, pitch: 22, yaw: -20}
+      - at: vierde
+        cam: {target: vader, frame: face, dist: 1.5, pitch: 3, yaw: -14}
+    cam: {target: [0.6, 0.5, 1.15], dist: 2.6, pitch: 6, yaw: -10}
+    move: push
+    pop: "4E BORD"
+    pop_at: vierde
+    sfx: ["pop@vierde"]
+
+  - say: "Heerlijk! En het is allemaal GRATIS!"
+    stem: vader
+    scene: tafel
+    chars:
+      vader: {pos: [0.85, 0.66], sit: true, pose: table, expr: {eyes: happy, brows: raised, mouth: wavy}}
+    talk: {who: vader, mouth: wavy}
+    then:
+      - at: GRATIS
+        chars:
+          vader: {pos: [0.85, 0.66], sit: true, pose: arms_up, expr: {eyes: happy, brows: raised, mouth: shout}}
+        cam: {target: vader, frame: face, dist: 1.35, pitch: 3, yaw: 4}
+    cam: {target: vader, frame: face, dist: 1.75, pitch: 3, yaw: -10}
+    move: push
+    pop: "GRATIS!"
+    pop_at: GRATIS
+    shake: GRATIS
+
+  - say: "Het is niet gratis, het is all-in!"
+    stem: moeder
+    scene: tafel
+    chars:
+      moeder: {pos: [1.62, 0], rot: -90, sit: true, pose: table, expr: {eyes: half, brows: angry, mouth: frown}}
+    talk: {who: moeder, mouth: o}
+    then:
+      - at: all-in
+        cam: {target: moeder, frame: xclose, dist: 1.05, pitch: 2, yaw: -84}
+    cam: {target: moeder, frame: face, dist: 1.6, pitch: 3, yaw: -70}
+    move: punch
+
+  # ---------------------------------------------------------------- het toetje
+  - say: "Dan het toetje. Chocolademousse. Eindelijk iets lekkers."
+    scene: buffet
+    then:
+      - at: Chocolademousse
+        cam: {target: [1.36, 0.66, 1.17], dist: 0.5, pitch: 4, yaw: 4}
+      - at: Eindelijk
+        chars:
+          jij: {pos: [1.0, -0.4], pose: hold, hold: {type: mousse, scale: 1.6, color: "#4A2410", jus: true, toef: false}, expr: love}
+        cam: {target: jij, frame: face, dist: 1.6, pitch: 4, yaw: -6}
+    cam: {target: [1.02, 0.85, 1.08], dist: 1.4, pitch: 26, yaw: 0}
+    move: push
+    pop: "EINDELIJK"
+    pop_at: Eindelijk
+    sfx: ["ding@Eindelijk"]
+
+  - say: "Je neemt een grote lepel."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: hold_up, hold: {type: lepel, scale: 2.2, vol: "#4A2410", at: [0, 0.1, -0.05], rot: [0, 0, 90]},
+            expr: {eyes: happy, brows: raised, mouth: o}}
+    extra_props:
+      - {type: mousse, pos: [0, 0.3, 0.81], scale: 1.6, color: "#4A2410", jus: true, toef: false}
+    cam: {target: jij, frame: face, dist: 1.9, pitch: 3, yaw: 6}
+    move: push
+
+  - say: "Het is jus."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: wide, brows: raised, mouth: wavy}}
+    extra_props:
+      - {type: mousse, pos: [0, 0.3, 0.81], scale: 1.6, color: "#4A2410", jus: true, toef: false}
+    cam: {target: jij, frame: face, dist: 1.5, pitch: 3, yaw: 0}
+    move: static
+    pop: "JUS."
+    pop_at: jus
+    sfx: ["scratch*0.7@Het"]
+
+  - say: "Tering."
+    scene: tafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: open, brows: angry, mouth: shout, vein: true}}
+    cam: {target: jij, frame: xclose, dist: 1.0, pitch: 2, yaw: -4}
+    move: punch
+    shake: Tering
+    sfx: ["thud@Tering"]
+
+  # ---------------------------------------------------------------- de volgende ochtend
+  - say: "Volgende ochtend, ontbijtbuffet. Je vader smokkelt broodjes. In zijn skijas. Twaalf stuks."
+    scene: ontbijt
+    chars:
+      vader: {pos: [-0.9, -0.3], rot: 180, pose: reach, expr: happy}
+    then:
+      - at: ontbijtbuffet
+        cam: {target: [0.34, 0.85, 1.06], dist: 1.2, pitch: 30, yaw: 10}
+      - at: vader
+        chars:
+          vader: {pos: [-0.9, -0.3], rot: 160, pose: hold, hold: {type: broodje, scale: 1.4}, head: [0, 0, -30], expr: {eyes: side, brows: smug, mouth: smirk}}
+        cam: {target: vader, frame: bust, dist: 1.9, pitch: 3, yaw: 175}
+      - at: skijas
+        chars:
+          vader: {pos: [-0.9, -0.3], rot: 0, pose: cross, head: [0, 0, 20], expr: {eyes: side, brows: smug, mouth: line, sweat: true}}
+        extra_props:
+          - {type: broodje, pos: [-0.98, -0.6, 0.98], rot: [80, 0, 10], scale: 1.1}
+          - {type: broodje, pos: [-0.76, -0.6, 0.86], rot: [80, 0, -15], scale: 1.1}
+          - {type: broodje, pos: [-1.04, -0.62, 0.78], rot: [80, 0, 30], scale: 1.0}
+        cam: {target: [-0.9, -0.4, 1.1], dist: 1.6, pitch: 3, yaw: -6}
+      - at: Twaalf
+        chars:
+          vader: {pos: [-0.9, -0.3], rot: 0, pose: cross, head: [0, 0, 20], expr: {eyes: side, brows: smug, mouth: line, sweat: true}}
+        extra_props:
+          - {type: broodje, pos: [-0.98, -0.6, 0.98], rot: [80, 0, 10], scale: 1.1}
+          - {type: broodje, pos: [-0.76, -0.6, 0.86], rot: [80, 0, -15], scale: 1.1}
+          - {type: broodje, pos: [-1.04, -0.62, 0.78], rot: [80, 0, 30], scale: 1.0}
+        cam: {target: [-0.9, -0.45, 1.0], dist: 1.0, pitch: 2, yaw: 8}
+    cam: {target: [-0.45, 0.3, 1.2], dist: 3.8, pitch: 8, yaw: -4}
+    move: push
+    pop: "12 STUKS"
+    pop_at: Twaalf
+    sfx: ["whoosh@Volgende", "pop@skijas"]
+
+  - say: "Voor de lunch op de piste! Scheelt weer!"
+    stem: vader
+    scene: ontbijt
+    chars:
+      vader: {pos: [-0.9, -0.3], rot: 0, pose: hold_up, hold: {type: broodje, scale: 1.4, beleg: kaas}, expr: wink}
+    talk: {who: vader, mouth: smirk}
+    then:
+      - at: piste
+        cam: {target: vader, frame: face, dist: 1.4, pitch: 3, yaw: 12}
+      - at: Scheelt
+        cam: {target: vader, frame: xclose, dist: 1.05, pitch: 2, yaw: 6}
+    cam: {target: vader, frame: face, dist: 1.75, pitch: 3, yaw: -8}
+    move: push
+
+  # ---------------------------------------------------------------- de berg
+  - say: "Om twaalf uur, bovenop de berg, deelt hij ze uit."
+    scene: berg
+    then:
+      - at: berg
+        cam: {target: [0.2, 0.1, 1.2], dist: 4.2, pitch: 5, yaw: 12}
+      - at: deelt
+        cam: {target: [0.1, -0.1, 1.45], dist: 2.6, pitch: 4, yaw: 14}
+    cam: {target: [0.2, 0.1, 1.2], dist: 6.5, pitch: 6, yaw: -8}
+    move: push
+    sfx: ["bell@twaalf"]
+
+  - say: "Broodje plastic kaas. Broodje schoenzool."
+    scene: berg
+    extra_props:   # de lunch op een servetje in de sneeuw
+      - {type: box, pos: [0.2, -1.3, 0], size: [0.7, 0.5, 0.01], color: "#F4F4F4", bevel: 0}
+      - {type: broodje, pos: [0.08, -1.3, 0.01], scale: 2.2, beleg: kaas}
+      - {type: broodje, pos: [0.4, -1.22, 0.01], scale: 2.2, beleg: zool, rot: [0, 0, 20]}
+    then:
+      - at: schoenzool
+        cam: {target: [0.4, -1.22, 0.12], dist: 0.6, pitch: 8, yaw: 6}
+    cam: {target: [0.08, -1.3, 0.12], dist: 0.7, pitch: 8, yaw: -8}
+    move: push
+    sfx: ["piep@schoenzool"]
+
+  - say: "Kan beter."
+    scene: berg
+    extra_props:
+      - {type: snow, pos: [-0.55, 0.1, 0], n: 60}
+    chars:
+      jij: {pos: [-0.55, 0.1], rot: 0, pose: idle, hat: muts, hat_color: "#F26A1B", skibril: true, top_style: jas, ski_aan: true,
+            expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: 0}
+    move: push
+    pop: "KAN BETER."
+    pop_at: Kan

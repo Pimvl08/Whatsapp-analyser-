@@ -130,8 +130,8 @@ class Takes:
         bounds = []  # (start, eind) per shot in de opname
         for n, i in enumerate(idx):
             s0 = times[first[i]][0]
-            if n == 0:
-                start = max(0.0, s0 - 0.12)
+            if n == 0:  # aanloop: houd een zucht of ademhaling vóór het eerste woord (bv. aanloop: 1.0)
+                start = max(0.0, s0 - float(shots[i].get("aanloop", 0.12)))
             else:
                 start = bounds[-1][2]
             if n + 1 < len(idx):
@@ -141,6 +141,9 @@ class Takes:
                 if gap > self.max_gap:  # lange stilte: inkorten (ruimte voor een ander personage)
                     end = _quiet_point(a, e1 + 0.05, e1 + self.max_gap / 2 + 0.1)
                     nxt = _quiet_point(a, s_next - self.max_gap / 2 - 0.1, s_next - 0.05)
+                    aan = shots[idx[n + 1]].get("aanloop")
+                    if aan:  # houd de zucht vóór deze zin (bv. het slot "Het is weer zover.")
+                        nxt = max(end, min(nxt, s_next - float(aan)))
                 else:
                     end = nxt = _quiet_point(a, e1 - 0.06, s_next + 0.06)
             else:

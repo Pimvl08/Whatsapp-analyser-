@@ -72,7 +72,7 @@ def _obj(name, me, material, loc, rot, parent, scale=None):
 def empty(name="e", loc=(0, 0, 0), rot=(0, 0, 0), parent=None, scale=None):
     return _obj(name, None, None, loc, rot, parent, scale)
 
-def box(size, loc=(0, 0, 0), color="#cccccc", bevel=0.25, parent=None, rot=(0, 0, 0), rough=0.55, emit=0.0, name="box"):
+def box(size, loc=(0, 0, 0), color="#cccccc", bevel=0.25, parent=None, rot=(0, 0, 0), rough=0.55, emit=0.0, name="box", spec=0.3):
     """Afgeschuinde kubus. bevel = fractie van de kleinste zijde."""
     sx, sy, sz = size
     bm = bmesh.new()
@@ -84,7 +84,7 @@ def box(size, loc=(0, 0, 0), color="#cccccc", bevel=0.25, parent=None, rot=(0, 0
         bmesh.ops.bevel(bm, geom=list(bm.edges), offset=off, segments=1, affect="EDGES", clamp_overlap=True, profile=0.5)
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me); bm.free()
-    return _obj(name, me, mat(color, rough, emit), loc, rot, parent)
+    return _obj(name, me, mat(color, rough, emit, spec), loc, rot, parent)
 
 def sphere(radius, loc=(0, 0, 0), color="#ffffff", parent=None, scale=None, seg=(8, 6), rot=(0, 0, 0), rough=0.5, emit=0.0, name="sph", spec=0.3):
     bm = bmesh.new()
@@ -247,7 +247,20 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
         knee = empty("knee" + side, (0, 0, -0.24), parent=hip)
         if sitting:
             knee.rotation_euler = (math.radians(-90), 0, 0)
-        box((0.18, 0.21, 0.2), (0, 0, -0.1), p["pants"], 0.2, knee, name="shin")
+        if p.get("korte_broek"):  # blote kuiten met witte sokken
+            box((0.15, 0.17, 0.2), (0, 0, -0.1), skin, 0.2, knee, name="shin")
+            box((0.16, 0.18, 0.07), (0, 0, -0.16), "#F4F4F4", 0.2, knee, name="sok")
+        else:
+            box((0.18, 0.21, 0.2), (0, 0, -0.1), p["pants"], 0.2, knee, name="shin")
+        if p.get("enkelband") and side == "R":  # enkelband met kastje en groen lampje
+            box((0.2, 0.23, 0.05), (0, 0, -0.13), "#1A1A1E", 0.2, knee, name="enkelband")
+            box((0.07, 0.08, 0.09), (-0.115, 0, -0.13), "#26262B", 0.2, knee, name="kastje")
+            sphere(0.014, (-0.152, 0, -0.11), "#5BFF6A", knee, emit=14, seg=(6, 4))
+        if p.get("ski_aan"):  # ski's onder de schoenen (punt wijst naar voren, -y)
+            sc_ = p.get("ski_kleur", "#D8202A")
+            box((0.11, 1.45, 0.03), (0, -0.2, -0.255), sc_, 0.2, knee, name="ski")
+            box((0.11, 0.16, 0.03), (0, -0.98, -0.22), sc_, 0.2, knee, rot=(-35, 0, 0), name="skipunt")
+            box((0.13, 0.22, 0.06), (0, -0.04, -0.23), "#1A1A1E", 0.3, knee, name="binding")
         if p.get("shoe_off") == side:  # één schoen kwijt: alleen een sok
             box((0.19, 0.27, 0.07), (0, -0.03, -0.2), p.get("sock", "#D9342B"), 0.35, knee, name="sock")
         else:
@@ -272,9 +285,13 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
         box((0.12, 0.02, 0.5), (0, -0.162, 0.26), _shade(top, 1.25), 0, torso, name="placket")
         for z in (0.12, 0.24, 0.36):
             sphere(0.018, (0, -0.175, z), "#EEE6D2", torso)
-    elif tstyle == "suit":
-        box((0.12, 0.02, 0.46), (0, -0.162, 0.25), "#F2F2F2", 0, torso, name="shirt")
-        box((0.05, 0.025, 0.3), (0, -0.172, 0.3), "#A02A2A", 0, torso, name="tie")
+    elif tstyle == "suit":  # tie = kleur van de das, tie_len = lengte (0.3 normaal, 0.6 = tot over je broek)
+        tl = p.get("tie_len", 0.3)
+        tc = p.get("tie", "#A02A2A")
+        box((0.12, 0.02, 0.46), (0, -0.162 * wide, 0.25), "#F2F2F2", 0, torso, name="shirt")
+        box((0.05 if tl <= 0.3 else 0.085, 0.025, tl), (0, -0.172 * wide, 0.45 - tl / 2), tc, 0, torso, name="tie")
+        if tl > 0.3:
+            box((0.08, 0.035, 0.065), (0, -0.178 * wide, 0.455), _shade(tc, 0.85), 0.2, torso, name="knoop")
     elif tstyle == "robe":
         box((tw + 0.02, 0.34 * wide, 0.07), (0, 0, 0.2), _shade(top, 0.8), 0.3, torso, name="belt")
         for sx in (1, -1):
@@ -282,6 +299,23 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
         box((0.1, 0.02, 0.14), (0, -0.162 * wide, 0.44), skin, 0.2, torso, name="chest")
     elif tstyle == "sweater":
         box((tw + 0.01, 0.33, 0.06), (0, 0, 0.03), _shade(top, 0.8), 0.2, torso, name="hem")
+    elif tstyle == "overhemd":  # overhemd met kraag en knoopjes
+        box((0.06, 0.02, 0.48), (0, -0.162 * wide, 0.25), _shade(top, 0.92), 0, torso, name="knoopsluiting")
+        for z in (0.1, 0.22, 0.34, 0.45):
+            sphere(0.014, (0, -0.173 * wide, z), "#D8D8D8", torso, seg=(6, 4))
+        for sx in (1, -1):
+            box((0.15, 0.03, 0.09), (sx * 0.075, -0.13 * wide, 0.52), _shade(top, 1.04), 0.2, torso, rot=(20, 0, sx * 28), name="kraag")
+    elif tstyle == "kok":  # witte koksbuis: overslag, dubbele rij zwarte knopen en een staande kraag
+        box((0.2, 0.02, 0.44), (-0.05, -0.164 * wide, 0.26), _shade(top, 0.96), 0, torso, name="overslag")
+        for sx in (1, -1):
+            for z in (0.12, 0.24, 0.36):
+                sphere(0.022, (sx * 0.075, -0.176 * wide, z), "#2A2A30", torso, seg=(6, 4))
+        box((0.42, 0.36 * wide, 0.08), (0, 0, 0.53), _shade(top, 0.94), 0.3, torso, name="kraag")
+    elif tstyle == "jas":  # gewatteerde winterjas met rits en hoge kraag
+        for z in (0.08, 0.2, 0.32, 0.44):
+            box((tw + 0.05, 0.32 * wide + 0.05, 0.08), (0, 0, z), _shade(top, 0.86), 0.5, torso, name="ribbel")
+        box((0.02, 0.02, 0.5), (0, -0.19 * wide, 0.26), "#C9CDD2", 0, torso, name="rits")
+        box((0.44, 0.38 * wide, 0.13), (0, 0, 0.55), top, 0.4, torso, name="kraag")
 
     if p.get("powder"):
         rnd = random.Random(12)
@@ -289,7 +323,20 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
             box((0.03, 0.012, 0.03), (rnd.uniform(-0.2, 0.2), -0.165 * wide, rnd.uniform(0.08, 0.5)), "#FFFFFF", 0.2, torso, rot=(0, rnd.uniform(0, 90), 0))
 
     # armen
-    sleeve_long = tstyle in ("hoodie", "xmas", "cardigan", "suit", "sweater")
+    if p.get("trui_tekst"):  # tekst op de borst (bv. de naam van de ex op een kersttrui)
+        text3d(p["trui_tekst"], p.get("tekst_grootte", 0.16), (0, -0.165 * wide - 0.008, p.get("tekst_z", 0.28)),
+               p.get("tekst_kleur", "#FFD34D"), torso, extrude=0.008, emit=p.get("tekst_glow", 0.6), name="truitekst")
+    if p.get("glitter"):  # glitters op de trui
+        rnd = random.Random(31)
+        for i in range(44):
+            sphere(0.007, (rnd.uniform(-tw / 2 + 0.03, tw / 2 - 0.03), -0.165 * wide - 0.005, rnd.uniform(0.06, 0.5)),
+                   rnd.choice(["#FFD34D", "#FFFFFF", "#C0C6CE"]), torso, emit=4, seg=(5, 3))
+    if p.get("ketting"):  # gouden ketting
+        for i in range(9):
+            a = (i - 4) / 4.0
+            sphere(0.02, (a * 0.12, -0.168 * wide, 0.47 - 0.12 * (1 - a * a)), "#E8B92E", torso, seg=(6, 4), rough=0.2, spec=1.0, emit=0.3)
+
+    sleeve_long = tstyle in ("hoodie", "xmas", "cardigan", "suit", "sweater", "overhemd", "jas", "kok")
     hands = {}
     for side, sx in (("L", 1), ("R", -1)):
         fwd, sid, elb = pose[side][:3]
@@ -303,6 +350,9 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
         box((0.14, 0.15, 0.22), (0, 0, -0.1), top if sleeve_long else skin, 0.25, el, name="forearm")
         hand = box((0.15, 0.15, 0.14), (0, 0, -0.25), skin, 0.35, el, name="hand" + side)
         hands[side] = hand
+        if p.get("stokken"):  # skistok in elke hand, langs de onderarm naar beneden
+            cyl(0.014, 1.15, (0, 0, -0.5), "#C0C6CE", hand, seg=6, name="skistok")
+            cyl(0.06, 0.012, (0, 0, -0.98), "#1A1A1E", hand, seg=8, name="pluim")
     root["hands"] = [hands["L"].name, hands["R"].name]
 
     # hoofd
@@ -319,6 +369,9 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
     root["head_obj"] = head_grp.name
     face(head_grp, p)
     hair(head_grp, p)
+    if p.get("adem"):  # wolkjes adem in de kou
+        for (dx, dy, dz, r) in ((0.1, -0.36, -0.16, 0.026), (0.18, -0.43, -0.13, 0.04), (0.28, -0.5, -0.1, 0.055)):
+            sphere(r, (dx, dy, dz), "#EEF4FA", head_grp, seg=(8, 6), rough=0.9, emit=0.3)
     return root, hands
 
 def _mix(a, b, t):
@@ -433,6 +486,10 @@ def face(g, p):
             box((0.1, 0.012, 0.025), (sx * 0.135, fy - 0.002, ez - 0.085), "#8E6E8A", 0, g, name="bag")
     if e.get("sweat"):
         sphere(0.03, (0.27, fy + 0.04, ez + 0.14), "#7FD3FF", g, scale=(0.8, 0.6, 1.4), seg=(8, 6), rough=0.05, spec=1.0)
+    if e.get("tranen"):  # huilen: een straaltje onder elk oog
+        for sx in (1, -1):
+            box((0.035, 0.012, 0.16), (sx * 0.14, fy - 0.004, ez - 0.13), "#7FD3FF", 0.3, g, rough=0.05, spec=1.0, name="traan")
+            sphere(0.026, (sx * 0.14, fy - 0.01, ez - 0.22), "#7FD3FF", g, seg=(6, 4), rough=0.05, spec=1.0)
     if e.get("blush"):
         for sx in (1, -1):
             cyl(0.045, 0.01, (sx * 0.2, fy - 0.001, ez - 0.07), "#F28A8A", g, rot=(90, 0, 0), seg=10)
@@ -457,7 +514,7 @@ def hair(g, p):
     style = p.get("hair_style", "short")
     c = p["hair"]
     top = 0.3
-    if style in ("short", "messy", "side", "ponytail", "bun", "bob"):
+    if style in ("short", "messy", "side", "ponytail", "bun", "bob", "kuif", "stekels"):
         box((0.68, 0.62, 0.14), (0, 0.0, top + 0.02), c, 0.3, g, name="hairtop")
         box((0.68, 0.14, 0.42), (0, 0.25, 0.1), c, 0.3, g, name="hairback")
         box((0.08, 0.5, 0.2), (0.32, 0.04, 0.17), c, 0.3, g, name="hairside")
@@ -483,6 +540,16 @@ def hair(g, p):
     if style == "bun":
         box((0.66, 0.1, 0.1), (0, -0.27, top - 0.02), c, 0.3, g)
         sphere(0.15, (0, 0.12, top + 0.15), c, g, seg=(8, 6))
+    if style == "kuif":  # hoge, geföhnde kuif die over het voorhoofd zwiept (karikatuur)
+        box((0.72, 0.66, 0.2), (0, 0.02, top + 0.06), c, 0.4, g, name="kuif")
+        box((0.74, 0.24, 0.2), (0.03, -0.27, top + 0.07), c, 0.45, g, rot=(-14, 0, -6), name="kuifvoor")
+        box((0.52, 0.2, 0.12), (0.12, -0.37, top - 0.01), c, 0.45, g, rot=(-32, 0, -10), name="krul")
+        box((0.3, 0.6, 0.16), (-0.24, 0.0, top + 0.17), _shade(c, 1.06), 0.45, g, rot=(0, 14, 0), name="zwiep")
+    if style == "stekels":  # kort stekelhaar met gel (karikatuur van de boze chef)
+        rnd = random.Random(7)
+        for i in range(9):
+            x, y = -0.24 + (i % 3) * 0.24, -0.2 + (i // 3) * 0.2
+            box((0.15, 0.15, 0.2), (x, y, top + 0.1), c, 0.15, g, rot=(rnd.uniform(-18, 18), rnd.uniform(-18, 18), 45), name="stekel")
     if style == "bald":
         for sx in (1, -1):
             box((0.08, 0.42, 0.2), (sx * 0.33, 0.1, 0.05), c, 0.3, g)
@@ -535,9 +602,34 @@ def dog(spec, loc=(0, 0, 0), rot=0.0):
             sphere(0.01, (sx * 0.08 + 0.012, -0.178, 0.07), "#FFFFFF", h, emit=0.5)
     if spec.get("mouth") == "tongue":
         box((0.07, 0.05, 0.1), (0.02, -0.27, -0.16), "#E0606A", 0.3, h)
+    if spec.get("trui"):  # kersttruitje (kleur), met witte band en glitters
+        tc = spec["trui"]
+        box((0.38, 0.5, 0.33), (0, -0.02, 0.43), tc, 0.3, root, name="truitje")
+        box((0.39, 0.12, 0.34), (0, -0.04, 0.43), "#F2F2F2", 0.3, root, name="truiband")
+        rnd = random.Random(8)
+        for i in range(18):
+            sphere(0.008, (rnd.choice((-1, 1)) * 0.195, rnd.uniform(-0.25, 0.2), rnd.uniform(0.3, 0.58)),
+                   rnd.choice(["#FFD34D", "#FFFFFF"]), root, emit=4, seg=(5, 3))
     return root
 
 # ---------------------------------------------------------------- props
+
+def _poot(parent, loc=(0, 0, 0), rot=(0, 0, 0)):
+    """Kalkoenpoot: bout met een wit botje dat naar +x wijst."""
+    e = empty("poot", loc, rot, parent)
+    sphere(0.1, (0, 0, 0), "#A65A24", e, scale=(1.35, 0.85, 0.85), seg=(10, 8), rough=0.3, spec=0.8)
+    cyl(0.024, 0.16, (0.18, 0, 0), "#F2EBDD", e, seg=8, rot=(0, 90, 0))
+    for dy in (0.022, -0.022):
+        sphere(0.03, (0.27, dy, 0), "#F2EBDD", e, seg=(6, 4))
+    return e
+
+def _hart(parent, loc, r, rot=(0, 0, 0), color="#E0283A"):
+    """Hartje in het lokale xy-vlak (rot (90, 0, 0) = kijkt naar -y)."""
+    e = empty("hart", loc, rot, parent)
+    for sx in (1, -1):
+        sphere(r * 0.55, (sx * r * 0.42, r * 0.3, 0), color, e, scale=(1, 1, 0.35), seg=(10, 6), rough=0.3, emit=0.3)
+    box((r * 1.05, r * 1.05, r * 0.38), (0, -r * 0.22, 0), color, 0.2, e, rot=(0, 0, 45), rough=0.3, emit=0.3)
+    return e
 
 def prop(kind, q, parent=None):
     """Bouw een prop; geeft root-object terug. q = parameters uit het script."""
@@ -647,18 +739,25 @@ def prop(kind, q, parent=None):
         box((0.9, 0.35, 0.42), (0, 0, 0.21), "#2A2422", 0.15, root)
         box((0.8, 0.02, 0.3), (0, -0.17, 0.22), "#120A0A", 0.05, root)
         text3d(q.get("time", "19:30"), 0.26, (0, -0.185, 0.22), "#FF3B30", root, emit=6)
-    elif k == "tree":
+    elif k == "tree":  # kerstboom; versiering: false = kale boom (verkoop), color, glans: true = plastic
         s = q.get("size", 1.0)
         cyl(0.06 * s, 0.25 * s, (0, 0, 0.12 * s), "#5A3A22", root, seg=8)
+        gl = q.get("glans", False)
+        br = q.get("breed", 1.0)  # < 1 = smaller (ingepakt in een net)
         for i, (r, z) in enumerate(((0.55, 0.45), (0.45, 0.85), (0.33, 1.2), (0.2, 1.5))):
-            cyl(r * s, 0.55 * s, (0, 0, z * s), "#1F6B3A", root, r2=0.02, seg=9)
-        rnd = random.Random(2)
-        for i in range(18):
-            z = rnd.uniform(0.3, 1.5)
-            r = (0.55 - (z - 0.3) * 0.33) * s
-            a = rnd.uniform(0, math.tau)
-            sphere(0.045 * s, (math.cos(a) * r * 0.8, math.sin(a) * r * 0.8, z * s), rnd.choice(["#D6262E", "#F2C230", "#3C7DD9", "#F5F5F5"]), root, rough=0.15, spec=0.9, emit=1.5 if i % 3 == 0 else 0)
-        sphere(0.09 * s, (0, 0, 1.82 * s), "#FFD34D", root, emit=8, seg=(6, 4))
+            cyl(r * s * br, 0.55 * s, (0, 0, z * s), q.get("color", "#1F6B3A"), root, r2=0.02, seg=9,
+                rough=0.12 if gl else 0.5, spec=0.9 if gl else 0.3)
+        if q.get("net"):  # verkoopnet: witte banden om de boom
+            for z in (0.5, 0.9, 1.25):
+                cyl((0.5 - (z - 0.5) * 0.35) * s * br, 0.025 * s, (0, 0, z * s), "#E8E8E8", root, seg=9)
+        if q.get("versiering", True):
+            rnd = random.Random(2)
+            for i in range(18):
+                z = rnd.uniform(0.3, 1.5)
+                r = (0.55 - (z - 0.3) * 0.33) * s
+                a = rnd.uniform(0, math.tau)
+                sphere(0.045 * s, (math.cos(a) * r * 0.8, math.sin(a) * r * 0.8, z * s), rnd.choice(["#D6262E", "#F2C230", "#3C7DD9", "#F5F5F5"]), root, rough=0.15, spec=0.9, emit=1.5 if i % 3 == 0 else 0)
+            sphere(0.09 * s, (0, 0, 1.82 * s), "#FFD34D", root, emit=8, seg=(6, 4))
     elif k == "lights":
         n = q.get("n", 14); w = q.get("w", 3.0)
         rnd = random.Random(5)
@@ -779,8 +878,10 @@ def prop(kind, q, parent=None):
         sphere(0.085, (0, 0, 0.17), "#FFFFFF", root, scale=(1, 1, 0.35), seg=(9, 5), rough=0.95)
     elif k == "bowl":
         cyl(0.36, 0.14, (0, 0, 0.07), q.get("color", "#E9EEF2"), root, r2=0.26, seg=14, rough=0.2)
+        if q.get("soep"):  # soep: kleur = een kom soep in plaats van oliebollen
+            cyl(0.31, 0.02, (0, 0, 0.135), q["soep"], root, seg=14, rough=0.55, spec=0.3)
         rnd = random.Random(3)
-        for i in range(q.get("n", 7)):
+        for i in range(0 if q.get("soep") else q.get("n", 7)):
             a, r = rnd.uniform(0, math.tau), rnd.uniform(0, 0.2)
             o = empty("ob", (math.cos(a) * r, math.sin(a) * r, 0.1 + 0.05 * (i % 2)), (0, 0, rnd.uniform(0, 360)), root)
             prop("oliebol", {}, o)
@@ -888,6 +989,11 @@ def prop(kind, q, parent=None):
         box((0.05, 0.05, 0.2), (0, 0.02, 0.6), "#1A1A1E", 0.2, root)
         box((1.35, 0.06, 0.8), (0, 0, 1.05), "#111114", 0.08, root, name="tvframe")
         box((1.27, 0.01, 0.72), (0, -0.032, 1.05), q.get("screen", "#6FA8FF"), 0, root, emit=q.get("glow", 4), name="tvscreen")
+        if q.get("tekst"):  # tekst op het scherm (lijst met regels), bijv. een nieuwsbalk
+            box((1.27, 0.012, 0.2), (0, -0.04, 0.8), q.get("balk", "#C8202A"), 0, root, emit=1.5)
+            regels = q["tekst"] if isinstance(q["tekst"], list) else [q["tekst"]]
+            for i, r in enumerate(regels):
+                text3d(r, q.get("size", 0.11), (0, -0.05, 0.84 - i * 0.12 + (0.06 if len(regels) > 1 else 0) - 0.03), q.get("ink", "#FFFFFF"), root, emit=2)
     elif k == "popcorn":  # bak popcorn
         cyl(0.2, 0.16, (0, 0, 0.08), q.get("color", "#C8202A"), root, r2=0.16, seg=12, rough=0.3)
         rnd = random.Random(5)
@@ -1117,10 +1223,164 @@ def prop(kind, q, parent=None):
             if q.get("ski_in"):
                 for y in (-0.2, 0, 0.2):
                     box((1.8, 0.09, 0.025), (-0.98, y, 2.09), "#D8202A", 0.2, root)
-    elif k == "koelbox":
+    elif k == "koelbox":  # gordel: true = met de autogordel om; open: true = zonder deksel, ijs en melk erin
         box((0.42, 0.36, 0.34), (0, 0, 0.17), q.get("color", "#2F7FD0"), 0.2, root, name="koelbox")
-        box((0.44, 0.38, 0.08), (0, 0, 0.38), "#F4F4F4", 0.3, root)
-        box((0.3, 0.05, 0.04), (0, 0, 0.45), "#F4F4F4", 0.3, root)
+        if not q.get("open"):
+            box((0.44, 0.38, 0.08), (0, 0, 0.38), "#F4F4F4", 0.3, root)
+            box((0.3, 0.05, 0.04), (0, 0, 0.45), "#F4F4F4", 0.3, root)
+        else:
+            box((0.38, 0.32, 0.02), (0, 0, 0.3), "#BFE6F5", 0, root, rough=0.1, spec=0.8)
+            rnd = random.Random(3)
+            for i in range(9):
+                box((0.06, 0.06, 0.06), (rnd.uniform(-0.15, 0.15), rnd.uniform(-0.12, 0.12), 0.33), "#DDF3FB", 0.2, root,
+                    rot=(rnd.uniform(0, 40), rnd.uniform(0, 40), rnd.uniform(0, 90)), rough=0.05, spec=1.0)
+            mp = prop("melkpak", {}, root)
+            mp.location = (0.1, 0.06, 0.28)
+        if q.get("gordel"):  # schuine riem over de voorkant, met gesp
+            box((0.07, 0.012, 0.62), (0, -0.19, 0.2), "#2A2A30", 0, root, rot=(0, 38, 0))
+            box((0.07, 0.38, 0.012), (0.17, 0, 0.415), "#2A2A30", 0, root, rot=(0, 0, 0))
+            box((0.07, 0.025, 0.05), (-0.12, -0.2, 0.05), "#C9CDD2", 0.2, root, rough=0.2, spec=1.0)
+    elif k == "zaag":  # handzaag, blad langs +x, handvat bij x = 0
+        box((0.12, 0.035, 0.11), (0, 0, 0.0), q.get("color", "#C8202A"), 0.3, root)
+        box((0.62, 0.006, 0.12), (0.38, 0, 0.0), "#C9CDD2", 0.02, root, rough=0.2, spec=0.9)
+        for i in range(14):
+            box((0.025, 0.007, 0.025), (0.1 + i * 0.042, 0, -0.065), "#8E949C", 0.0, root, rot=(0, 45, 0))
+    elif k == "paal":  # paaltje op een parkeerplaats, rood-wit; scheef = graden schuin (na een botsing)
+        sch = empty("paal", (0, 0, 0), (0, q.get("scheef", 0), 0), root)
+        h = q.get("h", 0.9)
+        cyl(0.08, h, (0, 0, h / 2), "#E9E9E9", sch, seg=12)
+        for z in (0.25, 0.55):
+            cyl(0.083, 0.1, (0, 0, z * h / 0.9), "#D8202A", sch, seg=12)
+        cyl(0.085, 0.03, (0, 0, h), "#3A3A3A", sch, seg=12)
+    elif k == "kruk":  # houten krukje
+        c = q.get("color", "#8A5A3B")
+        h = q.get("h", 0.5)
+        cyl(0.2, 0.05, (0, 0, h), c, root, seg=12)
+        for a in (45, 135, 225, 315):
+            cyl(0.025, h, (math.cos(math.radians(a)) * 0.13, math.sin(math.radians(a)) * 0.13, h / 2), c, root, seg=6)
+    elif k == "kerstbal":  # glimmende kerstbal met dopje; r = straal
+        r = q.get("r", 0.08)
+        sphere(r, (0, 0, r), q.get("color", "#D8202A"), root, seg=(14, 10), rough=0.15, spec=1.0)
+        cyl(r * 0.25, r * 0.25, (0, 0, r * 2.05), "#D9B23A", root, seg=8, rough=0.2, spec=0.9)
+    elif k == "boeken":  # stapel boeken (n), om een fototoestel op te zetten
+        rnd = random.Random(q.get("seed", 3))
+        z = 0.0
+        for i in range(q.get("n", 4)):
+            th = rnd.uniform(0.04, 0.07)
+            w, d = rnd.uniform(0.26, 0.34), rnd.uniform(0.19, 0.24)
+            c = rnd.choice(["#7A2E2E", "#2E4F7A", "#3F6B3A", "#B8862E", "#5A3A6E", "#2B2B30"])
+            box((w, d, th), (rnd.uniform(-0.02, 0.02), 0, z + th / 2), c, 0.1, root, rot=(0, 0, rnd.uniform(-8, 8)))
+            box((w - 0.02, d + 0.004, th * 0.7), (0.012, 0, z + th / 2), "#F2EBDD", 0.05, root, rot=(0, 0, 0))
+            z += th
+        root["top"] = z
+    elif k == "theedoek":  # geruite theedoek die naar beneden hangt (vasthouden met hold)
+        c = q.get("color", "#C8202A")
+        w, h = q.get("w", 0.42), q.get("h", 0.55)
+        box((w, 0.012, h), (0, 0, -h / 2), "#F4F1EA", 0.05, root, name="doek")
+        for i in range(3):
+            zz = -h * (0.2 + 0.3 * i)
+            box((w + 0.004, 0.016, 0.045), (0, 0, zz), c, 0, root)
+        for xx in (-w * 0.3, 0, w * 0.3):
+            box((0.045, 0.016, h + 0.004), (xx, 0, -h / 2), c, 0, root)
+    elif k == "garnaal":  # garnaal in een boogje; rauw = grijs (standaard), gaar = roze (color)
+        c = q.get("color", "#A9B4BC")
+        for i in range(7):
+            a = math.radians(-20 + i * 32)
+            rr = 0.055 * (1 - i * 0.09)
+            sphere(rr, (math.cos(a) * 0.075, 0, math.sin(a) * 0.075 + 0.06), c, root, scale=(1, 0.85, 1),
+                   seg=(8, 6), rough=0.25, spec=0.7)
+        for sx in (-0.02, 0.02):  # staartvin
+            box((0.05, 0.012, 0.03), (0.07 + sx, 0, -0.005), _shade(c, 0.85), 0.1, root, rot=(0, -12 if sx > 0 else -48, 0))
+        sphere(0.012, (-0.02, -0.04, 0.16), "#1A1A1A", root, seg=(6, 4))
+    elif k == "pizzadoos":  # platte doos met PIZZA erop; open: true = deksel omhoog met pizza erin
+        w = q.get("w", 0.42)
+        box((w, w, 0.05), (0, 0, 0.025), "#E7D3A8", 0.05, root)
+        if q.get("open"):
+            cyl(w * 0.45, 0.02, (0, 0, 0.055), "#E8B04A", root, seg=20)
+            cyl(w * 0.4, 0.021, (0, 0, 0.058), "#C8382A", root, seg=20)
+            rnd = random.Random(2)
+            for i in range(7):
+                a, d = rnd.uniform(0, math.tau), rnd.uniform(0.02, w * 0.33)
+                cyl(0.025, 0.01, (math.cos(a) * d, math.sin(a) * d, 0.07), "#8E2A22", root, seg=8)
+            box((w, 0.01, w), (0, w / 2, w / 2 + 0.05), "#E7D3A8", 0.05, root, name="deksel")
+        else:
+            text3d(q.get("text", "PIZZA"), 0.085, (0, 0, 0.052), q.get("ink", "#C8202A"), root, rot=(0, 0, 0), extrude=0.003)
+    elif k == "vlammen":  # vlammetjes (oranje/geel, gloeiend); n, size
+        rnd = random.Random(q.get("seed", 6))
+        s = q.get("size", 0.3)
+        for i in range(q.get("n", 7)):
+            x, y = rnd.uniform(-1, 1) * s, rnd.uniform(-0.4, 0.4) * s
+            hh = rnd.uniform(0.6, 1.4) * s
+            cyl(0.32 * s, hh, (x, y, hh / 2), "#FF6A1A", root, r2=0.0, seg=7, emit=14)
+            cyl(0.18 * s, hh * 0.65, (x, y - 0.02, hh * 0.33), "#FFD34D", root, r2=0.0, seg=7, emit=20)
+    elif k == "kaaswiel":  # heel wiel kaas (korst + lichte bovenkant met gaatjes)
+        r = q.get("r", 0.22)
+        cyl(r, 0.13, (0, 0, 0.065), q.get("korst", "#C98E1E"), root, seg=18, rough=0.45)
+        cyl(r * 0.93, 0.132, (0, 0, 0.066), q.get("color", "#F2C94C"), root, seg=18, rough=0.5)
+        rnd = random.Random(q.get("seed", 5))
+        for i in range(5):
+            a, d = rnd.uniform(0, math.tau), rnd.uniform(0.03, r * 0.7)
+            cyl(0.022, 0.01, (math.cos(a) * d, math.sin(a) * d, 0.132), "#D9A830", root, seg=8)
+    elif k == "koekoeksklok":  # houten huisje met wijzerplaat (voorkant -y); vogel: true = koekoek komt eruit
+        wood, dark = q.get("color", "#6B4226"), "#3E2614"
+        box((0.3, 0.14, 0.3), (0, 0, 0.15), wood, 0.15, root, name="klok")
+        box((0.2, 0.17, 0.03), (-0.09, 0, 0.33), dark, 0.1, root, rot=(0, -38, 0))
+        box((0.2, 0.17, 0.03), (0.09, 0, 0.33), dark, 0.1, root, rot=(0, 38, 0))
+        cyl(0.085, 0.02, (0, -0.075, 0.13), "#F4EEDD", root, rot=(90, 0, 0), seg=16)
+        box((0.012, 0.01, 0.065), (0, -0.088, 0.155), "#1A1A1A", 0, root)
+        box((0.05, 0.01, 0.012), (0.022, -0.088, 0.13), "#1A1A1A", 0, root)
+        box((0.07, 0.01, 0.06), (0, -0.075, 0.26), dark, 0.1, root, name="deurtje")
+        for x in (-0.06, 0.06):
+            box((0.006, 0.006, 0.22), (x, 0, -0.11), "#B08A3A", 0, root)
+            cyl(0.025, 0.09, (x, 0, -0.26), dark, root, seg=8)
+        if q.get("vogel"):
+            sphere(0.035, (0, -0.13, 0.26), "#F2C230", root, seg=(8, 6))
+            box((0.02, 0.03, 0.015), (0, -0.17, 0.26), "#E86A1B", 0.2, root)
+    elif k == "vrachtwagen":  # truck met oplegger, rijrichting +x
+        for x in (-3.4, -2.6, 0.2, 2.2):
+            for y in (-0.95, 0.95):
+                cyl(0.42, 0.3, (x, y, 0.42), "#1A1A1E", root, rot=(90, 0, 0), seg=14, rough=0.8)
+        box((1.4, 2.2, 2.2), (2.5, 0, 1.6), q.get("cab", "#D8202A"), 0.12, root, name="cabine")
+        box((0.05, 1.9, 0.8), (3.21, 0, 2.05), "#1E2633", 0.1, root, rough=0.1)
+        box((6.2, 2.3, 2.6), (-1.4, 0, 2.05), q.get("color", "#EEF1F4"), 0.05, root, name="oplegger")
+        box((6.22, 2.32, 0.25), (-1.4, 0, 0.82), "#5A5F68", 0.05, root)
+    elif k == "melkpak":  # pak melk (wit met blauw); giet: true = er komt een witte straal uit (naar -z)
+        box((0.09, 0.09, 0.2), (0, 0, 0.1), "#F6F6F2", 0.1, root)
+        box((0.092, 0.092, 0.06), (0, 0, 0.09), q.get("band", "#3C7DD9"), 0.05, root)
+        box((0.09, 0.02, 0.05), (0, 0, 0.215), "#F6F6F2", 0.1, root, rot=(0, 0, 0))
+        if q.get("giet"):
+            cyl(0.018, 0.5, (0, 0, -0.25), "#FAFAF6", root, seg=8, rough=0.3)
+    elif k == "ijsblokjes":  # ijsblokjes verspreid over de grond; n, r = straal van het gebied
+        rnd = random.Random(q.get("seed", 6))
+        for i in range(q.get("n", 9)):
+            a, r = rnd.uniform(0, math.tau), rnd.uniform(0, q.get("r", 0.5))
+            box((0.07, 0.07, 0.06), (math.cos(a) * r, math.sin(a) * r, 0.03), "#DDF3FB", 0.2, root,
+                rot=(0, 0, rnd.uniform(0, 90)), rough=0.05, spec=1.0)
+    elif k == "melkplas":  # witte plas melk op het gras ('sneeuw')
+        rnd = random.Random(q.get("seed", 2))
+        for i in range(q.get("n", 6)):
+            sphere(rnd.uniform(0.15, 0.32) * q.get("size", 1.0), (rnd.uniform(-0.4, 0.4) * q.get("size", 1.0),
+                   rnd.uniform(-0.25, 0.25) * q.get("size", 1.0), 0.0), "#FAFAF4", root, scale=(1.3, 1.0, 0.04), seg=(12, 6), rough=0.15, spec=0.6)
+    elif k == "weidehek":  # houten weidehek langs x; kapot: true = gat in het midden, planken vliegen weg
+        w = q.get("w", 4.0)
+        c = q.get("color", "#8A6440")
+        for i in range(int(w / 1.0) + 1):
+            x = -w / 2 + i * 1.0
+            if q.get("kapot") and abs(x) < 0.6:
+                continue
+            box((0.1, 0.1, 1.1), (x, 0, 0.55), c, 0.2, root)
+        for z in (0.45, 0.85):
+            if q.get("kapot"):
+                for sx in (-1, 1):
+                    L = w / 2 - 0.6
+                    box((L, 0.05, 0.12), (sx * (0.6 + L / 2), 0, z), c, 0.2, root)
+            else:
+                box((w, 0.05, 0.12), (0, 0, z), c, 0.2, root)
+        if q.get("kapot"):
+            rnd = random.Random(4)
+            for i in range(5):
+                box((rnd.uniform(0.4, 0.8), 0.05, 0.12), (rnd.uniform(-0.6, 0.6), rnd.uniform(-1.2, -0.4), rnd.uniform(0.4, 1.6)), c, 0.2, root,
+                    rot=(rnd.uniform(-60, 60), rnd.uniform(-60, 60), rnd.uniform(0, 180)))
     elif k == "ski":  # paar ski's met stokken, rechtop (rot [0, -12, 0] = tegen een muur geleund)
         cols = q.get("colors", ["#D8202A", "#F2C230"])
         for i, x in enumerate((-0.07, 0.07)):
@@ -1171,6 +1431,85 @@ def prop(kind, q, parent=None):
             text3d(q.get("text", "GESLAAGD"), 0.095, (0, -0.03, -0.2), q.get("ink", "#2E8C4F"), root)
         if q.get("streep"):
             box((0.48, 0.04, 0.035), (0, -0.045, -0.2), "#D8202A", 0.2, root, rot=(0, -6, 0), name="streep")
+    elif k == "muur":  # bakstenen muurtje; w = breedte, rijen = hoogte, ring: true = vierkant om iets heen
+        c = q.get("color", "#B5502F")
+        bw, bh, bd = 0.16, 0.07, q.get("dikte", 0.08)
+        rows, w = q.get("rijen", 4), q.get("w", 0.8)
+        rnd = random.Random(q.get("seed", 4))
+        sides = [(0, -w / 2, 0), (0, w / 2, 0), (-w / 2, 0, 90), (w / 2, 0, 90)] if q.get("ring") else [(0, 0, 0)]
+        for (sx, sy, a) in sides:
+            wall = empty("muur", (sx, sy, 0), (0, 0, a), root)
+            ww = w + bd if q.get("ring") else w
+            n = max(1, int(round(ww / bw)))
+            bw_ = ww / n
+            box((ww - 0.02, bd * 0.7, rows * bh - 0.01), (0, 0, rows * bh / 2), "#D8D0C0", 0, wall, name="voeg")
+            for r in range(rows):
+                if r % 2:
+                    edges = [-ww / 2] + [-ww / 2 + bw_ / 2 + i * bw_ for i in range(n)] + [ww / 2]
+                else:
+                    edges = [-ww / 2 + i * bw_ for i in range(n + 1)]
+                for x0, x1 in zip(edges, edges[1:]):
+                    box((x1 - x0 - 0.014, bd, bh - 0.014), ((x0 + x1) / 2, 0, bh / 2 + r * bh),
+                        _shade(c, rnd.uniform(0.82, 1.12)), 0.12, wall, name="steen")
+    elif k == "paspoort":  # bordeauxrood paspoort met gouden wapen; voorkant naar -y
+        box((0.13, 0.016, 0.18), (0, 0, 0), q.get("color", "#6E1A2A"), 0.1, root, name="paspoort")
+        cyl(0.032, 0.004, (0, -0.0095, -0.005), "#D9B23A", root, rot=(90, 0, 0), seg=12, emit=0.3)
+        text3d("PASPOORT", 0.017, (0, -0.011, 0.06), "#D9B23A", root, extrude=0.002, emit=0.3)
+    elif k == "besluit":  # open zwarte map met een getekend vel (handtekening als zigzag); voorkant naar -y
+        w, h = 0.36, 0.46
+        box((w * 2 + 0.02, 0.02, h), (0, 0, 0), "#16161A", 0.05, root, name="map")
+        box((0.012, 0.024, h), (0, -0.002, 0), "#2A2A30", 0, root, name="rug")
+        cyl(0.07, 0.004, (-w / 2, -0.012, 0.06), "#D9B23A", root, rot=(90, 0, 0), seg=16, emit=0.4)
+        box((w * 0.86, 0.022, h * 0.88), (w / 2 + 0.01, -0.004, 0), "#FAFAF6", 0, root, name="vel")
+        text3d(q.get("text", "VOLGEND\nJAAR WEER"), q.get("size", 0.06), (w / 2 + 0.01, -0.017, 0.12), "#1A1A1A", root, extrude=0.002)
+        for i in range(3):
+            box((0.22, 0.024, 0.008), (w / 2 + 0.01, -0.006, 0.02 - i * 0.035), "#A8AEB6", 0, root)
+        rnd = random.Random(9)
+        pts, x = [], w / 2 - 0.12
+        while x < w / 2 + 0.14:
+            pts.append((x, -0.15 + (0.07 if len(pts) % 2 else 0) * rnd.uniform(0.7, 1.15) + (x - w / 2) * 0.12))
+            x += rnd.uniform(0.014, 0.022)
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            L = math.hypot(x1 - x0, z1 - z0)
+            box((L + 0.004, 0.026, 0.008), ((x0 + x1) / 2, -0.008, (z0 + z1) / 2), "#0E0E12", 0, root,
+                rot=(0, -math.degrees(math.atan2(z1 - z0, x1 - x0)), 0), name="handtekening")
+    elif k == "slee":  # oranje reddingsslee (akja) van de pistedienst; lang langs y, trekstangen naar -y
+        c = q.get("color", "#F26A1B")
+        box((0.72, 2.0, 0.08), (0, 0, 0.06), c, 0.3, root, name="bodem")
+        for sx in (1, -1):
+            box((0.08, 2.0, 0.26), (sx * 0.34, 0, 0.18), c, 0.3, root, name="rand")
+        box((0.72, 0.08, 0.26), (0, 0.98, 0.18), c, 0.3, root)
+        box((0.72, 0.3, 0.2), (0, -1.05, 0.16), c, 0.3, root, rot=(-30, 0, 0), name="neus")
+        for sx in (1, -1):
+            box((0.04, 1.0, 0.04), (sx * 0.3, -1.65, 0.62), "#2A2A30", 0.2, root, rot=(-22, 0, 0), name="stang")
+        box((0.72, 0.05, 0.05), (0, -2.12, 0.8), "#2A2A30", 0.2, root, name="handvat")
+        box((0.5, 0.012, 0.22), (0, 1.03, 0.2), "#F4F4F4", 0, root)
+        box((0.22, 0.014, 0.06), (0, 1.04, 0.2), "#D8202A", 0, root)
+        box((0.06, 0.014, 0.18), (0, 1.04, 0.2), "#D8202A", 0, root)
+    elif k == "pistebord":  # paal met een vierkant pistebord (kleur) en tekst; voorkant naar -y
+        cyl(0.04, 1.6, (0, 0, 0.8), "#C8C8CC", root, seg=8)
+        box((0.5, 0.04, 0.5), (0, -0.04, 1.45), q.get("color", "#141414"), 0.1, root, name="bord")
+        text3d(q.get("text", "ZWART"), q.get("size", 0.11), (0, -0.065, 1.45), q.get("ink", "#F4F4F4"), root)
+        if q.get("text2"):  # tweede bord eronder (bv. de rode piste)
+            box((0.5, 0.04, 0.3), (0, -0.04, 1.02), q.get("color2", "#D8202A"), 0.1, root, name="bord2")
+            text3d(q["text2"], q.get("size", 0.11) * 0.8, (0, -0.065, 1.02), "#F4F4F4", root)
+    elif k == "boterham":  # staand sneetje brood met korst, voorkant naar -y
+        c = q.get("color", "#E8C48A")
+        box((0.3, 0.035, 0.24), (0, 0, 0.12), "#A8692E", 0.15, root, name="korst")
+        box((0.27, 0.045, 0.21), (0, 0, 0.12), c, 0.1, root, name="kruim")
+        for sx in (1, -1):
+            sphere(0.085, (sx * 0.075, 0, 0.25), "#A8692E", root, scale=(1, 0.21, 0.75), seg=(10, 6))
+            sphere(0.072, (sx * 0.075, 0, 0.245), c, root, scale=(1, 0.32, 0.75), seg=(10, 6))
+    elif k == "pot":  # pot stoofpeertjes uit de supermarkt: rood sap, gouden deksel, etiket met text
+        cyl(0.11, 0.24, (0, 0, 0.12), q.get("color", "#9A2E3A"), root, seg=16, rough=0.12, spec=1.0)
+        cyl(0.115, 0.05, (0, 0, 0.265), "#D4AF37", root, seg=16, rough=0.3, spec=0.8)
+        box((0.17, 0.02, 0.11), (0, -0.104, 0.12), "#F4EEDC", 0.05, root, name="etiket")
+        text3d(q.get("text", "STOOF-\nPEREN"), q.get("size", 0.03), (0, -0.116, 0.12), "#7A1E26", root)
+    elif k == "stoofpeer":  # gestoofd peertje, rood en glanzend
+        c = q.get("color", "#8E2A35")
+        sphere(0.05, (0, 0, 0.05), c, root, seg=(10, 8), rough=0.15, spec=1.0)
+        sphere(0.035, (0, 0, 0.11), c, root, scale=(1, 1, 1.3), seg=(10, 8), rough=0.15, spec=1.0)
+        cyl(0.006, 0.04, (0, 0, 0.165), "#4A2E1A", root, seg=5)
     elif k == "zon":
         sphere(q.get("r", 1.2), (0, 0, 0), "#FFE066", root, seg=(14, 10), emit=q.get("glow", 6))
     elif k == "kapstok":  # staande kapstok met jassen; omgevallen = rot [0, 80, 0] in het script
@@ -1187,6 +1526,330 @@ def prop(kind, q, parent=None):
         cyl(0.05, 3.2, (0, 0, 1.6), "#2A2E36", root, seg=8)
         box((0.3, 0.3, 0.25), (0, 0, 3.25), "#2A2E36", 0.2, root)
         box((0.24, 0.24, 0.12), (0, 0, 3.08), "#FFD9A0", 0.1, root, emit=12)
+    elif k == "koe":  # koe met vlekken en een koebel; kop wijst naar +x
+        wit, vlek = q.get("color", "#F4F1EA"), q.get("vlek", "#1E1E22")
+        box((1.5, 0.78, 0.72), (0, 0, 1.0), wit, 0.25, root, name="koe")
+        rnd = random.Random(q.get("seed", 4))
+        for i in range(7):  # vlekken op de flanken en de rug
+            x, z = rnd.uniform(-0.6, 0.5), rnd.uniform(0.8, 1.25)
+            sx_, sz_ = rnd.uniform(0.25, 0.45), rnd.uniform(0.18, 0.32)
+            side = rnd.choice((1, -1))
+            box((sx_, 0.02, sz_), (x, side * 0.395, z), vlek, 0.3, root, name="vlek")
+        for i in range(3):
+            box((rnd.uniform(0.25, 0.4), rnd.uniform(0.2, 0.35), 0.02), (rnd.uniform(-0.5, 0.4), rnd.uniform(-0.2, 0.2), 1.365), vlek, 0.3, root)
+        for x in (0.55, -0.55):
+            for y in (0.25, -0.25):
+                box((0.17, 0.17, 0.66), (x, y, 0.33), wit, 0.2, root, name="poot")
+                box((0.18, 0.18, 0.1), (x, y, 0.05), "#3A2A20", 0.2, root, name="hoef")
+        box((0.42, 0.38, 0.2), (-0.15, 0, 0.6), "#F2A7B0", 0.5, root, name="uier")
+        box((0.42, 0.44, 0.48), (0.92, 0, 1.3), wit, 0.25, root, name="kop")
+        box((0.16, 0.4, 0.26), (1.18, 0, 1.17), "#F2A7B0", 0.35, root, name="snuit")
+        for y in (0.09, -0.09):
+            sphere(0.035, (1.265, y, 1.2), "#5A2A30", root, seg=(6, 4))
+        for y in (0.18, -0.18):
+            sphere(0.06, (1.1, y, 1.42), "#FFFFFF", root, seg=(8, 6))
+            sphere(0.035, (1.15, y * 1.05, 1.42), "#111111", root, seg=(6, 4))
+            box((0.08, 0.2, 0.1), (0.82, y * 1.6, 1.46), wit, 0.3, root, rot=(y * 100, 0, 0), name="oor")
+            cyl(0.035, 0.18, (0.86, y * 1.1, 1.6), "#EFE3C2", root, r2=0.012, seg=6, rot=(y * -120, 0, 0), name="hoorn")
+        cyl(0.025, 0.6, (-0.78, 0, 0.95), wit, root, seg=5, rot=(0, -15, 0), name="staart")
+        sphere(0.06, (-0.86, 0, 0.66), vlek, root, seg=(6, 4))
+        if q.get("bel", True):  # koebel aan een rode band
+            box((0.06, 0.46, 0.08), (0.72, 0, 1.08), "#C8202A", 0.3, root, name="band")
+            cyl(0.1, 0.2, (0.78, 0, 0.92), "#D8B54A", root, r2=0.07, seg=10, rough=0.25, spec=0.9, name="koebel")
+    elif k == "vlaai":  # koeienvlaai: drie platte bruine lagen, glimmend
+        for (r, z) in ((0.32, 0.03), (0.23, 0.08), (0.13, 0.12)):
+            sphere(r, (0, 0, z), "#5A3A1E", root, scale=(1, 1, 0.3), seg=(10, 6), rough=0.15, spec=0.8)
+    elif k == "sneeuwhoop":  # vies hoopje sneeuw (van de sneeuwschuiver)
+        rnd = random.Random(q.get("seed", 6))
+        for i in range(q.get("n", 7)):
+            r = rnd.uniform(0.25, 0.45)
+            sphere(r, (rnd.uniform(-0.35, 0.35), rnd.uniform(-0.3, 0.3), rnd.uniform(0.0, 0.25)), "#F2F4F6", root,
+                   scale=(1.2, 1, 0.7), seg=(8, 6), rough=0.9)
+        for i in range(q.get("vies", 9)):  # grind en modder
+            sphere(rnd.uniform(0.04, 0.09), (rnd.uniform(-0.55, 0.55), rnd.uniform(-0.45, 0.45), rnd.uniform(0.05, 0.4)),
+                   rnd.choice(["#7A6A58", "#5E5348", "#8C8070"]), root, seg=(5, 4))
+    elif k == "sneeuwpop":  # sneeuwpop; color: "#8A7560" = bruin; gesmolten: true = alleen een plasje met wortel en muts
+        c = q.get("color", "#F4F7FB")
+        if q.get("gesmolten"):
+            sphere(0.42, (0, 0, 0.02), c, root, scale=(1.3, 1, 0.16), seg=(10, 6), rough=0.2, spec=0.7)
+            cyl(0.04, 0.24, (0.1, -0.1, 0.1), "#F26A1B", root, r2=0.0, seg=8, rot=(80, 0, 30))
+            cyl(0.16, 0.06, (-0.15, 0.12, 0.08), q.get("muts", "#C8202A"), root, seg=10, rot=(15, 0, 0))
+            for (x, y) in ((0.25, 0.1), (-0.05, -0.2)):
+                sphere(0.035, (x, y, 0.08), "#1A1A1A", root, seg=(6, 4))
+        else:
+            for (r, z) in ((0.32, 0.28), (0.24, 0.78), (0.17, 1.14)):
+                sphere(r, (0, 0, z), c, root, seg=(12, 8), rough=0.9)
+            for x in (0.06, -0.06):
+                sphere(0.025, (x, -0.155, 1.18), "#1A1A1A", root, seg=(6, 4))
+            for z in (0.7, 0.85):
+                sphere(0.025, (0, -0.235, z), "#1A1A1A", root, seg=(6, 4))
+            cyl(0.03, 0.18, (0, -0.24, 1.12), "#F26A1B", root, r2=0.0, seg=8, rot=(90, 0, 0), name="wortel")
+            for sx in (1, -1):
+                cyl(0.015, 0.42, (sx * 0.38, 0, 0.88), "#5A3A22", root, seg=5, rot=(0, sx * 60, 0), name="tak")
+            if q.get("muts", True):
+                cyl(0.15, 0.16, (0, 0, 1.33), q.get("muts_kleur", "#C8202A"), root, seg=10)
+                sphere(0.05, (0, 0, 1.44), "#F4F4F4", root, seg=(6, 4))
+    elif k == "accordeon":  # accordeon, vasthouden met pose: table
+        rood = q.get("color", "#C8202A")
+        for sx in (1, -1):
+            box((0.1, 0.24, 0.36), (sx * 0.2, 0, 0), rood, 0.15, root)
+        for i in range(7):  # balg
+            box((0.04, 0.22, 0.33), (-0.13 + i * 0.043, 0, 0), "#1E1E22" if i % 2 else "#F4F1EA", 0.3, root)
+        for j in range(6):  # toetsen
+            box((0.02, 0.03, 0.045), (0.258, -0.06, -0.13 + j * 0.052), "#F4F4F4", 0.1, root)
+    elif k == "regen":  # regenstrepen in een blok van 6 x 6 m
+        rnd = random.Random(q.get("seed", 2))
+        for i in range(q.get("n", 120)):
+            cyl(0.006, 0.35, (rnd.uniform(-3, 3), rnd.uniform(-3, 3), rnd.uniform(0.2, 4)), "#B8C8DA", root, seg=4, rot=(0, 8, 0))
+    elif k == "kalkoen":  # gebraden kalkoen op een schaal, poten naar +x; poten: 2 | 1 | 0
+        loopt = q.get("loopt")  # loopt: true = zonder schaal, op twee pootjes (zet hem op z 0.42)
+        if loopt:
+            for sx, a in ((0.09, 14), (-0.09, -14)):
+                cyl(0.028, 0.42, (sx, 0, -0.16), "#E8A33A", root, seg=6, rot=(a, 0, 0))
+                for r in (-30, 0, 30):
+                    box((0.03, 0.12, 0.02), (sx, -0.04 + math.sin(math.radians(a)) * 0.2, -0.36), "#E8A33A", 0.2, root, rot=(0, 0, r))
+        else:
+            cyl(0.44, 0.03, (0, 0, 0.015), "#EDEDED", root, seg=22, rough=0.2, spec=0.6, scale=(1, 0.75, 1))
+        br = q.get("color", "#A65A24")
+        sphere(0.27, (0, 0, 0.16), br, root, scale=(1.15, 0.92, 0.62), seg=(16, 10), rough=0.3, spec=0.8)
+        sphere(0.2, (-0.02, 0, 0.25), _shade(br, 1.18), root, scale=(1.05, 0.85, 0.45), seg=(14, 8), rough=0.25, spec=0.9)
+        for sy in (1, -1)[: int(q.get("poten", 2))]:
+            _poot(root, (0.2, sy * 0.16, 0.17), (0, -18, sy * 12))
+        rnd = random.Random(q.get("seed", 3))
+        for i in range(0 if loopt else 10):  # spruitjes en worteltjes op de schaal
+            a = i / 10 * math.tau + rnd.uniform(-0.2, 0.2)
+            x, y = math.cos(a) * 0.37, math.sin(a) * 0.26
+            if i % 2:
+                sphere(0.035, (x, y, 0.05), "#4E8B2F", root, seg=(7, 5))
+            else:
+                box((0.09, 0.03, 0.03), (x, y, 0.045), "#E8792B", 0.4, root, rot=(0, 0, math.degrees(a)))
+    elif k == "kalkoenpoot":  # losse kalkoenpoot (vliegt door de lucht), bot wijst naar +x
+        _poot(root)
+    elif k == "hart":  # los rood hartje dat naar -y kijkt
+        _hart(root, (0, 0, 0), q.get("r", 0.1), (90, 0, 0), q.get("color", "#E0283A"))
+    elif k == "naamkaartje":  # gevouwen naamkaartje (tentje) met naam en hartje, voorkant naar -y
+        w, h = q.get("w", 0.26), q.get("h", 0.11)
+        rz = h * math.cos(math.radians(17))
+        for sgn in (-1, 1):
+            pv = empty("vouw", (0, 0, rz), (sgn * 17, 0, 0), root)
+            box((w, 0.006, h), (0, 0, -h / 2), q.get("color", "#FBF8F0"), 0.05, pv, rough=0.6)
+            if sgn == -1:
+                box((w * 0.92, 0.007, 0.012), (0, -0.001, -0.014), q.get("rand", "#C8202A"), 0, pv)
+                hart = q.get("hart", True)
+                text3d(q.get("text", "KEVIN"), q.get("size", 0.05), (-0.022 if hart else 0, -0.006, -h * 0.56), q.get("ink", "#1E1E22"), pv, extrude=0.002)
+                if hart:
+                    _hart(pv, (w * 0.34, -0.007, -h * 0.56), 0.02, (90, 0, 0))
+    elif k == "jus":  # juskom met tuit en oor
+        c = q.get("color", "#F4F1EA")
+        cyl(0.13, 0.012, (0, 0, 0.006), c, root, seg=14, scale=(1.7, 1.1, 1))
+        cyl(0.1, 0.07, (0, 0, 0.05), c, root, r2=0.13, seg=14, rough=0.2, spec=0.6, scale=(1.5, 1, 1))
+        cyl(0.115, 0.01, (0, 0, 0.082), "#5A2E12", root, seg=14, rough=0.15, spec=0.9, scale=(1.5, 1, 1))
+        box((0.08, 0.06, 0.03), (0.21, 0, 0.085), c, 0.3, root, rot=(0, -20, 0))
+        box((0.03, 0.03, 0.08), (-0.2, 0, 0.08), c, 0.4, root, rot=(0, 30, 0))
+    elif k == "mes":  # vleesmes: lemmet naar +x, zwart heft
+        box((0.12, 0.025, 0.03), (-0.06, 0, 0), "#1E1E22", 0.3, root)
+        box((0.24, 0.004, 0.045), (0.12, 0, 0.004), "#D6DADF", 0.1, root, rough=0.15)
+        box((0.06, 0.0045, 0.03), (0.25, 0, -0.002), "#D6DADF", 0.1, root, rot=(0, -25, 0), rough=0.15)
+    elif k == "wijnglas":  # wijnglas (gestileerd); vol = 0..1, spat: true = de wijn spat eruit
+        g = "#DCEFF5"
+        dr = q.get("drink", "#7A1428")
+        cyl(0.05, 0.008, (0, 0, 0.004), g, root, seg=12, rough=0.05, spec=1.0)
+        cyl(0.007, 0.11, (0, 0, 0.06), g, root, seg=6, rough=0.05, spec=1.0)
+        vol, hb = q.get("vol", 0.5), 0.11
+        wh = hb * vol
+        if wh > 0:
+            cyl(0.032, wh, (0, 0, 0.115 + wh / 2), dr, root, r2=0.032 + 0.02 * vol, seg=12, rough=0.1, spec=0.9)
+        cyl(0.032 + 0.02 * vol, hb - wh, (0, 0, 0.115 + wh + (hb - wh) / 2), g, root, r2=0.052, seg=12, rough=0.05, spec=1.0)
+        if q.get("spat"):
+            rnd = random.Random(5)
+            for i in range(14):
+                a, r = rnd.uniform(0, math.tau), rnd.uniform(0.04, 0.14)
+                sphere(rnd.uniform(0.008, 0.02), (math.cos(a) * r, math.sin(a) * r * 0.5, 0.22 + rnd.uniform(0, 0.14)), dr, root,
+                       seg=(6, 4), rough=0.1, spec=0.9)
+    elif k == "fototoestel":  # camera, lens naar -y; flits: true = de flits gaat af
+        box((0.2, 0.08, 0.13), (0, 0, 0), "#26262B", 0.2, root)
+        cyl(0.045, 0.07, (0.02, -0.07, -0.005), "#1A1A1E", root, seg=14, rot=(90, 0, 0))
+        cyl(0.03, 0.005, (0.02, -0.106, -0.005), "#3A5A8A", root, seg=14, rot=(90, 0, 0), rough=0.05, spec=1.0)
+        box((0.05, 0.03, 0.03), (-0.06, -0.03, 0.08), "#3A3A40", 0.2, root)
+        box((0.04, 0.005, 0.02), (-0.06, -0.047, 0.08), "#FFFFFF", 0, root, emit=30 if q.get("flits") else 0.5)
+        if q.get("flits"):
+            sphere(0.09, (-0.06, -0.09, 0.08), "#FFFFFF", root, emit=40, seg=(8, 6))
+    elif k == "brommer":  # scooter, rijrichting +x
+        c = q.get("color", "#2B2B30")
+        for x in (0.5, -0.45):
+            cyl(0.2, 0.1, (x, 0, 0.2), "#1A1A1E", root, seg=16, rot=(90, 0, 0))
+            cyl(0.1, 0.11, (x, 0, 0.2), "#B8C0C8", root, seg=12, rot=(90, 0, 0), rough=0.2, spec=0.9)
+        box((0.85, 0.34, 0.3), (-0.2, 0, 0.42), c, 0.35, root, name="achterkap")
+        box((0.42, 0.22, 0.08), (0.12, 0, 0.27), c, 0.3, root, name="treeplank")
+        box((0.12, 0.38, 0.6), (0.38, 0, 0.55), c, 0.3, root, rot=(0, -15, 0), name="schild")
+        box((0.55, 0.3, 0.1), (-0.25, 0, 0.62), "#1E1E22", 0.4, root, name="zadel")
+        cyl(0.02, 0.4, (0.5, 0, 0.88), "#B8C0C8", root, seg=6, rot=(0, -15, 0))
+        box((0.06, 0.62, 0.04), (0.46, 0, 1.08), "#1E1E22", 0.3, root, name="stuur")
+        sphere(0.06, (0.57, 0, 0.92), "#FFF6D0", root, emit=q.get("licht", 2), seg=(8, 6))
+        box((0.12, 0.14, 0.08), (0.53, 0, 0.36), c, 0.3, root, rot=(0, -40, 0), name="spatbord")
+        if q.get("uitlaat", True):
+            cyl(0.035, 0.35, (-0.45, -0.17, 0.25), "#9A9EA6", root, seg=8, rot=(0, 80, 0), rough=0.2, spec=0.9)
+        box((0.3, 0.005, 0.07), (-0.25, -0.172, 0.45), q.get("streep", "#F2C230"), 0, root)
+        box((0.3, 0.005, 0.07), (-0.25, 0.172, 0.45), q.get("streep", "#F2C230"), 0, root)
+    elif k == "munten":  # hoopje consumptiemunten (plastic)
+        rnd = random.Random(q.get("seed", 6))
+        cols = q.get("kleuren", ["#F2C230", "#E8459A", "#3CC8F0"])
+        for i in range(q.get("n", 12)):
+            cyl(0.035, 0.008, (rnd.uniform(-0.1, 0.1), rnd.uniform(-0.08, 0.08), 0.005 + 0.009 * (i % 4)), rnd.choice(cols), root, seg=14,
+                rot=(rnd.uniform(-12, 12), rnd.uniform(-12, 12), 0), rough=0.3, spec=0.6)
+    elif k == "bar":  # bar langs x (klanten aan de -y-kant), met taps en bierglazen
+        w = q.get("w", 3.0)
+        box((w, 0.7, 1.05), (0, 0, 0.525), q.get("color", "#2A1E2E"), 0.05, root)
+        box((w + 0.1, 0.8, 0.06), (0, 0, 1.08), q.get("blad", "#5A3A2A"), 0.1, root, rough=0.3)
+        box((w, 0.02, 0.04), (0, -0.36, 0.9), q.get("led", "#3CC8F0"), 0, root, emit=6)
+        for x in (-0.4, 0.0, 0.4):
+            cyl(0.03, 0.35, (x, 0.15, 1.28), "#C9CDD2", root, seg=8, rough=0.2, spec=0.9)
+            box((0.05, 0.04, 0.12), (x, 0.15, 1.5), "#1E1E22", 0.3, root)
+        for x in q.get("glazen", [-1.0, -0.8, 0.9, 1.1]):
+            cyl(0.04, 0.16, (x, -0.15, 1.19), "#F2C230", root, seg=10, rough=0.1, spec=0.9)
+            cyl(0.041, 0.04, (x, -0.15, 1.29), "#FFFFFF", root, seg=10, rough=0.6)
+    elif k == "urinoir":  # rij urinoirs tegen een betegelde muur (muur op y = 0, urinoirs naar -y)
+        n, sp = q.get("n", 4), q.get("tussen", 0.8)
+        W = n * sp + 0.6
+        if q.get("muur", True):  # muur: false = camera 'vanuit het urinoir' naar de gezichten
+            box((W, 0.1, 2.6), (0, 0.05, 1.3), q.get("tegel", "#E8EEF0"), 0, root, rough=0.3)
+            for i in range(int(W / 0.2) + 1):
+                box((0.008, 0.012, 2.6), (-W / 2 + i * 0.2, -0.002, 1.3), "#B8C4CA", 0, root)
+            for j in range(13):
+                box((W, 0.012, 0.008), (0, -0.002, j * 0.2), "#B8C4CA", 0, root)
+        for i in range(n):
+            x = (i - (n - 1) / 2) * sp
+            box((0.36, 0.3, 0.62), (x, -0.15, 0.82), "#FAFAFA", 0.45, root, rough=0.15)
+            sphere(0.12, (x, -0.29, 0.86), "#C9D3D8", root, scale=(1, 0.25, 1.6), seg=(12, 8), rough=0.1)
+            if q.get("muur", True):
+                cyl(0.02, 0.4, (x, -0.03, 1.32), "#B8C0C8", root, seg=6, rough=0.2, spec=0.9)
+            if i < n - 1:
+                box((0.03, 0.5, 0.8), (x + sp / 2, -0.25, 1.0), q.get("schot", "#5A6470"), 0.1, root)
+    elif k == "dranghek":  # dranghekken langs de x-as; n stuks
+        n, L = q.get("n", 3), 2.0
+        for i in range(n):
+            x0 = (i - (n - 1) / 2) * (L + 0.05)
+            for z in (0.15, 1.0):
+                cyl(0.02, L, (x0, 0, z), "#B8C0C8", root, seg=6, rot=(0, 90, 0), rough=0.3, spec=0.8)
+            for k2 in range(11):
+                cyl(0.008, 0.85, (x0 - L / 2 + 0.1 + k2 * 0.18, 0, 0.575), "#B8C0C8", root, seg=5, rough=0.3, spec=0.8)
+            for sx in (-1, 1):
+                box((0.04, 0.5, 0.03), (x0 + sx * (L / 2 - 0.05), 0, 0.02), "#9AA0A8", 0.2, root)
+    elif k == "kaasplak":  # plastic kaas: oranje plak die niet smelt of buigt; n = stapel
+        rnd = random.Random(q.get("seed", 4))
+        for i in range(q.get("n", 1)):
+            box((0.11, 0.11, 0.006), (rnd.uniform(-0.01, 0.01), rnd.uniform(-0.01, 0.01), 0.003 + i * 0.0065),
+                q.get("color", "#F59A1B"), 0.05, root, rot=(0, 0, rnd.uniform(-12, 12)), rough=0.12, spec=1.0)
+    elif k == "vlaggetje":  # prikker met een wit vlaggetje en tekst (tekst leesbaar vanaf -y)
+        cyl(0.003, q.get("h", 0.16), (0, 0, q.get("h", 0.16) / 2), "#E8D2A0", root, seg=5)
+        w = q.get("w", 0.11)
+        box((w, 0.004, 0.05), (w / 2, 0, q.get("h", 0.16) - 0.03), q.get("color", "#FAFAFA"), 0, root)
+        text3d(q.get("text", "SCHNITZEL"), q.get("size", 0.022), (w / 2, -0.004, q.get("h", 0.16) - 0.037), q.get("ink", "#C21818"), root)
+    elif k == "schnitzel":  # gepaneerde schnitzel; zool: true = het is een schoenzool met paneermeel; hap: true = er is een hap uit
+        rnd = random.Random(q.get("seed", 6))
+        if q.get("zool"):
+            sphere(0.14, (0, 0, 0.018), "#2B2B30", root, scale=(1.25, 0.62, 0.14), seg=(14, 8), rough=0.8)
+            sphere(0.1, (0.07, 0, 0.034), "#3A3A40", root, scale=(1.0, 0.75, 0.08), seg=(12, 6), rough=0.8)
+            for i in range(7):  # profiel
+                box((0.012, 0.15, 0.008), (-0.13 + i * 0.042, 0, 0.038), "#1C1C20", 0, root)
+            for i in range(26):  # paneermeel dat er nog aan plakt
+                box((0.018, 0.018, 0.01), (rnd.uniform(-0.15, 0.15), rnd.uniform(-0.06, 0.06), 0.04), "#C98A3A", 0.3, root,
+                    rot=(rnd.uniform(0, 40), 0, rnd.uniform(0, 90)))
+        else:
+            c = q.get("color", "#B8702A")
+            sphere(0.14, (0, 0, 0.016), c, root, scale=(1.2, 0.75, 0.13), seg=(14, 8), rough=0.85)
+            for i in range(30):  # kruimels
+                sphere(0.011, (rnd.uniform(-0.15, 0.15), rnd.uniform(-0.08, 0.08), 0.03), _shade(c, rnd.uniform(0.8, 1.15)), root,
+                       seg=(5, 3), rough=0.9)
+            if q.get("hap"):
+                sphere(0.05, (0.15, -0.02, 0.02), q.get("bord", "#FAFAFA"), root, scale=(1, 1, 0.5), seg=(10, 6), rough=0.2)
+            if q.get("citroen", True):
+                sphere(0.035, (-0.08, -0.03, 0.045), "#F5DA3A", root, scale=(1, 0.5, 0.35), seg=(8, 6), rough=0.4)
+        if q.get("vlag"):
+            vl = prop("vlaggetje", {"text": q["vlag"]}, root)
+            vl.location = (-0.04, 0.02, 0.02)
+    elif k == "mousse":  # glazen coupe met chocolademousse (of jus) en een toef slagroom
+        cyl(0.035, 0.01, (0, 0, 0.005), "#DCEFF5", root, seg=12, rough=0.05, spec=1.0)
+        cyl(0.008, 0.06, (0, 0, 0.04), "#DCEFF5", root, seg=6, rough=0.05, spec=1.0)
+        cyl(0.04, 0.07, (0, 0, 0.1), "#DCEFF5", root, r2=0.065, seg=14, rough=0.05, spec=1.0)
+        cyl(0.058, 0.055, (0, 0, 0.1), q.get("color", "#5A3420"), root, r2=0.063, seg=14, rough=0.25 if not q.get("jus") else 0.08, spec=0.7)
+        if q.get("toef", True):
+            sphere(0.03, (0, 0, 0.135), "#FAF6EE", root, scale=(1, 1, 0.8), seg=(10, 6), rough=0.6)
+        if q.get("lepel"):
+            lp = prop("lepel", {}, root)
+            lp.location, lp.rotation_euler = (0.01, 0, 0.13), (0, math.radians(-50), 0)
+    elif k == "lepel":  # lepel langs +x
+        box((0.12, 0.014, 0.006), (0.06, 0, 0), "#C9CDD2", 0.4, root, rough=0.15, spec=1.0)
+        sphere(0.025, (-0.02, 0, 0), "#C9CDD2", root, scale=(1.3, 0.9, 0.3), seg=(10, 6), rough=0.15, spec=1.0)
+        if q.get("vol"):
+            sphere(0.02, (-0.02, 0, 0.006), q.get("vol"), root, scale=(1.2, 0.8, 0.4), seg=(8, 6), rough=0.1, spec=0.8)
+    elif k == "broodje":  # bolletje; beleg: kaas | schnitzel | zool steekt eruit
+        c = q.get("color", "#C98A45")
+        bel = q.get("beleg")
+        if not bel:
+            sphere(0.07, (0, 0, 0.04), c, root, scale=(1.1, 0.85, 0.5), seg=(12, 8), rough=0.7)
+        else:
+            sphere(0.07, (0, 0, 0.028), c, root, scale=(1.1, 0.85, 0.38), seg=(12, 8), rough=0.7)
+            if bel == "kaas":
+                box((0.13, 0.13, 0.006), (0, 0, 0.057), "#F59A1B", 0.05, root, rot=(0, 0, 18), rough=0.12, spec=1.0)
+            elif bel == "schnitzel":
+                sphere(0.085, (0, 0, 0.058), "#B8702A", root, scale=(1.15, 0.85, 0.13), seg=(10, 6), rough=0.85)
+            elif bel == "zool":  # broodje schoenzool: zwart rubber met profiel
+                sphere(0.085, (0, 0, 0.058), "#2B2B30", root, scale=(1.2, 0.9, 0.14), seg=(10, 6), rough=0.8)
+                for i in range(5):
+                    box((0.01, 0.12, 0.014), (-0.06 + i * 0.03, -0.02, 0.06), "#1C1C20", 0, root)
+            sphere(0.07, (0, 0, 0.088), c, root, scale=(1.08, 0.83, 0.42), seg=(12, 8), rough=0.7)
+    elif k == "bordstapel":  # stapel lege borden
+        for i in range(q.get("n", 8)):
+            cyl(0.17, 0.018, (0, 0, 0.01 + i * 0.02), "#FAFAFA", root, seg=16, rough=0.2)
+    elif k == "buffet":  # buffet langs x (gasten aan de -y-kant): warmhoudbakken met eten, vlaggetjes en warmtelampen
+        w = q.get("w", 3.0)
+        box((w, 0.8, 0.88), (0, 0, 0.44), q.get("color", "#6B4325"), 0.05, root)
+        for i in range(int(w / 0.3)):  # planken voorkant
+            box((0.015, 0.02, 0.8), (-w / 2 + 0.15 + i * 0.3, -0.405, 0.44), _shade(q.get("color", "#6B4325"), 0.8), 0, root)
+        box((w + 0.06, 0.86, 0.05), (0, 0, 0.905), "#C9CDD2", 0.05, root, rough=0.25, spec=0.9)
+        inhoud = {"kaas": "#F59A1B", "schnitzel": "#B8702A", "mousse": "#5A3420", "jus": "#4A2410", "broodjes": "#C98A45",
+                  "friet": "#F2C94C", "erwten": "#5DA03A", "aardappel": "#EFD98A", "worst": "#9A3B2A", "kool": "#C9D98A"}
+        bakken = q.get("bakken", ["kaas", "schnitzel", "aardappel", "mousse", "jus"])
+        n = len(bakken)
+        sp = w / n
+        rnd = random.Random(q.get("seed", 8))
+        for i, b in enumerate(bakken):
+            x = -w / 2 + sp * (i + 0.5)
+            bw = sp - 0.08
+            box((bw, 0.5, 0.1), (x, 0.02, 0.98), "#B8BEC4", 0.1, root, rough=0.2, spec=1.0)
+            c = inhoud.get(b, "#AAAAAA")
+            if b == "kaas":
+                for j in range(int(bw / 0.1)):
+                    for r in range(3):
+                        box((0.11, 0.11, 0.03), (x - bw / 2 + 0.07 + j * 0.1, -0.12 + r * 0.13, 1.03), c, 0.05, root,
+                            rot=(0, 0, rnd.uniform(-10, 10)), rough=0.12, spec=1.0)
+            elif b in ("schnitzel", "worst"):
+                box((bw - 0.04, 0.46, 0.04), (x, 0.02, 1.02), _shade(c, 0.85), 0.2, root, rough=0.8)
+                for j in range(5):
+                    sphere(0.1, (x - bw / 2 + 0.1 + j * (bw - 0.2) / 4, rnd.uniform(-0.1, 0.12), 1.05), c, root,
+                           scale=(1.0, 0.7, 0.16), seg=(10, 6), rough=0.85, rot=(0, 0, rnd.uniform(-30, 30)))
+            elif b in ("mousse", "jus"):  # mousse en jus zien er precies hetzelfde uit
+                box((bw - 0.04, 0.46, 0.05), (x, 0.02, 1.02), c, 0.2, root, rough=0.15, spec=0.8)
+                if b == "jus" or q.get("pollepel"):
+                    cyl(0.012, 0.36, (x + 0.08, 0.1, 1.15), "#C9CDD2", root, seg=6, rot=(35, 0, 0), rough=0.15, spec=1.0)
+            else:
+                box((bw - 0.04, 0.46, 0.04), (x, 0.02, 1.02), _shade(c, 0.9), 0.2, root, rough=0.6)
+                for j in range(14):
+                    sphere(0.035 if b != "erwten" else 0.02, (x + rnd.uniform(-bw / 2 + 0.06, bw / 2 - 0.06), rnd.uniform(-0.16, 0.2), 1.05),
+                           c, root, seg=(8, 6), rough=0.6, scale=(1.6, 0.6, 0.6) if b == "friet" else (1, 1, 0.8))
+            namen = q.get("namen", {})
+            if b in namen or q.get("vlaggen", True):
+                vl = prop("vlaggetje", {"text": namen.get(b, b.upper()), "w": 0.2, "size": 0.035, "h": 0.22}, root)
+                vl.location = (x - 0.1, -0.24, 1.0)
+        if q.get("lampen", True):  # warmtelampen boven de bakken
+            box((w, 0.06, 0.06), (0, 0.15, 1.62), "#2A2A2E", 0.1, root)
+            for sx in (-w / 2 + 0.05, w / 2 - 0.05):
+                cyl(0.025, 0.7, (sx, 0.15, 1.27), "#2A2A2E", root, seg=6)
+            for i in range(n):
+                x = -w / 2 + sp * (i + 0.5)
+                cyl(0.09, 0.1, (x, 0.08, 1.55), "#2A2A2E", root, r2=0.05, seg=10)
+                cyl(0.07, 0.01, (x, 0.08, 1.5), "#FF8A3A", root, seg=10, emit=8)
     else:
         print("ONBEKENDE PROP", k)
     return root
@@ -1283,7 +1946,10 @@ def build_set(s):
             lt = prop("lights", {"w": 4.0, "n": 22}, None)
             lt.location = (0, s.get("back", 1.6) - 0.1, 2.6)
     elif t == "exterior_night":
-        box((30, 30, 0.1), (0, 0, -0.05), "#EEF3FA", 0, name="snowfloor", rough=0.9)
+        sneeuw = s.get("sneeuw", True)
+        box((30, 30, 0.1), (0, 0, -0.05), "#EEF3FA" if sneeuw else s.get("grond", "#5E8A45"), 0, name="snowfloor", rough=0.9)
+        if not sneeuw:  # stoep voor het huis
+            box((30, 2.2, 0.06), (0, -0.2, 0.03), "#9A9EA6", 0.05, name="stoep")
         box((6, 0.3, 4.5), (0, 1.2, 2.25), s.get("wall", "#7B8794"), 0.02, name="house")
         for x in (-1.9, 1.9):
             box((1.0, 0.32, 1.0), (x, 1.15, 1.4), "#F0EDE6", 0.05)
@@ -1295,11 +1961,12 @@ def build_set(s):
         lt = prop("lights", {"w": 6.0, "n": 30}, None)
         lt.location = (0, 1.0, 4.45)
         box((7, 2.2, 0.25), (0, 1.0, 4.65), "#3A2C2C", 0.1, rot=(0, 0, 0))
-        box((7.1, 2.3, 0.08), (0, 1.0, 4.82), "#FFFFFF", 0.1)
-        for x in (-1.2, 1.2):
-            box((0.5, 0.5, 0.25), (x * 2.2, -0.2, 0.12), "#FFFFFF", 0.6)
-        sn = prop("snow", {"n": 90}, None)
-        sn.location = (0, -0.5, 0)
+        if sneeuw:
+            box((7.1, 2.3, 0.08), (0, 1.0, 4.82), "#FFFFFF", 0.1)
+            for x in (-1.2, 1.2):
+                box((0.5, 0.5, 0.25), (x * 2.2, -0.2, 0.12), "#FFFFFF", 0.6)
+            sn = prop("snow", {"n": 90}, None)
+            sn.location = (0, -0.5, 0)
         point((0, -0.4, 2.4), 60, "#FFD9A0", 0.3)
     elif t == "street_night":
         box((40, 40, 0.1), (0, 0, -0.05), "#2C2F36", 0, name="asphalt", rough=0.35)
@@ -1366,8 +2033,9 @@ def build_set(s):
             point((x, 1.9, 2.9), 120, "#FFD9A0", 0.3)
         point((0, -3.0, 3.0), 200, "#BFD4FF", 1.5)  # maanlicht op de voorkant
     elif t == "road":  # zonnige weg overdag langs x (y=0), of een rotonde (rotonde: true, middelpunt 0,0)
-        box((90, 90, 0.1), (0, 0, -0.05), s.get("grass", "#6DAA4A"), 0, name="gras", rough=0.9)
-        asf = "#4A4D55"
+        wit = s.get("sneeuw", False)  # sneeuw: true = alles wit
+        box((90, 90, 0.1), (0, 0, -0.05), "#EEF3FA" if wit else s.get("grass", "#6DAA4A"), 0, name="gras", rough=0.9)
+        asf = "#B9BFC8" if wit else "#4A4D55"
         if s.get("rotonde"):
             R = s.get("R", 4.5)
             cyl(R + 1.7, 0.04, (0, 0, 0.02), asf, None, seg=48, rough=0.8, name="ring")
@@ -1398,30 +2066,73 @@ def build_set(s):
                 continue
             h = rnd.uniform(1.2, 2.0)
             cyl(0.14, h, (x, y, h / 2), "#7A5A3B", None, seg=6)
-            sphere(rnd.uniform(0.9, 1.4), (x, y, h + 0.7), rnd.choice(["#4E8F3A", "#5FA040", "#3F7F35"]), None, seg=(7, 5), rough=0.9)
+            sphere(rnd.uniform(0.9, 1.4), (x, y, h + 0.7), rnd.choice(["#E8EEF5", "#F4F7FB", "#DCE4EE"] if wit else ["#4E8F3A", "#5FA040", "#3F7F35"]), None, seg=(7, 5), rough=0.9)
         cols = ["#C9A27E", "#E8DCC8", "#B5523B", "#D8C9A8", "#8E6A4E"]
         for i, x in enumerate(range(-26, 27, 4)):
             h = rnd.uniform(3.5, 5.5)
             box((3.4, 3.0, h), (x, 18, h / 2), cols[i % len(cols)], 0.02)
-            box((3.5, 2.2, 2.2), (x, 18, h + 0.4), "#7A3B2E", 0.02, rot=(45, 0, 0))
+            box((3.5, 2.2, 2.2), (x, 18, h + 0.4), "#F4F7FB" if wit else "#7A3B2E", 0.02, rot=(45, 0, 0))
             for wx in (-0.8, 0.8):
                 for wz in (1.2, 2.8):
                     if wz < h - 0.5:
                         box((0.7, 0.05, 0.8), (x + wx, 16.48, wz), "#BFD8EE", 0.05, rough=0.1)
     elif t == "alpen":  # besneeuwd bergdorp: bergen, dennen en een chalet (voorgevel op y = cy - 2.25)
-        box((160, 160, 0.1), (0, 0, -0.05), "#EEF3FA", 0, name="sneeuw", rough=0.9)
+        groen = s.get("groen", False)  # groen: true = wintersport zonder sneeuw
+        wit = "#F4F7FB"
+        box((160, 160, 0.1), (0, 0, -0.05), "#6FA34A" if groen else "#EEF3FA", 0, name="sneeuw", rough=0.9)
         for (x, y, r, h, c) in ((-30, 62, 22, 30, "#5E6E86"), (8, 78, 28, 42, "#53637C"), (42, 60, 20, 27, "#62728A"),
                                 (-62, 85, 28, 36, "#4E5D75"), (70, 88, 26, 38, "#56667E")):
-            cyl(r, h, (x, y, h / 2), c, None, r2=0.0, seg=7, rough=0.9, name="berg")
-            f = 0.38
-            cyl(r * f * 1.04, h * f * 1.02, (x, y, h - h * f / 2 + 0.05), "#F4F7FB", None, r2=0.0, seg=7, rough=0.8)
-        ml = bpy.data.lights.new("maan", "SUN")  # maanlicht, zodat de bergen niet zwart worden
-        ml.energy = s.get("maan", 0.8)
-        ml.color = col("#C8D8FF")[:3]
+            if groen:  # groene hellingen, kale grijze top met een miezerig wit puntje
+                cyl(r, h, (x, y, h / 2), "#4F7F3A", None, r2=0.0, seg=7, rough=0.9, name="berg")
+                f = 0.45
+                cyl(r * f * 1.03, h * f * 1.01, (x, y, h - h * f / 2 + 0.05), c, None, r2=0.0, seg=7, rough=0.9)
+                f = 0.1
+                cyl(r * f * 1.05, h * f * 1.02, (x, y, h - h * f / 2 + 0.08), wit, None, r2=0.0, seg=7, rough=0.8)
+            else:
+                cyl(r, h, (x, y, h / 2), c, None, r2=0.0, seg=7, rough=0.9, name="berg")
+                f = 0.38
+                cyl(r * f * 1.04, h * f * 1.02, (x, y, h - h * f / 2 + 0.05), wit, None, r2=0.0, seg=7, rough=0.8)
+        ml = bpy.data.lights.new("maan", "SUN")  # maanlicht, zodat de bergen niet zwart worden (groen: zon)
+        dag = groen or s.get("dag", False)  # dag: true = besneeuwd maar overdag (zon in plaats van maan)
+        ml.energy = s.get("zon", 2.2) if dag else s.get("maan", 0.8)
+        ml.color = col("#FFF0D6" if dag else "#C8D8FF")[:3]
         mo = bpy.data.objects.new("maan", ml)
         bpy.context.scene.collection.objects.link(mo)
-        mo.rotation_euler = (math.radians(55), 0, math.radians(-20))
-        sphere(3.2, (-45, 130, 48), "#F4F1E0", None, emit=4, seg=(14, 10))
+        mo.rotation_euler = (math.radians(50 if groen else 55), 0, math.radians(-20))
+        if not dag:
+            sphere(3.2, (-45, 130, 48), "#F4F1E0", None, emit=4, seg=(14, 10))
+        if s.get("piste"):  # groene helling met één witte streep kunstsneeuw en een sleeplift
+            px, py = s.get("piste_pos", [0, 10])
+            a, Lh, th = s.get("helling", 16), 70, 1.0
+            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+            cy_, cz_ = py + Lh / 2 * ca, Lh / 2 * sa - th / 2 * ca
+            hk = s.get("helling_kleur", "#62983F" if groen else "#DDE5EF")  # zonder groen: besneeuwde helling
+            box((90, Lh, th), (px, cy_ + th / 2 * sa, cz_), hk, 0, rot=(a, 0, 0), name="helling", rough=0.9)
+            pw = s.get("piste_breed", 3.6)
+            box((pw, Lh, 0.08), (px, cy_ - 0.04 * sa, cz_ + (th / 2 + 0.04) * ca), wit, 0.1, rot=(a, 0, 0), name="piste", rough=0.6)
+            lf = s.get("piste_uitloop", 7)
+            box((pw, lf, 0.08), (px, py - lf / 2 + 0.3, 0.04), wit, 0.1, name="uitloop", rough=0.6)
+            rnd_p = random.Random(3)
+            for i in range(10):  # rafelige randjes: hier houdt de sneeuw op
+                sphere(rnd_p.uniform(0.25, 0.5), (px + rnd_p.uniform(-pw / 2, pw / 2), py - lf + 0.2 + rnd_p.uniform(-0.2, 0.3), 0.0),
+                       wit, None, scale=(1.3, 1, 0.25), seg=(8, 5), rough=0.6)
+            lx = px + pw / 2 + 1.6  # sleeplift langs de piste
+            tops = []
+            for i in range(9):
+                d = 2 + i * 8
+                yy, zz = py + d * ca, d * sa
+                cyl(0.12, 6.0, (lx, yy, zz + 3.0), "#8C929C", None, seg=8, name="mast")
+                box((1.6, 0.12, 0.12), (lx - 0.5, yy, zz + 5.9), "#8C929C", 0.2)
+                tops.append((lx - 1.1, yy, zz + 5.8))
+            for (p0, p1) in zip(tops, tops[1:]):
+                v = Vector(p1) - Vector(p0)
+                mid = (Vector(p0) + Vector(p1)) / 2
+                kab = cyl(0.025, v.length, tuple(mid), "#2A2A30", None, seg=5, name="kabel")
+                kab.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+                for f_ in (0.33, 0.75):
+                    q_ = Vector(p0) + v * f_
+                    cyl(0.015, 1.4, (q_.x, q_.y, q_.z - 0.7), "#2A2A30", None, seg=4)
+                    box((0.7, 0.06, 0.06), (q_.x, q_.y, q_.z - 1.4), "#D8202A", 0.2)
         cx, cy = s.get("chalet", [0, 6])
         wood = "#8A5A3B"
         box((6, 4.5, 3.2), (cx, cy, 1.6), wood, 0.02, name="chalet")
@@ -1431,35 +2142,41 @@ def build_set(s):
         box((2.55, 4.5, 2.55), (cx, cy, 3.2), wood, 0.02, rot=(0, 45, 0))
         for sx in (1, -1):
             box((3.7, 5.3, 0.18), (cx + sx * 1.55, cy, 4.1), "#4A2E1E", 0.05, rot=(0, sx * 30, 0), name="dak")
-            box((3.7, 5.4, 0.12), (cx + sx * 1.6, cy, 4.22), "#F4F7FB", 0.2, rot=(0, sx * 30, 0), name="sneeuwdak")
+            if not groen:
+                box((3.7, 5.4, 0.12), (cx + sx * 1.6, cy, 4.22), "#F4F7FB", 0.2, rot=(0, sx * 30, 0), name="sneeuwdak")
         fy = cy - 2.27
         for x in (-1.8, 1.8):
             box((1.0, 0.1, 1.1), (cx + x, fy, 1.7), "#F0E6D2", 0.05)
-            box((0.84, 0.11, 0.94), (cx + x, fy, 1.7), "#FFD27A", 0, emit=4)
+            box((0.84, 0.11, 0.94), (cx + x, fy, 1.7), "#9CC4E0" if groen else "#FFD27A", 0, emit=0.3 if groen else 4)
             for d in (-0.68, 0.68):
                 box((0.32, 0.08, 1.1), (cx + x + d, fy - 0.02, 1.7), "#2E6B3A", 0.1)
-        box((0.8, 0.11, 0.7), (cx, fy, 3.75), "#FFD27A", 0, emit=4)
+        box((0.8, 0.11, 0.7), (cx, fy, 3.75), "#9CC4E0" if groen else "#FFD27A", 0, emit=0.3 if groen else 4)
         box((1.0, 0.1, 2.05), (cx, fy, 1.03), "#5A3A22", 0.05)
         box((6.2, 1.0, 0.12), (cx, cy - 2.75, 2.45), "#6A4430", 0.1, name="balkon")
         box((6.2, 0.08, 0.6), (cx, cy - 3.22, 2.8), "#6A4430", 0.1)
         box((6.24, 0.14, 0.07), (cx, cy - 3.22, 3.12), "#F4F7FB", 0.3)
-        point((cx, cy - 3.6, 2.0), 140, "#FFC870", 0.5)
+        if not groen:
+            point((cx, cy - 3.6, 2.0), 140, "#FFC870", 0.5)
         rnd = random.Random(s.get("seed", 21))
         def den(x, y, sz):
             cyl(0.12 * sz, 0.5 * sz, (x, y, 0.25 * sz), "#5A3A22", None, seg=6)
             for (r, z) in ((0.9, 0.9), (0.7, 1.6), (0.48, 2.25)):
-                cyl(r * sz, 1.0 * sz, (x, y, z * sz), "#1E4D34", None, r2=0.0, seg=7, rough=0.9)
-                cyl(r * sz * 0.5, 0.48 * sz, (x, y, (z + 0.27) * sz), "#F4F7FB", None, r2=0.0, seg=7, rough=0.8)
+                cyl(r * sz, 1.0 * sz, (x, y, z * sz), "#2A6A3E" if groen else "#1E4D34", None, r2=0.0, seg=7, rough=0.9)
+                if not groen:
+                    cyl(r * sz * 0.5, 0.48 * sz, (x, y, (z + 0.27) * sz), "#F4F7FB", None, r2=0.0, seg=7, rough=0.8)
+        pis = s.get("piste_pos", [0, 10]) if s.get("piste") else None
         for i in range(40):
             x, y = rnd.uniform(-30, 30), rnd.uniform(-6, 40)
             if abs(x - cx) < 5.5 and y < cy + 4:
                 continue
             if abs(x) < 4 and y < 2:
                 continue
+            if pis and abs(x - pis[0]) < 6 and y > pis[1] - 9:  # de piste en de lift vrijhouden
+                continue
             den(x, y, rnd.uniform(1.0, 2.2))
-        for i in range(12):  # sneeuwhopen
+        for i in range(12):  # sneeuwhopen (groen: geen)
             x, y = rnd.uniform(-12, 12), rnd.uniform(-4, 3)
-            if abs(x) < 3.5:
+            if abs(x) < 3.5 or groen:
                 continue
             sphere(rnd.uniform(0.4, 0.9), (x, y, 0), "#F4F7FB", None, scale=(1.4, 1, 0.5), seg=(8, 5), rough=0.9)
     elif t == "examencentrum":  # parkeerplaats voor het examencentrum
@@ -1502,6 +2219,111 @@ def build_set(s):
             cf.location = (0, -0.4, 0.01)
         for (x, c) in ((-2.6, "#E8459A"), (2.6, "#3CC8F0")):
             point((x, back - 0.5, 2.6), 90, c, 0.4)
+    elif t == "loods":  # loods op een industrieterrein, 's nachts: feest met lichtreclame (gevel op y = back)
+        box((60, 60, 0.1), (0, 0, -0.05), "#2A2D33", 0, name="asfalt", rough=0.4)
+        back = s.get("back", 3.0)
+        wall = s.get("wall", "#5E646E")
+        box((18, 0.4, 6.5), (0, back + 0.2, 3.25), wall, 0.01, name="loods")
+        for i in range(90):  # golfplaat
+            box((0.06, 0.05, 6.5), (-9 + i * 0.2, back - 0.01, 3.25), _shade(wall, 0.82), 0, name="golf")
+        box((18.4, 1.0, 0.3), (0, back + 0.1, 6.6), _shade(wall, 0.7), 0.05, name="dakrand")
+        dx = s.get("deur_x", 0.0)
+        box((2.4, 0.2, 2.8), (dx, back - 0.05, 1.4), "#15121E", 0, name="deuropening")
+        box((2.2, 0.21, 2.6), (dx, back - 0.06, 1.3), s.get("deur_licht", "#8E5CE6"), 0, emit=3.0, name="deurlicht")
+        sg = prop("sign", {"text": s.get("tekst", "OUD & NIEUW"), "w": 5.2, "h": 0.95, "size": 0.6, "color": "#1A1426",
+                           "ink": s.get("neon", "#FF4DB8"), "ink_glow": 14}, None)
+        sg.location = (dx, back - 0.25, 4.3)
+        point((dx, back - 1.4, 4.3), 140, s.get("neon", "#FF4DB8"), 0.6)
+        point((dx, back - 1.0, 1.6), 160, s.get("deur_licht", "#8E5CE6"), 0.8)
+        for x in s.get("lamps", [-6.5, 6.5]):
+            lp = prop("lamp_post", {}, None)
+            lp.location = (x, back - 2.2, 0)
+            point((x, back - 2.3, 2.9), 120, "#FFD9A0", 0.3)
+        for (x, y) in s.get("hekken", [(dx - 3.3, back - 2.6)]):
+            dh = prop("dranghek", {"n": 2}, None)
+            dh.location = (x, y, 0)
+        for b in s.get("bursts", []):
+            bp = prop("burst", b, None)
+            bp.location = b.get("pos", (0, 12, 10))
+            bp.scale = [b.get("scale", 1.0)] * 3
+    elif t == "eetzaal":  # eetzaal van een skihotel: houten blokhutwanden, ramen met sneeuw, gewei (achterwand op y = back)
+        floor = s.get("floor", "#7A4A2A")
+        wood = s.get("wall", "#A8703E")
+        back, side = s.get("back", 2.0), s.get("side", -3.6)
+        box((14, 14, 0.1), (0, 0, -0.05), floor, 0, name="floor", rough=0.7)
+        for i in range(-15, 16):
+            box((0.02, 14, 0.105), (i * 0.45, 0, -0.05), _shade(floor, 0.82), 0, name="plank")
+        box((14, 0.1, 6), (0, back, 3), wood, 0, name="wall", rough=0.85)
+        for j in range(24):  # boomstammen
+            box((14, 0.04, 0.03), (0, back - 0.06, 0.12 + j * 0.25), _shade(wood, 0.72), 0, name="log")
+        if s.get("side_wall", True):
+            box((0.1, 14, 6), (side, 0, 3), _shade(wood, 0.9), 0, name="wall2", rough=0.85)
+            for j in range(24):
+                box((0.04, 14, 0.03), (side + 0.06, 0, 0.12 + j * 0.25), _shade(wood, 0.65), 0, name="log2")
+        for wx in s.get("windows", [-1.6, 1.6]):
+            box((1.2, 0.14, 1.4), (wx, back - 0.03, 1.75), "#5A3A22", 0.05)
+            box((1.04, 0.15, 1.24), (wx, back - 0.03, 1.75), "#1E3358", 0, emit=0.7)
+            box((1.04, 0.16, 0.22), (wx, back - 0.04, 1.2), "#F4F7FA", 0.3, emit=0.4)  # sneeuw tegen het raam
+            box((0.05, 0.17, 1.24), (wx, back - 0.05, 1.75), "#5A3A22", 0)
+            box((1.04, 0.17, 0.05), (wx, back - 0.05, 1.85), "#5A3A22", 0)
+            rnd = random.Random(int(wx * 10) + 50)
+            for i in range(10):
+                sphere(0.018, (wx + rnd.uniform(-0.48, 0.48), back - 0.12, rnd.uniform(1.35, 2.3)), "#FFFFFF", None, emit=1.5, seg=(5, 3))
+            for sx in (-1, 1):  # rood-wit geruite gordijnen
+                for k2 in range(8):
+                    box((0.22, 0.05, 0.19), (wx + sx * 0.72, back - 0.14, 2.45 - k2 * 0.19),
+                        "#C8202A" if (k2 % 2 == 0) else "#F4F1EA", 0, name="gordijn")
+        if s.get("gewei", True):
+            gx = s.get("gewei_x", 0.0)
+            gr = empty("gewei", (gx, back - 0.08, 2.55))
+            box((0.34, 0.06, 0.42), (0, 0, 0), "#5A3A22", 0.3, gr)
+            box((0.14, 0.12, 0.2), (0, -0.07, -0.02), "#8A5A3A", 0.3, gr)
+            for sx in (1, -1):
+                cyl(0.025, 0.5, (sx * 0.2, -0.06, 0.25), "#E8DCC0", gr, seg=6, rot=(0, sx * 40, 0))
+                for (h, a) in ((0.12, 0), (0.25, -10), (0.38, -20)):
+                    cyl(0.018, 0.2, (sx * (0.12 + h * 0.6) - sx * 0.04, -0.06, 0.12 + h), "#E8DCC0", gr, seg=6, rot=(0, sx * (-15 + a), 0))
+        if s.get("tekst"):
+            sg = prop("sign", {"text": s["tekst"], "w": s.get("tekst_w", 2.4), "h": 0.5, "size": 0.26, "color": "#F4E4C0",
+                               "ink": s.get("ink", "#B8202A")}, None)
+            sg.location = (s.get("tekst_x", 0.0), back - 0.1, s.get("tekst_z", 3.4))
+        for (x, y) in s.get("lamps", [(-1.5, 0.0), (1.5, 0.0)]):
+            cyl(0.008, 1.2, (x, y, 3.6), "#1E1E22", None, seg=5)
+            cyl(0.22, 0.22, (x, y, 2.95), "#C8202A", None, r2=0.06, seg=12)
+            point((x, y, 2.75), 60, "#FFC98A", 0.25)
+    elif t == "tankstation":  # tankstation langs de snelweg, 's avonds: overkapping op y 0, winkel met wc op y = back
+        back = s.get("back", 7.0)
+        box((60, 60, 0.1), (0, 0, -0.05), "#2C2F36", 0, name="asphalt", rough=0.35)
+        for x in (-4.6, 4.6):
+            for y in (-2.0, 2.0):
+                box((0.3, 0.3, 4.2), (x, y, 2.1), "#C9CDD2", 0.1)
+        box((10.4, 5.4, 0.5), (0, 0, 4.45), "#EEF1F4", 0.05, name="kap")
+        box((10.42, 5.42, 0.18), (0, 0, 4.6), s.get("kleur", "#2E8C4F"), 0.05)
+        box((9.8, 4.8, 0.02), (0, 0, 4.19), "#FFFFFF", 0, emit=6, name="kaplicht")
+        for x in (-2.2, 2.2):
+            box((1.2, 0.6, 0.2), (x, 0, 0.1), "#9AA0A8", 0.05)
+            box((0.6, 0.4, 1.5), (x, 0, 0.95), "#F4F4F4", 0.1, name="pomp")
+            box((0.42, 0.42, 0.35), (x, 0, 1.4), s.get("kleur", "#2E8C4F"), 0.1)
+            box((0.3, 0.02, 0.18), (x, -0.21, 1.4), "#101820", 0, emit=3)
+            box((0.06, 0.06, 0.5), (x + 0.33, -0.1, 0.9), "#1A1A1E", 0.2)
+        box((12, 4, 3.6), (0, back + 2.0, 1.8), s.get("wall", "#D9D4CB"), 0.02, name="winkel")
+        box((5.0, 0.1, 2.2), (-2.0, back, 1.3), "#FFE9B8", 0, emit=2.5, name="etalage")
+        box((1.0, 0.12, 2.1), (3.6, back, 1.05), "#3C4A5A", 0.05, name="wcdeur")
+        wc = prop("sign", {"text": "WC  1 €", "w": 1.2, "h": 0.4, "size": 0.22, "color": "#1E5BB8", "ink": "#FFFFFF",
+                           "glow": 1.0, "ink_glow": 4}, None)
+        wc.location = (3.6, back - 0.08, 2.45)
+        sg = prop("sign", {"text": s.get("name", "TANKSTATION"), "w": 5.0, "h": 0.8, "size": 0.5, "color": s.get("kleur", "#2E8C4F"),
+                           "ink": "#FFFFFF", "glow": 1.2, "ink_glow": 6}, None)
+        sg.location = (-2.0, back - 0.1, 3.1)
+        point((0, 0, 3.8), 260, "#FFFFFF", 1.5)
+        point((-2.0, back - 1.5, 2.2), 120, "#FFE0A8", 1.0)
+        point((3.6, back - 1.2, 2.4), 60, "#FFE0A8", 0.6)
+        rnd = random.Random(3)
+        for i in range(14):  # donkere dennen rondom
+            x, y = rnd.uniform(-22, 22), rnd.uniform(back + 5, back + 14)
+            sz = rnd.uniform(2.0, 3.2)
+            cyl(0.12 * sz, 0.5 * sz, (x, y, 0.25 * sz), "#3A2A1C", None, seg=6)
+            for (r_, z_) in ((0.7, 0.9), (0.55, 1.5), (0.38, 2.0)):
+                cyl(r_ * sz, 0.8 * sz, (x, y, z_ * sz), "#1E3B2A", None, r2=0.0, seg=7, rough=0.9)
     elif t == "snackbar":
         box((40, 40, 0.1), (0, 0, -0.05), "#2C2F36", 0, name="asphalt", rough=0.35)
         box((40, 1.6, 0.16), (0, 1.9, 0.08), "#6B6E75", 0.05, name="stoep")
@@ -1578,6 +2400,11 @@ def lighting(preset, target=(0, 0, 1.2)):
         area((tx - 3.0, ty - 3.5, tz + 4.0), target, 650, "#FFF2D8", 4)
         area((tx + 3.0, ty - 2.0, tz + 1.0), target, 170, "#DDEBFF", 3)
         area((tx + 0.5, ty + 3.0, tz + 3.0), target, 280, "#FFF6E0", 3)
+    elif preset == "sneeuw":  # zonnige dag in de sneeuw: zachter dan day, anders wordt alles wit
+        set_world("#9CCBF0", 0.5)
+        area((tx - 3.0, ty - 3.5, tz + 4.0), target, 340, "#FFF2D8", 4)
+        area((tx + 3.0, ty - 2.0, tz + 1.0), target, 100, "#DDEBFF", 3)
+        area((tx + 0.5, ty + 3.0, tz + 3.0), target, 170, "#FFF6E0", 3)
     elif preset == "spot":
         set_world("#101014", 0.25)
         area((tx, ty - 1.5, tz + 3.0), target, 520, "#FFF0D8", 1.2)

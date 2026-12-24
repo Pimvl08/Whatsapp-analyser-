@@ -1,0 +1,349 @@
+title: "Kerst met Elon Musk"
+hook: "POV: Elon Musk viert\nkerst bij jullie"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/23_elon/*.txt)
+  verteller: stemmen/23_elon/verteller.mp3   # Rachid, take 1, 1,12x versneld
+  elon: stemmen/23_elon/elon.mp3             # Sebastiaan (gewone Nederlandse stem, geen nadoen), take 1
+max_stilte: 0.32
+music: xmas
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Kerst met\nElon Musk", y: 0.5}
+post: |
+  Kerst met Elon Musk 🚀🦃 Hoe zou jij heten: X of gewoon X? 👇
+  #elonmusk #kerst #xmas #satire #parodie #humor #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader, top: "#2F5BA8", top_style: sweater}
+  moeder: {preset: moeder, top: "#2E8C83", top_style: cardigan}
+  zusje: {preset: vriendin, hair: "#D9B25A", top: "#E8459A", scale: 0.8}
+  oma: {preset: oma, hat: santa}
+  # karikatuur: zwart shirt met een grote X, donker haar, tevreden grijns
+  elon: {preset: vriend, skin: "#F1C9A5", hair: "#3A2A20", hair_style: side, top: "#141414", top_style: tee, trui_tekst: "X",
+         tekst_grootte: 0.24, tekst_z: 0.3, tekst_kleur: "#F4F4F4", tekst_glow: 0, pants: "#1E1E24", shoes: "#141414",
+         glasses: null, scale: 1.1}
+  hond: {preset: dog, color: "#B07A45", trui: "#C8202A"}
+
+sets:
+  kamer:             # woonkamer met kerstboom en een bord "KERST" dat X wordt
+    type: room
+    wall: "#2A3F5C"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.7
+    lights: true
+    picture: false
+    props:
+      - {type: tree, pos: [-2.4, 1.15, 0], size: 1.3}
+      - {type: gift, pos: [-2.0, 0.6, 0], color: "#C8202A"}
+      - {type: gift, pos: [-2.55, 0.5, 0], color: "#2E6FB8", ribbon: "#F4F4F4"}
+      - {type: box, pos: [-1.3, 1.35, 0], size: [0.75, 0.55, 0.14], color: "#8A5A3B"}
+      - {type: box, pos: [-1.3, 1.35, 0.08], size: [0.62, 0.44, 0.08], color: "#C8202A"}
+  buiten: {type: exterior_night}
+
+scenes:
+  tafel:             # kerstdiner met z'n vijven, de kalkoen in het midden
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 2.4, d: 1.0}
+      - {type: chair, pos: [-0.9, 0.66, 0]}
+      - {type: chair, pos: [-0.45, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.45, 0.66, 0]}
+      - {type: chair, pos: [0.9, 0.66, 0]}
+      - {type: plate, pos: [-0.9, 0.3, 0.81]}
+      - {type: plate, pos: [-0.45, 0.3, 0.81]}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [0.45, 0.3, 0.81]}
+      - {type: plate, pos: [0.9, 0.3, 0.81]}
+      - {type: kalkoen, pos: [0, -0.15, 0.81], scale: 1.2}
+      - {type: sign, pos: [0, 1.74, 1.85], w: 1.3, h: 0.36, text: "KERST", size: 0.2, color: "#F4E4C0", ink: "#C8202A"}
+    chars:
+      vader: {pos: [-0.9, 0.66], sit: true, pose: table, expr: happy}
+      moeder: {pos: [-0.45, 0.66], sit: true, pose: table, expr: smile}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: deadpan}
+      zusje: {pos: [0.45, 0.66], sit: true, pose: table, expr: neutral}
+      oma: {pos: [0.9, 0.66], sit: true, pose: table, expr: happy}
+  xtafel:            # hetzelfde, nu met X op het bord en Elon aan het hoofd van de tafel
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 2.4, d: 1.0}
+      - {type: chair, pos: [-0.9, 0.66, 0]}
+      - {type: chair, pos: [-0.45, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.45, 0.66, 0]}
+      - {type: chair, pos: [0.9, 0.66, 0]}
+      - {type: plate, pos: [-0.9, 0.3, 0.81]}
+      - {type: plate, pos: [-0.45, 0.3, 0.81]}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [0.45, 0.3, 0.81]}
+      - {type: plate, pos: [0.9, 0.3, 0.81]}
+      - {type: kalkoen, pos: [0, -0.15, 0.81], scale: 1.2}
+      - {type: sign, pos: [0, 1.74, 1.85], w: 1.3, h: 0.36, text: "X", size: 0.3, color: "#141414", ink: "#F4F4F4"}
+    chars:
+      vader: {pos: [-0.9, 0.66], sit: true, pose: table, expr: deadpan}
+      moeder: {pos: [-0.45, 0.66], sit: true, pose: table, expr: deadpan}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: deadpan}
+      zusje: {pos: [0.45, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.9, 0.66], sit: true, pose: table, expr: neutral}
+      elon: {pos: [1.55, -0.1], rot: -60, pose: point, expr: smug}
+  tuin:              # de achtertuin in de sneeuw, de raket staat klaar
+    set: buiten
+    light: night
+    props:
+      - {type: rocket, pos: [1.1, -0.4, 0], scale: 2.0, flame: true}
+      - {type: kalkoen, pos: [1.1, -0.4, 2.92], scale: 0.55}
+    chars:
+      elon: {pos: [0.2, -0.6], rot: 20, pose: arms_up, expr: happy}
+      vader: {pos: [-0.7, -0.3], rot: 10, pose: idle, expr: shocked}
+      jij: {pos: [-1.3, -0.5], rot: 10, pose: idle, expr: deadpan}
+  boem:              # de raket is ontploft boven de tuin, het regent kalkoen
+    set: buiten
+    light: alarm
+    props:
+      - {type: burst, pos: [0.3, 0.4, 4.2], radius: 1.4, color: "#FF8A2A", n: 30}
+      - {type: sparks, pos: [0.3, 0.4, 4.2]}
+      - {type: smoke, pos: [0.3, 0.4, 4.0]}
+      - {type: kalkoenpoot, pos: [-0.8, -0.7, 2.6], rot: [0, 60, 20], scale: 1.7}
+      - {type: kalkoenpoot, pos: [0.9, -0.9, 2.2], rot: [0, -50, 70], scale: 1.7}
+      - {type: kalkoenpoot, pos: [0.1, -1.0, 3.1], rot: [30, 80, 0], scale: 1.7}
+      - {type: kalkoenpoot, pos: [-0.2, -0.4, 1.9], rot: [0, 20, 140], scale: 1.7}
+      - {type: kalkoen, pos: [-0.75, -0.4, 1.86], scale: 0.7}
+    chars:
+      vader: {pos: [-0.75, -0.4], rot: 5, pose: panic, expr: shocked}
+      moeder: {pos: [-0.1, -0.2], rot: 0, pose: panic, expr: scared}
+      jij: {pos: [0.55, -0.5], rot: -5, pose: idle, expr: deadpan}
+      elon: {pos: [1.3, -0.6], rot: -20, pose: arms_up, expr: happy}
+
+shots:
+  # ---------------------------------------------------------------- opening: het regent kalkoen
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: boem
+    cam: {target: [0.2, -0.2, 2.1], dist: 5.0, pitch: -4, yaw: 0}
+    move: push
+    sfx: ["boom*0.6@zover"]
+
+  - say: "Eerste kerstdag."
+    scene: tafel
+    cam: {target: [0, 0.5, 1.1], dist: 5.0, pitch: 8, yaw: 0}
+    move: push
+
+  - say: "Je vader heeft Elon Musk uitgenodigd."
+    scene: tafel
+    chars:
+      vader: {pos: [-0.9, 0.66], sit: true, pose: point, expr: happy}
+      elon: {pos: [-1.55, -0.1], rot: 55, pose: wave, expr: smug}
+    then:
+      - at: Musk
+        cam: {target: [-1.55, -0.1, 1.75], frame: face, dist: 1.9, pitch: 3, yaw: 40}
+    cam: {target: [-1.0, 0.2, 1.2], dist: 3.6, pitch: 6, yaw: 15}
+    move: push
+    sfx: ["bell*0.7@vader"]
+
+  - say: "Voor zijn netwerk."
+    scene: tafel
+    chars:
+      vader: {pos: [-0.9, 0.66], sit: true, pose: text, expr: smug}
+    cam: {target: [-0.9, 0.66, 1.35], frame: bust, pitch: 4, yaw: 0}
+    move: punch
+    pop: "NETWERKEN"
+    pop_at: netwerk
+
+  - say: "Hij koopt het kerstdiner."
+    scene: tafel
+    chars:
+      elon: {pos: [1.55, -0.1], rot: -60, pose: point, expr: smug}
+    cam: {target: [0.7, -0.1, 1.15], dist: 3.4, pitch: 10, yaw: 12}
+    move: push
+
+  - say: "Voor vierenveertig miljard."
+    scene: tafel
+    chars:
+      elon: {pos: [0.95, -0.75], rot: -20, pose: push, expr: smug}
+    extra_props:
+      - {type: sign, pos: [0.95, -1.15, 1.2], w: 0.9, h: 0.5, text: "€ 44\nMILJARD", size: 0.16, color: "#F4F4F4", ink: "#2E8C4F"}
+    cam: {target: [0.9, -0.9, 1.4], dist: 2.6, pitch: 3, yaw: 0}
+    move: punch
+    pop: "44 MILJARD"
+    pop_at: miljard
+    sfx: ["ding@miljard"]
+
+  # ---------------------------------------------------------------- alles heet X
+  - say: "Vanaf nu heet kerst X."
+    scene: xtafel
+    cam: {target: [0.3, 0.6, 1.5], dist: 5.0, pitch: 4, yaw: 8}
+    then:
+      - at: X
+        cam: {target: [0, 1.25, 1.7], dist: 3.0, pitch: 6, yaw: 0}
+    move: push
+    sfx: ["thud@X"]
+
+  - say: "X-mas! Snap je?"
+    stem: elon
+    scene: xtafel
+    chars:
+      elon: {pos: [1.55, -0.1], rot: -40, pose: arms_up, expr: happy}
+    talk: {who: elon, mouth: shout}
+    cam: {target: elon, frame: bust, pitch: 2, yaw: -20}
+    move: punch
+    pop: "X-MAS"
+    pop_at: mas
+
+  - say: "Jullie hond heet ook X."
+    set: kamer
+    light: warm
+    props:
+      - {type: sign, pos: [-1.3, 1.74, 1.25], w: 0.6, h: 0.42, text: "X", size: 0.3, color: "#141414", ink: "#F4F4F4"}
+    chars:
+      hond: {pos: [-1.3, 1.35, 0.12], tilt: 10}
+    cam: {target: [-1.3, 1.35, 0.7], dist: 2.6, pitch: 8, yaw: 0}
+    move: push
+
+  - say: "Je zusje ook."
+    scene: xtafel
+    props:
+      - {type: table, w: 2.4, d: 1.0}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [0.45, 0.3, 0.81]}
+      - {type: plate, pos: [0.9, 0.3, 0.81]}
+      - {type: sign, pos: [0, 1.74, 1.85], w: 1.3, h: 0.36, text: "X", size: 0.3, color: "#141414", ink: "#F4F4F4"}
+    chars:
+      zusje: {pos: [0.45, 0.66], sit: true, pose: table, expr: side_eye}
+    cam: {target: [0.45, 0.66, 1.28], frame: face, dist: 1.5, pitch: 6, yaw: 0}
+    move: punch
+    pop: "X"
+    pop_at: ook
+
+  - say: "En oma."
+    scene: xtafel
+    chars:
+      oma: {pos: [0.9, 0.66], sit: true, pose: table, expr: {eyes: wide, brows: worried, mouth: o}}
+    cam: {target: [0.9, 0.66, 1.38], frame: face, pitch: 3, yaw: -12}
+    move: punch
+    pop: "X"
+    pop_at: oma
+
+  # ---------------------------------------------------------------- de kalkoen naar Mars
+  - say: "De kalkoen schiet hij met een raket naar Mars."
+    scene: tuin
+    cam: {target: [0.2, -0.4, 1.8], dist: 5.6, pitch: 2, yaw: 0}
+    then:
+      - at: raket
+        cam: {target: [1.1, -0.4, 2.6], dist: 3.0, pitch: -6, yaw: -10}
+    move: push
+    sfx: ["launch@Mars"]
+
+  - say: "De eerste kalkoen op MARS!"
+    stem: elon
+    scene: tuin
+    talk: {who: elon, mouth: shout}
+    cam: {target: elon, frame: bust, pitch: 0, yaw: 15}
+    move: punch
+    pop: "MARS"
+    pop_at: MARS
+
+  - say: "De raket ontploft."
+    scene: boem
+    props:
+      - {type: burst, pos: [0.3, 0.4, 4.2], radius: 1.4, color: "#FF8A2A", n: 30}
+      - {type: sparks, pos: [0.3, 0.4, 4.2]}
+      - {type: smoke, pos: [0.3, 0.4, 4.0]}
+    chars:
+      vader: {pos: [-0.75, -0.4], rot: 5, pose: idle, expr: shocked}
+      moeder: {pos: [-0.1, -0.2], rot: 0, pose: idle, expr: shocked}
+      jij: {pos: [0.55, -0.5], rot: -5, pose: idle, expr: shocked}
+      elon: {pos: [1.3, -0.6], rot: -20, pose: idle, expr: shocked}
+    cam: {target: [0.2, 0.2, 2.4], dist: 6.4, pitch: -8, yaw: 0}
+    move: punch
+    shake: ontploft
+    sfx: ["boom@ontploft"]
+
+  - say: "Boven jullie tuin."
+    set: buiten
+    light: alarm
+    props:
+      - {type: burst, pos: [0.3, 1.6, 6.0], radius: 1.6, color: "#FF8A2A", n: 30}
+      - {type: sparks, pos: [0.3, 1.6, 6.0]}
+    cam: {target: [0, 1.5, 3.0], dist: 9.0, pitch: 2, yaw: 0}
+    move: push
+    sfx: ["crackle@tuin"]
+
+  - say: "Dat is een SUCCES! We hebben heel veel geleerd!"
+    stem: elon
+    scene: boem
+    talk: {who: elon, mouth: shout}
+    cam: {target: elon, frame: bust, pitch: 2, yaw: -15}
+    then:
+      - at: We
+        cam: {target: [0.6, -0.4, 1.7], dist: 3.8, pitch: 2, yaw: -10}
+      - at: geleerd
+        cam: {target: [-0.3, -0.3, 1.5], dist: 3.6, pitch: 4, yaw: 0}
+        chars:
+          vader: {pos: [-0.75, -0.4], rot: 5, pose: idle, expr: deadpan}
+          moeder: {pos: [-0.1, -0.2], rot: 0, pose: cross, expr: angry}
+    move: push
+    pop: "SUCCES"
+    pop_at: SUCCES
+
+  - say: "Het regent kalkoen."
+    scene: boem
+    cam: {target: [-0.75, -0.4, 1.55], frame: bust, pitch: 3, yaw: 0}
+    move: punch
+    sfx: ["plets@kalkoen"]
+
+  # ---------------------------------------------------------------- ontslagen
+  - say: "Om tien uur ontslaat hij de halve familie."
+    scene: xtafel
+    chars:
+      vader: {pos: [-0.9, 0.66], sit: true, pose: table, expr: sad}
+      moeder: {pos: [-0.45, 0.66], sit: true, pose: table, expr: sad}
+      elon: {pos: [1.55, -0.1], rot: -60, pose: point, expr: smug}
+    cam: {target: [0.3, 0.4, 1.2], dist: 4.6, pitch: 6, yaw: 10}
+    move: push
+    pop: "ONTSLAGEN"
+    pop_at: ontslaat
+    sfx: ["buzz@ontslaat"]
+
+  - say: "Jij mag blijven."
+    scene: xtafel
+    chars:
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: {eyes: wide, brows: worried, mouth: line}}
+    cam: {target: [0, 0.66, 1.36], frame: face, dist: 1.7, pitch: 8, yaw: 28}
+    move: punch
+
+  - say: "Als je tachtig uur per week afwast."
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.2, d: 0.8}
+      - {type: bordstapel, pos: [-0.38, -0.1, 0.81], n: 22}
+      - {type: bordstapel, pos: [0.0, -0.18, 0.81], n: 7}
+      - {type: bordstapel, pos: [0.38, -0.1, 0.81], n: 26}
+    chars:
+      jij: {pos: [0, 0.55], pose: hold, expr: sad}
+    cam: {target: [0, 0.2, 1.3], dist: 3.0, pitch: 6, yaw: 0}
+    move: push
+    pop: "80 UUR PER WEEK"
+    pop_at: tachtig
+
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.2, d: 0.8}
+      - {type: bordstapel, pos: [-0.38, -0.1, 0.81], n: 22}
+      - {type: bordstapel, pos: [0.0, -0.18, 0.81], n: 7}
+      - {type: bordstapel, pos: [0.38, -0.1, 0.81], n: 26}
+      - {type: sign, pos: [0, 1.74, 1.85], w: 1.3, h: 0.36, text: "X", size: 0.3, color: "#141414", ink: "#F4F4F4"}
+    chars:
+      jij: {pos: [0, 0.55], pose: hold, expr: deadpan}
+    cam: {target: [0, 0.5, 1.6], dist: 3.4, pitch: 4, yaw: 0}
+    then:
+      - at: zover
+        cam: {target: [0, 0.55, 1.6], frame: face, pitch: 2, yaw: 0}
+    move: push

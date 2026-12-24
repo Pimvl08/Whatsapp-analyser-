@@ -1,0 +1,587 @@
+title: "Wintersport met je ouders, deel 2"
+hook: "POV: wintersport met je ouders\ndeel 2: de terugweg"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/16_terugweg/*.txt)
+  verteller: stemmen/16_terugweg/verteller.mp3   # Rachid, take 2, 1,12x versneld (net als deel 1)
+  vader: stemmen/16_terugweg/vader.mp3            # Ridge, take 1 + "Instappen" uit take 2
+  moeder: stemmen/16_terugweg/moeder.mp3          # Julia, take 1
+  zusje: stemmen/16_terugweg/zusje.mp3            # Esmee, take 1
+max_stilte: 0.33
+music: playful
+music_db: -21
+cover: {shot: 10, variant: 0, text: "Wintersport\nmet je ouders\ndeel 2", y: 0.58}
+post: |
+  Wintersport met je ouders, deel 2: de terugweg 🚗💀 Tag je broer of zus 👇
+  #wintersport #ouders #autorit #deel2 #herkenbaar #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader, top: "#2F7FD0", top_style: hoodie, scale: 1.05, hat: muts, hat_color: "#D8202A", skibril: true}
+  moeder: {preset: moeder, top: "#E8459A", top_style: hoodie, hat: muts, hat_color: "#F4F4F4", pompon: "#E8459A"}
+  zusje: {preset: vriendin, hair: "#D9B25A", top: "#7A4FB8", top_style: hoodie, scale: 0.78}
+
+sets:
+  nacht: {type: road, grass: "#2C4430"}
+  dag: {type: road}
+  huis: {type: exterior_night}
+  tank: {type: tankstation, back: 7, name: "TANKSTELLE"}
+  berg: {type: alpen, dag: true, chalet: [6, 14]}
+  chalet: {type: alpen, chalet: [0, 6]}
+  gang:
+    type: room
+    wall: "#BFB2A0"
+    floor: "#8A5A3B"
+    back: 1.6
+    side: -2.6
+
+scenes:
+  voor:              # voorin: vader rijdt (links), moeder ernaast
+    set: dag
+    light: day
+    props:
+      - {type: gezinsauto, pos: [0, 0, 0], skibox: true}
+    chars:
+      vader: {pos: [-0.15, 0.32, 0], rot: 90, sit: true, pose: push, hat: none, skibril: false, expr: neutral}
+      moeder: {pos: [-0.15, -0.32, 0], rot: 90, sit: true, pose: idle, hat: none, expr: neutral}
+  achter:            # achterin, propvol: koelbox met kazen, schnaps op de bagage, koekoeksklok op jouw schoot
+    set: dag
+    light: day
+    props:
+      - {type: gezinsauto, pos: [0, 0, 0], skibox: true, voorstoelen: false, binnenlicht: 25}
+      - {type: koelbox, pos: [-1.2, -0.47, 0.46]}
+      - {type: kaaswiel, pos: [-1.2, -0.47, 0.88]}
+      - {type: kaaswiel, pos: [-1.18, -0.46, 1.01], seed: 2, rot: [0, 0, 30]}
+      - {type: kaaswiel, pos: [-1.21, -0.48, 1.14], seed: 3, rot: [0, 0, 60]}
+      - {type: box, pos: [-0.92, 0.45, 0.58], size: [0.3, 0.4, 0.1], color: "#8A5A3B"}
+      - {type: wine, pos: [-0.98, 0.33, 0.66], label: "SCHNAPS", color: "#BFD8C8", scale: 0.5}
+      - {type: wine, pos: [-0.98, 0.45, 0.66], label: "SCHNAPS", color: "#BFD8C8", scale: 0.5}
+      - {type: wine, pos: [-0.98, 0.57, 0.66], label: "SCHNAPS", color: "#BFD8C8", scale: 0.5}
+      - {type: wine, pos: [-0.86, 0.33, 0.66], label: "SCHNAPS", color: "#BFD8C8", scale: 0.5}
+      - {type: wine, pos: [-0.86, 0.45, 0.66], label: "SCHNAPS", color: "#BFD8C8", scale: 0.5}
+      - {type: wine, pos: [-0.86, 0.57, 0.66], label: "SCHNAPS", color: "#BFD8C8", scale: 0.5}
+      - {type: koekoeksklok, pos: [-0.93, -0.02, 0.66], rot: [0, 0, 90]}
+    chars:
+      jij: {pos: [-1.2, -0.02, 0], rot: 90, sit: true, pose: idle, expr: deadpan}
+      zusje: {pos: [-1.2, 0.45, 0], rot: 90, sit: true, pose: idle, expr: neutral}
+  leeg:              # achterin na het tankstation: de plek van je zusje is leeg
+    set: nacht
+    light: night
+    props:
+      - {type: gezinsauto, pos: [0, 0, 0], skibox: true, voorstoelen: false, binnenlicht: 60}
+      - {type: koelbox, pos: [-1.2, -0.47, 0.46]}
+      - {type: kaaswiel, pos: [-1.2, -0.47, 0.88]}
+      - {type: kaaswiel, pos: [-1.18, -0.46, 1.01], seed: 2, rot: [0, 0, 30]}
+      - {type: koekoeksklok, pos: [-0.93, -0.02, 0.66], rot: [0, 0, 90]}
+    chars:
+      jij: {pos: [-1.2, -0.02, 0], rot: 90, sit: true, pose: idle, expr: {eyes: closed, brows: neutral, mouth: smile}}
+  tank:              # tankstation in Duitsland, zes uur 's avonds
+    set: tank
+    light: night
+    props:
+      - {type: gezinsauto, pos: [0, -1.3, 0], skibox: true}
+      - {type: vrachtwagen, pos: [-13, 2.5, 0], cab: "#D8202A"}
+  huis:              # middernacht, eindelijk thuis
+    set: huis
+    light: night
+    props:
+      - {type: gezinsauto, pos: [4.2, -1.2, 0], rot: [0, 0, 180], skibox: true}
+      - {type: box, pos: [1.45, -1.9, 0], size: [0.45, 0.3, 0.55], color: "#C8202A"}
+      - {type: box, pos: [1.95, -2.0, 0], size: [0.5, 0.3, 0.4], color: "#2E8C4F"}
+      - {type: box, pos: [1.7, -2.45, 0], size: [0.4, 0.3, 0.35], color: "#F2C230"}
+
+shots:
+  # ---------------------------------------------------------------- opening: je zusje blijft achter
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: tank
+    props:
+      - {type: gezinsauto, pos: [-0.1, 3.4, 0], rot: [0, 0, 90], skibox: true, achterlicht: 6}
+      - {type: speedlines, pos: [-0.1, -0.2, 0.1], rot: [0, 0, 90], n: 14}
+      - {type: vrachtwagen, pos: [-13, 2.5, 0], cab: "#D8202A"}
+    chars:
+      zusje: {pos: [1.5, -3.6], pose: arms_up, expr: {eyes: wide, brows: worried, mouth: shout}}
+    cam: {target: [0.8, -2.6, 1.2], dist: 4.2, pitch: 4, yaw: -4}
+    move: push
+    sfx: ["whoosh@zover"]
+
+  - say: "Wintersport met je ouders."
+    set: chalet
+    light: night
+    props:
+      - {type: gezinsauto, pos: [-4.5, 0.5, 0], skibox: true}
+      - {type: snow, pos: [0, -1, 0], n: 120}
+    chars:
+      vader: {pos: [-1.3, -0.6], pose: arms_up, expr: happy}
+      moeder: {pos: [-0.4, -0.3], pose: hips, expr: smile}
+      jij: {pos: [0.6, -0.9], pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+      zusje: {pos: [1.4, -0.6], pose: wave, expr: happy}
+    cam: {target: [0, -0.6, 1.1], dist: 5.4, pitch: 6, yaw: -6}
+    move: push
+
+  - say: "Deel twee. De terugweg."
+    set: chalet
+    light: night
+    props:
+      - {type: gezinsauto, pos: [-4.5, 0.5, 0], skibox: true}
+      - {type: snow, pos: [0, -1, 0], n: 120}
+    chars:
+      jij: {pos: [0.6, -0.9], pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    then:
+      - at: terugweg
+        set: nacht
+        props:
+          - {type: gezinsauto, pos: [0, -0.8, 0], skibox: true, achterlicht: 4}
+          - {type: speedlines, pos: [-3.6, -0.8, 0.1], n: 14}
+        chars: {jij: null}
+        cam: {target: [0, -0.8, 1.0], dist: 7, pitch: 6, yaw: -40}
+    cam: {target: jij, frame: face, pitch: 2, yaw: -4}
+    move: push
+    pop: "DEEL 2"
+    pop_at: Deel
+    sfx: ["ding@Deel", "whoosh@terugweg"]
+
+  # ---------------------------------------------------------------- de ski's
+  - say: "Je hebt een week geskied. Op gehuurde ski's."
+    set: berg
+    light: day
+    chars:
+      jij: {pos: [0, 0], pose: idle, hat: muts, hat_color: "#2F7FD0", skibril: true, ski_aan: true, stokken: true, expr: deadpan}
+    then:
+      - at: gehuurde
+        cam: {target: jij, frame: bust, pitch: 3, yaw: -8}
+    cam: {target: [0, 0, 1.2], dist: 4.4, pitch: 6, yaw: -12}
+    move: push
+    pop: "HUUR"
+    pop_at: gehuurde
+
+  - say: "Van je eigen geld. Want jij was ze vergeten."
+    set: berg
+    light: day
+    chars:
+      jij: {pos: [0, 0], pose: idle, hat: muts, hat_color: "#2F7FD0", skibril: true, ski_aan: true, stokken: true, expr: {eyes: half, brows: angry, mouth: line}}
+    then:
+      - at: Want
+        set: gang
+        light: night
+        chars: {jij: null}
+        props:
+          - {type: ski, pos: [1.15, 1.32, 0], rot: [-10, 0, 0]}
+          - {type: kapstok, pos: [-1.9, 1.2, 0]}
+        cam: {target: [1.15, 1.3, 1.0], dist: 4.0, pitch: 8, yaw: -12}
+    cam: {target: jij, frame: face, pitch: 2, yaw: -6}
+    move: push
+    pop: "€240"
+    pop_at: eigen
+    sfx: ["ding@eigen", "scratch@Want"]
+
+  # ---------------------------------------------------------------- vier uur
+  - say: "Je vader wil weer om vier uur weg. Om de file voor te zijn."
+    set: chalet
+    light: night
+    props:
+      - {type: gezinsauto, pos: [-4.5, 0.5, 0], skibox: true}
+      - {type: snow, pos: [0, -1, 0], n: 120}
+    chars:
+      vader: {pos: [0, -0.6], pose: point, expr: smug}
+    then:
+      - at: Om
+        cam: {target: vader, frame: face, pitch: 2, yaw: -6}
+    cam: {target: vader, frame: bust, pitch: 3, yaw: -12}
+    move: push
+    pop: "04:00"
+    pop_at: vier
+    sfx: ["alarm@vier"]
+
+  - say: "Deze keer staan we er NIET in!"
+    stem: vader
+    set: chalet
+    light: night
+    props:
+      - {type: snow, pos: [0, -1, 0], n: 120}
+    chars:
+      vader: {pos: [0, -0.6], pose: arms_up, expr: happy}
+    talk: {who: vader, mouth: o}
+    cam: {target: vader, frame: face, pitch: 2, yaw: 0}
+    move: punch
+
+  - say: "Om half vijf sta je in de file. Met heel Nederland."
+    set: nacht
+    light: night
+    props:
+      - {type: gezinsauto, pos: [-2.2, -0.8, 0], skibox: true, achterlicht: 4}
+      - {type: auto, pos: [2.6, -0.8, 0], color: "#9AA3AE"}
+      - {type: gezinsauto, pos: [7.6, -0.8, 0], color: "#2E8C4F", achterlicht: 4}
+      - {type: auto, pos: [12.6, -0.8, 0], color: "#D8202A"}
+      - {type: gezinsauto, pos: [17.6, -0.8, 0], color: "#F2C230", skibox: true, achterlicht: 4}
+      - {type: auto, pos: [-7.0, -0.8, 0], color: "#56697E"}
+      - {type: gezinsauto, pos: [-12.0, -0.8, 0], color: "#EEF1F4", achterlicht: 4}
+    then:
+      - at: Nederland
+        cam: {target: [4, -0.8, 0.6], dist: 22, pitch: 22, yaw: -62}
+    cam: {target: [-2.2, -0.8, 1.0], dist: 7.5, pitch: 12, yaw: -70}
+    move: push
+    pop: "04:30"
+    pop_at: half
+    sfx: ["toeter@file", "toeter@Nederland"]
+
+  # ---------------------------------------------------------------- de auto zit vol
+  - say: "De auto zit voller dan op de heenweg. Drie kazen. Zes flessen schnaps."
+    scene: achter
+    then:
+      - at: kazen
+        cam: {target: [-1.2, -0.47, 1.0], dist: 1.4, pitch: 10, yaw: 90}
+      - at: flessen
+        cam: {target: [-0.92, 0.45, 0.9], dist: 1.3, pitch: 10, yaw: 90}
+    cam: {target: [-1.25, 0.0, 1.2], dist: 2.6, pitch: 4, yaw: 90}
+    move: push
+    pop: "3 KAZEN"
+    pop_at: kazen
+    sfx: ["pop@kazen", "pop@flessen"]
+
+  - say: "En een koekoeksklok. Op jouw schoot."
+    scene: achter
+    props:
+      - {type: gezinsauto, pos: [0, 0, 0], skibox: true, voorstoelen: false, binnenlicht: 25}
+      - {type: koelbox, pos: [-1.2, -0.47, 0.46]}
+      - {type: kaaswiel, pos: [-1.2, -0.47, 0.88]}
+      - {type: kaaswiel, pos: [-1.18, -0.46, 1.01], seed: 2, rot: [0, 0, 30]}
+      - {type: kaaswiel, pos: [-1.21, -0.48, 1.14], seed: 3, rot: [0, 0, 60]}
+      - {type: koekoeksklok, pos: [-0.93, -0.02, 0.66], rot: [0, 0, 90], vogel: true}
+    then:
+      - at: Op
+        chars:
+          jij: {expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+        cam: {target: [-1.05, -0.02, 1.05], dist: 1.8, pitch: 6, yaw: 90}
+    cam: {target: [-0.93, -0.02, 0.85], dist: 1.0, pitch: 6, yaw: 90}
+    move: push
+    sfx: ["ding@koekoeksklok"]
+
+  # ---------------------------------------------------------------- te hard
+  - say: "Je rijdt te hard!"
+    stem: moeder
+    scene: voor
+    chars:
+      vader: {head: [0, 0, -15], expr: smug}
+      moeder: {head: [0, 0, 25], pose: point, expr: angry}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [-0.1, 0, 1.35], dist: 2.6, pitch: 4, yaw: 90}
+    move: punch
+
+  - say: "Ik rij 120!"
+    stem: vader
+    scene: voor
+    chars:
+      vader: {head: [0, 0, -25], expr: angry}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: face, pitch: 3, yaw: 70}
+    move: punch
+
+  - say: "Het is hier TACHTIG!"
+    stem: moeder
+    scene: voor
+    chars:
+      moeder: {head: [0, 0, 25], expr: furious}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: xclose, pitch: 2, yaw: 108}
+    move: punch
+    shake: TACHTIG
+
+  - say: "Flits. Honderdvijftig euro."
+    flash: true
+    set: dag
+    light: day
+    props:
+      - {type: gezinsauto, pos: [0, -0.8, 0], skibox: true}
+      - {type: speedlines, pos: [-3.6, -0.8, 0.1], n: 14}
+      - {type: lamp_post, pos: [1.8, -2.6, 0]}
+      - {type: fototoestel, pos: [1.8, -2.45, 2.7], rot: [0, 0, 180], scale: 2.2, flits: true}
+    then:
+      - at: Honderdvijftig
+        scene: voor
+        chars:
+          vader: {head: [0, 0, -15], expr: {eyes: wide, brows: worried, mouth: grimace}}
+        cam: {target: [-0.15, 0.32, 1.28], dist: 1.75, pitch: 3, yaw: 70}
+    cam: {target: [0.8, -1.4, 1.4], dist: 7.5, pitch: 8, yaw: 40}
+    move: push
+    pop: "€150"
+    pop_at: Honderdvijftig
+    sfx: ["klik@Flits", "ding@Honderdvijftig"]
+
+  # ---------------------------------------------------------------- het tankstation
+  - say: "Om zes uur 's avonds stop je bij een tankstation. In Duitsland."
+    scene: tank
+    then:
+      - at: tankstation
+        cam: {target: [-2.0, 6.9, 2.9], dist: 4.2, pitch: 2, yaw: -8}
+    cam: {target: [0, 1.5, 1.6], dist: 15, pitch: 10, yaw: -14}
+    move: push
+    pop: "18:00"
+    pop_at: zes
+    sfx: ["thud@stop"]
+
+  - say: "Plassen kost één euro."
+    scene: tank
+    chars:
+      zusje: {pos: [3.5, 5.6], rot: 180, pose: idle}
+    then:
+      - at: euro
+        cam: {target: [3.6, 6.8, 2.2], dist: 2.6, pitch: 4, yaw: -6}
+    cam: {target: [3.4, 6.2, 1.5], dist: 5.0, pitch: 8, yaw: -10}
+    move: push
+    pop: "€1"
+    pop_at: euro
+    sfx: ["ding@euro"]
+
+  - say: "Jij let op je zusje!"
+    stem: moeder
+    scene: tank
+    chars:
+      moeder: {pos: [1.6, -2.6], pose: point, expr: angry}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: face, pitch: 2, yaw: -10}
+    move: punch
+
+  - say: "Ja ja."
+    scene: tank
+    chars:
+      jij: {pos: [0.4, -2.8], pose: text, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 4}, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    cam: {target: [0.6, -2.5, 1.2], dist: 3.4, pitch: 4, yaw: -14}
+    move: push
+
+  - say: "Je vader plast achter een vrachtwagen. Gratis."
+    scene: tank
+    chars:
+      vader: {pos: [-16.3, 1.0], rot: 180, pose: idle, head: [0, 0, 150], expr: smug}
+    then:
+      - at: Gratis
+        cam: {target: [-16.3, 1.0, 1.8], dist: 2.2, pitch: 3, yaw: -20}
+    cam: {target: [-14.5, 2.0, 1.6], dist: 9, pitch: 6, yaw: -12}
+    move: push
+    pop: "GRATIS"
+    pop_at: Gratis
+
+  - say: "Iedereen binnen? Rijden!"
+    stem: vader
+    scene: voor
+    set: tank
+    light: night
+    props:
+      - {type: gezinsauto, pos: [0, 0, 0], skibox: true, binnenlicht: 30}
+    chars:
+      vader: {head: [0, 0, -15], expr: determined}
+      moeder: {expr: neutral}
+    talk: {who: vader, mouth: shout}
+    then:
+      - at: Rijden
+        scene: tank
+        props:
+          - {type: gezinsauto, pos: [7.5, -1.3, 0], skibox: true, achterlicht: 5}
+          - {type: speedlines, pos: [3.9, -1.3, 0.1], n: 14}
+          - {type: vrachtwagen, pos: [-13, 2.5, 0], cab: "#D8202A"}
+        chars:
+          zusje: {pos: [3.6, 6.4], pose: wave, expr: happy}
+        cam: {target: [5.6, 2.2, 1.4], dist: 14, pitch: 8, yaw: -12}
+    cam: {target: vader, frame: face, pitch: 3, yaw: 70}
+    move: punch
+    sfx: ["whoosh@Rijden"]
+
+  # ---------------------------------------------------------------- stilte achterin
+  - say: "Achterin heb je eindelijk ruimte. Je benen op de koelbox."
+    scene: leeg
+    then:
+      - at: benen
+        cam: {target: [-1.2, -0.25, 0.9], dist: 2.0, pitch: 10, yaw: 95}
+    cam: {target: [-1.2, 0.22, 1.1], dist: 2.6, pitch: 4, yaw: 90}
+    move: push
+
+  - say: "Niemand die zeurt. Niemand die kotst."
+    scene: tank
+    props:
+      - {type: vrachtwagen, pos: [-13, 2.5, 0], cab: "#D8202A"}
+    chars:
+      zusje: {pos: [3.6, 6.0], pose: arms_up, expr: {eyes: wide, brows: worried, mouth: shout}}
+    then:
+      - at: kotst
+        scene: leeg
+        cam: {target: [-1.2, -0.02, 1.25], dist: 1.75, pitch: 3, yaw: 88}
+    cam: {target: [3.3, 5.2, 1.2], dist: 4.4, pitch: 6, yaw: -10}
+    move: push
+    sfx: ["ding@zeurt"]
+
+  - say: "Zes uur stilte. De beste zes uur van je leven."
+    scene: leeg
+    then:
+      - at: beste
+        chars:
+          jij: {expr: {eyes: happy, brows: raised, mouth: smile}}
+        cam: {target: jij, frame: face, dist: 1.75, pitch: 3, yaw: 88}
+    cam: {target: [-1.2, 0.2, 1.2], dist: 2.4, pitch: 3, yaw: 90}
+    move: push
+    pop: "STILTE"
+    pop_at: stilte
+
+  # ---------------------------------------------------------------- thuis
+  - say: "Middernacht. Eindelijk thuis. Je moeder telt de tassen."
+    scene: huis
+    chars:
+      vader: {pos: [-0.9, -1.2], pose: hold, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+      moeder: {pos: [1.0, -1.0], pose: point, head: [10, 0, -30], expr: neutral}
+      jij: {pos: [0.1, -1.3], pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    then:
+      - at: moeder
+        cam: {target: [1.6, -1.3, 1.0], dist: 3.6, pitch: 8, yaw: -18}
+    cam: {target: [0.8, -1.4, 1.4], dist: 8, pitch: 8, yaw: -10}
+    move: push
+    pop: "00:00"
+    pop_at: Middernacht
+
+  - say: "Waar is Fleur?"
+    stem: moeder
+    scene: huis
+    chars:
+      moeder: {pos: [1.0, -1.0], pose: idle, expr: {eyes: wide, brows: worried, mouth: o}}
+    talk: {who: moeder, mouth: o}
+    cam: {target: moeder, frame: face, pitch: 2, yaw: -6}
+    move: push
+    sfx: ["tick@Fleur"]
+
+  - say: "Je vader kijkt naar je moeder. Je moeder kijkt naar je vader. En dan kijken ze allebei... naar jou."
+    scene: huis
+    chars:
+      vader: {pos: [-0.6, -1.0], pose: idle, head: [0, 0, 55], expr: {eyes: open, brows: worried, mouth: line}}
+      moeder: {pos: [0.6, -1.0], pose: idle, expr: deadpan}
+    then:
+      - at: moeder#2
+        chars:
+          moeder: {pos: [0.6, -1.0], pose: idle, head: [0, 0, -55], expr: {eyes: open, brows: worried, mouth: line}}
+      - at: allebei
+        chars:
+          vader: {pos: [-0.6, -1.0], pose: cross, head: [0, 0, 0], expr: {eyes: open, brows: angry, mouth: line}}
+          moeder: {pos: [0.6, -1.0], pose: hips, head: [0, 0, 0], expr: {eyes: open, brows: angry, mouth: line}}
+        cam: {target: [0, -1.0, 1.75], dist: 3.4, pitch: 3, yaw: 0}
+      - at: jou
+        chars:
+          vader: {pos: [-0.6, -1.0], pose: cross, head: [0, 0, 0], expr: furious}
+          moeder: {pos: [0.6, -1.0], pose: hips, head: [0, 0, 0], expr: furious}
+        cam: {target: [0, -1.0, 1.85], dist: 2.6, pitch: 2, yaw: 0}
+    cam: {target: [0, -1.0, 1.55], dist: 4.6, pitch: 4, yaw: 0}
+    move: push
+    snap: jou
+    sfx: ["whoosh@allebei", "boom@jou"]
+
+  - say: "Jij zou op haar letten!"
+    stem: moeder
+    scene: huis
+    chars:
+      moeder: {pos: [0.6, -1.0], pose: point, expr: furious}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: xclose, pitch: 2, yaw: 0}
+    move: punch
+    shake: letten
+
+  - say: "Je zet je telefoon aan. Zevenenveertig gemiste oproepen. Van je zusje."
+    scene: huis
+    chars:
+      jij: {pos: [0.1, -1.3], pose: text, head: [14, 0, 0], hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 6}, expr: nervous}
+    then:
+      - at: Zevenenveertig
+        chat:
+          name: "Fleur 🦄"
+          sub: "47 gemiste oproepen"
+          avatar: "#7A4FB8"
+          msgs:
+            - {from: them, text: "📞 Gemiste oproep", time: "18:12"}
+            - {from: them, text: "📞 Gemiste oproep (46x)", time: "23:58"}
+      - at: Van
+        chat:
+          name: "Fleur 🦄"
+          sub: "47 gemiste oproepen"
+          avatar: "#7A4FB8"
+          msgs:
+            - {from: them, text: "📞 Gemiste oproep", time: "18:12"}
+            - {from: them, text: "HALLO????", time: "18:13"}
+            - {from: them, text: "WAAR ZIJN JULLIE", time: "18:13"}
+            - {from: them, text: "IK STA BIJ DE WC", time: "18:14"}
+            - {from: them, text: "📞 Gemiste oproep (46x)", time: "23:58"}
+            - {from: them, text: "🎤 Spraakbericht 0:06", time: "23:59"}
+    cam: {target: jij, frame: face, pitch: 3, yaw: -6}
+    move: push
+    sfx: ["buzz@telefoon", "ding@Zevenenveertig"]
+
+  - say: "Hallo?! Jullie zijn me VERGETEN! Ik heb niet eens meer een euro!"
+    stem: zusje
+    chat:
+      name: "Fleur 🦄"
+      sub: "47 gemiste oproepen"
+      avatar: "#7A4FB8"
+      msgs:
+        - {from: them, text: "📞 Gemiste oproep", time: "18:12"}
+        - {from: them, text: "HALLO????", time: "18:13"}
+        - {from: them, text: "WAAR ZIJN JULLIE", time: "18:13"}
+        - {from: them, text: "IK STA BIJ DE WC", time: "18:14"}
+        - {from: them, text: "📞 Gemiste oproep (46x)", time: "23:58"}
+        - {from: them, text: "🎤 Spraakbericht 0:06", time: "23:59"}
+    then:
+      - at: Jullie
+        scene: tank
+        props:
+          - {type: snow, pos: [3.5, 5.0, 0], n: 140}
+        chars:
+          zusje: {pos: [3.6, 6.2], pose: idle, expr: {eyes: squeeze, brows: worried, mouth: wavy}}
+        cam: {target: [3.6, 6.2, 1.15], dist: 1.75, pitch: 2, yaw: -6}
+      - at: Ik
+        scene: tank
+        props:
+          - {type: snow, pos: [3.5, 5.0, 0], n: 140}
+        chars:
+          zusje: {pos: [3.6, 6.2], pose: shrug, expr: {eyes: squeeze, brows: worried, mouth: wavy}}
+        cam: {target: [3.6, 6.2, 1.0], dist: 2.6, pitch: 3, yaw: -6}
+    move: push
+
+  - say: "Ze staat nog bij de wc. In Duitsland."
+    scene: tank
+    props:
+      - {type: snow, pos: [3.5, 4.0, 0], n: 160}
+      - {type: vrachtwagen, pos: [-13, 2.5, 0], cab: "#D8202A"}
+    chars:
+      zusje: {pos: [3.6, 6.2], pose: idle, expr: sad}
+    then:
+      - at: Duitsland
+        cam: {target: [0, 3.0, 1.8], dist: 20, pitch: 14, yaw: -8}
+    cam: {target: [3.6, 6.2, 1.2], dist: 5.5, pitch: 8, yaw: -6}
+    move: push
+    pop: "DUITSLAND"
+    pop_at: Duitsland
+
+  - say: "Instappen."
+    stem: vader
+    scene: huis
+    chars:
+      vader: {pos: [-0.6, -1.0], pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    talk: {who: vader, mouth: line}
+    cam: {target: vader, frame: face, pitch: 2, yaw: 0}
+    move: push
+
+  - say: "Nog zes uur."
+    set: nacht
+    light: night
+    props:
+      - {type: gezinsauto, pos: [0, -0.8, 0], skibox: true, achterlicht: 4}
+      - {type: speedlines, pos: [-3.6, -0.8, 0.1], n: 14}
+    cam: {target: [0, -0.8, 1.0], dist: 7, pitch: 6, yaw: 40}
+    move: push
+    pop: "NOG 6 UUR"
+    pop_at: zes
+    sfx: ["whoosh@Nog"]
+
+  - say: "Het is weer zover."
+    scene: leeg
+    props:
+      - {type: gezinsauto, pos: [0, 0, 0], skibox: true, voorstoelen: false, binnenlicht: 35}
+      - {type: koelbox, pos: [-1.2, -0.47, 0.46]}
+      - {type: kaaswiel, pos: [-1.2, -0.47, 0.88]}
+      - {type: koekoeksklok, pos: [-0.93, -0.02, 0.66], rot: [0, 0, 90], vogel: true}
+    chars:
+      jij: {expr: {eyes: half, brows: worried, mouth: line, bags: true}}
+    cam: {target: [-1.1, -0.02, 1.05], dist: 1.9, pitch: 4, yaw: 90}
+    move: push
+    sfx: ["ding@zover"]

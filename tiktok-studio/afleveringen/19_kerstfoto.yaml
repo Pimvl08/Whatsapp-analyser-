@@ -1,0 +1,466 @@
+title: "Kerstfoto met je moeder"
+hook: "POV: de kerstfoto\nmet je moeder"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/19_kerstfoto/*.txt)
+  verteller: stemmen/19_kerstfoto/verteller.mp3   # Rachid
+  moeder: stemmen/19_kerstfoto/moeder.mp3         # Julia
+  vader: stemmen/19_kerstfoto/vader.mp3           # Ridge
+  zusje: stemmen/19_kerstfoto/zusje.mp3           # Esmee
+max_stilte: 0.36
+music: xmas
+music_db: -21
+cover: {shot: 0, variant: 0, text: "De kerstfoto\nmet je moeder", y: 0.62}
+post: |
+  De kerstfoto met je moeder 📸🎄 Tag degene die dit elk jaar meemaakt 👇
+  #kerstfoto #kerst #ouders #moeder #herkenbaar #fyp
+
+# Iedereen in dezelfde rode glittertrui (ook de hond).
+cast:
+  jij: {top: "#C8202A", top_style: xmas, glitter: true}
+  moeder: {preset: moeder, top: "#C8202A", top_style: xmas, glitter: true}
+  vader: {preset: vader, top: "#C8202A", top_style: xmas, glitter: true, scale: 1.05}
+  zusje: {preset: vriendin, hair: "#D9B25A", top: "#C8202A", top_style: xmas, glitter: true, scale: 0.8}
+  hond: {preset: dog, trui: "#C8202A"}
+
+sets:
+  kamer:
+    type: room
+    wall: "#3F5E4E"
+    floor: "#8A5A3B"
+    back: 2.2
+    side: -3.0
+    window: true
+    window_x: 1.5
+    lights: true
+    picture: true
+    picture_x: 0.3
+    props:
+      - {type: couch, pos: [0, 1.0, 0], color: "#7A5A44"}
+      - {type: gift, pos: [-1.0, 1.75, 0], color: "#2F7D4F"}
+      - {type: gift, pos: [-1.9, 1.3, 0], color: "#C8202A", ribbon: "#F2F2F2", scale: 0.8}
+
+scenes:
+  # de pose voor de foto: drie op de bank, vader erachter, de hond ervoor
+  foto:
+    set: kamer
+    light: warm
+    props:
+      - {type: tree, pos: [-1.35, 1.75, 0], size: 1.35}
+    chars:
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: idle, expr: smile}
+      moeder: {pos: [0.0, 0.85], sit: true, pose: idle, expr: happy}
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: smile}
+      vader: {pos: [0.3, 1.75, 0.7], pose: idle, expr: happy}
+      hond: {pos: [0.15, 0.1], rot: 0}
+  # het 'spontane kiekje': vader in de boom, Fleur op haar telefoon, jij knippert, moeder stralend
+  kiekje:
+    set: kamer
+    light: warm
+    props:
+      - {type: tree, pos: [-1.3, 1.8, 0], size: 1.35, rot: [16, 14, 0]}
+      - {type: kerstbal, pos: [-1.0, 0.95, 0], r: 0.07, color: "#2E8FD9"}
+      - {type: kerstbal, pos: [-1.35, 0.6, 0], r: 0.06, color: "#D9B23A"}
+      - {type: kerstbal, pos: [-0.75, 0.35, 0], r: 0.065}
+    chars:
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: text, head: [18, 0, 0], expr: {eyes: half, brows: flat, mouth: line},
+              hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 4}}
+      moeder: {pos: [0.0, 0.85], sit: true, pose: idle, expr: happy}
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: {eyes: closed, brows: neutral, mouth: smile}}
+      vader: {pos: [-1.12, 1.35, 0], rot: 15, pose: arms_up, expr: shocked}
+      hond: {pos: [0.15, 0.1], rot: 0}
+  # de camera op een stapel boeken op een krukje
+  statief:
+    set: kamer
+    light: warm
+    props:
+      - {type: tree, pos: [-1.35, 1.75, 0], size: 1.35}
+      - {type: kruk, pos: [0.2, -1.6, 0], h: 0.5}
+      - {type: boeken, pos: [0.2, -1.6, 0.525], n: 4}
+      - {type: fototoestel, pos: [0.2, -1.6, 0.8], id: camera}
+
+shots:
+  # ---------------------------------------------------------------- opening: het kiekje dat ze kiest
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: kiekje
+    cam: {target: [-0.28, 1.1, 1.1], dist: 5.5, pitch: 4, yaw: 3}
+    move: push
+    flash: true
+    sfx: ["klik@zover"]
+
+  - say: "De kerstfoto. Met je moeder."
+    scene: foto
+    chars:
+      moeder: {pos: [0.2, -0.6], rot: 15, pose: hold_up, hold: {type: fototoestel, scale: 0.9}, expr: happy}
+      zusje: null
+      jij: null
+      vader: null
+      hond: null
+    then:
+      - at: Met
+        cam: {target: [0.2, -0.6, 1.4], dist: 1.6, pitch: 3, yaw: 15}
+    cam: {target: [0, 0.4, 1.2], dist: 5.4, pitch: 6, yaw: 8}
+    move: push
+
+  - say: "Dit jaar wordt hij PERFECT!"
+    stem: moeder
+    scene: foto
+    chars:
+      moeder: {pos: [0.2, -0.6], rot: 15, pose: arms_up, expr: happy}
+      zusje: null
+      jij: null
+      vader: null
+      hond: null
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [0.2, -0.6, 1.35], dist: 2.2, pitch: 3, yaw: 10}
+    move: punch
+    pop: "PERFECT"
+    pop_at: PERFECT
+    sfx: ["ding@PERFECT"]
+
+  # ---------------------------------------------------------------- de truien
+  - say: "Ze heeft truien gekocht. Voor iedereen. Dezelfde. Met glitters. Ook voor de hond."
+    scene: foto
+    chars:
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: cross, expr: deadpan}
+      moeder: {pos: [0.0, 0.85], sit: true, pose: idle, expr: happy}
+      jij: {pos: [0.6, 0.85], sit: true, pose: cross, expr: deadpan}
+      vader: {pos: [0.3, 1.75, 0.7], pose: arms_up, expr: happy}
+    then:
+      - at: iedereen
+        cam: {target: [-0.3, 0.85, 1.0], dist: 1.7, pitch: 3, yaw: -10}
+      - at: Dezelfde
+        cam: {target: [0.05, 1.0, 1.05], dist: 4.6, pitch: 4, yaw: 0}
+      - at: glitters
+        cam: {target: [0.6, 0.85, 0.95], dist: 1.25, pitch: 2, yaw: 0}
+      - at: Ook
+        cam: {target: [0.15, 0.1, 0.55], dist: 1.4, pitch: 6, yaw: 0}
+    cam: {target: [0.0, 0.85, 1.1], dist: 2.2, pitch: 3, yaw: 0}
+    move: push
+    pop: "OOK DE HOND"
+    pop_at: hond
+    sfx: ["pop@iedereen", "pop@Dezelfde", "pop@glitters", "boom@hond"]
+
+  # ---------------------------------------------------------------- de timer
+  - say: "Je vader zet de camera op een stapel boeken. Timer, tien seconden."
+    scene: statief
+    chars:
+      vader: {pos: [0.2, -1.05], rot: 180, pose: push, lean: 25, expr: {eyes: squint, brows: worried, mouth: line}}
+    then:
+      - at: boeken
+        cam: {target: [0.2, -1.6, 0.7], dist: 1.3, pitch: 10, yaw: 30}
+      - at: Timer
+        cam: {target: camera, dist: 0.9, pitch: 4, yaw: 0}
+    cam: {target: [0.2, -1.3, 0.9], dist: 2.6, pitch: 8, yaw: 60}
+    move: push
+    pop: "10 SEC"
+    pop_at: tien
+    sfx: ["tick@Timer", "tick@tien", "tick@seconden"]
+
+  - say: "Ik ben er AL! Ik ben er al!"
+    stem: vader
+    scene: statief
+    chars:
+      vader: {pos: [-0.5, -0.5], rot: 110, pose: panic, lean: 18, expr: {eyes: wide, brows: raised, mouth: grin, sweat: true}}
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: idle, expr: smile}
+      moeder: {pos: [0.0, 0.85], sit: true, pose: idle, expr: happy}
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: smile}
+      hond: {pos: [0.15, 0.1], rot: 0}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [-0.3, -0.3, 1.2], dist: 3.0, pitch: 4, yaw: 60}
+    move: punch
+    sfx: ["whoosh@AL"]
+
+  # ---------------------------------------------------------------- foto 1: vader in de boom
+  - say: "Foto één. Je vader. In de kerstboom."
+    scene: kiekje
+    chars:
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: idle, expr: smile}
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: smile}
+    then:
+      - at: In
+        cam: {target: [-1.12, 1.35, 1.35], dist: 2.0, pitch: 4, yaw: 12}
+    cam: {target: [-0.28, 1.1, 1.1], dist: 5.5, pitch: 4, yaw: 3}
+    move: push
+    flash: true
+    pop: "FOTO 1"
+    pop_at: één
+    sfx: ["klik@Foto", "crack@kerstboom"]
+
+  - say: "Nog een keer!"
+    stem: moeder
+    scene: foto
+    chars:
+      moeder: {pos: [0.0, 0.85], sit: true, pose: point, expr: angry}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [0.0, 0.85, 1.05], dist: 1.3, pitch: 2, yaw: 0}
+    move: punch
+
+  # ---------------------------------------------------------------- foto 2: Fleur op haar telefoon
+  - say: "Foto twee. Fleur zit op haar telefoon."
+    scene: foto
+    chars:
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: text, head: [18, 0, 0], expr: {eyes: half, brows: flat, mouth: line},
+              hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 4}}
+    then:
+      - at: Fleur
+        cam: {target: [-0.6, 0.85, 0.9], dist: 1.25, pitch: 6, yaw: 0}
+    cam: {target: [0.0, 1.0, 1.05], dist: 4.6, pitch: 4, yaw: 0}
+    move: push
+    flash: true
+    pop: "FOTO 2"
+    pop_at: twee
+    sfx: ["klik@Foto"]
+
+  - say: "Fleur! TELEFOON WEG!"
+    stem: moeder
+    scene: foto
+    chars:
+      moeder: {pos: [0.0, 0.85], sit: true, pose: point, head: [0, 0, -30], expr: furious}
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: text, head: [18, 0, 0], expr: {eyes: half, brows: flat, mouth: line},
+              hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 4}}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [-0.3, 0.85, 1.0], dist: 1.9, pitch: 2, yaw: 12}
+    move: punch
+    shake: WEG
+
+  - say: "Ik keek GEWOON!"
+    stem: zusje
+    scene: foto
+    chars:
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: shrug, head: [0, 0, 25], expr: angry}
+    talk: {who: zusje, mouth: shout}
+    cam: {target: [-0.6, 0.85, 0.85], dist: 1.1, pitch: 2, yaw: -10}
+    move: punch
+
+  # ---------------------------------------------------------------- foto 3: jij knippert
+  - say: "Foto drie. Jij knippert."
+    scene: foto
+    chars:
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: {eyes: closed, brows: neutral, mouth: smile}}
+    then:
+      - at: Jij
+        cam: {target: [0.6, 0.85, 1.05], dist: 1.0, pitch: 2, yaw: 0}
+    cam: {target: [0.0, 1.0, 1.05], dist: 4.6, pitch: 4, yaw: 0}
+    move: push
+    flash: true
+    pop: "FOTO 3"
+    pop_at: drie
+    sfx: ["klik@Foto"]
+
+  - say: "Lach eens NORMAAL!"
+    stem: moeder
+    scene: foto
+    chars:
+      moeder: {pos: [0.0, 0.85], sit: true, pose: shrug, head: [0, 0, 30], expr: angry}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [0.3, 0.85, 1.0], dist: 1.9, pitch: 2, yaw: -12}
+    move: punch
+
+  - say: "Je lacht normaal. Dit is je normale lach."
+    scene: foto
+    chars:
+      jij: {pos: [0.6, 0.85], sit: true, pose: fists, expr: {eyes: wide, brows: raised, mouth: grin, sweat: true}}
+    then:
+      - at: Dit
+        cam: {target: [0.6, 0.85, 1.07], dist: 0.75, pitch: 2, yaw: 0}
+    cam: {target: [0.6, 0.85, 1.0], dist: 1.4, pitch: 2, yaw: -8}
+    move: punch
+    pop: "NORMAAL"
+    pop_at: normale
+    snap: Dit
+
+  - say: "Niet ZO!"
+    stem: moeder
+    scene: foto
+    chars:
+      moeder: {pos: [0.0, 0.85], sit: true, pose: panic, head: [0, 0, 30], expr: shocked}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [0.0, 0.85, 1.05], dist: 1.25, pitch: 2, yaw: -10}
+    move: punch
+    shake: ZO
+
+  # ---------------------------------------------------------------- de hond
+  - say: "Foto zeventien. De hond eet een kerstbal."
+    scene: foto
+    props:
+      - {type: tree, pos: [-1.35, 1.75, 0], size: 1.35}
+      - {type: kerstbal, pos: [0.15, -0.6, 0.47], r: 0.075, color: "#2E8FD9"}
+    chars:
+      hond: {pos: [0.15, 0.1], rot: 0, eyes: squint}
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: idle, expr: {eyes: half, brows: flat, mouth: line}}
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: {eyes: half, brows: flat, mouth: line}}
+    then:
+      - at: De
+        cam: {target: [0.15, -0.3, 0.55], dist: 1.3, pitch: 8, yaw: -10}
+    cam: {target: [0.0, 1.0, 1.05], dist: 4.6, pitch: 4, yaw: 0}
+    move: push
+    flash: true
+    pop: "FOTO 17"
+    pop_at: zeventien
+    sfx: ["klik@Foto", "kauw@kerstbal"]
+
+  - say: "Foto dertig. De hond is weg."
+    scene: foto
+    chars:
+      hond: null
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: idle, expr: {eyes: half, brows: flat, mouth: line}}
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: {eyes: half, brows: flat, mouth: line}}
+      vader: {pos: [0.3, 1.75, 0.7], pose: shrug, expr: shocked}
+    then:
+      - at: hond
+        cam: {target: [0.15, 0.1, 0.45], dist: 2.2, pitch: 14, yaw: 0}
+    cam: {target: [0.0, 1.0, 1.05], dist: 4.6, pitch: 4, yaw: 0}
+    move: push
+    flash: true
+    pop: "FOTO 30"
+    pop_at: dertig
+    sfx: ["klik@Foto"]
+    pause: 0.25
+
+  # ---------------------------------------------------------------- foto 47
+  - say: "Foto zevenenveertig. Iedereen lacht. Niemand knippert. Je durft niet eens te ademen."
+    scene: foto
+    chars:
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: idle, expr: {eyes: wide, brows: worried, mouth: grin, sweat: true}}
+      moeder: {pos: [0.0, 0.85], sit: true, pose: idle, expr: happy}
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: {eyes: wide, brows: worried, mouth: grin, sweat: true}}
+      vader: {pos: [0.3, 1.75, 0.7], pose: idle, expr: {eyes: wide, brows: raised, mouth: grin, sweat: true}}
+    then:
+      - at: lacht
+        cam: {target: [-0.3, 1.0, 1.1], dist: 2.4, pitch: 3, yaw: -8}
+      - at: Niemand
+        cam: {target: [0.3, 1.1, 1.25], dist: 2.4, pitch: 3, yaw: 8}
+      - at: Je
+        chars:
+          jij: {pos: [0.6, 0.85], sit: true, pose: idle, expr: {eyes: wide, brows: worried, mouth: grin, sweat: true, blush: true}}
+        cam: {target: [0.6, 0.85, 1.07], dist: 0.8, pitch: 2, yaw: 0}
+    cam: {target: [0.0, 1.0, 1.05], dist: 4.6, pitch: 4, yaw: 0}
+    move: push
+    pop: "FOTO 47"
+    pop_at: zevenenveertig
+    sfx: ["ticktock@Iedereen"]
+
+  - say: "Klik."
+    scene: statief
+    props:
+      - {type: tree, pos: [-1.35, 1.75, 0], size: 1.35}
+      - {type: kruk, pos: [0.2, -1.6, 0], h: 0.5}
+      - {type: boeken, pos: [0.2, -1.6, 0.525], n: 4}
+      - {type: fototoestel, pos: [0.2, -1.6, 0.8], id: camera, flits: true}
+    cam: {target: camera, dist: 0.8, pitch: 4, yaw: -20}
+    move: punch
+    flash: true
+    sfx: ["klik@Klik"]
+
+  - say: "Oh. IK knipper."
+    stem: moeder
+    scene: foto
+    chars:
+      moeder: {pos: [0.0, 0.85], sit: true, pose: idle, expr: {eyes: closed, brows: raised, mouth: smile}}
+    then:
+      - at: knipper
+        cam: {target: [0.0, 0.85, 1.07], dist: 0.95, pitch: 2, yaw: 0}
+    cam: {target: [0.0, 1.0, 1.05], dist: 4.6, pitch: 4, yaw: 0}
+    move: push
+    flash: true
+    pop: "MAMA KNIPPERT"
+    pop_at: knipper
+
+  # ---------------------------------------------------------------- de familie-app
+  - say: "Twee uur later staat hij in de familie-app."
+    chat:
+      name: "Familie 🎄"
+      sub: "Mama typt..."
+      avatar: "#C8202A"
+      msgs:
+        - {from: them, who: "Oma", text: "Hoe ging de foto? 📸", time: "20:12"}
+      typing: true
+    then:
+      - at: familie
+        chat:
+          name: "Familie 🎄"
+          sub: "Oma, Mama, Papa, Fleur, jij"
+          avatar: "#C8202A"
+          msgs:
+            - {from: them, who: "Oma", text: "Hoe ging de foto? 📸", time: "20:12"}
+            - {from: them, who: "Mama", foto: "afleveringen/beelden/19_kiekje.jpg", foto_y: 0.6, time: "20:14"}
+    sfx: ["pop@familie"]
+
+  - say: "Ze heeft de foto gekozen waar ZIJ mooi op staat."
+    scene: foto
+    chars:
+      moeder: {pos: [0.0, 0.85], sit: true, pose: text, head: [14, 0, 0], expr: smug,
+               hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 4}}
+      zusje: null
+      jij: null
+      vader: null
+      hond: null
+    then:
+      - at: mooi
+        cam: {target: [0.0, 0.85, 1.05], dist: 0.85, pitch: 2, yaw: -8}
+    cam: {target: [0.0, 0.85, 1.0], dist: 1.6, pitch: 3, yaw: -15}
+    move: push
+    pop: "ZIJ"
+    pop_at: ZIJ
+
+  - say: "Jij knippert. Papa ligt in de boom. Fleur zit op haar telefoon."
+    scene: kiekje
+    then:
+      - at: Papa
+        cam: {target: [-1.12, 1.35, 1.35], dist: 2.0, pitch: 4, yaw: 12}
+      - at: Fleur
+        cam: {target: [-0.6, 0.85, 0.9], dist: 1.25, pitch: 6, yaw: 0}
+    cam: {target: [0.6, 0.85, 1.05], dist: 1.0, pitch: 2, yaw: 0}
+    move: push
+    sfx: ["pop@Jij", "pop@Papa", "pop@Fleur"]
+
+  - say: "Spontaan kiekje."
+    chat:
+      name: "Familie 🎄"
+      sub: "Oma, Mama, Papa, Fleur, jij"
+      avatar: "#C8202A"
+      msgs:
+        - {from: them, who: "Mama", foto: "afleveringen/beelden/19_kiekje.jpg", foto_y: 0.6, time: "20:14"}
+        - {from: them, who: "Mama", text: "Spontaan kiekje 🎄😍", time: "20:14"}
+        - {from: them, who: "Oma", text: "Wat een mooie foto!! 😍", time: "20:15"}
+    sfx: ["pop@Spontaan", "pop@kiekje"]
+    pause: 0.3
+
+  - say: "Volgend jaar in pyjama's!"
+    stem: moeder
+    scene: foto
+    chars:
+      moeder: {pos: [0.0, 0.85], sit: true, pose: arms_up, expr: happy}
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: cross, expr: deadpan}
+      jij: {pos: [0.6, 0.85], sit: true, pose: cross, expr: deadpan}
+      vader: null
+      hond: null
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [0.0, 0.85, 1.0], dist: 2.4, pitch: 3, yaw: 0}
+    move: punch
+    pop: "PYJAMA'S"
+    pop_at: pyjama's
+    sfx: ["ding@pyjama's"]
+
+  # ---------------------------------------------------------------- volgend jaar: pyjama's, en papa ligt weer in de boom
+  - say: "Het is weer zover."
+    scene: kiekje
+    chars:
+      zusje: {pos: [-0.6, 0.85], sit: true, pose: text, head: [18, 0, 0], top: "#4A90D9", pants: "#4A90D9", top_style: sweater,
+              glitter: false, expr: {eyes: half, brows: flat, mouth: line},
+              hold: {type: phone, at: [0, 0.02, -0.12], rot: [90, 0, 180], scale: 0.9, glow: 4}}
+      moeder: {pos: [0.0, 0.85], sit: true, pose: idle, top: "#4A90D9", pants: "#4A90D9", top_style: sweater, glitter: false, expr: happy}
+      jij: {pos: [0.6, 0.85], sit: true, pose: idle, top: "#4A90D9", pants: "#4A90D9", top_style: sweater, glitter: false,
+            expr: {eyes: closed, brows: neutral, mouth: smile}}
+      vader: {pos: [-1.12, 1.35, 0], rot: 15, pose: arms_up, top: "#4A90D9", pants: "#4A90D9", top_style: sweater,
+              glitter: false, expr: shocked}
+      hond: {pos: [0.15, 0.1], rot: 0, trui: "#4A90D9"}
+    then:
+      - at: zover
+        cam: {target: [-1.12, 1.35, 1.3], dist: 2.3, pitch: 4, yaw: 12}
+    cam: {target: [-0.28, 1.1, 1.1], dist: 5.5, pitch: 4, yaw: 3}
+    move: push
+    flash: true
+    pop: "VOLGEND JAAR"
+    pop_at: Het
+    sfx: ["klik@Het"]
