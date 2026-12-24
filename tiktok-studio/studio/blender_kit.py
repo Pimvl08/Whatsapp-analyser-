@@ -305,6 +305,12 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
             sphere(0.014, (0, -0.173 * wide, z), "#D8D8D8", torso, seg=(6, 4))
         for sx in (1, -1):
             box((0.15, 0.03, 0.09), (sx * 0.075, -0.13 * wide, 0.52), _shade(top, 1.04), 0.2, torso, rot=(20, 0, sx * 28), name="kraag")
+    elif tstyle == "kok":  # witte koksbuis: overslag, dubbele rij zwarte knopen en een staande kraag
+        box((0.2, 0.02, 0.44), (-0.05, -0.164 * wide, 0.26), _shade(top, 0.96), 0, torso, name="overslag")
+        for sx in (1, -1):
+            for z in (0.12, 0.24, 0.36):
+                sphere(0.022, (sx * 0.075, -0.176 * wide, z), "#2A2A30", torso, seg=(6, 4))
+        box((0.42, 0.36 * wide, 0.08), (0, 0, 0.53), _shade(top, 0.94), 0.3, torso, name="kraag")
     elif tstyle == "jas":  # gewatteerde winterjas met rits en hoge kraag
         for z in (0.08, 0.2, 0.32, 0.44):
             box((tw + 0.05, 0.32 * wide + 0.05, 0.08), (0, 0, z), _shade(top, 0.86), 0.5, torso, name="ribbel")
@@ -330,7 +336,7 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
             a = (i - 4) / 4.0
             sphere(0.02, (a * 0.12, -0.168 * wide, 0.47 - 0.12 * (1 - a * a)), "#E8B92E", torso, seg=(6, 4), rough=0.2, spec=1.0, emit=0.3)
 
-    sleeve_long = tstyle in ("hoodie", "xmas", "cardigan", "suit", "sweater", "overhemd", "jas")
+    sleeve_long = tstyle in ("hoodie", "xmas", "cardigan", "suit", "sweater", "overhemd", "jas", "kok")
     hands = {}
     for side, sx in (("L", 1), ("R", -1)):
         fwd, sid, elb = pose[side][:3]
@@ -480,6 +486,10 @@ def face(g, p):
             box((0.1, 0.012, 0.025), (sx * 0.135, fy - 0.002, ez - 0.085), "#8E6E8A", 0, g, name="bag")
     if e.get("sweat"):
         sphere(0.03, (0.27, fy + 0.04, ez + 0.14), "#7FD3FF", g, scale=(0.8, 0.6, 1.4), seg=(8, 6), rough=0.05, spec=1.0)
+    if e.get("tranen"):  # huilen: een straaltje onder elk oog
+        for sx in (1, -1):
+            box((0.035, 0.012, 0.16), (sx * 0.14, fy - 0.004, ez - 0.13), "#7FD3FF", 0.3, g, rough=0.05, spec=1.0, name="traan")
+            sphere(0.026, (sx * 0.14, fy - 0.01, ez - 0.22), "#7FD3FF", g, seg=(6, 4), rough=0.05, spec=1.0)
     if e.get("blush"):
         for sx in (1, -1):
             cyl(0.045, 0.01, (sx * 0.2, fy - 0.001, ez - 0.07), "#F28A8A", g, rot=(90, 0, 0), seg=10)
@@ -504,7 +514,7 @@ def hair(g, p):
     style = p.get("hair_style", "short")
     c = p["hair"]
     top = 0.3
-    if style in ("short", "messy", "side", "ponytail", "bun", "bob", "kuif"):
+    if style in ("short", "messy", "side", "ponytail", "bun", "bob", "kuif", "stekels"):
         box((0.68, 0.62, 0.14), (0, 0.0, top + 0.02), c, 0.3, g, name="hairtop")
         box((0.68, 0.14, 0.42), (0, 0.25, 0.1), c, 0.3, g, name="hairback")
         box((0.08, 0.5, 0.2), (0.32, 0.04, 0.17), c, 0.3, g, name="hairside")
@@ -535,6 +545,11 @@ def hair(g, p):
         box((0.74, 0.24, 0.2), (0.03, -0.27, top + 0.07), c, 0.45, g, rot=(-14, 0, -6), name="kuifvoor")
         box((0.52, 0.2, 0.12), (0.12, -0.37, top - 0.01), c, 0.45, g, rot=(-32, 0, -10), name="krul")
         box((0.3, 0.6, 0.16), (-0.24, 0.0, top + 0.17), _shade(c, 1.06), 0.45, g, rot=(0, 14, 0), name="zwiep")
+    if style == "stekels":  # kort stekelhaar met gel (karikatuur van de boze chef)
+        rnd = random.Random(7)
+        for i in range(9):
+            x, y = -0.24 + (i % 3) * 0.24, -0.2 + (i // 3) * 0.2
+            box((0.15, 0.15, 0.2), (x, y, top + 0.1), c, 0.15, g, rot=(rnd.uniform(-18, 18), rnd.uniform(-18, 18), 45), name="stekel")
     if style == "bald":
         for sx in (1, -1):
             box((0.08, 0.42, 0.2), (sx * 0.33, 0.1, 0.05), c, 0.3, g)
@@ -863,8 +878,10 @@ def prop(kind, q, parent=None):
         sphere(0.085, (0, 0, 0.17), "#FFFFFF", root, scale=(1, 1, 0.35), seg=(9, 5), rough=0.95)
     elif k == "bowl":
         cyl(0.36, 0.14, (0, 0, 0.07), q.get("color", "#E9EEF2"), root, r2=0.26, seg=14, rough=0.2)
+        if q.get("soep"):  # soep: kleur = een kom soep in plaats van oliebollen
+            cyl(0.31, 0.02, (0, 0, 0.135), q["soep"], root, seg=14, rough=0.55, spec=0.3)
         rnd = random.Random(3)
-        for i in range(q.get("n", 7)):
+        for i in range(0 if q.get("soep") else q.get("n", 7)):
             a, r = rnd.uniform(0, math.tau), rnd.uniform(0, 0.2)
             o = empty("ob", (math.cos(a) * r, math.sin(a) * r, 0.1 + 0.05 * (i % 2)), (0, 0, rnd.uniform(0, 360)), root)
             prop("oliebol", {}, o)
@@ -1476,6 +1493,23 @@ def prop(kind, q, parent=None):
         if q.get("text2"):  # tweede bord eronder (bv. de rode piste)
             box((0.5, 0.04, 0.3), (0, -0.04, 1.02), q.get("color2", "#D8202A"), 0.1, root, name="bord2")
             text3d(q["text2"], q.get("size", 0.11) * 0.8, (0, -0.065, 1.02), "#F4F4F4", root)
+    elif k == "boterham":  # staand sneetje brood met korst, voorkant naar -y
+        c = q.get("color", "#E8C48A")
+        box((0.3, 0.035, 0.24), (0, 0, 0.12), "#A8692E", 0.15, root, name="korst")
+        box((0.27, 0.045, 0.21), (0, 0, 0.12), c, 0.1, root, name="kruim")
+        for sx in (1, -1):
+            sphere(0.085, (sx * 0.075, 0, 0.25), "#A8692E", root, scale=(1, 0.21, 0.75), seg=(10, 6))
+            sphere(0.072, (sx * 0.075, 0, 0.245), c, root, scale=(1, 0.32, 0.75), seg=(10, 6))
+    elif k == "pot":  # pot stoofpeertjes uit de supermarkt: rood sap, gouden deksel, etiket met text
+        cyl(0.11, 0.24, (0, 0, 0.12), q.get("color", "#9A2E3A"), root, seg=16, rough=0.12, spec=1.0)
+        cyl(0.115, 0.05, (0, 0, 0.265), "#D4AF37", root, seg=16, rough=0.3, spec=0.8)
+        box((0.17, 0.02, 0.11), (0, -0.104, 0.12), "#F4EEDC", 0.05, root, name="etiket")
+        text3d(q.get("text", "STOOF-\nPEREN"), q.get("size", 0.03), (0, -0.116, 0.12), "#7A1E26", root)
+    elif k == "stoofpeer":  # gestoofd peertje, rood en glanzend
+        c = q.get("color", "#8E2A35")
+        sphere(0.05, (0, 0, 0.05), c, root, seg=(10, 8), rough=0.15, spec=1.0)
+        sphere(0.035, (0, 0, 0.11), c, root, scale=(1, 1, 1.3), seg=(10, 8), rough=0.15, spec=1.0)
+        cyl(0.006, 0.04, (0, 0, 0.165), "#4A2E1A", root, seg=5)
     elif k == "zon":
         sphere(q.get("r", 1.2), (0, 0, 0), "#FFE066", root, seg=(14, 10), emit=q.get("glow", 6))
     elif k == "kapstok":  # staande kapstok met jassen; omgevallen = rot [0, 80, 0] in het script
@@ -1568,14 +1602,21 @@ def prop(kind, q, parent=None):
         for i in range(q.get("n", 120)):
             cyl(0.006, 0.35, (rnd.uniform(-3, 3), rnd.uniform(-3, 3), rnd.uniform(0.2, 4)), "#B8C8DA", root, seg=4, rot=(0, 8, 0))
     elif k == "kalkoen":  # gebraden kalkoen op een schaal, poten naar +x; poten: 2 | 1 | 0
-        cyl(0.44, 0.03, (0, 0, 0.015), "#EDEDED", root, seg=22, rough=0.2, spec=0.6, scale=(1, 0.75, 1))
+        loopt = q.get("loopt")  # loopt: true = zonder schaal, op twee pootjes (zet hem op z 0.42)
+        if loopt:
+            for sx, a in ((0.09, 14), (-0.09, -14)):
+                cyl(0.028, 0.42, (sx, 0, -0.16), "#E8A33A", root, seg=6, rot=(a, 0, 0))
+                for r in (-30, 0, 30):
+                    box((0.03, 0.12, 0.02), (sx, -0.04 + math.sin(math.radians(a)) * 0.2, -0.36), "#E8A33A", 0.2, root, rot=(0, 0, r))
+        else:
+            cyl(0.44, 0.03, (0, 0, 0.015), "#EDEDED", root, seg=22, rough=0.2, spec=0.6, scale=(1, 0.75, 1))
         br = q.get("color", "#A65A24")
         sphere(0.27, (0, 0, 0.16), br, root, scale=(1.15, 0.92, 0.62), seg=(16, 10), rough=0.3, spec=0.8)
         sphere(0.2, (-0.02, 0, 0.25), _shade(br, 1.18), root, scale=(1.05, 0.85, 0.45), seg=(14, 8), rough=0.25, spec=0.9)
         for sy in (1, -1)[: int(q.get("poten", 2))]:
             _poot(root, (0.2, sy * 0.16, 0.17), (0, -18, sy * 12))
         rnd = random.Random(q.get("seed", 3))
-        for i in range(10):  # spruitjes en worteltjes op de schaal
+        for i in range(0 if loopt else 10):  # spruitjes en worteltjes op de schaal
             a = i / 10 * math.tau + rnd.uniform(-0.2, 0.2)
             x, y = math.cos(a) * 0.37, math.sin(a) * 0.26
             if i % 2:

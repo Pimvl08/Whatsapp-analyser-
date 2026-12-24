@@ -1,0 +1,346 @@
+title: "Kerstdiner met Gordon Ramsay"
+hook: "POV: Gordon Ramsay keurt\nhet kerstdiner van je moeder"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/24_gordon/*.txt)
+  verteller: stemmen/24_gordon/verteller.mp3   # Rachid, take 1, 1,12x versneld
+  gordon: stemmen/24_gordon/gordon.mp3         # John (gewone Nederlandse stem, geen nadoen), take 2
+  moeder: stemmen/24_gordon/moeder.mp3         # Julia, take 1
+  vader: stemmen/24_gordon/vader.mp3           # Ridge, take 1
+max_stilte: 0.3
+music: xmas
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Kerstdiner met\nGordon Ramsay", y: 0.42}
+post: |
+  Kerstdiner met Gordon Ramsay 🦃🔥 Wat zou hij van het kerstdiner bij jou thuis zeggen? 👇
+  #gordonramsay #kerst #kerstdiner #satire #parodie #humor #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader, top: "#2F5BA8", top_style: sweater}
+  moeder: {preset: moeder, top: "#C8202A", top_style: cardigan}
+  oma: {preset: oma, hat: santa}
+  # karikatuur: blond stekelhaar, rood hoofd, witte koksbuis, altijd boos
+  gordon: {preset: vriend, skin: "#F2AE8C", hair: "#E8C56A", hair_style: stekels, top: "#F4F4F4", top_style: kok,
+           pants: "#2A2A30", shoes: "#141414", glasses: null, scale: 1.12}
+  chefoma: {preset: oma, top: "#F4F4F4", top_style: kok}
+
+sets:
+  kamer:
+    type: room
+    wall: "#5A2E2E"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.7
+    lights: true
+    picture: true
+    picture_x: -0.4
+    props:
+      - {type: tree, pos: [-2.4, 1.15, 0], size: 1.3}
+      - {type: gift, pos: [-2.0, 0.6, 0], color: "#C8202A"}
+  buiten: {type: exterior_night}
+
+scenes:
+  tafel:             # het kerstdiner van je moeder, Gordon staat aan het eind van de tafel
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.7, 0.66, 0]}
+      - {type: chair, pos: [0.0, 0.66, 0]}
+      - {type: chair, pos: [0.7, 0.66, 0]}
+      - {type: plate, pos: [-0.7, 0.3, 0.81]}
+      - {type: plate, pos: [0.0, 0.3, 0.81]}
+      - {type: plate, pos: [0.7, 0.3, 0.81]}
+      - {type: kalkoen, pos: [0, -0.15, 0.81], scale: 1.1}
+      - {type: bowl, pos: [0.75, -0.25, 0.81], scale: 0.7, soep: "#C8602A"}
+      - {type: candle, pos: [-0.6, -0.2, 0.81]}
+    chars:
+      vader: {pos: [-0.7, 0.66], sit: true, pose: table, expr: happy}
+      jij: {pos: [0.0, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.7, 0.66], sit: true, pose: table, expr: happy}
+      moeder: {pos: [-1.45, 0.0], rot: 50, pose: hips, expr: smile}
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: cross, expr: angry}
+  toetje:            # de kalkoen is weg; oma's stoofpeertjes staan op tafel
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.7, 0.66, 0]}
+      - {type: chair, pos: [0.0, 0.66, 0]}
+      - {type: chair, pos: [0.7, 0.66, 0]}
+      - {type: plate, pos: [-0.7, 0.3, 0.81]}
+      - {type: plate, pos: [0.0, 0.3, 0.81]}
+      - {type: plate, pos: [0.75, -0.05, 0.81], scale: 1.4}
+      - {type: stoofpeer, pos: [0.67, -0.08, 0.83], scale: 1.5}
+      - {type: stoofpeer, pos: [0.83, -0.02, 0.83], scale: 1.5}
+      - {type: stoofpeer, pos: [0.76, -0.15, 0.83], scale: 1.5}
+    chars:
+      vader: {pos: [-0.7, 0.66], sit: true, pose: table, expr: neutral}
+      jij: {pos: [0.0, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.7, 0.66], sit: true, pose: table, expr: smug}
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: hold, hold: {type: lepel, vol: "#8E2A35"}, expr: neutral}
+  tosti:             # de idiote tosti: Gordon staat naast je vader en houdt twee boterhammen tegen zijn hoofd
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 2.4, d: 1.0}
+      - {type: chair, pos: [-0.75, 0.66, 0]}
+      - {type: chair, pos: [0.25, 0.66, 0]}
+      - {type: chair, pos: [0.95, 0.66, 0]}
+      - {type: plate, pos: [-0.75, 0.3, 0.81]}
+      - {type: plate, pos: [0.25, 0.3, 0.81]}
+      - {type: plate, pos: [0.95, 0.3, 0.81]}
+      - {type: boterham, pos: [-1.2, 0.62, 1.0], rot: [0, 0, 60], scale: 2.0}
+      - {type: boterham, pos: [-0.3, 0.62, 1.0], rot: [0, 0, -60], scale: 2.0}
+    chars:
+      vader: {pos: [-0.75, 0.66], sit: true, pose: table, expr: sad}
+      jij: {pos: [0.25, 0.66], sit: true, pose: table, expr: shocked}
+      oma: {pos: [0.95, 0.66], sit: true, pose: table, expr: shocked}
+      gordon: {pos: [-1.65, 0.5], rot: 50, pose: push, expr: furious}
+
+shots:
+  # ---------------------------------------------------------------- opening: de idiote tosti
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: tosti
+    cam: {target: [-1.05, 0.6, 1.45], dist: 3.7, pitch: 4, yaw: 0}
+    move: push
+    sfx: ["thud@zover"]
+
+  - say: "Kerstdiner."
+    scene: tafel
+    chars:
+      gordon: null
+    cam: {target: [0, 0.4, 1.1], dist: 5.0, pitch: 8, yaw: 0}
+    move: push
+
+  - say: "Je moeder heeft drie dagen gekookt."
+    scene: tafel
+    chars:
+      gordon: null
+      moeder: {pos: [-0.2, -0.75], rot: 0, pose: hold_up, expr: happy}
+    cam: {target: [-0.2, -0.6, 1.3], dist: 2.8, pitch: 6, yaw: 0}
+    move: push
+    pop: "3 DAGEN"
+    pop_at: drie
+
+  - say: "Dan belt Gordon Ramsay aan."
+    set: buiten
+    light: night
+    chars:
+      gordon: {pos: [0, 0.85], rot: 0, pose: cross, expr: angry}
+    cam: {target: [0, 0.6, 1.5], dist: 4.6, pitch: 6, yaw: 0}
+    then:
+      - at: Ramsay
+        cam: {target: [0, 0.85, 1.85], frame: face, dist: 1.9, pitch: 3, yaw: 0}
+    move: push
+    sfx: ["bell*0.7@belt"]
+
+  # ---------------------------------------------------------------- de soep en de kalkoen
+  - say: "Hij proeft de soep."
+    scene: tafel
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: hold, hold: {type: lepel, vol: "#C8602A"}, expr: neutral}
+    cam: {target: [1.0, -0.2, 1.4], dist: 2.6, pitch: 10, yaw: -30}
+    move: push
+    sfx: ["smak@soep"]
+
+  - say: "Die soep is KOUD!"
+    stem: gordon
+    scene: tafel
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: point, expr: furious}
+    talk: {who: gordon, mouth: shout}
+    cam: {target: gordon, frame: face, pitch: 2, yaw: -45}
+    move: punch
+    shake: KOUD
+
+  - say: "Ik heb er DRIE dagen aan gewerkt!"
+    stem: moeder
+    scene: tafel
+    chars:
+      moeder: {pos: [-1.45, 0.0], rot: 50, pose: hips, expr: angry}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: bust, pitch: 2, yaw: 45}
+    move: punch
+
+  - say: "Dat PROEF ik!"
+    stem: gordon
+    scene: tafel
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: point, expr: shout}
+    talk: {who: gordon, mouth: shout}
+    cam: {target: gordon, frame: face, dist: 1.45, pitch: 2, yaw: -55}
+    move: punch
+    sfx: ["thud@PROEF"]
+
+  - say: "Hij prikt in de kalkoen."
+    scene: tafel
+    extra_props:
+      - {type: mes, pos: [0.12, -0.15, 1.3], rot: [0, 60, 20], scale: 2.0}
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: point, expr: angry}
+    cam: {target: [0.6, -0.2, 1.25], dist: 2.7, pitch: 14, yaw: -20}
+    move: push
+
+  - say: "Hij is RAUW! Hij LEEFT nog!"
+    stem: gordon
+    scene: tafel
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: plate, pos: [-0.7, 0.3, 0.81]}
+      - {type: plate, pos: [0.7, 0.3, 0.81]}
+      - {type: kalkoen, pos: [0, -0.15, 0.81], scale: 1.1, color: "#E8A592"}
+      - {type: bowl, pos: [0.75, -0.25, 0.81], scale: 0.7, soep: "#C8602A"}
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: point, expr: furious}
+    talk: {who: gordon, mouth: shout}
+    cam: {target: gordon, frame: face, pitch: 2, yaw: -45}
+    then:
+      - at: LEEFT
+        cam: {target: [0, -0.15, 1.0], dist: 1.6, pitch: 20, yaw: 0}
+    move: punch
+    shake: RAUW
+
+  - say: "De kalkoen staat op."
+    scene: tafel
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: plate, pos: [-0.7, 0.3, 0.81]}
+      - {type: plate, pos: [0.7, 0.3, 0.81]}
+      - {type: kalkoen, pos: [0, -0.15, 1.23], scale: 1.1, color: "#E8A592", loopt: true}
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: panic, expr: shocked}
+      jij: {pos: [0.0, 0.66], sit: true, pose: table, expr: shocked}
+    cam: {target: [0, -0.15, 1.15], dist: 2.4, pitch: 6, yaw: 0}
+    move: punch
+    sfx: ["pop@op"]
+
+  - say: "En loopt weg."
+    set: kamer
+    light: warm
+    props:
+      - {type: kalkoen, pos: [-0.7, -0.6, 0.47], rot: [0, 0, 160], scale: 1.3, color: "#E8A592", loopt: true}
+      - {type: speedlines, pos: [-0.05, -0.6, 0.5], n: 8}
+    chars:
+      moeder: {pos: [0.45, 0.2], rot: -10, pose: panic, expr: shocked}
+      vader: {pos: [1.05, 0.4], rot: -20, pose: idle, expr: shocked}
+    cam: {target: [-0.2, -0.3, 0.85], dist: 3.6, pitch: 8, yaw: 0}
+    move: push
+    sfx: ["whoosh@weg"]
+
+  # ---------------------------------------------------------------- de idiote tosti
+  - say: "Dan pakt hij twee boterhammen."
+    scene: tafel
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: boterham, pos: [-0.95, -1.0, 0.95], scale: 2.0}
+      - {type: boterham, pos: [-0.15, -1.0, 0.95], scale: 2.0}
+    chars:
+      gordon: {pos: [-0.55, -0.65], rot: 0, pose: hold_up, expr: furious}
+    cam: {target: [-0.55, -0.9, 1.65], dist: 2.7, pitch: 3, yaw: 0}
+    move: punch
+
+  - say: "Hij houdt ze tegen het hoofd van je vader."
+    scene: tosti
+    cam: {target: [-0.9, 0.6, 1.42], dist: 2.9, pitch: 4, yaw: 0}
+    move: push
+    sfx: ["plets@hoofd"]
+
+  - say: "Wat ben jij?"
+    stem: gordon
+    scene: tosti
+    talk: {who: gordon, mouth: shout}
+    cam: {target: gordon, frame: face, pitch: 2, yaw: 20}
+    move: punch
+
+  - say: "Een... idiote tosti."
+    stem: vader
+    scene: tosti
+    talk: {who: vader}
+    cam: {target: [-0.75, 0.66, 1.35], dist: 2.2, pitch: 2, yaw: 0}
+    move: punch
+    pop: "IDIOTE TOSTI"
+    pop_at: tosti
+
+  # ---------------------------------------------------------------- de stoofpeertjes van oma
+  - say: "Dan proeft hij de stoofpeertjes van oma."
+    scene: toetje
+    cam: {target: [0.95, 0.1, 1.3], dist: 3.0, pitch: 10, yaw: -15}
+    move: push
+
+  - say: "Hij huilt."
+    scene: toetje
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: idle, expr: {eyes: closed, brows: worried, mouth: grimace, tranen: true}}
+    cam: {target: gordon, frame: face, pitch: 2, yaw: -50}
+    move: punch
+
+  - say: "Van geluk."
+    scene: toetje
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: arms_up, expr: {eyes: happy, brows: worried, mouth: smile, tranen: true}}
+    cam: {target: gordon, frame: bust, pitch: 2, yaw: -50}
+    move: punch
+    sfx: ["juich@geluk"]
+
+  - say: "Dit is het BESTE wat ik ooit heb gegeten!"
+    stem: gordon
+    scene: toetje
+    chars:
+      gordon: {pos: [1.35, -0.15], rot: -60, pose: arms_up, expr: {eyes: happy, brows: worried, mouth: open, tranen: true}}
+    talk: {who: gordon, mouth: shout}
+    cam: {target: [1.05, 0.15, 1.55], dist: 3.3, pitch: 4, yaw: -25}
+    then:
+      - at: ooit
+        cam: {target: [0.7, 0.66, 1.38], frame: face, dist: 1.75, pitch: 3, yaw: -10}
+    move: push
+
+  - say: "Ze komen uit een pot."
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.2, d: 0.8}
+      - {type: pot, pos: [0, -0.15, 0.81], scale: 2.2, size: 0.042}
+    chars:
+      oma: {pos: [0.55, 0.3], rot: -15, pose: point, expr: smug}
+    cam: {target: [0.15, -0.1, 1.2], dist: 2.4, pitch: 6, yaw: 0}
+    move: punch
+    pop: "UIT EEN POT"
+    pop_at: pot
+    sfx: ["ding@pot"]
+
+  - say: "Van de supermarkt."
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.2, d: 0.8}
+      - {type: pot, pos: [0, -0.15, 0.81], scale: 2.2, text: "STOOF-\nPEREN\n€ 1,29", size: 0.036}
+    cam: {target: [0, -0.4, 1.08], dist: 1.3, pitch: 2, yaw: 0}
+    move: punch
+    pop: "€ 1,29"
+    pop_at: supermarkt
+
+  - say: "Volgend jaar kookt oma."
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.4, d: 0.8}
+      - {type: pot, pos: [-0.5, 0.0, 0.81], scale: 1.6}
+      - {type: pot, pos: [0.5, 0.0, 0.81], scale: 1.6}
+    chars:
+      chefoma: {pos: [0, -0.6], rot: 0, pose: arms_up, expr: happy}
+    cam: {target: [0, -0.3, 1.25], dist: 3.2, pitch: 5, yaw: 0}
+    move: push
+    pop: "CHEF OMA"
+    pop_at: oma
+
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    scene: tosti
+    cam: {target: [-1.05, 0.6, 1.45], dist: 3.7, pitch: 4, yaw: 0}
+    then:
+      - at: zover
+        cam: {target: [-0.75, 0.66, 1.35], dist: 2.2, pitch: 2, yaw: 0}
+    move: push

@@ -1,9 +1,32 @@
 # Overdracht: zo maak je de TikTok-video's van "Typisch jij"
 
 Dit document is de opdracht voor een nieuwe Claude Code-sessie. Lees het helemaal voordat je iets doet.
-Het vat samen wat er in de eerste sessie (11 afleveringen) is besproken, afgesproken en gebouwd.
+Het vat samen wat er in de eerdere sessies (24 afleveringen, 18 tot en met 24 december) is besproken, afgesproken
+en gebouwd. Met dit document plus `CLAUDE.md`, `README.md` en `GROEIPLAN.md` kun je meteen zelf video's maken.
 
 ---
+
+## 0. Start hier
+
+**Openingsprompt** (de gebruiker plakt dit in een nieuwe sessie):
+
+> Haal de branch claude/loving-ramanujan-h6cy7z op (git fetch origin claude/loving-ramanujan-h6cy7z en daarna
+> git checkout claude/loving-ramanujan-h6cy7z). Lees tiktok-studio/OVERDRACHT.md helemaal en volg het precies.
+> Zet eerst alles op zoals daar staat. Daarna wil ik: [jouw vraag, bijv. "twee nieuwe video's voor morgen"].
+
+**Snelle checklist voor jou, de nieuwe sessie:**
+
+1. Branch ophalen en uitchecken (§2). Werk daarna verder op je eigen sessiebranch: maak die vanaf deze branch
+   (`git checkout -b <jouw-branch>`), commit en push daar, en open een draft-PR met als basis
+   `claude/loving-ramanujan-h6cy7z`.
+2. Blender, ffmpeg en de Python-omgeving installeren (§2). Dat duurt ongeveer 5 minuten.
+3. `CLAUDE.md`, `README.md` en `GROEIPLAN.md` lezen. Bekijk één recente aflevering als voorbeeld:
+   `afleveringen/24_gordon.yaml` (kerstdiner met dialoog) of `22_skiles.yaml` (buiten, sneeuw).
+4. Check het ElevenLabs-tegoed met `account_get_usage`.
+5. Maak de video volgens §4, controleer hem en lever hem met `SendUserFile` (mp4 en cover) en een bericht in het
+   Nederlands.
+6. Werk de docs bij (status in §6, schema in `GROEIPLAN.md`, nieuwe opties in `README.md`), commit en push.
+
 
 ## 1. Jouw rol
 
@@ -18,15 +41,18 @@ De gebruiker wil dat **jij de leiding neemt** en video's oplevert die zoveel mog
 
 ## 2. Eerst opzetten (nieuwe cloud-sessie)
 
-Alles staat op de branch **`claude/jolly-babbage-9i82dx`** (draft-PR #2). Die is nog niet samengevoegd. Een
-nieuwe sessie start op de standaardbranch, en daar staat `tiktok-studio/` niet. Doe daarom eerst:
+Alles staat op de branch **`claude/loving-ramanujan-h6cy7z`** (draft-PR #4, afleveringen 12 tot en met 24). Die
+bouwt voort op `claude/jolly-babbage-9i82dx` (draft-PR #2, afleveringen 1 tot en met 11). Geen van beide is
+samengevoegd. Een nieuwe sessie start op de standaardbranch, en daar staat `tiktok-studio/` niet. Doe daarom eerst:
 
 ```bash
 cd /home/user/Whatsapp-analyser-
-git fetch origin claude/jolly-babbage-9i82dx
-git checkout claude/jolly-babbage-9i82dx     # of: merge hem in je eigen sessiebranch
+git fetch origin claude/loving-ramanujan-h6cy7z
+git checkout claude/loving-ramanujan-h6cy7z     # of: merge hem in je eigen sessiebranch
 cd tiktok-studio
 ```
+
+Voeg nooit zelf PR's samen; dat doet alleen de gebruiker.
 
 Lees daarna `CLAUDE.md` (vaste afspraken), `README.md` (alle scriptopties) en `GROEIPLAN.md` (strategie en postschema).
 
@@ -45,14 +71,18 @@ python3 -m venv <scratchpad>/venv
 ```
 
 Draai alles vanuit `tiktok-studio/` met die Python:
-`<scratchpad>/venv/bin/python studio/make_video.py afleveringen/<naam>.yaml`.
+`BLENDER=/opt/blender/blender-4.5.18-linux-x64/blender <scratchpad>/venv/bin/python studio/make_video.py afleveringen/<naam>.yaml`.
+
+Whisper (voor `stemcheck.py`, `synccheck.py` en `woorden.py`) downloadt de eerste keer het model "small". Geef het
+model aan faster-whisper altijd als numpy-array (de tools doen dat al); met een bestandspad crasht het (`av.open`).
 
 `cache/` en `output/` staan niet in git. Oude eindvideo's zijn er dus niet. Die maak je zo nodig opnieuw: de stemmen
 staan wel in git (`stemmen/`).
 
 **ElevenLabs:** het account van de gebruiker is als connector gekoppeld (Creator-abonnement). Check het tegoed met
 `account_get_usage`. Een aflevering kost ongeveer 1.500 tot 2.000 tekens (twee takes per stem). Spraak hoeft niet
-vooraf goedgekeurd te worden.
+vooraf goedgekeurd te worden. De tools heten `creative_generate_speech`, `creative_get_flow_run_status` en
+`creative_list_voices`; zijn ze er niet direct, zoek ze dan op met ToolSearch ("elevenlabs speech").
 
 ## 3. Vaste regels
 
@@ -82,19 +112,21 @@ vooraf goedgekeurd te worden.
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-22 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Verteller ep 10-24 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
 | Oma (ook ep 20 en 21) | Johanna | `F6nGuJbivpy6qJE45XFS` |
 | Vriendin | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard | John | `g02xX6ZwDQb1FkIzlRx9` |
-| Vader (ep 11, 12, 15-20, 22) | Ridge | `F3GlMntvm6GTykIglZ1K` |
-| Moeder (ep 11, 12, 14-20) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
+| Vader (ep 11, 12, 15-20, 22, 24) | Ridge | `F3GlMntvm6GTykIglZ1K` |
+| Moeder (ep 11, 12, 14-20, 24) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
 | Zusje (ep 11, 12, 15, 16, 19) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
 | Schoonvader (ep 13) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
 | Vriend Bram, hype (ep 14) | Dex | `SpRzmdV0YTgetjcWNbpH` |
 | Dronken gast bij het urinoir (ep 14) | Marvin | `XWw6BayktH5jsnELw9Bc` |
 | Trump (ep 21), een Nederlandse stem, geen imitatie | Don – Close by & Very enthusiastic | `tAa3p5Wz62k1uTXVrItB` |
+| Elon Musk (ep 23), een Nederlandse stem, geen imitatie | Sebastiaan – Clever, Youthful and Sharp | `vzp1VWf0thhcmt2UXGOY` |
+| Gordon Ramsay (ep 24), een Nederlandse stem, geen imitatie | John – High Agency Male (dezelfde als Gerard) | `g02xX6ZwDQb1FkIzlRx9` |
 
 Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit je geheugen, alleen uit deze tabel of uit die lijst.
 
@@ -118,10 +150,15 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 - Het hoeft niet realistisch te zijn, wel herkenbaar en grappig. Vol drama en spanning mag.
 - De lengte is **maximaal 45 seconden** (wens van de gebruiker op 23 december: "lekker weg te kijken"), circa
   110-130 woorden met de dialoog erbij. Elke zin krijgt een eigen shot en geen beeld staat langer dan 2,6 s.
-- Geen merknamen in beeld of hashtags (dus niet CBR, Albert Heijn enzovoort), en geen echte personen.
-  Uitzondering op verzoek van de gebruiker: Trump in ep 21, als duidelijke karikatuur (satire) met een gewone
-  Nederlandse stem. Nooit zijn echte stem nadoen. TikTok is streng op AI-video's van politici: label
-  "AI-gegenereerd" is dan echt verplicht, en het bereik kan lager uitvallen.
+- Geen merknamen in beeld of hashtags (dus niet CBR, Albert Heijn, X/Tesla-logo's enzovoort), en geen echte
+  personen. Uitzondering op verzoek van de gebruiker ("grappen over bekende mensen die het goed doen op social
+  media, zoals Trump, dat levert views op"): Trump (ep 21), Elon Musk (ep 23) en Gordon Ramsay (ep 24), elk als
+  duidelijke karikatuur (satire) in een herkenbare gezinssituatie, met een gewone Nederlandse stem. Nooit hun
+  echte stem nadoen. Grap over wat ze publiek bekend van doen (Trump: muren, tarieven, Groenland; Musk: X, raketten,
+  ontslagen; Ramsay: schelden in de keuken, "idiot sandwich" als "idiote tosti"), nooit over privézaken, en laat
+  de klap bij jou of de familie eindigen. Het label "AI-gegenereerd" is dan echt verplicht; zeg dat bij het
+  leveren. TikTok is streng op AI-video's van politici, het bereik kan daar lager uitvallen.
+  Volgende kandidaten in dezelfde vorm staan in §8.
 
 ## 4. Werkwijze per aflevering (stap voor stap)
 
@@ -138,15 +175,13 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 4. **Beste take kiezen.** Draai `python tools/stemcheck.py take1.mp3 take2.mp3`. Dat toont de lengte, de lengte na het
    inkorten van stiltes, pitchSD (hoger is levendiger) en de transcriptie. **Lees de transcriptie na.** In ep 11 zei
    take 2 "Trut" in plaats van "Kut", dus werd het take 1. Zet de gekozen take als `stemmen/NN_naam/<rol>.mp3`.
-5. **Lengte checken.** Bekijk de tijdlijn (snippet hieronder). Is hij langer dan 45 s, dan heb je deze opties:
+5. **Lengte checken.** Draai `python tools/tijdlijn.py afleveringen/NN_naam.yaml`. Dat geeft de totale lengte en per
+   shot de beelden; een beeld langer dan 2,6 s krijgt "LANG". Los dat op met een extra `then:`-wissel (andere camera
+   op een woord halverwege). Is de video langer dan 45 s, dan heb je deze opties:
    - versnel de verteller licht: `ffmpeg -i take.mp3 -filter:a atempo=1.1 verteller.mp3` (maximaal ~1.12);
-   - zet `max_stilte` lager (0.36 in ep 19-22);
+   - zet `max_stilte` lager (0.36 in ep 19-22, 0.3-0.32 in ep 23-24);
    - zet `cut: true` op een minder belangrijke zin. De tekst blijft dan nodig voor het uitlijnen, maar de shot valt eruit.
 
-   ```python
-   import sys, yaml; sys.path.insert(0, 'studio'); import make_video as mv
-   ep = yaml.safe_load(open('afleveringen/NN_naam.yaml')); shots, total = mv.build_timeline(ep, 'cache'); print(len(shots), total)
-   ```
 6. **Preview.** Draai `python studio/make_video.py afleveringen/NN_naam.yaml --preview --stills`. Dat maakt
    `output/NN_naam_preview_shots.jpg`. Beter: `python tools/contactsheet.py afleveringen/NN_naam.yaml output/check`
    maakt bladen met álle beelden (ook de `then:`-wissels), elk met shotnummer en zin; bekijk ze met Read. Na een
@@ -157,13 +192,20 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
    - klopt de camera.
 
    Pas aan en preview opnieuw. Alleen gewijzigde shots worden opnieuw gerenderd.
-7. **Volledige render** op de achtergrond (`run_in_background`), circa 15-20 minuten:
+7. **Volledige render** op de achtergrond (`run_in_background`): ongeveer één beeld per minuut, dus 35-40 minuten
+   voor een aflevering van 45 s. Render **één aflevering tegelijk** (twee tegelijk is niet sneller). De laatste
+   regel van het log is `> Klaar: .../output/NN_naam.mp4`. Wacht met een lus op `pgrep -f "make_video.py
+   afleveringen/NN_naam.yaml"` in plaats van steeds te kijken.
    `python studio/make_video.py afleveringen/NN_naam.yaml`.
 8. **Controleren.**
    - `ffprobe` moet 1080x1920 geven.
    - `ffmpeg -i output/X.mp4 -af ebur128=peak=true -f null -` moet rond **-14 LUFS** zitten.
-   - `python tools/synccheck.py output/X.mp4` moet laten zien dat beeld, ondertitel en stem bij elkaar horen.
-   - Bekijk `output/X_cover.jpg`.
+   - `python tools/synccheck.py output/X.mp4` moet laten zien dat beeld, ondertitel en stem bij elkaar horen
+     (`output/X_sync.jpg`). Onder de muziek verhoort whisper zich soms (ep 22: "1988" in plaats van "1998");
+     check bij twijfel de losse stemopname met `python tools/woorden.py stemmen/NN_naam/verteller.mp3`.
+   - De zucht aan het begin en eind: `python tools/luidheid.py output/X.mp4 0 2` (je ziet de zucht als luid stuk
+     vóór het eerste woord). Hetzelfde voor de laatste 3 seconden.
+   - Bekijk `output/X_cover.jpg`. Alleen de cover opnieuw: `python tools/alleen_cover.py afleveringen/X.yaml output/X_cover.jpg`.
 9. **Leveren** met `SendUserFile`: de mp4 en de cover. Zet in je bericht, in het Nederlands:
    - welke stemmen je koos;
    - het verhaal in een paar zinnen;
@@ -218,9 +260,25 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
   blijven anders oud. Wis gericht: loop de varianten van de shots langs (`build_timeline`), en verwijder
   `mv.spec_file(spec, True)[0]` (preview) en `mv.spec_file(spec, False)[0]` (echt) als de spec het prop bevat.
 
+### Camera dicht op een gezicht
+- `frame: face` richt 0,17 m **onder** het `target`, `frame: bust` 0,12 m. Voor iemand die aan tafel zit ligt het
+  gezicht rond z 1,35: zet `target` dan op z 1,3-1,38 (ep 23). Met z 1,15 viel het gezicht bovenaan weg.
+- Een close-up door de familie heen (camera recht van voren, iemand of de kalkoen ertussen) mislukt vaak. Zet de
+  hoofdpersoon die het meest praat aan het **eind van de tafel** op ongeveer `[1.35, -0.15]` met `rot: -60` en film
+  hem met `yaw` -45 tot -55 (Trump in ep 21, Gordon in ep 24). Draai de camera bij een zittend personage iets
+  opzij (`yaw` 10-28) als er iets voor op tafel staat.
+- `rot: 180` = het personage kijkt van de camera weg (naar +y). Iemand achter een ander (Gordon achter je vader)
+  krijgt dus `rot: 0`.
+
+### Glanzende vlakken
+- Een plat, glanzend vlak (`spec: 1.0`, `rough` 0,1) weerspiegelt de donkere lucht en wordt **zwart** (de soep in
+  ep 24). Geef liggende vlakken `rough` 0,5 of meer. Staande glanzende dingen (tranen, een pot) gaan wel goed.
+
 ### Zucht aan het begin
 - Een opname die begint met `[sighs heavily]` verliest die zucht, want de eerste shot start vlak voor het eerste woord.
   Zet `aanloop: 1.0` op de eerste shot (ep 13 en 14).
+- Hetzelfde aan het eind: zet `aanloop: 0.9` op de laatste shot ("Het is weer zover."), dan blijft de zucht ervóór
+  staan (ep 21-24).
 
 ### Personages op de wc
 - Bij urinoirs zie je van achteren alleen achterhoofden. Film **vanuit het urinoir**: `urinoir` met `muur: false`,
@@ -280,10 +338,25 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 20 | `20_gourmetten` | "Gourmetten met je vader": GRILLMEESTER-shirt (zelf gedrukt), de grillplaat is van hem, jouw garnaal blijft rauw, zijn biefstuk is zwart ("een korstje"), rookalarm en theedoeken, oma wappert mee; vader eet jouw garnaal op, de buurvrouw appt over de brandweer, pizza; slot: "Volgend jaar koop ik een GROTERE!" (Rachid, Ridge, Julia, Johanna) | klaar, post wo 23 dec 19:30 |
 | 21 | `21_trump` | "Kerstavond met Trump" (satire, op verzoek van de gebruiker): je moeder heeft de nieuwe buurman uitgenodigd, het is Trump ("Dit wordt de BESTE kerst ooit!"). Hij noemt de boom fake news, zet 100% tarief op de cadeautjes (je eigen sokken terugkopen voor € 49,99), bouwt een muur om het toetje, oma moet haar paspoort laten zien ("Ik wil alleen een BONBON!"); hij wil Groenland kopen: dat is jullie hond ("Ik geef er een MILJOEN voor!"). Om tien uur gaat hij naar huis met de hond en de kerstboom; volgend jaar komt hij weer, hij heeft het al getekend. 42 s (Rachid 1,1x, Don, Johanna) | klaar, post do 24 dec rond 17:30 |
 | 22 | `22_skiles` | "Wintersport met je ouders, deel 3: de skiles": vader heeft één keer geskied, in 1998 ("Het is net FIETSEN!"); hij zegt pizza en doet frietjes, recht naar beneden ("Zo moet het NIET!"), laat de sleeplift los en glijdt achteruit langs de hele skischool, een kleuter van vier zonder stokken haalt hem in; de rode piste is de zwarte ("Dit is toch de RODE?!"), een uur later komt hij beneden in de slee van de pistedienst. "Morgen gaan we OFF-PISTE!" 40 s (Rachid 1,12x, Ridge) | klaar, post do 24 dec 12:30 |
+| 23 | `23_elon` | "Kerst met Elon Musk" (satire, op verzoek van de gebruiker): eerste kerstdag, je vader heeft Elon Musk uitgenodigd voor zijn netwerk; hij koopt het kerstdiner voor 44 miljard, kerst heet voortaan X ("X-mas! Snap je?"), de hond, je zusje en oma ook; de kalkoen gaat met een raket naar Mars ("De eerste kalkoen op MARS!"), de raket ontploft boven de tuin ("Dat is een SUCCES! We hebben heel veel geleerd!"), het regent kalkoen; om tien uur ontslaat hij de halve familie, jij mag blijven als je tachtig uur per week afwast. Opent met de kalkoenregen. 39 s (Rachid 1,12x, Sebastiaan) | klaar, post vr 25 dec 12:30 |
+| 24 | `24_gordon` | "Kerstdiner met Gordon Ramsay" (satire, op verzoek van de gebruiker): je moeder heeft drie dagen gekookt, Gordon belt aan; de soep is koud ("Ik heb er DRIE dagen aan gewerkt!" "Dat PROEF ik!"), de kalkoen is rauw, leeft nog, staat op en loopt weg; twee boterhammen tegen het hoofd van je vader ("Wat ben jij?" "Een... idiote tosti."); hij huilt van geluk om oma's stoofpeertjes ("Dit is het BESTE wat ik ooit heb gegeten!"): ze komen uit een pot van de supermarkt. Volgend jaar kookt oma. Opent met de idiote tosti. 42 s (Rachid 1,12x, John, Julia, Ridge) | klaar, post vr 25 dec rond 17:30 |
 
-Views zoals ze op 21 december in het profielraster stonden. Ep 1, 2 en 4 vielen buiten de screenshot.
-Volgens de gebruiker staat op 21 december alles online behalve Legendarisch (ep 12 is weer offline gehaald). Ep 17 en 18 zijn die avond gemaakt voor dinsdag 22 december.
+Views zoals ze op 21 december in het profielraster stonden (nieuwere cijfers in §7). Ep 1, 2 en 4 vielen buiten de
+screenshot. Volgens de gebruiker staat op 21 december alles online behalve Legendarisch. Ep 17-24 zijn daarna
+gemaakt, steeds voor de volgende dag (één video rond 12:30 en één rond 17:30-19:30).
 De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan voordat je het schema aanpast.
+
+**Postschema dat nu klaarstaat** (stand 24 december):
+
+| Wanneer | Video |
+|---|---|
+| do 24 dec 12:30 | ep 22 Wintersport met je ouders, deel 3: de skiles |
+| do 24 dec rond 17:30 | ep 21 Kerstavond met Trump |
+| vr 25 dec 12:30 | ep 23 Kerst met Elon Musk |
+| vr 25 dec rond 17:30 | ep 24 Kerstdiner met Gordon Ramsay |
+| do 31 dec 12:30 | ep 14 Legendarisch (versie 3), de enige oudere die nog niet online staat |
+
+Vanaf za 26 dec is er nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
 
@@ -363,7 +436,22 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 
 ## 8. Openstaand
 
-- Feedback van de gebruiker op verteller Rachid (ep 10-20) is nog niet binnen. De views wel (zie §6 en §7).
+- **Eerst vragen** in een nieuwe sessie: hoe deden Trump (ep 21), Elon (ep 23) en Gordon (ep 24) het tegenover de
+  familievideo's? Vraag om screenshots uit TikTok Studio (views, kijkers na 2 s, gemiddelde kijktijd, "Voor jou").
+  Doen de bekende mensen het goed, maak er dan meer; zo niet, terug naar de familieformule (wintersport werkt
+  het best, zie §7).
+- Wil de gebruiker meer video's met bekende mensen, kies dan iemand die op social media veel bekeken wordt en een
+  herkenbaar, publiek "ding" heeft dat in een kerst- of familiesituatie botst. Ideeën in dezelfde vorm ("Het is
+  weer zover." + POV + de klap bij jou):
+  - oud en nieuw met Elon Musk (hij koopt het vuurwerk en zet het op Mars);
+  - wintersport met Gordon Ramsay (de après-ski-snack is "RAUW!");
+  - een bekende influencer of streamer die het hele kerstdiner livestreamt, jij moet steeds "hallo chat" zeggen
+    (kies een karikatuur van een type, geen echt persoon, als je twijfelt);
+  - Trump deel 2 op oudejaarsavond ("het BESTE vuurwerk ooit", hij koopt de buurt).
+  Elke keer: duidelijke karikatuur, gewone Nederlandse stem (nooit de echte stem nadoen), geen merknamen of logo's,
+  label "AI-gegenereerd".
+
+- Feedback van de gebruiker op verteller Rachid (ep 10-24) is nog niet binnen. De views wel (zie §6 en §7).
   De cijfers uit TikTok Studio van ep 11 staan in §7. Vraag na 48 uur om dezelfde screenshots van ep 16.
 - Volgende ideeën in de familieformule staan in `GROEIPLAN.md`.
 - Ep 12, 13 en 14 zijn opnieuw gemaakt (versie 2) na de feedback "saai en niet leuk om af te kijken". Alle drie

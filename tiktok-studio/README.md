@@ -28,7 +28,9 @@ output/         eindvideo's, covers en posttekst
 cache/          stem en renders (wordt hergebruikt, veilig om te wissen)
 GROEIPLAN.md    strategie, postschema en ideeën
 OVERDRACHT.md   alles wat een nieuwe Claude-sessie moet weten (werkwijze, stemmen, valkuilen, status)
-tools/          stemcheck.py (takes vergelijken), contactsheet.py (alle beelden per shot), synccheck.py (eindvideo controleren)
+tools/          stemcheck.py (takes vergelijken), contactsheet.py (alle beelden per shot), synccheck.py (eindvideo controleren),
+                tijdlijn.py (lengte per shot en beeld, markeert beelden > 2,6 s), luidheid.py (dB per 0,1 s, bv. de zucht),
+                woorden.py (woorden met tijd, uitspraak checken), alleen_cover.py (alleen de cover opnieuw maken)
 ```
 
 ## Installeren (Mac)
@@ -201,6 +203,9 @@ Kleding: `top_style: overhemd` (kraag en knoopjes) en `top_style: jas` (gewattee
 Tekst op de trui: `trui_tekst: "KEVIN"` (`tekst_kleur`, `tekst_grootte`, `tekst_z`), met `glitter: true` erbij.
 Pak (`top_style: suit`, zoals `baas`): `tie` = kleur van de das, `tie_len: 0.62` = lange das tot over de broek.
 Kapsel `hair_style: kuif` = hoge geföhnde kuif die over het voorhoofd zwiept (de Trump-karikatuur in ep 21).
+Kapsel `hair_style: stekels` = blond stekelhaar van negen blokjes (Gordon in ep 24).
+Koksbuis: `top_style: kok` = witte dubbele rij zwarte knopen en een staande kraag (Gordon en "chef oma" in ep 24).
+Tranen: `expr: {eyes: closed, brows: worried, mouth: grimace, tranen: true}` = een blauw straaltje onder elk oog.
 Gouden ketting: `ketting: true`. Enkelband met groen lampje: `enkelband: true`. Adem in de kou: `adem: true`.
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
@@ -224,7 +229,8 @@ alleen een plens), kaart (wegenkaart, vasthouden met `pose: hold_up`), koe (kop 
 `bel: false`, `seed` voor andere vlekken), vlaai (koeienvlaai), sneeuwhoop (vies hoopje sneeuw),
 sneeuwpop (`scale`, `color: "#8A7560"` = bruin, `muts: false`, `gesmolten: true` = plasje met wortel en muts),
 accordeon (vasthouden met `pose: table`), regen (regenstrepen in een blok van 6 x 6 m),
-kalkoen (op een schaal, poten naar +x; `poten: 2|1|0`), kalkoenpoot (los, bot naar +x), hart (rood hartje,
+kalkoen (op een schaal, poten naar +x; `poten: 2|1|0`; `loopt: true` = zonder schaal, op twee gele pootjes, zet hem
+dan op z ≈ 0.42 x scale boven de vloer of het tafelblad; `color: "#E8A592"` = rauw), kalkoenpoot (los, bot naar +x), hart (rood hartje,
 `r`), naamkaartje (`text`, `hart: false`), jus (juskom), mes (lemmet naar +x), wijnglas (`vol: 0..1`,
 `spat: true` = wijn spat eruit), fototoestel (lens naar -y; `flits: true`), brommer (rijdt naar +x; `color`,
 `streep`; berijder `sit: true`, `rot: 90`, z ±0.04), munten (hoopje consumptiemunten, `n`), bar (tap met
@@ -246,6 +252,9 @@ muur (bakstenen muurtje; `w`, `rijen`, `dikte`, `color`, `ring: true` = vierkant
 paspoort (rood boekje met gouden embleem), besluit (zwarte map met goud zegel, vel met `text` en `size`, en een
 krabbel als handtekening), slee (oranje reddingsslee van de pistedienst, 2 m lang langs y, trekstangen naar -y),
 pistebord (paaltje met bord; `text`, `color`, `ink`, `size`, en een tweede bord met `text2`/`color2`).
+boterham (staand sneetje brood met korst, voorkant naar -y, ~0,3 m bij scale 1; pos = onderkant), pot (pot
+stoofpeertjes: rood met gouden deksel en etiket; `text`, `size`), stoofpeer (rood glanzend peertje met steeltje).
+bowl met `soep: "#C8602A"` = een kom soep in plaats van oliebollen.
 tree: `versiering: false` = kale boom zonder ballen en piek, `color` (bv. bruin = dood), `glans: true` = plastic,
 `breed: 0.4` = smal (ingepakt), `net: true` = witte netbanden. Liggend op een autodak: `rot: [0, -90, 0]`.
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
