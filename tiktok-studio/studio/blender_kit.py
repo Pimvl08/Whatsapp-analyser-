@@ -261,6 +261,12 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
             box((0.11, 1.45, 0.03), (0, -0.2, -0.255), sc_, 0.2, knee, name="ski")
             box((0.11, 0.16, 0.03), (0, -0.98, -0.22), sc_, 0.2, knee, rot=(-35, 0, 0), name="skipunt")
             box((0.13, 0.22, 0.06), (0, -0.04, -0.23), "#1A1A1E", 0.3, knee, name="binding")
+        if p.get("snowboard_aan") and side == "L":  # snowboard dwars onder beide schoenen (langs x)
+            bc_ = p.get("board_kleur", "#7A4FB8")
+            box((1.35, 0.3, 0.035), (-0.11, -0.04, -0.262), bc_, 0.3, knee, name="snowboard")
+            for sx in (1, -1):
+                box((0.24, 0.29, 0.035), (-0.11 + sx * 0.75, -0.04, -0.225), bc_, 0.4, knee, rot=(0, -sx * 22, 0), name="boardpunt")
+                box((0.17, 0.302, 0.037), (-0.11 + sx * 0.5, -0.04, -0.261), "#F2C230", 0, knee, name="boardstreep")
         if p.get("shoe_off") == side:  # één schoen kwijt: alleen een sok
             box((0.19, 0.27, 0.07), (0, -0.03, -0.2), p.get("sock", "#D9342B"), 0.35, knee, name="sock")
         else:
@@ -321,6 +327,17 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
         rnd = random.Random(12)
         for i in range(26):
             box((0.03, 0.012, 0.03), (rnd.uniform(-0.2, 0.2), -0.165 * wide, rnd.uniform(0.08, 0.5)), "#FFFFFF", 0.2, torso, rot=(0, rnd.uniform(0, 90), 0))
+
+    if p.get("beschermers"):  # drie rugbeschermers over elkaar: rug, buik en achterwerk (ep 25)
+        bk = p.get("bescherm_kleur", "#26262B")
+        for (yy, zz, h_, d_) in ((-0.3, 0.27, 0.56, 0.24), (0.3, 0.27, 0.56, 0.24), (0.34, -0.1, 0.32, 0.3)):
+            box((tw + 0.12, d_, h_), (0, yy, zz), bk, 0.35, torso, name="beschermer")
+            n_ = 4 if h_ > 0.4 else 2
+            for i in range(n_):  # schildpadplaten
+                z_ = zz - h_ / 2 + (i + 0.5) * h_ / n_
+                box((tw - 0.04, 0.09, h_ / n_ * 0.78), (0, yy + (d_ / 2 if yy > 0 else -d_ / 2), z_), "#4C4F58", 0.4, torso, name="plaat")
+        for z_ in (0.1, 0.4):  # gele riemen
+            box((tw + 0.15, 0.7, 0.05), (0, 0, z_), "#F2C230", 0.1, torso, name="riem")
 
     # armen
     if p.get("trui_tekst"):  # tekst op de borst (bv. de naam van de ex op een kersttrui)
@@ -571,6 +588,12 @@ def hair(g, p):
         box((0.74, 0.68, 0.28), (0, 0.01, top + 0.04), hc, 0.35, g, name="muts")
         box((0.76, 0.7, 0.1), (0, 0.01, top - 0.08), _shade(hc, 0.82), 0.3, g, name="omslag")
         sphere(0.11, (0, 0.01, top + 0.22), p.get("pompon", "#F4F4F4"), g, seg=(8, 6))
+    elif hat == "helm":  # ski-/snowboardhelm
+        hc = p.get("hat_color", "#2A2A30")
+        box((0.78, 0.74, 0.34), (0, 0.02, top + 0.08), hc, 0.55, g, name="helm")
+        for sx in (1, -1):
+            box((0.1, 0.4, 0.36), (sx * 0.36, 0.04, 0.06), hc, 0.4, g, name="oorstuk")
+            box((0.07, 0.3, 0.03), (sx * 0.15, 0.02, top + 0.255), _shade(hc, 0.6), 0.2, g, name="gleuf")
     if p.get("skibril"):  # skibril op het voorhoofd
         box((0.77, 0.71, 0.06), (0, 0.01, top + 0.0), "#1A1A1E", 0.2, g, name="bandje")
         box((0.56, 0.05, 0.2), (0, -0.36, top + 0.01), "#F4F4F4", 0.3, g, name="brilrand")
@@ -830,6 +853,50 @@ def prop(kind, q, parent=None):
         box((1.5, 1.3, 0.12), (0, -0.3, 0.56), q.get("blanket", "#3E6FB0"), 0.4, root)
         for x in (0.38, -0.38):
             box((0.6, 0.35, 0.16), (x, 0.75, 0.6), "#FFFFFF", 0.5, root)
+    elif k == "ziekenhuisbed":  # hoofd aan +y, rugleuning omhoog; patiënt sit: true op [x, y + 0.2, 0.24]
+        wit, grijs = "#F4F6F8", "#B8C0C8"
+        for x in (0.5, -0.5):
+            for y in (0.7, -1.2):
+                cyl(0.07, 0.06, (x, y, 0.07), "#2A2A30", root, rot=(0, 90, 0), seg=10, name="wiel")
+                box((0.05, 0.05, 0.3), (x, y, 0.23), grijs, 0.2, root)
+            box((0.04, 1.0, 0.05), (x * 1.16, -0.55, 0.8), grijs, 0.3, root, name="bedhek")
+            for y in (-0.95, -0.15):
+                box((0.04, 0.05, 0.36), (x * 1.16, y, 0.62), grijs, 0.2, root)
+        box((1.08, 2.2, 0.12), (0, -0.3, 0.42), grijs, 0.1, root, name="frame")
+        box((1.0, 2.1, 0.18), (0, -0.3, 0.55), wit, 0.3, root, name="matras")
+        box((1.0, 0.16, 1.0), (0, 0.6, 1.0), wit, 0.3, root, rot=(-14, 0, 0), name="rugleuning")
+        box((0.84, 0.14, 0.5), (0, 0.55, 1.3), "#FFFFFF", 0.6, root, rot=(-14, 0, 0), name="kussen")
+        box((1.06, 1.25, 0.34), (0, -0.72, 0.72), q.get("blanket", "#8FC7D9"), 0.35, root, name="deken")
+        box((1.07, 0.18, 0.345), (0, -0.16, 0.725), "#FFFFFF", 0.35, root, name="omslag")
+        box((1.1, 0.07, 0.55), (0, -1.42, 0.62), "#DCE3E8", 0.3, root, name="voeteneind")
+    elif k == "infuus":  # infuuspaal met zakje en slang
+        cyl(0.02, 1.9, (0, 0, 0.95), "#B8C0C8", root, seg=8)
+        for a in range(3):
+            box((0.5, 0.04, 0.04), (0, 0, 0.05), "#B8C0C8", 0.2, root, rot=(0, 0, a * 60))
+        box((0.34, 0.03, 0.03), (0, 0, 1.88), "#B8C0C8", 0.2, root)
+        box((0.18, 0.08, 0.3), (0.13, -0.01, 1.68), "#CDEBFA", 0.4, root, name="zakje")
+        box((0.13, 0.085, 0.12), (0.13, -0.012, 1.62), "#7FD3FF", 0.3, root)
+        cyl(0.01, 0.6, (0.13, 0, 1.24), "#E8F4FA", root, seg=5)
+    elif k == "monitor":  # hartbewaking aan de muur / op een paal
+        box((0.7, 0.1, 0.5), (0, 0, 0), "#DCE3E8", 0.2, root)
+        box((0.6, 0.02, 0.4), (0, -0.055, 0), "#0E1A1E", 0, root)
+        pts = [(-0.28, 0), (-0.12, 0), (-0.06, 0.13), (0.02, -0.12), (0.08, 0.04), (0.12, 0), (0.28, 0)]
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            L_ = math.hypot(x1 - x0, z1 - z0)
+            box((L_ + 0.012, 0.012, 0.018), ((x0 + x1) / 2, -0.072, (z0 + z1) / 2), "#5BFF6A", 0, root,
+                rot=(0, -math.degrees(math.atan2(z1 - z0, x1 - x0)), 0), emit=3)
+    elif k == "snowboard":  # los board, plat langs x
+        box((1.35, 0.3, 0.04), (0, 0, 0.03), q.get("color", "#7A4FB8"), 0.3, root)
+        for sx in (1, -1):
+            box((0.24, 0.29, 0.04), (sx * 0.75, 0, 0.07), q.get("color", "#7A4FB8"), 0.4, root, rot=(0, -sx * 22, 0))
+            box((0.17, 0.302, 0.042), (sx * 0.5, 0, 0.031), "#F2C230", 0, root)
+            box((0.14, 0.2, 0.12), (sx * 0.22, 0, 0.1), "#1A1A1E", 0.3, root, name="binding")
+    elif k == "stuifsneeuw":  # wolk opspattende sneeuw
+        rnd = random.Random(q.get("seed", 4))
+        for i in range(q.get("n", 26)):
+            a, r = rnd.uniform(0, math.tau), rnd.uniform(0.25, 1.0) * q.get("w", 0.9)
+            sphere(rnd.uniform(0.05, 0.17), (math.cos(a) * r, math.sin(a) * r * 0.7, rnd.uniform(0.02, 0.75)), "#FFFFFF", root,
+                   seg=(7, 5), rough=0.9)
     elif k == "fridge":
         box((0.8, 0.7, 1.9), (0, 0, 0.95), "#E9EEF2", 0.05, root)
         if q.get("open", False):

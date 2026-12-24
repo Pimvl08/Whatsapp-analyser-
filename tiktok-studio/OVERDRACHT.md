@@ -340,6 +340,7 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 22 | `22_skiles` | "Wintersport met je ouders, deel 3: de skiles": vader heeft één keer geskied, in 1998 ("Het is net FIETSEN!"); hij zegt pizza en doet frietjes, recht naar beneden ("Zo moet het NIET!"), laat de sleeplift los en glijdt achteruit langs de hele skischool, een kleuter van vier zonder stokken haalt hem in; de rode piste is de zwarte ("Dit is toch de RODE?!"), een uur later komt hij beneden in de slee van de pistedienst. "Morgen gaan we OFF-PISTE!" 40 s (Rachid 1,12x, Ridge) | klaar, post do 24 dec 12:30 |
 | 23 | `23_elon` | "Kerst met Elon Musk" (satire, op verzoek van de gebruiker): eerste kerstdag, je vader heeft Elon Musk uitgenodigd voor zijn netwerk; hij koopt het kerstdiner voor 44 miljard, kerst heet voortaan X ("X-mas! Snap je?"), de hond, je zusje en oma ook; de kalkoen gaat met een raket naar Mars ("De eerste kalkoen op MARS!"), de raket ontploft boven de tuin ("Dat is een SUCCES! We hebben heel veel geleerd!"), het regent kalkoen; om tien uur ontslaat hij de halve familie, jij mag blijven als je tachtig uur per week afwast. Opent met de kalkoenregen. 39 s (Rachid 1,12x, Sebastiaan) | klaar, post vr 25 dec 12:30 |
 | 24 | `24_gordon` | "Kerstdiner met Gordon Ramsay" (satire, op verzoek van de gebruiker): je moeder heeft drie dagen gekookt, Gordon belt aan; de soep is koud ("Ik heb er DRIE dagen aan gewerkt!" "Dat PROEF ik!"), de kalkoen is rauw, leeft nog, staat op en loopt weg; twee boterhammen tegen het hoofd van je vader ("Wat ben jij?" "Een... idiote tosti."); hij huilt van geluk om oma's stoofpeertjes ("Dit is het BESTE wat ik ooit heb gegeten!"): ze komen uit een pot van de supermarkt. Volgend jaar kookt oma. Opent met de idiote tosti. 42 s (Rachid 1,12x, John, Julia, Ridge) | klaar, post vr 25 dec rond 17:30 |
+| 25 | `25_enzo` | "Wintersport na Enzo Knol" (op verzoek van de gebruiker): je moeder ziet het nieuws over zijn snowboardongeluk (3 rugwervels, nekwervel, borstbeen; 4 uur geopereerd in Innsbruck; na een week weer thuis) en laat jou alleen gaan met drie rugbeschermers om. Feiten uit het nieuws, geen stem van Enzo, de grap ligt bij de familie. Opent met een kleuter die boven op jou staat. 45 s (Rachid 1,12x, Julia, Ridge) | klaar, post za 26 dec 12:30 |
 
 Views zoals ze op 21 december in het profielraster stonden (nieuwere cijfers in §7). Ep 1, 2 en 4 vielen buiten de
 screenshot. Volgens de gebruiker staat op 21 december alles online behalve Legendarisch. Ep 17-24 zijn daarna
@@ -354,9 +355,10 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 | do 24 dec rond 17:30 | ep 21 Kerstavond met Trump |
 | vr 25 dec 12:30 | ep 23 Kerst met Elon Musk |
 | vr 25 dec rond 17:30 | ep 24 Kerstdiner met Gordon Ramsay |
+| za 26 dec 12:30 | ep 25 Wintersport na Enzo Knol |
 | do 31 dec 12:30 | ep 14 Legendarisch (versie 3), de enige oudere die nog niet online staat |
 
-Vanaf za 26 dec is er nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
+Vanaf zo 27 dec is er nog niets gemaakt (behalve ep 14). Ideeën staan in §8 en in `GROEIPLAN.md`.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
 
@@ -418,6 +420,10 @@ Vanaf za 26 dec is er nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.m
   | Kerstboom met je vader (ep 17) | 1 d | 902 (was 22 na 3 uur) | 24 (2,7%) | 0 | 5 |
   | Gourmetten met je vader (ep 20) | net | 0 | | | |
   | Wie is Karin?! / Eén biertje / Ben er over 5 min | 4 d | (niet zichtbaar) | 168 / 68 / 52 | 0 / 2 / 0 | 16 / 8 / 3 |
+
+  **Profiel op 24 december, 17:19** (118 volgers, 5.946 likes): Wintersport 49,7K, Rijexamen 11,2K, Zelf geboekt 5.438,
+  Deel 2 5.220, Gourmetten 2.343, Autorijden 1.953, Over 5 min 1.820, All-in 1.284, Kerstfoto 1.222, Kerstboom 966,
+  Trump 786 en Wintersport deel 3 400 (die twee staan nog geen dag online: pas na 24-48 uur beoordelen).
 
   "1e" bij reacties in de app = nog geen reacties. Lessen:
   - **Wintersport is het sterkste onderwerp:** drie van de vier best bekeken video's (49K, 5,4K, 4,9K), en deel 1
