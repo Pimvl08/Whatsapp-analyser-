@@ -1,0 +1,351 @@
+title: "Trump neemt op als je de Kerstman belt"
+hook: "POV: je zusje belt de Kerstman\nen krijgt Trump"
+# Echt gebeurd (bronnen in OVERDRACHT.md): op 24 december 2026 namen Trump en Melania telefoontjes aan van kinderen die
+# de Kerstman volgden. Vertaald en echt gezegd: "Oh no, that's terrible" (kind van 8 kende Melania niet) en de
+# "sharp U-turn ... right through your chimney". Die twee krijgen "ECHT GEZEGD" in beeld; de rest is verzonnen satire.
+# 1955: verkeerd nummer in een krantenadvertentie, kinderen kregen het leger, de kolonel speelde mee.
+stemmen:
+  verteller: stemmen/28_kerstmanlijn/verteller.mp3   # Rachid
+  trump: stemmen/28_kerstmanlijn/trump.mp3           # Don (Nederlandse stem, geen imitatie)
+  zusje: stemmen/28_kerstmanlijn/zusje.mp3           # Esmee
+max_stilte: 0.24
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Kerstman gebeld\nTrump nam op", y: 0.56}
+post: |
+  Je belt de Kerstman en Trump neemt op ☎️🎅 Echt gebeurd op kerstavond. Zou jij ophangen: ja of nee? 👇
+  #trump #kerstman #nieuws #satire #wistjedat #fyp
+
+cast:
+  jij: {}
+  zusje: {preset: vriendin, hair: "#D9B25A", top: "#7A4FB8", top_style: hoodie, scale: 0.78}
+  trump: {preset: baas, skin: "#F2A15A", hair: "#F4D66C", hair_style: kuif, top: "#1E2A44", tie: "#D8202A", tie_len: 0.62,
+          pants: "#1E2A44", shoes: "#141414", glasses: null, scale: 1.12, wide: 1.25}
+  melania: {preset: vriendin, skin: "#EBC09A", hair: "#6B4A32", hair_style: bob, top: "#F4F1EA", top_style: overhemd,
+            glasses: "#111111", shades: true, scale: 1.02}
+  kolonel: {preset: baas, top: "#5A6340", tie: "#3A3F2A", pants: "#4A5236", hat: politie, glasses: null, hair: "#8E8E8E", mustache: "#8E8E8E"}
+  kind: {preset: broertje, top: "#C8702A"}
+
+sets:
+  paleis:
+    type: room
+    wall: "#B8903A"
+    floor: "#7A2028"
+    back: 1.8
+    side: -3.4
+    window: false
+    lights: true
+    props:
+      - {type: tree, pos: [-1.7, 1.1, 0], size: 1.25}
+      - {type: picture, pos: [0.9, 1.72, 1.9], scale: 1.1, color: "#F2A15A"}
+  thuis:
+    type: room
+    wall: "#5A7A9E"
+    floor: "#8A5A3B"
+    back: 1.6
+    window: true
+    window_x: 1.2
+    lights: true
+  thuis_nacht:
+    type: room
+    wall: "#33486A"
+    floor: "#4A3426"
+    back: 1.6
+    window: true
+    window_x: 1.2
+    window_color: "#0E1A33"
+  leger:
+    type: room
+    wall: "#6E7758"
+    floor: "#55564A"
+    back: 1.6
+    window: false
+    props:
+      - {type: sign, pos: [0, 1.55, 2.25], text: "LEGERBASIS", w: 1.9, h: 0.4, size: 0.25, color: "#2E3524", ink: "#F2E6B0"}
+
+scenes:
+  bureau:
+    set: paleis
+    light: warm
+    props:
+      - {type: table, pos: [0, 0, 0], w: 1.9, d: 0.8, cloth: false, color: "#6B3A20"}
+      - {type: telefoon, pos: [-0.62, -0.1, 0.78], hoorn: false, scale: 1.2}
+    chars:
+      trump: {pos: [0, 0.75], pose: phone, hold: {type: hoorn, scale: 0.8}, hat: santa, expr: smug}
+  bank:
+    set: thuis
+    light: warm
+    props:
+      - {type: couch, pos: [0, 0.6, 0]}
+    chars:
+      zusje: {pos: [-0.35, 0.3, 0.12], sit: true, pose: phone, hold: {type: phone}, expr: smile}
+      jij: {pos: [0.42, 0.3, 0.02], sit: true, pose: idle, expr: deadpan}
+
+shots:
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: bureau
+    cam: {target: [0, 0.6, 1.4], dist: 2.6, pitch: 3, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        scene: bank
+        chars:
+          zusje: {expr: shocked}
+        cam: {target: zusje, frame: face, dist: 1.75, yaw: 0}
+
+  - say: "Je zusje belt de Kerstman."
+    scene: bank
+    cam: {target: [0, 0.3, 0.95], dist: 3.3, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Hallo? Kerstman?"
+    stem: zusje
+    scene: bank
+    chars:
+      zusje: {expr: happy}
+    talk: {who: zusje, mouth: grin}
+    cam: {target: zusje, frame: bust, yaw: 6}
+    move: push
+    sfx: ["tril*0.5@0.0"]
+
+  - say: "Nee. BETER!"
+    stem: trump
+    scene: bureau
+    chars:
+      trump: {expr: happy}
+    talk: {who: trump, mouth: shout}
+    cam: {target: trump, frame: bust, yaw: 0}
+    move: punch
+    shake: BETER
+
+  - say: "Trump neemt op."
+    scene: bank
+    chars:
+      zusje: {expr: {eyes: half, brows: angry, mouth: line}}
+      jij: {expr: shocked}
+    cam: {target: [0, 0.3, 1.0], dist: 2.3, pitch: 3, yaw: 0}
+    move: punch
+
+  - say: "Dit is echt gebeurd."
+    scene: bureau
+    chars:
+      trump: {expr: side_eye}
+    cam: {target: trump, frame: face, yaw: 10}
+    move: push
+    pop: "ECHT GEBEURD"
+    pop_size: 130
+    pop_at: echt
+    pop_y: 0.2
+
+  - say: "Op kerstavond nam hij de Kerstmanlijn op."
+    scene: bureau
+    chars:
+      trump: {pos: [-0.3, 0.75], expr: smile}
+      melania: {pos: [0.65, 0.8], pose: phone, hold: {type: hoorn, scale: 0.8, color: "#F4F1EA"}, expr: deadpan}
+    cam: {target: [0.1, 0.5, 1.2], dist: 3.7, pitch: 5, yaw: 0}
+    move: push
+    pop: "24 DECEMBER"
+    pop_size: 130
+    pop_at: kerstavond
+    pop_y: 0.17
+
+  - say: "Eén kind kende Melania niet."
+    set: thuis
+    light: warm
+    chars:
+      kind: {pos: [0, 0], pose: phone, hold: {type: phone}, expr: {eyes: half, brows: raised, mouth: line}}
+    cam: {target: kind, frame: bust, yaw: 0}
+    move: push
+    pop: "8 JAAR"
+    pop_at: kind
+    pop_y: 0.18
+
+  - say: "O nee! Dat is VERSCHRIKKELIJK!"
+    stem: trump
+    scene: bureau
+    chars:
+      trump: {expr: shocked}
+    talk: {who: trump, mouth: shout}
+    cam: {target: trump, frame: bust, yaw: -6}
+    move: punch
+    shake: VERSCHRIKKELIJK
+    pop: "ECHT GEZEGD"
+    pop_size: 130
+    pop_at: nee
+    pop_y: 0.17
+
+  - say: "Melania zat ernaast."
+    scene: bureau
+    chars:
+      trump: {pos: [-0.45, 0.75], expr: awkward}
+      melania: {pos: [0.45, 0.75], rot: -12, pose: cross, expr: {eyes: open, brows: angry, mouth: line}}
+    cam: {target: [0.05, 0.6, 1.3], dist: 2.7, pitch: 3, yaw: 0}
+    move: punch
+    sfx: ["ding*0.6@ernaast"]
+
+  - say: "En het begon met een foutje."
+    cut: true
+
+  - say: "In 1955 stond er een verkeerd nummer in de krant."
+    set: thuis
+    light: warm
+    props:
+      - {type: krant, pos: [0, 0, 1.3], rondje: true}
+    cam: {target: [0, 0, 1.3], dist: 2.6, pitch: 0, yaw: 0}
+    move: push
+    then:
+      - at: verkeerd
+        cam: {target: [0, 0, 1.3], dist: 1.7, pitch: 0, yaw: 0}
+    sfx: ["whoosh*0.4@In"]
+
+  - say: "Kinderen belden de Kerstman..."
+    set: thuis
+    light: warm
+    chars:
+      kind: {pos: [-0.5, 0], rot: 8, pose: phone, hold: {type: hoorn, scale: 0.7, color: "#26262B"}, expr: happy}
+      zusje: {pos: [0.5, 0.1], rot: -8, pose: phone, hold: {type: hoorn, scale: 0.7}, hair_style: ponytail, top: "#2E8C4F", expr: happy}
+    cam: {target: [0, 0, 0.9], dist: 3.0, pitch: 4, yaw: 0}
+    move: push
+
+  - say: "en kregen het leger."
+    set: leger
+    light: warm
+    props:
+      - {type: table, pos: [0, 0, 0], w: 1.7, d: 0.8, cloth: false, color: "#4A4A3A"}
+      - {type: telefoon, pos: [-0.5, -0.1, 0.78], hoorn: false}
+    chars:
+      kolonel: {pos: [0, 0.75], pose: phone, hold: {type: hoorn, scale: 0.8}, expr: shocked}
+    cam: {target: [0, 0.6, 1.4], dist: 3.2, pitch: 3, yaw: 0}
+    move: punch
+    sfx: ["thud*0.6@leger"]
+
+  - say: "De kolonel speelde gewoon mee."
+    set: leger
+    light: warm
+    props:
+      - {type: table, pos: [0, 0, 0], w: 1.7, d: 0.8, cloth: false, color: "#4A4A3A"}
+      - {type: telefoon, pos: [-0.5, -0.1, 0.78], hoorn: false}
+    chars:
+      kolonel: {pos: [0, 0.75], pose: phone, hold: {type: hoorn, scale: 0.8}, hat: santa, expr: happy}
+    cam: {target: kolonel, frame: bust, yaw: 6}
+    move: push
+
+  - say: "En nu zit jij met Trump."
+    scene: bank
+    chars:
+      zusje: {expr: angry}
+      jij: {expr: side_eye}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: push
+
+  - say: "Waar is de Kerstman NU?"
+    stem: zusje
+    scene: bank
+    chars:
+      zusje: {expr: angry}
+    talk: {who: zusje, mouth: shout}
+    cam: {target: zusje, frame: face, yaw: 0}
+    move: punch
+
+  - say: "Hij maakt een scherpe U-bocht! Zo door jullie SCHOORSTEEN!"
+    stem: trump
+    scene: bureau
+    chars:
+      trump: {expr: smug}
+    talk: {who: trump, mouth: shout}
+    cam: {target: trump, frame: bust, yaw: 8}
+    move: push
+    then:
+      - at: Zo
+        chars:
+          trump: {expr: happy}
+        cam: {target: trump, frame: face, dist: 1.75, yaw: -8}
+    shake: SCHOORSTEEN
+    pop: "ECHT GEZEGD"
+    pop_size: 130
+    pop_at: scherpe
+    pop_y: 0.17
+
+  - say: "Jullie hebben een warmtepomp."
+    set: thuis
+    light: warm
+    props:
+      - {type: warmtepomp, pos: [0.2, 0.4, 0]}
+    chars:
+      jij: {pos: [-0.72, 0.2], rot: 10, pose: idle, expr: deadpan}
+      kerst: {preset: buurman, pos: [0.3, 0.95, 0.72], hat: santa, top: "#C8202A", expr: pain, pose: arms_up, mustache: "#F4F4F4", glasses: null}
+    cam: {target: [0.0, 0.5, 1.2], dist: 4.4, pitch: 4, yaw: 0}
+    move: punch
+
+  - say: "Mag ik een VOLWASSENE spreken?"
+    stem: zusje
+    scene: bank
+    chars:
+      zusje: {expr: deadpan}
+      jij: {expr: shocked}
+    talk: {who: zusje, mouth: o}
+    cam: {target: [-0.05, 0.3, 1.0], dist: 2.4, pitch: 3, yaw: 0}
+    move: punch
+    then:
+      - at: VOLWASSENE
+        cam: {target: zusje, frame: face, dist: 1.6, yaw: 0}
+
+  - say: "Stilte."
+    scene: bureau
+    chars:
+      trump: {expr: {eyes: wide, brows: worried, mouth: frown}}
+    cam: {target: trump, frame: xclose, yaw: 0}
+    move: push
+    pause: 0.35
+
+  - say: "Ze hangt op."
+    scene: bureau
+    chars:
+      trump: {expr: {eyes: open, brows: worried, mouth: frown, tranen: true}}
+      melania: {pos: [0.75, 0.9], pose: idle, expr: smug}
+    cam: {target: [0.2, 0.6, 1.3], dist: 2.8, pitch: 3, yaw: 0}
+    move: pull
+    sfx: ["hangup*0.4@op"]
+
+  - say: "Drie uur 's nachts. De telefoon."
+    set: thuis_nacht
+    light: night
+    props:
+      - {type: clock, pos: [0, 1.4, 1.6], scale: 1.6, time: "03:00"}
+    cam: {target: [0, 1.4, 1.6], dist: 2.5, pitch: 0, yaw: 0}
+    move: push
+    then:
+      - at: De
+        props:
+          - {type: bed, pos: [0, 0.4, 0]}
+        chars:
+          zusje: {pos: [0, 0.9, 0.42], sit: true, pose: phone, hold: {type: phone, glow: 6}, expr: hungover}
+        cam: {target: zusje, frame: bust, dist: 2.3, yaw: 0}
+    sfx: ["ring*0.4@nachts"]
+
+  - say: "En? Ken je haar NU?"
+    stem: trump
+    set: paleis
+    light: night
+    chars:
+      trump: {pos: [0, 0], pose: phone, hold: {type: hoorn, scale: 0.8}, hat: santa, expr: nervous}
+      melania: {pos: [0.72, 0.75], pose: cross, expr: furious}
+    talk: {who: trump, mouth: o}
+    cam: {target: [0.2, 0.1, 1.35], dist: 2.4, pitch: 2, yaw: 0}
+    move: push
+
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    set: thuis_nacht
+    light: night
+    props:
+      - {type: bed, pos: [0, 0.4, 0]}
+    chars:
+      zusje: {pos: [0, 0.9, 0.42], sit: true, pose: phone, hold: {type: phone, glow: 6}, expr: deadpan}
+    cam: {target: zusje, frame: face, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        scene: bureau
+        cam: {target: [0, 0.6, 1.4], dist: 2.6, pitch: 3, yaw: 0}

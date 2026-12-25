@@ -412,6 +412,27 @@ def text_badge(text, size=58, pad=26):
     return im
 
 
+def draw_hud(fr, text, t, live=None):
+    """Beeld door de slimme bril: groene hoeken, REC-lampje en een label (regels met \\n). live = aantal kijkers."""
+    d = ImageDraw.Draw(fr)
+    g = (90, 255, 150)
+    x0, y0, x1, y1, n = 70, 330, W - 70, 1210, 110
+    for (x, y, sx, sy) in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+        d.line((x, y, x + sx * n, y), fill=g, width=9)
+        d.line((x, y, x, y + sy * n), fill=g, width=9)
+    f = ImageFont.truetype(FONT_UI, 44)
+    if int(t * 2) % 2 == 0:
+        d.ellipse((x0 + 32, y0 + 34, x0 + 68, y0 + 70), fill=(255, 45, 45))
+    d.text((x0 + 84, y0 + 24), f"LIVE  {live}" if live else "REC", font=f, fill=(255, 255, 255), stroke_width=3, stroke_fill=(10, 20, 15))
+    f = ImageFont.truetype(FONT_UI, 54)
+    y = y0 + 105
+    for line in [l for l in text.split("\n") if l]:
+        w = f.getlength(line)
+        d.rectangle((x0 + 28, y, x0 + 28 + w + 36, y + 76), fill=(8, 30, 18))
+        d.text((x0 + 46, y + 4), line, font=f, fill=g)
+        y += 88
+
+
 def pop_text(text, size=190, color=YELLOW, angle=-8):
     f = ImageFont.truetype(FONT_CAP, size)
     tw = f.getlength(text)
@@ -637,6 +658,8 @@ def compose(ep, shots, total, audio_path, env, out_path):
             # knipperend gekleurd licht (alarm, politie, disco)
             a = 0.12 + 0.2 * (0.5 + 0.5 * math.sin(2 * math.pi * s.raw.get("tint_hz", 3) * t))
             fr = Image.blend(fr, Image.new("RGB", (W, H), s.raw["tint"]), a)
+        if s.raw.get("hud"):
+            draw_hud(fr, str(s.raw["hud"]), t, s.raw.get("hud_live"))
         if s.pop_img is not None and t >= s.tt["pop"]:
             dt = t - s.tt["pop"]
             sc = 0.6 + 0.55 * ease(dt / 0.08) - 0.15 * ease((dt - 0.08) / 0.1)

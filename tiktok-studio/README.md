@@ -180,6 +180,7 @@ Handige extra's:
   = een echt plaatje, bv. een beeld uit de video zelf, met `foto_y` (0-1) voor welk stuk je ziet), "Gelezen", typ-puntjes,
   tekst in het invoerveld). Werkt ook met `then:`. Wordt het plaatje later vervangen, dan tekent de chat zichzelf opnieuw. `{info: "Papa heeft de groep verlaten"}` = grijze
   systeemregel in het midden.
+- `hud: "OMA\nADVOCAATJE NR. 7"`: beeld door de slimme bril (groene hoeken, REC, label per regel); `hud_live: "41.382 KIJKERS"` = live (ep 29).
 - `tint: "#FF1E1E"`: knipperend gekleurd licht over het beeld (alarm, politie, disco).
 - `flash: true`: witte flits bij de overgang naar deze shot.
 
@@ -206,6 +207,13 @@ Kapsel `hair_style: kuif` = hoge geföhnde kuif die over het voorhoofd zwiept (d
 Kapsel `hair_style: stekels` = blond stekelhaar van negen blokjes (Gordon in ep 24).
 Koksbuis: `top_style: kok` = witte dubbele rij zwarte knopen en een staande kraag (Gordon en "chef oma" in ep 24).
 Tranen: `expr: {eyes: closed, brows: worried, mouth: grimace, tranen: true}` = een blauw straaltje onder elk oog.
+Helm: `hat: helm` (`hat_color`, met `skibril: true`). Snowboard onder de voeten: `snowboard_aan: true` (`board_kleur`).
+Drie dikke rugbeschermers om: `beschermers: true` (het beste met `pose: tpose`, ep 25).
+Verkleed als vuurpijl: `vuurpijl: true` met `hat: raket`. Agent: `hat: politie` (ep 27).
+Overvaller: `hat: bivak` met `hair_style: geen` (ep 26). Slimme bril: `slimme_bril: true`, of `live` = rood lampje (ep 29).
+Props uit ep 26-29: `geldzak`, `stoplicht` (`aan`), `hoorn`, `telefoon` (`hoorn: false`), `krant` (`nummer`), `frituurpan`,
+`warmtepomp`, `robot` (`bol: true`), `schuur` (`kapot: true`). `gezinsauto` met `richting: true` = richtingaanwijzer aan; `burst` met `glow: 1.6` = gekleurd vuurwerk.
+Gezinsauto: `les: 1` (lesbord), `deuk: true`, `politie: 1` (strepen en zwaailicht). Prop `sterretje`: los naast de hand zetten met `pos`, dan zie je de vonken goed.
 Gouden ketting: `ketting: true`. Enkelband met groen lampje: `enkelband: true`. Adem in de kou: `adem: true`.
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
@@ -258,6 +266,8 @@ bowl met `soep: "#C8602A"` = een kom soep in plaats van oliebollen.
 tree: `versiering: false` = kale boom zonder ballen en piek, `color` (bv. bruin = dood), `glans: true` = plastic,
 `breed: 0.4` = smal (ingepakt), `net: true` = witte netbanden. Liggend op een autodak: `rot: [0, -90, 0]`.
 In de auto filmen: van voren, `yaw` tussen 84 en 106 (anders zit er een stijl voor het gezicht).
+ziekenhuisbed (hoofdeind aan +y; patiënt `sit: true` op `[x, y + 0.2, 0.24]`; `blanket`), infuus (paal met zakje),
+monitor (hartbewaking voor aan de muur), snowboard (los, plat langs x), stuifsneeuw (`n`, `w`, `seed`).
 `steak` met `eyes: true` kijkt terug.
 `hand` met `grip: thumb` is een duim omhoog.
 
