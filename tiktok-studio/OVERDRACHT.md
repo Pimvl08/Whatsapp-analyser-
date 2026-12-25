@@ -413,6 +413,7 @@ Verder is er na 26 dec nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.
   - Enzo Knol (ep 25): **6.169 views in 24 uur en 54 keer gedeeld**, onze snelste start van de laatste week.
   - Gourmetten 2.453 (50 u), Autorijden 2.011 (71 u), Kerstfoto 1.261 (57 u), Wintersport deel 2 5.462 (94 u, 33x gedeeld).
   - Elon 918 (7 u), Wintersport deel 3 907 (25 u), Trump 833 (34 u): buitenlandse beroemdheden vallen tegen.
+    De gebruiker wil satire over bijvoorbeeld Trump wel blijven maken: koppel het aan actueel nieuws (zie `CLAUDE.md`, Welke onderwerpen).
   - Les: Nederlands nieuws van nu + familie wordt gedeeld. Vandaar ep 27 (vuurwerkverbod) en ep 26 (vervolg op de rijexamen-hit).
   - "Tag degene" levert geen reacties op; stel een vraag met een getal of een kant kiezen.
 - **Profiel op woensdag 23 december, 16:35** (screenshots van de gebruiker; likes/views tussen haakjes):

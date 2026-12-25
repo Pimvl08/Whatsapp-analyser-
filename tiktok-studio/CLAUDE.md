@@ -39,6 +39,19 @@ Maak een video pas als het antwoord op álle vijf vragen **ja** is. Anders eerst
 Elke video begint met **"Het is weer zover."** op een zuchttoon (`[sighs heavily]`, en `aanloop: 1.0` op de
 eerste shot). Feedback op ep 12 (groene piste, eerste versie): "saai en niet leuk om af te kijken".
 
+## Welke onderwerpen (van de gebruiker, 25 december 2026: onthouden)
+
+1. **Recente, bekende gebeurtenissen doen het erg goed.** Check bij elk nieuw idee eerst wat er nu in het nieuws is.
+2. **Interessante video's doen het erg goed, omdat mensen iets willen leren.** Stop in elke video één of meer echte
+   feiten die de kijker nog niet wist. Zoek ze op en controleer ze; verzin niets.
+3. **Video's die iemand belachelijk maken die veel mensen niet leuk vinden (zoals Trump) doen het goed.** Alleen
+   publieke figuren, als duidelijke karikatuur, over wat ze in het openbaar doen of zeggen. Geen gewone mensen,
+   geen slachtoffers, niets over privézaken, en nooit hun stem nadoen.
+
+Het sterkst is een combinatie: nieuws van nu + een echt feit + jouw familie of een bekende kop.
+Eigen cijfers erbij (25 dec): Enzo Knol 6.169 views in 24 uur, Trump 833 na 34 uur, Elon 918 na 7 uur. Koppel een
+Trump-video dus aan iets wat hij die week echt deed, en kijk of dat beter loopt.
+
 ## Verhalen
 
 - Kettingzinnen met komma's, losse klapwoorden ("Tering.", "Bijna."), "fucking"/"tering" als kruiding,
