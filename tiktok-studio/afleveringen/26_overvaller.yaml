@@ -77,7 +77,7 @@ shots:
     move: push
     pop: "POGING 5"
     pop_at: vijfde
-    pop_y: 0.24
+    pop_y: 0.31
 
   - say: "De helft van Nederland zakt de eerste keer."
     set: examen
