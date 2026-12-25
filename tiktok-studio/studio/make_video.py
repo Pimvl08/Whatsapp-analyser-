@@ -262,6 +262,13 @@ def align_words(say, words, t0):
         out.append({"w": disp, "t": t0 + w["t"], "d": w["d"], "brk": bool(p)})
         if is_last_part:
             j = k + 1
+    # 's nachts, 't, 'n: apostrof terug en aan het volgende woord vast, anders staat er een losse "S" in beeld
+    i = 0
+    while i < len(out) - 1:
+        if out[i]["w"].lower() in ("s", "t", "n") and re.search(r"['’]" + out[i]["w"] + r"\s", say, re.I):
+            a, b = out[i], out.pop(i + 1)
+            out[i] = dict(b, w="'" + a["w"] + " " + b["w"], t=a["t"], d=b["t"] + b["d"] - a["t"])
+        i += 1
     return out
 
 
