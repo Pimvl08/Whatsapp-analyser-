@@ -49,8 +49,9 @@ eerste shot). Feedback op ep 12 (groene piste, eerste versie): "saai en niet leu
    geen slachtoffers, niets over privézaken, en nooit hun stem nadoen.
 
 Het sterkst is een combinatie: nieuws van nu + een echt feit + jouw familie of een bekende kop.
-Eigen cijfers erbij (25 dec): Enzo Knol 6.169 views in 24 uur, Trump 833 na 34 uur, Elon 918 na 7 uur. Koppel een
-Trump-video dus aan iets wat hij die week echt deed, en kijk of dat beter loopt.
+Eigen cijfers (25 dec): Enzo Knol 6.169 views in 24 uur, Trump (ep 21) 833 na 34 uur. **Oordeel van de gebruiker: de
+Trump-video was saai, daarom liep hij niet.** Het lag dus aan het verhaal en niet aan Trump als onderwerp. Een bekende
+kop is nooit genoeg: het verhaal moet zelf spannend zijn (checklist hierboven), over iets wat die week echt gebeurde.
 
 ## Verhalen
 
