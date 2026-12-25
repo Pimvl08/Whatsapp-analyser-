@@ -341,13 +341,15 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 23 | `23_elon` | "Kerst met Elon Musk" (satire, op verzoek van de gebruiker): eerste kerstdag, je vader heeft Elon Musk uitgenodigd voor zijn netwerk; hij koopt het kerstdiner voor 44 miljard, kerst heet voortaan X ("X-mas! Snap je?"), de hond, je zusje en oma ook; de kalkoen gaat met een raket naar Mars ("De eerste kalkoen op MARS!"), de raket ontploft boven de tuin ("Dat is een SUCCES! We hebben heel veel geleerd!"), het regent kalkoen; om tien uur ontslaat hij de halve familie, jij mag blijven als je tachtig uur per week afwast. Opent met de kalkoenregen. 39 s (Rachid 1,12x, Sebastiaan) | klaar, post vr 25 dec 12:30 |
 | 24 | `24_gordon` | "Kerstdiner met Gordon Ramsay" (satire, op verzoek van de gebruiker): je moeder heeft drie dagen gekookt, Gordon belt aan; de soep is koud ("Ik heb er DRIE dagen aan gewerkt!" "Dat PROEF ik!"), de kalkoen is rauw, leeft nog, staat op en loopt weg; twee boterhammen tegen het hoofd van je vader ("Wat ben jij?" "Een... idiote tosti."); hij huilt van geluk om oma's stoofpeertjes ("Dit is het BESTE wat ik ooit heb gegeten!"): ze komen uit een pot van de supermarkt. Volgend jaar kookt oma. Opent met de idiote tosti. 42 s (Rachid 1,12x, John, Julia, Ridge) | klaar, post vr 25 dec rond 17:30 |
 | 25 | `25_enzo` | "Wintersport na Enzo Knol" (op verzoek van de gebruiker): je moeder ziet het nieuws over zijn snowboardongeluk (3 rugwervels, nekwervel, borstbeen; 4 uur geopereerd in Innsbruck; na een week weer thuis) en laat jou alleen gaan met drie rugbeschermers om. Feiten uit het nieuws, geen stem van Enzo, de grap ligt bij de familie. Opent met een kleuter die boven op jou staat. 45 s (Rachid 1,12x, Julia, Ridge) | klaar, post za 26 dec 12:30 |
+| 26 | `26_examen_moeder` | "Rijexamen met je moeder", vervolg op ep 10: je moeder zit met broodjes achterin ("Ik heb BETAALD!"), Gerard draagt nog zijn nekkraag, je gaat links op de rotonde, je moeder doet het fileparkeren voor en ramt de nieuwe auto van Gerard. Zij is gezakt, jij geslaagd. Slot: haar eerste rijexamen, jij achterin met broodjes | 45 s |
+| 27 | `27_vuurwerkverbod` | "Oud en nieuw zonder vuurwerk": eerste jaar met het vuurwerkverbod, je vader maakt zijn eigen show en jij bent de vuurpijl. Niemand klapt. Oma laat een oliebol vallen: enorme klap, de straat juicht, de politie neemt de oliebollen en oma mee | 45 s |
 
 Views zoals ze op 21 december in het profielraster stonden (nieuwere cijfers in §7). Ep 1, 2 en 4 vielen buiten de
 screenshot. Volgens de gebruiker staat op 21 december alles online behalve Legendarisch. Ep 17-24 zijn daarna
 gemaakt, steeds voor de volgende dag (één video rond 12:30 en één rond 17:30-19:30).
 De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan voordat je het schema aanpast.
 
-**Postschema dat nu klaarstaat** (stand 24 december):
+**Postschema dat nu klaarstaat** (stand 25 december; ep 21-25 staan al online):
 
 | Wanneer | Video |
 |---|---|
@@ -355,10 +357,11 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 | do 24 dec rond 17:30 | ep 21 Kerstavond met Trump |
 | vr 25 dec 12:30 | ep 23 Kerst met Elon Musk |
 | vr 25 dec rond 17:30 | ep 24 Kerstdiner met Gordon Ramsay |
-| za 26 dec 12:30 | ep 25 Wintersport na Enzo Knol |
+| za 26 dec 12:30 | ep 26 Rijexamen met je moeder |
+| di 29 dec rond 17:30 | ep 27 Oud en nieuw zonder vuurwerk |
 | do 31 dec 12:30 | ep 14 Legendarisch (versie 3), de enige oudere die nog niet online staat |
 
-Vanaf zo 27 dec is er nog niets gemaakt (behalve ep 14). Ideeën staan in §8 en in `GROEIPLAN.md`.
+Verder is er na 26 dec nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
 
@@ -406,6 +409,12 @@ Vanaf zo 27 dec is er nog niets gemaakt (behalve ep 14). Ideeën staan in §8 en
     (bleef op ~16 hangen). Gevraagd om verkeersbronnen ("Voor jou") en de accountstatus te checken, en de video
     niet te verwijderen.
   - **Na een dag (23 dec): 902 views.** De trage start zei dus niks. Beoordeel een video pas na 24-48 uur.
+- **Meting vrijdag 25 december, 18:21** (openbare TikTok-pagina's): 130 volgers, 6.466 likes.
+  - Enzo Knol (ep 25): **6.169 views in 24 uur en 54 keer gedeeld**, onze snelste start van de laatste week.
+  - Gourmetten 2.453 (50 u), Autorijden 2.011 (71 u), Kerstfoto 1.261 (57 u), Wintersport deel 2 5.462 (94 u, 33x gedeeld).
+  - Elon 918 (7 u), Wintersport deel 3 907 (25 u), Trump 833 (34 u): buitenlandse beroemdheden vallen tegen.
+  - Les: Nederlands nieuws van nu + familie wordt gedeeld. Vandaar ep 27 (vuurwerkverbod) en ep 26 (vervolg op de rijexamen-hit).
+  - "Tag degene" levert geen reacties op; stel een vraag met een getal of een kant kiezen.
 - **Profiel op woensdag 23 december, 16:35** (screenshots van de gebruiker; likes/views tussen haakjes):
 
   | Video | Online | Views | Likes | Reacties | Opgeslagen |

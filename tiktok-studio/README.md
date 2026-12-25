@@ -208,6 +208,8 @@ Koksbuis: `top_style: kok` = witte dubbele rij zwarte knopen en een staande kraa
 Tranen: `expr: {eyes: closed, brows: worried, mouth: grimace, tranen: true}` = een blauw straaltje onder elk oog.
 Helm: `hat: helm` (`hat_color`, met `skibril: true`). Snowboard onder de voeten: `snowboard_aan: true` (`board_kleur`).
 Drie dikke rugbeschermers om: `beschermers: true` (het beste met `pose: tpose`, ep 25).
+Verkleed als vuurpijl: `vuurpijl: true` met `hat: raket`. Agent: `hat: politie` (ep 27).
+Gezinsauto: `les: 1` (lesbord), `deuk: true`, `politie: 1` (strepen en zwaailicht). Prop `sterretje`: los naast de hand zetten met `pos`, dan zie je de vonken goed.
 Gouden ketting: `ketting: true`. Enkelband met groen lampje: `enkelband: true`. Adem in de kou: `adem: true`.
 
 **Props:** wine, beer, table, chair, plate, candle, gourmet, pan, steak, smoke_alarm, smoke, gift, sock,
