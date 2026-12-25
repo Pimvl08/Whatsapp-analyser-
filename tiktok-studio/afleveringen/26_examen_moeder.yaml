@@ -23,12 +23,17 @@ sets:
   weg: {type: road}
   rotonde: {type: road, rotonde: true, R: 4.5}
 
+broodjes: &broodjes  # op schoot, achterin de auto
+  - {type: broodje, pos: [-0.62, 0.24, 0.69], scale: 2.0, beleg: kaas}
+  - {type: broodje, pos: [-0.62, 0, 0.69], scale: 2.0, beleg: kaas}
+  - {type: broodje, pos: [-0.62, -0.24, 0.69], scale: 2.0, beleg: kaas}
+
 scenes:
   voorin:            # jij rijdt, Gerard ernaast
     set: weg
     light: day
     props:
-      - {type: gezinsauto, pos: [0, 0, 0], color: "#EEF1F4", les: true, bagage: false, binnenlicht: 22}
+      - {type: gezinsauto, pos: [0, 0, 0], color: "#EEF1F4", les: 1, bagage: false, binnenlicht: 22}
     chars:
       jij: {pos: [-0.15, 0.32, 0], rot: 90, sit: true, pose: push, expr: nervous}
       gerard: {pos: [-0.15, -0.32, 0], rot: 90, sit: true, pose: hold, hold: {type: klembord, scale: 0.5}, expr: deadpan}
@@ -36,41 +41,41 @@ scenes:
     set: weg
     light: day
     props:
-      - {type: gezinsauto, pos: [0, 0, 0], color: "#EEF1F4", les: true, bagage: false, voorstoelen: false, binnenlicht: 26}
+      - {type: gezinsauto, pos: [0, 0, 0], color: "#EEF1F4", les: 1, bagage: false, voorstoelen: false, binnenlicht: 13}
     chars:
       moeder: {pos: [-1.2, 0, 0], rot: 90, sit: true, pose: idle, expr: angry}
   mama_rijdt:        # je moeder achter het stuur, Gerard ernaast
     set: weg
     light: day
     props:
-      - {type: gezinsauto, pos: [0, 0, 0], color: "#EEF1F4", les: true, bagage: false, binnenlicht: 22}
+      - {type: gezinsauto, pos: [0, 0, 0], color: "#EEF1F4", les: 1, bagage: false, binnenlicht: 22}
     chars:
       moeder: {pos: [-0.15, 0.32, 0], rot: 90, sit: true, pose: push, expr: determined}
-      gerard: {pos: [-0.15, -0.32, 0], rot: 90, sit: true, pose: panic, expr: scared}
+      gerard: {pos: [-0.15, -0.32, 0], rot: 90, sit: true, pose: push, expr: scared}
   jij_achter:        # jij op de achterbank
     set: weg
     light: day
     props:
-      - {type: gezinsauto, pos: [0, 0, 0], color: "#EEF1F4", les: true, bagage: false, voorstoelen: false, binnenlicht: 26}
+      - {type: gezinsauto, pos: [0, 0, 0], color: "#EEF1F4", les: 1, bagage: false, voorstoelen: false, binnenlicht: 13}
     chars:
       jij: {pos: [-1.2, 0, 0], rot: 90, sit: true, pose: idle, expr: deadpan}
   parkeer:           # voor het examencentrum
     set: examen
     light: day
     props:
-      - {type: gezinsauto, pos: [-1.2, 1.2, 0], color: "#EEF1F4", les: true, bagage: false}
+      - {type: gezinsauto, pos: [-1.2, 1.2, 0], color: "#EEF1F4", les: 1, bagage: false}
   file:              # het parkeervak, met de nieuwe auto van Gerard
     set: weg
     light: day
     props:
       - {type: auto, pos: [3.6, -1.0, 0], color: "#D8202A", sport: true}
       - {type: auto, pos: [-3.6, -1.0, 0], color: "#56697E"}
-      - {type: gezinsauto, pos: [0.4, 0.95, 0], color: "#EEF1F4", les: true, bagage: false}
+      - {type: gezinsauto, pos: [0.4, 0.95, 0], color: "#EEF1F4", les: 1, bagage: false}
   klap:              # de lesauto in de auto van Gerard
     set: weg
     light: day
     props:
-      - {type: gezinsauto, pos: [-0.3, -0.95, 0], color: "#EEF1F4", les: true, bagage: false, deuk: true}
+      - {type: gezinsauto, pos: [-0.3, -0.95, 0], color: "#EEF1F4", les: 1, bagage: false, deuk: true}
       - {type: auto, pos: [2.6, -1.0, 0], rot: [0, 0, 187], color: "#D8202A", sport: true, deuk: true}
       - {type: smoke, pos: [1.2, -1.0, 0.9], size: 0.7, n: 8, color: "#6A6E76"}
 
@@ -87,8 +92,9 @@ shots:
       - at: zover
         scene: jij_achter
         chars:
-          jij: {pos: [-1.2, 0, 0], rot: 90, sit: true, pose: hold, hold: {type: broodje, scale: 1.0}, expr: deadpan}
-        cam: {target: [-1.2, 0, 1.25], dist: 1.9, pitch: 2, yaw: 90}
+          jij: {pos: [-1.2, 0, 0], rot: 90, sit: true, pose: idle, expr: deadpan}
+        extra_props: *broodjes
+        cam: {target: [-1.2, 0, 1.12], dist: 2.2, pitch: 8, yaw: 90}
     sfx: ["toeter*0.7@Het"]
 
   - say: "Je vijfde rijexamen."
@@ -110,8 +116,9 @@ shots:
     then:
       - at: Met
         chars:
-          moeder: {pose: arms_up, hold: {type: broodje, scale: 1.0}, expr: happy}
-        cam: {target: [-1.2, 0, 1.3], dist: 2.0, pitch: 2, yaw: 86}
+          moeder: {pose: arms_up, expr: happy}
+        extra_props: *broodjes
+        cam: {target: [-1.2, 0, 1.15], dist: 2.2, pitch: 8, yaw: 88}
     sfx: ["ding@broodjes"]
 
   - say: "Ik ga MEE! Ik heb BETAALD!"
@@ -148,8 +155,8 @@ shots:
     set: rotonde
     light: day
     props:
-      - {type: gezinsauto, pos: [0, -9.5, 0], rot: [0, 0, 90], color: "#EEF1F4", les: true, bagage: false}
-    cam: {target: [0, -4.0, 0.6], dist: 13, pitch: 34, yaw: -14}
+      - {type: gezinsauto, pos: [0, -9.5, 0], rot: [0, 0, 90], color: "#EEF1F4", les: 1, bagage: false}
+    cam: {target: [0.3, -5.0, 0.6], dist: 15.5, pitch: 36, yaw: -10}
     move: push
 
   - say: "Nee joh, RECHTS! Dat is sneller!"
@@ -171,7 +178,7 @@ shots:
     set: rotonde
     light: day
     props:
-      - {type: gezinsauto, pos: [-3.25, -3.25, 0], rot: [0, 0, 135], color: "#EEF1F4", les: true, bagage: false}
+      - {type: gezinsauto, pos: [-3.25, -3.25, 0], rot: [0, 0, 135], color: "#EEF1F4", les: 1, bagage: false}
       - {type: auto, pos: [-4.6, 1.2, 0], rot: [0, 0, 255], color: "#2E8C4F"}
     cam: {target: [-2.8, -1.4, 0.4], dist: 11.5, pitch: 46, yaw: -10}
     move: push
@@ -208,7 +215,7 @@ shots:
   # ---------------------------------------------------------------- fileparkeren
   - say: "Dan moet je fileparkeren."
     scene: file
-    cam: {target: [0.6, -0.3, 0.5], dist: 11, pitch: 42, yaw: -8}
+    cam: {target: [0.6, -0.2, 0.5], dist: 11.5, pitch: 36, yaw: 68}
     move: push
 
   - say: "Ga maar opzij! Ik doe het wel even VOOR!"
@@ -240,9 +247,9 @@ shots:
     scene: file
     props:
       - {type: auto, pos: [3.4, -1.0, 0], color: "#D8202A", sport: true}
-      - {type: gezinsauto, pos: [-0.6, -0.6, 0], rot: [0, 0, -8], color: "#EEF1F4", les: true, bagage: false}
+      - {type: gezinsauto, pos: [-0.6, -0.6, 0], rot: [0, 0, -8], color: "#EEF1F4", les: 1, bagage: false}
       - {type: speedlines, pos: [-3.4, -0.6, 0.2], n: 16}
-    cam: {target: [1.0, -0.9, 0.7], dist: 7.0, pitch: 12, yaw: -14}
+    cam: {target: [1.2, -0.9, 0.7], dist: 9.0, pitch: 14, yaw: 38}
     move: push
     then:
       - at: auto
@@ -257,8 +264,8 @@ shots:
   - say: "De nieuwe."
     scene: klap
     chars:
-      gerard: {pos: [1.9, -2.3], rot: 10, pose: idle, expr: {eyes: wide, brows: worried, mouth: frown}}
-    cam: {target: [1.8, -1.6, 0.95], dist: 4.4, pitch: 5, yaw: 4}
+      gerard: {pos: [1.25, -2.3], rot: 10, pose: idle, expr: {eyes: wide, brows: worried, mouth: frown}}
+    cam: {target: [1.95, -1.6, 0.95], dist: 5.0, pitch: 5, yaw: 4}
     move: push
     pop: "3 DAGEN OUD"
     pop_at: nieuwe
@@ -279,7 +286,7 @@ shots:
       jij: {pos: [-0.35, -2.5], rot: 10, pose: idle, expr: sad}
       moeder: {pos: [1.35, -2.5], rot: -10, pose: hold, hold: {type: broodje, scale: 1.0}, expr: smug}
     talk: {who: gerard, mouth: line}
-    cam: {target: [0.5, -2.5, 1.0], dist: 4.4, pitch: 5, yaw: 0}
+    cam: {target: [0.5, -2.5, 1.0], dist: 5.4, pitch: 5, yaw: 0}
     move: push
     sfx: ["thud@gezakt"]
 
@@ -323,15 +330,15 @@ shots:
     set: examen
     light: day
     props:
-      - {type: gezinsauto, pos: [-1.2, 1.2, 0], color: "#EEF1F4", les: true, bagage: false, deuk: true}
-    cam: {target: [0, 3.0, 2.0], dist: 7.5, pitch: 4, yaw: -6}
+      - {type: gezinsauto, pos: [-1.2, 1.2, 0], color: "#EEF1F4", les: 1, bagage: false, deuk: true}
+    cam: {target: [-0.5, 2.0, 1.7], dist: 9.0, pitch: 5, yaw: -4}
     move: push
     sfx: ["ding@dinsdag"]
 
   - say: "Het eerste rijexamen."
     scene: parkeer
     props:
-      - {type: gezinsauto, pos: [-1.2, 1.2, 0], color: "#EEF1F4", les: true, bagage: false, deuk: true}
+      - {type: gezinsauto, pos: [-1.2, 1.2, 0], color: "#EEF1F4", les: 1, bagage: false, deuk: true}
     chars:
       gerard: {pos: [0.3, -0.4], pose: hold, hold: {type: klembord, scale: 0.55}, expr: {eyes: closed, brows: worried, mouth: line}}
     cam: {target: gerard, frame: bust, pitch: 2, yaw: 8}
@@ -357,8 +364,9 @@ shots:
     then:
       - at: Met
         chars:
-          jij: {pose: arms_up, hold: {type: broodje, scale: 1.0}, expr: happy}
-        cam: {target: [-1.2, 0, 1.3], dist: 2.0, pitch: 2, yaw: 86}
+          jij: {pose: arms_up, expr: happy}
+        extra_props: *broodjes
+        cam: {target: [-1.2, 0, 1.15], dist: 2.2, pitch: 8, yaw: 88}
 
   - say: "Het is weer zover."
     aanloop: 0.9
@@ -371,5 +379,6 @@ shots:
       - at: zover
         scene: jij_achter
         chars:
-          jij: {pos: [-1.2, 0, 0], rot: 90, sit: true, pose: hold, hold: {type: broodje, scale: 1.0}, expr: deadpan}
-        cam: {target: [-1.2, 0, 1.25], dist: 1.9, pitch: 2, yaw: 90}
+          jij: {pos: [-1.2, 0, 0], rot: 90, sit: true, pose: idle, expr: deadpan}
+        extra_props: *broodjes
+        cam: {target: [-1.2, 0, 1.12], dist: 2.2, pitch: 8, yaw: 90}

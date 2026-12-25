@@ -1299,16 +1299,15 @@ def prop(kind, q, parent=None):
         for x in (-0.35, -1.6):  # dakdragers
             box((0.06, W - 0.1, 0.05), (x, 0, 1.9), "#2A2A30", 0.2, root, name="dakdrager")
         if q.get("les"):  # lesbord op het dak (ep 26: lesauto met achterbank)
-            box((0.16, 0.62, 0.3), (-0.3, 0, 2.05), "#1E5BB8", 0.2, root, name="lesbord")
-            box((0.62, 0.16, 0.3), (-0.3, 0, 2.05), "#1E5BB8", 0.2, root, name="lesbord")
-            text3d("LES", 0.19, (-0.3, -0.09, 1.98), "#FFFFFF", root, emit=0.5)
-            text3d("LES", 0.19, (-0.21, 0, 1.98), "#FFFFFF", root, rot=(90, 0, 90), emit=0.5)
+            box((0.62, 0.62, 0.32), (0.1, 0, 2.06), "#1E5BB8", 0.12, root, name="lesbord")
+            text3d("LES", 0.22, (0.1, -0.32, 1.99), "#FFFFFF", root, emit=0.5)
+            text3d("LES", 0.22, (0.42, 0, 1.99), "#FFFFFF", root, rot=(90, 0, 90), emit=0.5)
         if q.get("deuk"):  # gekreukte motorkap
             box((0.62, W * 0.92, 0.07), (xf - 0.38, 0.05, top + 0.17), c, 0.2, root, rot=(8, -28, 6), name="kreuk")
         if q.get("politie"):  # blauw-rode strepen, tekst en zwaailicht (ep 27)
             for y in (W / 2, -W / 2):
                 for i in range(9):
-                    box((0.2, 0.03, 0.13), (xr + 0.35 + i * 0.4, y, top - 0.12), "#1E4FB8" if i % 2 else "#D8202A", 0, root, rot=(0, 35, 0), name="streep")
+                    box((0.4, 0.03, 0.1), (xr + 0.3 + i * 0.4, y, top - 0.12), "#1E4FB8" if i % 2 else "#D8202A", 0, root, name="streep")
             text3d("POLITIE", 0.2, (-0.95, -W / 2 - 0.015, top + 0.08), "#1E3F96", root, name="politietekst")
             box((0.3, 1.0, 0.07), (-0.4, 0, 1.92), "#1A1A1E", 0.2, root, name="lichtbalk")
             for y in (0.32, -0.32):
