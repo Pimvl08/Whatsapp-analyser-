@@ -146,8 +146,6 @@ shots:
       gerard: {pos: [0.3, -0.4], pose: hold, hold: {type: klembord, scale: 0.55}, expr: {eyes: half, brows: angry, mouth: line}}
     cam: {target: gerard, frame: face, pitch: 0, yaw: 10}
     move: punch
-    pop: "VORIGE KEER"
-    pop_at: vorige
 
   # ---------------------------------------------------------------- de rotonde
   - say: "Bij de rotonde rechtdoor."
