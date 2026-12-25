@@ -1,0 +1,382 @@
+title: "Oud en nieuw zonder vuurwerk"
+hook: "POV: vuurwerk is verboden\nen je vader heeft een plan"
+# Feit: deze jaarwisseling geldt voor het eerst het landelijke vuurwerkverbod; sterretjes (F1) mogen nog wel.
+# Niemand steekt hier echt vuurwerk af: de klap komt van oma's oliebol.
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/27_vuurwerkverbod/*.txt)
+  verteller: stemmen/27_vuurwerkverbod/verteller.mp3   # Rachid
+  vader: stemmen/27_vuurwerkverbod/vader.mp3           # Ridge
+  oma: stemmen/27_vuurwerkverbod/oma.mp3               # Johanna
+max_stilte: 0.22
+music: sneaky
+music_db: -21
+cover: {shot: 7, variant: 0, text: "Oud en nieuw\nzonder vuurwerk", y: 0.54}
+post: |
+  Oud en nieuw met een vuurwerkverbod 🎆🚫 Vuurwerkverbod: goed of slecht? 👇
+  #vuurwerkverbod #oudennieuw #oliebollen #oma #herkenbaar #fyp
+
+cast:
+  jij: {}
+  raket: {preset: jij, vuurpijl: true, hat: raket, pose: idle, expr: deadpan}
+  vader: {preset: vader, top: "#2F7FD0", top_style: jas, scale: 1.05, hat: muts, hat_color: "#D8202A"}
+  oma: {preset: oma}
+  buurman: {preset: buurman}
+  karin: {preset: karin, top_style: jas}
+  tante: {preset: tante}
+  vriend: {preset: vriend, top_style: jas}
+  agent: {preset: vriend2, top: "#1D2F55", top_style: jas, pants: "#16233F", hat: politie}
+  agente: {preset: vriendin, top: "#1D2F55", top_style: jas, pants: "#16233F", hat: politie}
+
+sets:
+  straat: {type: street_night, lamps: [-4.5, 4.5]}
+  straat_feest:
+    type: street_night
+    lamps: [-4.5, 4.5]
+    bursts:
+      - {pos: [-2.5, 7, 7.5], color: "#FF4D6D", scale: 1.8}
+      - {pos: [2.5, 8, 8], color: "#4DD2FF", scale: 2.0, seed: 3}
+  kamer:
+    type: room
+    wall: "#2E4A6B"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.7
+    lights: true
+    picture: true
+    picture_x: -1.5
+
+scenes:
+  show:              # jij als vuurpijl midden op straat
+    set: straat
+    light: newyear
+    chars:
+      raket: {pos: [0, -0.3]}
+  publiek:           # de buren op de stoep
+    set: straat
+    light: newyear
+    chars:
+      buurman: {pos: [-1.35, 0.6], rot: 6, expr: deadpan}
+      karin: {pos: [-0.45, 0.75], rot: 2, pose: cross, expr: deadpan}
+      vriend: {pos: [0.45, 0.6], rot: -2, expr: deadpan}
+      tante: {pos: [1.35, 0.75], rot: -6, pose: cross, expr: deadpan}
+  thuis:
+    set: kamer
+    light: warm
+  politie:
+    set: straat
+    light: newyear
+    props:
+      - {type: gezinsauto, pos: [0.6, 0.6, 0], color: "#F4F4F4", politie: true, bagage: false}
+
+shots:
+  # ---------------------------------------------------------------- opening: jij als vuurpijl, je vader met een sterretje
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: show
+    chars:
+      vader: {pos: [0.95, -0.35], rot: -50, pose: reach, hold: {type: sterretje}, expr: happy}
+    cam: {target: [0.4, -0.3, 1.05], dist: 3.9, pitch: 4, yaw: -4}
+    move: push
+    sfx: ["fizz@Het"]
+    then:
+      - at: zover
+        cam: {target: [0, -0.3, 1.3], dist: 2.3, pitch: 2, yaw: 0}
+
+  - say: "Oud en nieuw."
+    scene: thuis
+    props:
+      - {type: table, pos: [0, 0.3, 0], w: 1.4, d: 0.8}
+      - {type: bowl, pos: [-0.3, 0.2, 0.81]}
+      - {type: champagne, pos: [0.4, 0.3, 0.81]}
+    chars:
+      jij: {pos: [0, 1.0], pose: idle, expr: smile, hat: party}
+    cam: {target: [0, 0.6, 1.1], dist: 3.5, pitch: 6, yaw: 0}
+    move: push
+    pop: "31 DECEMBER"
+    pop_at: Oud
+
+  - say: "Het eerste jaar met een vuurwerkverbod."
+    set: straat
+    light: newyear
+    props:
+      - {type: rocket, pos: [0, -0.2, 0.55], scale: 1.0, rot: [0, 25, 0]}
+      - {type: sign, pos: [0, -0.6, 0.55], text: "VERBODEN", w: 1.5, h: 0.42, size: 0.24, color: "#D8202A", ink: "#FFFFFF", glow: 0.5, ink_glow: 1.0}
+    cam: {target: [0.15, -0.3, 1.05], dist: 3.6, pitch: 4, yaw: 0}
+    move: push
+    sfx: ["thud@vuurwerkverbod"]
+
+  - say: "Je vader is er kapot van."
+    scene: thuis
+    props:
+      - {type: table, pos: [0, 0.1, 0], w: 1.3, d: 0.7}
+      - {type: candle, pos: [-0.48, 0, 0.81]}
+      - {type: candle, pos: [0.48, 0, 0.81]}
+      - {type: firework_box, pos: [0, 0.05, 0.81], size: [0.42, 0.36, 0.3]}
+    chars:
+      vader: {pos: [0, 0.85], pose: idle, lean: 8, expr: sad}
+    cam: {target: [0, 0.5, 1.15], dist: 3.0, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Dertig jaar TRADITIE!"
+    stem: vader
+    scene: thuis
+    chars:
+      vader: {pos: [0, 0], pose: arms_up, hold: {type: rocket, scale: 0.6}, expr: {eyes: squeeze, brows: worried, mouth: shout}}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: bust, pitch: 2, yaw: 8}
+    move: punch
+    shake: TRADITIE
+    pop: "30 JAAR"
+    pop_at: Dertig
+
+  - say: "Hij mag alleen nog sterretjes."
+    scene: thuis
+    chars:
+      vader: {pos: [0, 0], pose: hold_up, hold: {type: sterretje, r: 0.13}, expr: {eyes: half, brows: worried, mouth: frown}}
+    cam: {target: [0, 0, 1.3], dist: 2.5, pitch: 2, yaw: -6}
+    move: push
+    sfx: ["fizz*0.7@sterretjes"]
+
+  - say: "Dus maakt hij zijn eigen show."
+    scene: thuis
+    chars:
+      vader: {pos: [0, 0], pose: hips, expr: smug}
+    cam: {target: vader, frame: face, pitch: 0, yaw: 6}
+    move: punch
+
+  - say: "Jij bent de vuurpijl."
+    scene: show
+    cam: {target: [0, -0.3, 1.0], dist: 3.6, pitch: 3, yaw: 0}
+    move: push
+    sfx: ["ding@vuurpijl"]
+    then:
+      - at: vuurpijl
+        cam: {target: [0, -0.3, 1.3], dist: 2.2, pitch: 1, yaw: 10}
+
+  # ---------------------------------------------------------------- twaalf uur
+  - say: "Twaalf uur. De hele straat staat buiten."
+    set: kamer
+    light: warm
+    props:
+      - {type: clock, pos: [0, 1.6, 1.8], scale: 1.8, time: "00:00"}
+    cam: {target: [0, 1.6, 1.8], dist: 2.6, pitch: 0, yaw: 0}
+    move: push
+    sfx: ["bell@Twaalf"]
+    then:
+      - at: De
+        scene: publiek
+        chars:
+          buurman: {pos: [-1.35, 0.6], rot: 6, expr: smile}
+          karin: {pos: [-0.45, 0.75], rot: 2, pose: idle, expr: smile}
+          vriend: {pos: [0.45, 0.6], rot: -2, expr: smile}
+          tante: {pos: [1.35, 0.75], rot: -6, pose: idle, expr: smile}
+        cam: {target: [0, 0.6, 1.05], dist: 5.2, pitch: 4, yaw: 0}
+
+  - say: "Drie! Twee! Eén! BOEM!"
+    stem: vader
+    scene: show
+    chars:
+      raket: {pos: [-0.6, 0.2], expr: nervous}
+      vader: {pos: [0.45, -0.4], pose: point, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [0, -0.1, 1.05], dist: 3.9, pitch: 3, yaw: 0}
+    move: push
+    then:
+      - at: Twee
+        chars:
+          raket: {pos: [-0.6, 0.2], expr: scared}
+          vader: {pos: [0.45, -0.4], pose: hold_up, hold: {type: sterretje}, expr: happy}
+        cam: {target: [0.45, -0.4, 1.25], dist: 2.6, pitch: 2, yaw: 6}
+      - at: BOEM
+        chars:
+          raket: null
+          vader: {pos: [0.0, -0.4], pose: arms_up, expr: {eyes: happy, brows: raised, mouth: shout}}
+        cam: {target: [0.0, -0.4, 1.25], dist: 2.4, pitch: -2, yaw: 0}
+    shake: BOEM
+    pause: 0.25
+
+  - say: "Hij roept het zelf."
+    scene: publiek
+    cam: {target: [-0.45, 0.7, 1.2], dist: 3.3, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Jij rent een rondje om de lantaarnpaal."
+    scene: show
+    props:
+      - {type: lamp_post, pos: [0, 0.2, 0]}
+      - {type: speedlines, pos: [1.2, -0.4, 0.3], n: 12}
+    chars:
+      raket: {pos: [-0.75, -0.4], rot: -70, pose: arms_up, lean: 14, expr: determined}
+    cam: {target: [0, 0, 1.15], dist: 4.6, pitch: 7, yaw: 0}
+    move: push
+    then:
+      - at: rondje
+        props:
+          - {type: lamp_post, pos: [0, 0.2, 0]}
+        chars:
+          raket: {pos: [0.75, -0.3], rot: -115, pose: arms_up, lean: 14, expr: {eyes: squeeze, brows: worried, mouth: grimace}}
+      - at: lantaarnpaal
+        props:
+          - {type: lamp_post, pos: [0, 0.2, 0]}
+        chars:
+          raket: {pos: [-0.35, 0.85], rot: 80, pose: arms_up, lean: 14, expr: pain}
+    sfx: ["whoosh@rent", "whoosh@rondje", "whoosh@lantaarnpaal"]
+
+  - say: "Niemand klapt."
+    scene: publiek
+    props:
+      - {type: tumbleweed, pos: [0.2, -0.7, 0]}
+    cam: {target: [0, 0.4, 0.95], dist: 5.2, pitch: 4, yaw: 0}
+    move: push
+
+  # ---------------------------------------------------------------- oma
+  - say: "Dan komt oma met haar oliebollen."
+    scene: show
+    chars:
+      raket: null
+      oma: {pos: [0, -0.4], pose: push, expr: happy}
+    props:
+      - {type: bowl, pos: [0, -0.92, 0.72], n: 9}
+    cam: {target: [0, -0.5, 1.0], dist: 3.1, pitch: 9, yaw: -10}
+    move: push
+
+  - say: "Ze laat er eentje vallen."
+    scene: show
+    chars:
+      raket: null
+      oma: {pos: [0, 0.1], pose: push, expr: shocked}
+    props:
+      - {type: bowl, pos: [0, -0.42, 0.72], n: 8}
+      - {type: oliebol, pos: [0.45, -0.7, 0.45], scale: 1.3}
+    cam: {target: [0.15, -0.3, 0.85], dist: 3.2, pitch: 6, yaw: 0}
+    move: push
+    pause: 1.0
+    then:
+      - at: vallen
+        chars:
+          raket: null
+          oma: null
+        props:
+          - {type: oliebol, pos: [0, -0.7, 0.02], scale: 2.0}
+        cam: {target: [0, -0.7, 0.2], dist: 1.8, pitch: 12, yaw: 0}
+      - at: 1.35
+        set: straat_feest
+        chars:
+          raket: null
+          oma: null
+        props:
+          - {type: burst, pos: [0, -0.2, 1.3], scale: 1.6, color: "#FFB347"}
+          - {type: burst, pos: [-0.9, 0.3, 2.3], scale: 1.1, color: "#FF4D6D", seed: 3}
+          - {type: burst, pos: [1.0, 0.3, 2.4], scale: 1.2, color: "#4DD2FF", seed: 5}
+          - {type: sparks, pos: [0, -0.6, 0.6], radius: 1.3, n: 70}
+          - {type: smoke, pos: [0, 0, 0.3], size: 1.3, n: 12, color: "#6A6E76"}
+        cam: {target: [0, 0, 1.6], dist: 6.5, pitch: 2, yaw: 0}
+    shake: 1.35
+    sfx: ["whoosh*0.7@laat", "boom@1.35", "firework@1.5"]
+
+  - say: "Tering."
+    scene: show
+    set: straat_feest
+    props:
+      - {type: smoke, pos: [-0.6, 0.4, 0.2], size: 0.9, n: 8, color: "#6A6E76"}
+    chars:
+      raket: {expr: shocked}
+    cam: {target: [0, -0.3, 1.28], dist: 2.1, pitch: 1, yaw: 0}
+    move: punch
+
+  - say: "De hele straat juicht."
+    scene: publiek
+    set: straat_feest
+    props:
+      - {type: confetti, pos: [0, 0.2, 0]}
+    chars:
+      buurman: {pose: arms_up, expr: happy}
+      karin: {pose: arms_up, expr: happy}
+      vriend: {pose: arms_up, expr: happy}
+      tante: {pose: arms_up, expr: happy}
+    cam: {target: [0, 0.6, 1.35], dist: 5.4, pitch: -1, yaw: 0}
+    move: punch
+    sfx: ["juich@juicht"]
+
+  # ---------------------------------------------------------------- de politie
+  - say: "Dan komt de politie."
+    scene: politie
+    chars:
+      agent: {pos: [-0.75, -0.75], rot: 10, pose: hips, expr: determined}
+      agente: {pos: [0.75, -0.75], rot: -10, pose: cross, expr: deadpan}
+    cam: {target: [0, 0, 1.15], dist: 5.0, pitch: 5, yaw: 0}
+    move: push
+    sfx: ["alarm*0.6@Dan"]
+
+  - say: "Ze zoeken zwaar vuurwerk."
+    scene: politie
+    chars:
+      raket: {pos: [-0.4, -0.7], rot: 0, pose: arms_up, expr: scared}
+      agent: {pos: [0.55, -0.75], rot: -55, pose: thinking, expr: {eyes: squint, brows: angry, mouth: line}}
+    cam: {target: [0.05, -0.7, 1.15], dist: 3.5, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Er zit alleen een beetje SUIKER op!"
+    stem: oma
+    scene: politie
+    chars:
+      oma: {pos: [0, -0.8], pose: hold_up, hold: {type: oliebol, scale: 1.2}, expr: angry}
+    talk: {who: oma, mouth: shout}
+    cam: {target: [0, -0.8, 1.05], dist: 2.4, pitch: 3, yaw: 8}
+    move: punch
+
+  - say: "Ze nemen de oliebollen mee."
+    scene: politie
+    chars:
+      agent: {pos: [-0.1, -0.8], rot: 0, pose: push, expr: scared}
+    props:
+      - {type: gezinsauto, pos: [0.6, 0.6, 0], color: "#F4F4F4", politie: true, bagage: false}
+      - {type: bowl, pos: [-0.1, -1.36, 0.8], n: 9}
+    cam: {target: [-0.1, -0.9, 1.1], dist: 3.1, pitch: 10, yaw: 10}
+    move: push
+    pop: "BEWIJSMATERIAAL"
+    pop_at: oliebollen
+
+  - say: "En oma ook."
+    scene: politie
+    props:
+      - {type: gezinsauto, pos: [0.6, 0.6, 0], color: "#F4F4F4", politie: true, bagage: false, ramen: false, binnenlicht: 30}
+    chars:
+      oma: {pos: [-0.6, 0.3, 0.05], rot: 90, sit: true, head: [0, 0, -75], pose: idle, expr: smug}
+    cam: {target: [-0.55, 0.0, 1.15], dist: 3.0, pitch: 3, yaw: 0}
+    move: push
+    sfx: ["ding@oma"]
+
+  - say: "Volgend jaar doet oma de FINALE!"
+    stem: vader
+    scene: show
+    chars:
+      raket: {pos: [-0.55, -0.1], expr: side_eye}
+      vader: {pos: [0.45, -0.4], pose: arms_up, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [0.05, -0.3, 1.1], dist: 3.6, pitch: 2, yaw: 0}
+    move: punch
+    then:
+      - at: oma
+        cam: {target: [0.45, -0.4, 1.3], dist: 2.4, pitch: 0, yaw: 8}
+    shake: FINALE
+
+  - say: "Jij blijft de vuurpijl."
+    scene: show
+    chars:
+      raket: {expr: {eyes: half, brows: worried, mouth: frown}}
+    cam: {target: [0, -0.3, 1.3], dist: 2.4, pitch: 0, yaw: -8}
+    move: push
+
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    scene: show
+    chars:
+      vader: {pos: [0.95, -0.35], rot: -50, pose: reach, hold: {type: sterretje}, expr: happy}
+    cam: {target: [0.4, -0.3, 1.05], dist: 3.9, pitch: 4, yaw: -4}
+    move: push
+    sfx: ["fizz@Het"]
+    then:
+      - at: zover
+        cam: {target: [0, -0.3, 1.3], dist: 2.3, pitch: 2, yaw: 0}

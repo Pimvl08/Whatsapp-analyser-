@@ -339,6 +339,13 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
         for z_ in (0.1, 0.4):  # gele riemen
             box((tw + 0.15, 0.7, 0.05), (0, 0, z_), "#F2C230", 0.1, torso, name="riem")
 
+    if p.get("vuurpijl"):  # verkleed als vuurpijl: rode koker, gele banden, lont en stok op de rug (ep 27)
+        cyl(0.37, 0.62, (0, 0, 0.2), "#C8202A", torso, seg=14, rough=0.4, name="koker")
+        for z_ in (-0.06, 0.4):
+            cyl(0.378, 0.07, (0, 0, z_), "#F2C230", torso, seg=14, name="band")
+        box((0.07, 0.07, 1.35), (0, 0.42, 0.15), "#D9B88A", 0.1, torso, name="stok")
+        cyl(0.018, 0.3, (0.3, 0.3, -0.18), "#EDE6D6", torso, seg=6, rot=(20, 30, 0), name="lont")
+
     # armen
     if p.get("trui_tekst"):  # tekst op de borst (bv. de naam van de ex op een kersttrui)
         text3d(p["trui_tekst"], p.get("tekst_grootte", 0.16), (0, -0.165 * wide - 0.008, p.get("tekst_z", 0.28)),
@@ -594,6 +601,14 @@ def hair(g, p):
         for sx in (1, -1):
             box((0.1, 0.4, 0.36), (sx * 0.36, 0.04, 0.06), hc, 0.4, g, name="oorstuk")
             box((0.07, 0.3, 0.03), (sx * 0.15, 0.02, top + 0.255), _shade(hc, 0.6), 0.2, g, name="gleuf")
+    elif hat == "raket":  # gele punt van een vuurpijl (ep 27)
+        cyl(0.4, 0.1, (0, 0.01, top + 0.02), "#C8202A", g, seg=12)
+        cyl(0.38, 0.62, (0, 0.01, top + 0.36), "#F2C230", g, r2=0.0, seg=12)
+    elif hat == "politie":  # donkerblauwe pet met klep en embleem
+        cyl(0.35, 0.14, (0, 0.02, top + 0.06), "#16233F", g, seg=14)
+        cyl(0.37, 0.1, (0, 0.02, top + 0.18), "#1D2F55", g, r2=0.43, seg=14)
+        box((0.46, 0.24, 0.035), (0, -0.38, top + 0.0), "#0C0F18", 0.3, g, rot=(-10, 0, 0))
+        sphere(0.055, (0, -0.34, top + 0.12), "#E8C24A", g, scale=(1, 0.5, 1.2), seg=(8, 6))
     if p.get("skibril"):  # skibril op het voorhoofd
         box((0.77, 0.71, 0.06), (0, 0.01, top + 0.0), "#1A1A1E", 0.2, g, name="bandje")
         box((0.56, 0.05, 0.2), (0, -0.36, top + 0.01), "#F4F4F4", 0.3, g, name="brilrand")
@@ -937,6 +952,13 @@ def prop(kind, q, parent=None):
         for i in range(3):
             sphere(0.035, ((i - 1) * sz[0] * 0.25, -sz[1] / 2 - 0.01, sz[2] * 0.25), ["#FF4D6D", "#4DFFB8", "#FFE14D"][i], root, emit=2)
         cyl(0.008, 0.15, (sz[0] / 2 - 0.05, 0, sz[2] + 0.06), "#3A3A3A", root, seg=5, rot=(20, 0, 0))
+    elif k == "sterretje":  # brandend sterretje; r = grootte van de vonkenbol
+        cyl(0.008, 0.42, (0, 0, 0.16), "#6A6E76", root, seg=5)
+        sphere(0.035, (0, 0, 0.38), "#FFF3C0", root, emit=40, seg=(6, 4))
+        rnd = random.Random(q.get("seed", 6))
+        for i in range(q.get("n", 34)):
+            d = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))).normalized() * rnd.uniform(0.25, 1) * q.get("r", 0.2)
+            sphere(rnd.uniform(0.006, 0.013), (d.x, d.y, 0.38 + d.z), rnd.choice(["#FFD34D", "#FFB347", "#FFFFFF"]), root, emit=35, seg=(5, 3))
     elif k == "oliebol":
         sphere(0.11, (0, 0, 0.09), "#9C5A22", root, seg=(9, 7), rough=0.8)
         for i in range(5):
@@ -1276,6 +1298,23 @@ def prop(kind, q, parent=None):
                 box((sx, sy, sz), (x, y, z), cc, 0.25, root, name="koffer")
         for x in (-0.35, -1.6):  # dakdragers
             box((0.06, W - 0.1, 0.05), (x, 0, 1.9), "#2A2A30", 0.2, root, name="dakdrager")
+        if q.get("les"):  # lesbord op het dak (ep 26: lesauto met achterbank)
+            box((0.16, 0.62, 0.3), (-0.3, 0, 2.05), "#1E5BB8", 0.2, root, name="lesbord")
+            box((0.62, 0.16, 0.3), (-0.3, 0, 2.05), "#1E5BB8", 0.2, root, name="lesbord")
+            text3d("LES", 0.19, (-0.3, -0.09, 1.98), "#FFFFFF", root, emit=0.5)
+            text3d("LES", 0.19, (-0.21, 0, 1.98), "#FFFFFF", root, rot=(90, 0, 90), emit=0.5)
+        if q.get("deuk"):  # gekreukte motorkap
+            box((0.62, W * 0.92, 0.07), (xf - 0.38, 0.05, top + 0.17), c, 0.2, root, rot=(8, -28, 6), name="kreuk")
+        if q.get("politie"):  # blauw-rode strepen, tekst en zwaailicht (ep 27)
+            for y in (W / 2, -W / 2):
+                for i in range(9):
+                    box((0.2, 0.03, 0.13), (xr + 0.35 + i * 0.4, y, top - 0.12), "#1E4FB8" if i % 2 else "#D8202A", 0, root, rot=(0, 35, 0), name="streep")
+            text3d("POLITIE", 0.2, (-0.95, -W / 2 - 0.015, top + 0.08), "#1E3F96", root, name="politietekst")
+            box((0.3, 1.0, 0.07), (-0.4, 0, 1.92), "#1A1A1E", 0.2, root, name="lichtbalk")
+            for y in (0.32, -0.32):
+                box((0.24, 0.32, 0.13), (-0.4, y, 2.0), "#2F7BFF", 0.3, root, emit=14, name="zwaailicht")
+            lt = point((-0.4, -0.9, 2.3), 90, "#3F7BFF", 0.3)
+            lt.parent = root
         if q.get("binnenlicht"):  # lampje in het dak + blauw schijnsel van het dashboard
             lt = point((-0.6, 0, 1.68), q["binnenlicht"], "#FFE2B0", 0.3)
             lt.parent = root
