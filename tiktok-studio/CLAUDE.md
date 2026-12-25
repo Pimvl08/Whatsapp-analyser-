@@ -41,14 +41,19 @@ eerste shot). Feedback op ep 12 (groene piste, eerste versie): "saai en niet leu
 
 ## Welke onderwerpen (van de gebruiker, 25 december 2026: onthouden)
 
+**In elke video zit minstens één van deze drie.** Ze hoeven er niet allemaal in.
+
 1. **Recente, bekende gebeurtenissen doen het erg goed.** Check bij elk nieuw idee eerst wat er nu in het nieuws is.
-2. **Interessante video's doen het erg goed, omdat mensen iets willen leren.** Stop in elke video één of meer echte
-   feiten die de kijker nog niet wist. Zoek ze op en controleer ze; verzin niets.
+2. **Interessante video's doen het erg goed, omdat mensen iets willen leren.** Gebruik echte feiten
+   die de kijker nog niet wist. Zoek ze op en controleer ze; verzin niets.
 3. **Video's die iemand belachelijk maken die veel mensen niet leuk vinden (zoals Trump) doen het goed.** Alleen
    publieke figuren, als duidelijke karikatuur, over wat ze in het openbaar doen of zeggen. Geen gewone mensen,
    geen slachtoffers, niets over privézaken, en nooit hun stem nadoen.
 
-Het sterkst is een combinatie: nieuws van nu + een echt feit + jouw familie of een bekende kop.
+**Nooit langer dan 5 seconden saai.** Er is constant spanning, iets grappigs, sarcasme of iemand die belachelijk wordt
+gemaakt. TikTok-publiek scrolt snel door. Controle vóór het inspreken: loop het script met `tools/tijdlijn.py` per
+5 seconden langs en schrijf erbij wat daar de klapper is. Geen klapper = herschrijven of schrappen.
+
 Eigen cijfers (25 dec): Enzo Knol 6.169 views in 24 uur, Trump (ep 21) 833 na 34 uur. **Oordeel van de gebruiker: de
 Trump-video was saai, daarom liep hij niet.** Het lag dus aan het verhaal en niet aan Trump als onderwerp. Een bekende
 kop is nooit genoeg: het verhaal moet zelf spannend zijn (checklist hierboven), over iets wat die week echt gebeurde.
