@@ -80,7 +80,7 @@ shots:
       - {type: sterretje, pos: [0.42, -0.88, 1.0], scale: 1.3}
     cam: {target: [0.4, -0.3, 1.05], dist: 3.9, pitch: 4, yaw: -4}
     move: push
-    sfx: ["fizz@Het"]
+    sfx: ["fizz*0.35@Het"]
     then:
       - at: zover
         cam: {target: [0, -0.3, 1.3], dist: 2.3, pitch: 2, yaw: 0}
@@ -166,7 +166,7 @@ shots:
       - {type: clock, pos: [0, 1.6, 1.8], scale: 1.8, time: "00:00"}
     cam: {target: [0, 1.6, 1.8], dist: 2.6, pitch: 0, yaw: 0}
     move: push
-    sfx: ["bell@Twaalf"]
+    sfx: ["bell*0.5@Twaalf"]
     then:
       - at: De
         scene: publiek
@@ -279,7 +279,7 @@ shots:
           - {type: smoke, pos: [0, 0, 0.3], size: 1.3, n: 12, color: "#E8792B"}
         cam: {target: [0, 0, 1.6], dist: 6.5, pitch: 2, yaw: 0}
     shake: 1.35
-    sfx: ["whoosh*0.7@laat", "boom@1.35", "firework@1.5"]
+    sfx: ["whoosh*0.7@laat", "boom@1.35", "firework*0.7@1.5"]
 
   - say: "Tering."
     scene: show
@@ -303,7 +303,7 @@ shots:
       tante: {pose: arms_up, expr: happy}
     cam: {target: [0, 0.6, 1.35], dist: 5.8, pitch: -1, yaw: 0}
     move: punch
-    sfx: ["juich@juicht"]
+    sfx: ["juich*0.5@juicht"]
 
   # ---------------------------------------------------------------- de politie
   - say: "Dan komt de politie."
@@ -313,7 +313,7 @@ shots:
       agente: {pos: [0.8, -0.75], rot: -10, pose: cross, expr: deadpan}
     cam: {target: [-0.05, 0, 1.15], dist: 5.8, pitch: 5, yaw: 0}
     move: push
-    sfx: ["alarm*0.6@Dan"]
+    sfx: ["alarm*0.35@politie"]
 
   - say: "Ze zoeken zwaar vuurwerk."
     scene: politie
@@ -384,7 +384,7 @@ shots:
       - {type: sterretje, pos: [0.42, -0.88, 1.0], scale: 1.3}
     cam: {target: [0.4, -0.3, 1.05], dist: 3.9, pitch: 4, yaw: -4}
     move: push
-    sfx: ["fizz@Het"]
+    sfx: ["fizz*0.35@Het"]
     then:
       - at: zover
         cam: {target: [0, -0.3, 1.3], dist: 2.3, pitch: 2, yaw: 0}
