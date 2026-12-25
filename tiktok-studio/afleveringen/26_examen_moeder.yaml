@@ -265,7 +265,7 @@ shots:
     scene: klap
     chars:
       gerard: {pos: [1.25, -2.3], rot: 10, pose: idle, expr: {eyes: wide, brows: worried, mouth: frown}}
-    cam: {target: [1.95, -1.6, 0.95], dist: 5.0, pitch: 5, yaw: 4}
+    cam: {target: [1.7, -1.6, 0.95], dist: 5.0, pitch: 5, yaw: 4}
     move: push
     pop: "3 DAGEN OUD"
     pop_at: nieuwe

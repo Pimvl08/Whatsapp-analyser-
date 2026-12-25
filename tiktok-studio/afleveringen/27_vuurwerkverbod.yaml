@@ -75,7 +75,9 @@ shots:
     aanloop: 1.0
     scene: show
     chars:
-      vader: {pos: [0.95, -0.35], rot: -22, pose: hold_up, hold: {type: sterretje, scale: 1.3}, expr: happy}
+      vader: {pos: [0.95, -0.35], rot: -22, pose: hold_up, expr: happy}
+    props:
+      - {type: sterretje, pos: [0.42, -0.88, 1.0], scale: 1.3}
     cam: {target: [0.4, -0.3, 1.05], dist: 3.9, pitch: 4, yaw: -4}
     move: push
     sfx: ["fizz@Het"]
@@ -133,7 +135,9 @@ shots:
   - say: "Hij mag alleen nog sterretjes."
     scene: thuis
     chars:
-      vader: {pos: [0, 0], pose: hold_up, hold: {type: sterretje, scale: 1.4}, expr: {eyes: half, brows: worried, mouth: frown}}
+      vader: {pos: [0, 0], pose: hold_up, expr: {eyes: half, brows: worried, mouth: frown}}
+    props:
+      - {type: sterretje, pos: [-0.42, -0.5, 1.02], scale: 1.3}
     cam: {target: [0, 0, 1.3], dist: 2.5, pitch: 2, yaw: -6}
     move: push
     sfx: ["fizz*0.7@sterretjes"]
@@ -186,7 +190,9 @@ shots:
       - at: Twee
         chars:
           raket: {pos: [-0.6, 0.2], expr: scared}
-          vader: {pos: [0.45, -0.4], pose: hold_up, hold: {type: sterretje, scale: 1.4}, expr: happy}
+          vader: {pos: [0.45, -0.4], pose: hold_up, expr: happy}
+        props:
+          - {type: sterretje, pos: [0.03, -0.9, 1.02], scale: 1.3}
         cam: {target: [0.45, -0.4, 1.25], dist: 2.6, pitch: 2, yaw: 6}
       - at: BOEM
         chars:
@@ -373,7 +379,9 @@ shots:
     aanloop: 0.9
     scene: show
     chars:
-      vader: {pos: [0.95, -0.35], rot: -22, pose: hold_up, hold: {type: sterretje, scale: 1.3}, expr: happy}
+      vader: {pos: [0.95, -0.35], rot: -22, pose: hold_up, expr: happy}
+    props:
+      - {type: sterretje, pos: [0.42, -0.88, 1.0], scale: 1.3}
     cam: {target: [0.4, -0.3, 1.05], dist: 3.9, pitch: 4, yaw: -4}
     move: push
     sfx: ["fizz@Het"]
