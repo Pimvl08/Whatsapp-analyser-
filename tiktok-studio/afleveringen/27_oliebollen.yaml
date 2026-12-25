@@ -98,7 +98,7 @@ shots:
     props:
       - {type: rocket, pos: [-0.2, -0.2, 0.3], rot: [0, 25, 0]}
       - {type: sign, pos: [0, -0.3, 1.9], text: "VERBODEN", w: 1.15, h: 0.36, size: 0.24, color: "#D8202A", ink: "#FFFFFF", glow: 0.5, ink_glow: 1.0}
-    cam: {target: [0.08, -0.3, 1.05], dist: 3.7, pitch: 4, yaw: 0}
+    cam: {target: [0.08, -0.3, 1.38], dist: 3.7, pitch: 4, yaw: 0}
     move: push
     then:
       - at: vuurwerk
