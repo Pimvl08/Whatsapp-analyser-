@@ -180,6 +180,7 @@ Handige extra's:
   = een echt plaatje, bv. een beeld uit de video zelf, met `foto_y` (0-1) voor welk stuk je ziet), "Gelezen", typ-puntjes,
   tekst in het invoerveld). Werkt ook met `then:`. Wordt het plaatje later vervangen, dan tekent de chat zichzelf opnieuw. `{info: "Papa heeft de groep verlaten"}` = grijze
   systeemregel in het midden.
+- `hud: "OMA\nADVOCAATJE NR. 7"`: beeld door de slimme bril (groene hoeken, REC, label per regel); `hud_live: "41.382 KIJKERS"` = live (ep 29).
 - `tint: "#FF1E1E"`: knipperend gekleurd licht over het beeld (alarm, politie, disco).
 - `flash: true`: witte flits bij de overgang naar deze shot.
 
@@ -209,6 +210,9 @@ Tranen: `expr: {eyes: closed, brows: worried, mouth: grimace, tranen: true}` = e
 Helm: `hat: helm` (`hat_color`, met `skibril: true`). Snowboard onder de voeten: `snowboard_aan: true` (`board_kleur`).
 Drie dikke rugbeschermers om: `beschermers: true` (het beste met `pose: tpose`, ep 25).
 Verkleed als vuurpijl: `vuurpijl: true` met `hat: raket`. Agent: `hat: politie` (ep 27).
+Overvaller: `hat: bivak` met `hair_style: geen` (ep 26). Slimme bril: `slimme_bril: true`, of `live` = rood lampje (ep 29).
+Props uit ep 26-29: `geldzak`, `stoplicht` (`aan`), `hoorn`, `telefoon` (`hoorn: false`), `krant` (`nummer`), `frituurpan`,
+`warmtepomp`, `robot` (`bol: true`), `schuur` (`kapot: true`). `gezinsauto` met `richting: true` = richtingaanwijzer aan; `burst` met `glow: 1.6` = gekleurd vuurwerk.
 Gezinsauto: `les: 1` (lesbord), `deuk: true`, `politie: 1` (strepen en zwaailicht). Prop `sterretje`: los naast de hand zetten met `pos`, dan zie je de vonken goed.
 Gouden ketting: `ketting: true`. Enkelband met groen lampje: `enkelband: true`. Adem in de kou: `adem: true`.
 

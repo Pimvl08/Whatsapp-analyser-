@@ -1,0 +1,383 @@
+title: "Je vader heeft een slimme bril"
+hook: "POV: je vader draagt de bril\ndie net verboden is"
+# Echt: op 24 december 2026 verbood de rechtbank Amsterdam (kort geding) de verkoop van camerabrillen van één groot
+# techbedrijf in Nederland, vooral omdat je er makkelijk stiekem mee filmt. Wie er al een heeft, mag hem houden.
+# Bron: https://nos.nl/artikel/2645268-mag-je-nog-op-straat-filmen-met-een-meta-bril-zes-vragen-over-het-verbod
+stemmen:
+  verteller: stemmen/29_bril/verteller.mp3   # Rachid
+  vader: stemmen/29_bril/vader.mp3           # Ridge
+  bril: stemmen/29_bril/bril.mp3             # Noa
+  oma: stemmen/29_bril/oma.mp3               # Johanna
+max_stilte: 0.22
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "De verboden\nbril", y: 0.56}
+post: |
+  Je vader draagt de bril die net verboden is 🕶️🔴 Slimme brillen verbieden: ja of nee? 👇
+  #slimmebril #nieuws #kerstdiner #vader #herkenbaar #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader, slimme_bril: true, hair_style: bald}
+  moeder: {preset: moeder, top: "#2E8C83", glasses: null}
+  oma: {preset: oma, hat: santa}
+  rechter: {preset: buurman, top: "#1A1A20", pants: "#1A1A20", glasses: "#3A2A2A", mustache: "#D8D8D8", hair: "#E0E0E0"}
+
+sets:
+  kamer:
+    type: room
+    wall: "#7A3038"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.7
+    lights: true
+    picture: true
+    picture_x: -0.4
+    props:
+      - {type: tree, pos: [-2.4, 1.15, 0], size: 1.3}
+  rechtbank:
+    type: room
+    wall: "#5A4632"
+    floor: "#6B3A20"
+    back: 1.6
+    window: false
+    props:
+      - {type: sign, pos: [0, 1.55, 2.4], text: "RECHTBANK", w: 1.9, h: 0.4, size: 0.25, color: "#2A1E16", ink: "#F2D68A"}
+  wc:
+    type: room
+    wall: "#4E8490"
+    floor: "#8E979E"
+    back: 1.2
+    window: false
+
+scenes:
+  tafel:
+    set: kamer
+    light: warm
+    props: &tafel
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.65, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.65, 0.66, 0]}
+      - {type: plate, pos: [-0.65, 0.3, 0.81]}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [0.65, 0.3, 0.81]}
+      - {type: kalkoen, pos: [0, -0.24, 0.81], color: "#1E1512", scale: 0.6}
+    chars: &familie
+      moeder: {pos: [-0.65, 0.66], sit: true, pose: table, expr: smile}
+      jij: {pos: [0, 0.66], sit: true, pose: table, expr: deadpan}
+      oma: {pos: [0.65, 0.66], sit: true, pose: table, expr: happy}
+  tafel_kaal:   # zonder kalkoen, voor beelden dicht op een gezicht
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 2.0, d: 1.0}
+      - {type: chair, pos: [-0.65, 0.66, 0]}
+      - {type: chair, pos: [0, 0.66, 0]}
+      - {type: chair, pos: [0.65, 0.66, 0]}
+      - {type: plate, pos: [-0.65, 0.3, 0.81]}
+      - {type: plate, pos: [0, 0.3, 0.81]}
+      - {type: plate, pos: [0.65, 0.3, 0.81]}
+    chars: *familie
+
+shots:
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: tafel
+    chars:
+      vader: {pos: [1.35, -0.45], rot: -30, pose: hips, expr: happy}
+    cam: {target: vader, frame: face, yaw: -30}
+    move: push
+    then:
+      - at: zover
+        chars:
+          vader: null
+          moeder: {expr: furious}
+          jij: {expr: scared}
+          oma: {expr: shocked}
+        cam: {target: [0, 0.55, 1.15], dist: 2.9, pitch: 9, yaw: 0}
+
+  - say: "Je vader heeft een slimme bril."
+    set: kamer
+    light: warm
+    chars:
+      vader: {pos: [0, 0], pose: hips, expr: smug}
+    cam: {target: vader, frame: bust, yaw: 8}
+    move: push
+    sfx: ["ding*0.5@bril"]
+
+  - say: "De rechter heeft de verkoop net verboden."
+    set: rechtbank
+    light: warm
+    props:
+      - {type: table, pos: [0, 0, 0], w: 1.9, d: 0.7, cloth: false, color: "#4A2A18"}
+      - {type: box, pos: [0, 0.1, 0.78], size: [0.3, 0.22, 0.08], color: "#8A5A3B"}
+    chars:
+      rechter: {pos: [0, 0.75], pose: point, expr: angry}
+    cam: {target: [0, 0.6, 1.4], dist: 3.3, pitch: 3, yaw: 0}
+    move: push
+    pop: "24 DECEMBER"
+    pop_size: 130
+    pop_at: rechter
+    pop_y: 0.2
+    sfx: ["thud*0.7@verboden"]
+
+  - say: "Je kunt er stiekem mee filmen."
+    scene: tafel_kaal
+    chars:
+      jij: {expr: {eyes: half, brows: flat, mouth: o}}
+    cam: {target: [0, 0.66, 1.3], dist: 2.2, pitch: 2, yaw: 0}
+    move: push
+    hud: "FILMT NU"
+
+  - say: "Ik had hem AL! Dan mag het!"
+    stem: vader
+    set: kamer
+    light: warm
+    chars:
+      vader: {pos: [0, 0], pose: arms_up, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: bust, yaw: -8}
+    move: punch
+    pop: "KLOPT ECHT"
+    pop_size: 140
+    pop_at: Dan
+    pop_y: 0.17
+    shake: AL
+
+  - say: "Dus zet hij hem op. Aan het kerstdiner."
+    scene: tafel
+    chars:
+      vader: {pos: [1.4, -0.3], rot: -50, pose: table, expr: smug}
+      jij: {expr: side_eye}
+    cam: {target: vader, frame: bust, yaw: -45}
+    move: push
+    then:
+      - at: Aan
+        cam: {target: [0.35, 0.3, 1.1], dist: 4.0, pitch: 7, yaw: -8}
+
+  - say: "Bril! Wat zie ik?"
+    stem: vader
+    scene: tafel
+    chars:
+      vader: {pos: [1.4, -0.3], rot: -50, pose: point, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: face, yaw: -45}
+    move: punch
+
+  - say: "Kalkoen. Verbrand."
+    stem: bril
+    scene: tafel
+    chars:
+      moeder: null
+      oma: null
+      jij: null
+    extra_props:
+      - {type: smoke, pos: [0, -0.1, 0.98], size: 0.3, n: 6, color: "#3A3A40"}
+    cam: {target: [0, -0.2, 0.98], dist: 1.5, pitch: 18, yaw: 0}
+    move: push
+    hud: "KALKOEN\nSTATUS: VERBRAND"
+    sfx: ["piep*0.3@0.0"]
+
+  - say: "Je moeder legt haar mes neer."
+    scene: tafel_kaal
+    chars:
+      moeder: {expr: {eyes: squint, brows: angry, mouth: line}}
+    extra_props:
+      - {type: mes, pos: [-0.75, 0.02, 0.83]}
+    cam: {target: [-0.65, 0.66, 1.32], dist: 1.9, pitch: 3, yaw: 0}
+    move: push
+    sfx: ["klik*0.6@neer"]
+
+  - say: "Dan kijkt hij naar jou."
+    cut: true
+    scene: tafel_kaal
+    chars:
+      jij: {pose: panic, expr: scared}
+    cam: {target: [0, 0.66, 1.32], dist: 1.9, pitch: 3, yaw: 0}
+    move: punch
+    hud: "ANALYSEREN..."
+
+  - say: "Zoon. Negentien. Vandaag elf uur op zijn telefoon."
+    stem: bril
+    scene: tafel_kaal
+    chars:
+      jij: {pose: panic, expr: nervous}
+    cam: {target: [0, 0.66, 1.32], dist: 1.8, pitch: 2, yaw: 0}
+    move: push
+    then:
+      - at: Vandaag
+        chars:
+          jij: {pose: text, hold: {type: phone}, expr: shocked}
+          moeder: {expr: angry}
+          oma: {expr: shocked}
+        cam: {target: [0, 0.6, 1.25], dist: 2.7, pitch: 3, yaw: 0}
+    hud: "ZOON, 19\nSCHERMTIJD: 11 UUR"
+
+  - say: "Kut."
+    scene: tafel_kaal
+    chars:
+      jij: {pose: facepalm, expr: {eyes: squeeze, brows: worried, mouth: grimace}}
+    cam: {target: [0, 0.66, 1.32], dist: 1.6, pitch: 2, yaw: 8}
+    move: punch
+
+  - say: "Dan naar oma."
+    cut: true
+    scene: tafel
+    chars:
+      oma: {expr: nervous}
+    cam: {target: [0.65, 0.66, 1.22], dist: 1.9, pitch: 3, yaw: 0}
+    move: push
+    hud: "ANALYSEREN..."
+
+  - say: "Oma. Zevende advocaatje."
+    stem: bril
+    scene: tafel_kaal
+    chars:
+      oma: {pose: cheers, hold: {type: shot_glass, scale: 1.0}, expr: drunk}
+    extra_props:
+      - {type: shot_glass, pos: [0.35, -0.05, 0.82], scale: 1.4}
+      - {type: shot_glass, pos: [0.5, -0.1, 0.82], scale: 1.4}
+      - {type: shot_glass, pos: [0.65, -0.05, 0.82], scale: 1.4}
+      - {type: shot_glass, pos: [0.8, -0.1, 0.82], scale: 1.4}
+      - {type: shot_glass, pos: [0.92, 0.0, 0.82], scale: 1.4}
+    cam: {target: [0.62, 0.5, 1.15], dist: 2.1, pitch: 9, yaw: 0}
+    move: push
+    hud: "OMA\nADVOCAATJE NR. 7"
+
+  - say: "VERRADER!"
+    stem: oma
+    scene: tafel_kaal
+    chars:
+      oma: {pose: point, expr: furious}
+    talk: {who: oma, mouth: shout}
+    cam: {target: [0.65, 0.66, 1.22], dist: 1.6, pitch: 2, yaw: 0}
+    move: punch
+    shake: true
+
+  - say: "Dan naar het cadeau van je moeder."
+    scene: tafel_kaal
+    chars:
+      moeder: {pose: push, expr: smile}
+      jij: null
+      oma: null
+    extra_props:
+      - {type: gift, pos: [-0.65, 0.0, 0.82], color: "#C8202A", scale: 0.55}
+    cam: {target: [-0.6, 0.45, 1.15], dist: 2.2, pitch: 6, yaw: 0}
+    move: push
+    hud: "CADEAU GEVONDEN"
+
+  - say: "Gekocht bij het tankstation. Kerstavond. Vijf voor zes."
+    stem: bril
+    scene: tafel_kaal
+    chars:
+      moeder: {pose: push, expr: shocked}
+      jij: null
+      oma: null
+    extra_props:
+      - {type: gift, pos: [-0.65, 0.0, 0.82], color: "#C8202A", scale: 0.55}
+    cam: {target: [-0.6, 0.45, 1.15], dist: 1.9, pitch: 5, yaw: 0}
+    move: push
+    then:
+      - at: Kerstavond
+        chars:
+          moeder: {pose: table, expr: furious}
+          jij: null
+          oma: null
+        cam: {target: [-0.65, 0.66, 1.32], dist: 1.6, pitch: 2, yaw: 0}
+    hud: "TANKSTATION\n24 DEC, 17:55\n€ 4,99"
+
+  - say: "Tering."
+    scene: tafel
+    chars:
+      vader: {pos: [1.4, -0.3], rot: -50, pose: table, expr: scared}
+    cam: {target: vader, frame: face, yaw: -45}
+    move: punch
+
+  - say: "Je moeder pakt de bril."
+    set: kamer
+    light: warm
+    chars:
+      moeder: {pos: [0, 0], slimme_bril: live, pose: hips, expr: determined}
+      vader: {pos: [0.85, 0.2], rot: -35, slimme_bril: false, pose: panic, expr: scared}
+    cam: {target: [0.35, 0, 1.2], dist: 3.0, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Er brandt een lampje."
+    set: kamer
+    light: warm
+    chars:
+      moeder: {pos: [0, 0], slimme_bril: live, pose: hips, expr: side_eye}
+    cam: {target: [0.12, 0, 1.35], dist: 1.25, pitch: 0, yaw: 0}
+    move: push
+    sfx: ["piep*0.4@lampje"]
+
+  - say: "Hij staat live. Al de hele dag."
+    set: kamer
+    light: warm
+    chars:
+      vader: {pos: [0, 0], slimme_bril: false, pose: idle, expr: shocked}
+    cam: {target: vader, frame: bust, yaw: 0}
+    move: push
+    hud: "\n"
+    hud_live: "41.382 KIJKERS"
+
+  - say: "Ook op de wc."
+    set: wc
+    light: warm
+    props:
+      - {type: toilet, pos: [0, 0.4, 0]}
+    chars:
+      vader: {pos: [0, 0.25, 0.1], sit: true, pose: text, hold: {type: phone}, slimme_bril: live, expr: happy}
+    cam: {target: [0, 0.2, 1.05], dist: 2.8, pitch: 4, yaw: 0}
+    move: punch
+    pop: "41.382 KIJKERS"
+    pop_size: 120
+    pop_at: wc
+    pop_y: 0.2
+    sfx: ["plets*0.5@wc"]
+
+  - say: "Dan kijkt je moeder naar je vader."
+    set: kamer
+    light: warm
+    chars:
+      moeder: {pos: [0, 0], slimme_bril: live, pose: cross, expr: smug}
+    cam: {target: moeder, frame: face, yaw: 8}
+    move: push
+
+  - say: "Man. Vierenvijftig. Slaapt vannacht op de bank."
+    stem: bril
+    set: kamer
+    light: warm
+    chars:
+      vader: {pos: [0, 0], slimme_bril: false, pose: idle, expr: nervous}
+    cam: {target: vader, frame: bust, yaw: 0}
+    move: push
+    then:
+      - at: Slaapt
+        props:
+          - {type: couch, pos: [0, 0.6, 0]}
+        chars:
+          vader: {pos: [0, 0.35, 0.05], slimme_bril: false, sit: true, pose: idle, expr: sad}
+          hond: {pos: [-0.62, -0.35], rot: 30}
+        cam: {target: [-0.1, 0.3, 0.95], dist: 3.5, pitch: 4, yaw: 0}
+    hud: "MAN, 54\nSLAAPPLEK: BANK"
+
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    scene: tafel
+    chars:
+      vader: null
+      moeder: {slimme_bril: live, expr: smug}
+      jij: {expr: scared}
+      oma: {expr: happy}
+    cam: {target: [0, 0.55, 1.15], dist: 2.9, pitch: 9, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        chars:
+          vader: null
+          moeder: {slimme_bril: live, expr: smug}
+        cam: {target: [-0.65, 0.66, 1.32], dist: 1.7, pitch: 2, yaw: 0}

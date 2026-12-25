@@ -1,0 +1,349 @@
+title: "Oma's oliebollen zijn verboden vuurwerk"
+hook: "POV: vuurwerk is verboden\nen de politiehond ruikt oma"
+# Vervangt de eerste versie (27_vuurwerkverbod), die de gebruiker te saai vond. Feiten: eerste jaarwisseling met landelijk
+# vuurwerkverbod, sterretjes mogen nog, en de politie nam in 2026 al ruim 61.000 kilo verboden vuurwerk in beslag.
+# Niemand steekt hier vuurwerk af: de klap komt van een oliebol. Niemand raakt gewond.
+stemmen:
+  verteller: stemmen/27_oliebollen/verteller.mp3   # Rachid
+  vader: stemmen/27_oliebollen/vader.mp3           # Ridge
+  agent: stemmen/27_oliebollen/agent.mp3           # Jim
+  oma: stemmen/27_oliebollen/oma.mp3               # Johanna
+  oma2: stemmen/27_oliebollen/oma2.mp3             # zelfde opname, tweede zin
+max_stilte: 0.24
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Oma's illegale\noliebollen", y: 0.56}
+post: |
+  De politiehond ruikt vuurwerk bij oma 🐕💥 Vuurwerkverbod: goed of slecht? 👇
+  #vuurwerkverbod #oudennieuw #oliebollen #oma #nieuws #fyp
+
+cast:
+  jij: {}
+  vader: {preset: vader, top: "#2F7FD0", top_style: sweater}
+  oma: {preset: oma}
+  agent: {preset: vriend2, top: "#1D2F55", top_style: jas, pants: "#16233F", hat: politie}
+  agente: {preset: vriendin, top: "#1D2F55", top_style: jas, pants: "#16233F", hat: politie}
+  buurman: {preset: buurman}
+  karin: {preset: karin, top_style: jas}
+  vriend: {preset: vriend, top_style: jas}
+  tante: {preset: tante}
+  hond: {color: "#8A5A30", trui: "#1D2F55"}
+
+sets:
+  straat: {type: street_night, lamps: [-4.5, 4.5]}
+  wei: {type: road}
+  keuken:
+    type: room
+    wall: "#4E7A6A"
+    floor: "#B9A48A"
+    back: 1.6
+    side: -3.2
+    window: true
+    window_x: 1.5
+    window_color: "#0E1A33"
+    lights: true
+  bureau:
+    type: room
+    wall: "#3E5E8E"
+    floor: "#8A8F98"
+    back: 1.6
+    window: false
+    props:
+      - {type: sign, pos: [0, 1.55, 2.3], text: "POLITIE", w: 1.7, h: 0.42, size: 0.28, color: "#F4F4F4", ink: "#1E3F96"}
+
+scenes:
+  bakken:
+    set: keuken
+    light: warm
+    props: &pan
+      - {type: table, pos: [0, 0, 0], w: 1.8, d: 0.8, cloth: false}
+      - {type: frituurpan, pos: [-0.38, -0.05, 0.78]}
+      - {type: bowl, pos: [0.48, -0.05, 0.78], n: 9}
+    chars:
+      oma: {pos: [0, 0.72, 0.1], pose: table, expr: smile}
+  deur:
+    set: straat
+    light: newyear
+    props:
+      - {type: gezinsauto, pos: [0.6, 0.7, 0], color: "#F4F4F4", politie: 1, bagage: false}
+    chars:
+      agent: {pos: [-0.75, -0.7], rot: 8, pose: hips, expr: determined}
+      agente: {pos: [0.85, -0.7], rot: -8, pose: cross, expr: deadpan}
+      hond: {pos: [0.05, -1.0], eyes: squint}
+  tuin:
+    set: straat
+    light: newyear
+
+shots:
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: bakken
+    props:
+      - {type: table, pos: [0, 0, 0], w: 1.5, d: 0.7, cloth: false}
+      - {type: frituurpan, pos: [-0.05, -0.05, 0.78], scale: 0.9}
+    chars:
+      oma: {pos: [-0.25, 0.72, 0.14], pose: arms_up, expr: smug}
+      agent: {pos: [0.62, 0.8], rot: -20, pose: panic, expr: scared}
+      hond: {pos: [-0.5, -0.75], rot: 40}
+    cam: {target: [0.1, 0.4, 1.12], dist: 3.5, pitch: 5, yaw: 0}
+    move: push
+    tint: "#3060FF"
+    then:
+      - at: zover
+        cam: {target: [-0.25, 0.72, 1.34], dist: 1.75, pitch: 1, yaw: 0}
+
+  - say: "Oud en nieuw. Voor het eerst is vuurwerk verboden."
+    set: straat
+    light: newyear
+    props:
+      - {type: rocket, pos: [-0.2, -0.2, 0.3], rot: [0, 25, 0]}
+      - {type: sign, pos: [0, -0.3, 1.9], text: "VERBODEN", w: 1.15, h: 0.36, size: 0.24, color: "#D8202A", ink: "#FFFFFF", glow: 0.5, ink_glow: 1.0}
+    cam: {target: [0.08, -0.3, 1.05], dist: 3.7, pitch: 4, yaw: 0}
+    move: push
+    then:
+      - at: vuurwerk
+        cam: {target: [0, -0.3, 1.75], dist: 2.0, pitch: 2, yaw: 0}
+
+  - say: "De politie pakte dit jaar al zestigduizend kilo."
+    set: straat
+    light: newyear
+    props:
+      - {type: firework_box, pos: [-0.75, 0, 0], size: [0.7, 0.5, 0.5]}
+      - {type: firework_box, pos: [0, 0, 0], size: [0.7, 0.5, 0.5], color: "#C8202A"}
+      - {type: firework_box, pos: [0.75, 0, 0], size: [0.7, 0.5, 0.5], color: "#2E8C4F"}
+      - {type: firework_box, pos: [-0.38, 0, 0.5], size: [0.7, 0.5, 0.5], color: "#7A3FA0"}
+      - {type: firework_box, pos: [0.38, 0, 0.5], size: [0.7, 0.5, 0.5]}
+      - {type: firework_box, pos: [0, 0, 1.0], size: [0.7, 0.5, 0.5], color: "#E8792B"}
+    chars:
+      agente: {pos: [1.12, -0.45], rot: -20, pose: arms_up, expr: happy}
+    cam: {target: [0.2, 0, 0.95], dist: 4.9, pitch: 7, yaw: 0}
+    move: push
+    pop: "60.000 KILO"
+    pop_size: 150
+    pop_at: zestigduizend
+    pop_y: 0.2
+    then:
+      - at: zestigduizend
+        cam: {target: [0, 0, 1.0], dist: 3.4, pitch: 10, yaw: 12}
+
+  - say: "En nu staan ze bij jullie."
+    scene: deur
+    cam: {target: [0.05, -0.5, 1.1], dist: 4.8, pitch: 4, yaw: 0}
+    move: punch
+    sfx: ["bell*0.4@bij"]
+
+  - say: "Dit zijn STERRETJES! Die MOGEN!"
+    stem: vader
+    set: keuken
+    light: warm
+    chars:
+      vader: {pos: [0, 0], pose: hold_up, expr: scared}
+    props:
+      - {type: sterretje, pos: [-0.42, -0.5, 1.02], scale: 1.3}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [-0.05, 0, 1.3], dist: 2.4, pitch: 2, yaw: -4}
+    move: punch
+    pop: "KLOPT"
+    pop_at: MOGEN
+    pop_y: 0.17
+
+  - say: "De hond loopt je vader voorbij."
+    set: keuken
+    light: warm
+    chars:
+      vader: {pos: [-0.6, 0.35], rot: 20, pose: arms_up, expr: scared}
+      hond: {pos: [0.45, -0.3], rot: 80, eyes: squint}
+    cam: {target: [0, 0, 0.95], dist: 3.7, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Recht op oma af."
+    scene: bakken
+    chars:
+      oma: {expr: {eyes: side, brows: raised, mouth: line}}
+      hond: {pos: [-1.0, -0.55], rot: 110, eyes: squint}
+    cam: {target: [-0.3, 0.2, 0.95], dist: 3.3, pitch: 6, yaw: 0}
+    move: punch
+    sfx: ["thud*0.5@oma"]
+
+  - say: "Oma bakt oliebollen."
+    scene: bakken
+    extra_props:
+      - {type: smoke, pos: [-0.38, 0.1, 1.3], size: 0.35, n: 6, color: "#E8E8EE"}
+    cam: {target: [0, 0.4, 1.12], dist: 2.4, pitch: 14, yaw: 0}
+    move: push
+    sfx: ["fizz*0.3@bakt"]
+
+  - say: "Mevrouw. Wat zit hierin?"
+    stem: agent
+    set: keuken
+    light: warm
+    chars:
+      agent: {pos: [0, 0], pose: hold_up, expr: {eyes: squint, brows: angry, mouth: line}}
+    props:
+      - {type: oliebol, pos: [-0.36, -0.52, 1.18], scale: 1.6}
+    talk: {who: agent, mouth: o}
+    cam: {target: [-0.05, 0, 1.28], dist: 2.2, pitch: 2, yaw: 0}
+    move: push
+
+  - say: "Familiegeheim."
+    stem: oma
+    scene: bakken
+    chars:
+      oma: {pose: cross, expr: smug}
+    talk: {who: oma, mouth: smirk}
+    cam: {target: [0, 0.72, 1.22], dist: 1.7, pitch: 2, yaw: 8}
+    move: punch
+
+  - say: "De agent gooit er eentje weg."
+    scene: tuin
+    props:
+      - {type: oliebol, pos: [0.65, -0.5, 1.75], scale: 1.6}
+      - {type: schuur, pos: [2.0, 2.0, 0]}
+    chars:
+      agent: {pos: [-0.2, -0.3], rot: 50, pose: reach, expr: smug}
+    cam: {target: [0.6, 0, 1.25], dist: 5.2, pitch: 4, yaw: 0}
+    move: push
+    pause: 1.0
+    then:
+      - at: 1.25
+        props:
+          - {type: burst, pos: [0, -0.2, 1.3], scale: 1.6, color: "#FFB347", glow: 1.6}
+          - {type: burst, pos: [-0.9, 0.3, 2.3], scale: 1.1, color: "#FF4D6D", seed: 3, glow: 1.6}
+          - {type: burst, pos: [1.0, 0.3, 2.4], scale: 1.2, color: "#4DD2FF", seed: 5, glow: 1.6}
+          - {type: sparks, pos: [0, -0.6, 0.6], radius: 1.3, n: 70}
+          - {type: smoke, pos: [0, 0, 0.3], size: 1.3, n: 12, color: "#E8792B"}
+        chars:
+          agent: null
+        cam: {target: [0, 0, 1.6], dist: 6.5, pitch: 2, yaw: 0}
+    shake: 1.25
+    sfx: ["whoosh*0.4@gooit", "boom@1.25", "firework*0.6@1.4"]
+
+  - say: "Tering."
+    scene: tuin
+    chars:
+      jij: {pos: [-0.35, -0.3], expr: shocked}
+      agent: {pos: [0.4, -0.2], expr: shocked, powder: true}
+    cam: {target: [0, -0.25, 1.25], dist: 2.4, pitch: 2, yaw: 0}
+    move: punch
+
+  - say: "De schuur van de buurman is weg."
+    scene: tuin
+    props:
+      - {type: schuur, pos: [0.3, 0.6, 0], kapot: true}
+      - {type: smoke, pos: [0.4, 0.8, 0.5], size: 0.8, n: 9, color: "#5A5D66"}
+    chars:
+      buurman: {pos: [-0.58, -0.5], rot: 20, pose: hold, expr: shocked}
+    cam: {target: [0, 0.2, 1.0], dist: 4.6, pitch: 6, yaw: 0}
+    move: push
+
+  - say: "En dat was er één zonder ROZIJNEN!"
+    stem: oma2
+    scene: bakken
+    chars:
+      oma: {pose: arms_up, expr: happy}
+    talk: {who: oma, mouth: shout}
+    cam: {target: [0, 0.6, 1.2], dist: 2.3, pitch: 5, yaw: 0}
+    move: punch
+    shake: ROZIJNEN
+    then:
+      - at: zonder
+        cam: {target: [0, 0.72, 1.25], dist: 1.7, pitch: 2, yaw: 0}
+
+  - say: "De explosievendienst komt."
+    scene: tuin
+    props:
+      - {type: robot, pos: [0, -0.3, 0], rot: [0, 0, 12]}
+      - {type: gezinsauto, pos: [1.0, 1.8, 0], color: "#F4F4F4", politie: 1, bagage: false}
+    cam: {target: [0, 0, 0.95], dist: 4.4, pitch: 6, yaw: 0}
+    move: push
+    sfx: ["alarm*0.25@komt"]
+
+  - say: "Met een robot. Voor een oliebol."
+    scene: tuin
+    props:
+      - {type: robot, pos: [0, -0.1, 0], rot: [0, 0, 20]}
+    cam: {target: [0, -0.2, 0.75], dist: 2.9, pitch: 6, yaw: -10}
+    move: push
+    then:
+      - at: Voor
+        props:
+          - {type: robot, pos: [0, 0, 0], rot: [0, 0, 28], bol: true}
+        cam: {target: [0.38, -0.8, 0.78], dist: 1.7, pitch: 8, yaw: 0}
+    sfx: ["ding*0.5@oliebol"]
+
+  - say: "Ze blazen alles op in een weiland."
+    set: wei
+    light: newyear
+    props:
+      - {type: bowl, pos: [0, -3.8, 0], n: 9, scale: 2.0}
+      - {type: robot, pos: [-1.15, -3.0, 0], rot: [0, 0, 60], scale: 0.9}
+    chars:
+      agent: {pos: [1.0, -3.0], rot: -30, pose: phone, expr: nervous}
+    cam: {target: [0, -3.6, 0.9], dist: 5.6, pitch: 9, yaw: 0}
+    move: push
+
+  - say: "Het hele dorp komt kijken."
+    scene: tuin
+    chars:
+      buurman: {pos: [-1.15, 0.3], pose: cheers, hold: {type: oliebol, scale: 0.9}, expr: happy}
+      karin: {pos: [-0.4, 0.45], pose: arms_up, expr: happy}
+      vriend: {pos: [0.4, 0.3], pose: arms_up, expr: happy}
+      tante: {pos: [1.15, 0.45], pose: arms_up, expr: happy}
+    cam: {target: [0, 0.3, 1.2], dist: 5.9, pitch: 2, yaw: 0}
+    move: push
+    sfx: ["juich*0.3@kijken"]
+
+  - say: "Mooiste vuurwerk ooit."
+    set: wei
+    light: newyear
+    props:
+      - {type: burst, pos: [0, 3, 5.0], scale: 3.0, color: "#FFD34D", glow: 1.6}
+      - {type: burst, pos: [-2.2, 3.5, 6.6], scale: 2.4, color: "#FF4D6D", seed: 3, glow: 1.6}
+      - {type: burst, pos: [2.3, 3.5, 6.4], scale: 2.5, color: "#4DD2FF", seed: 5, glow: 1.6}
+      - {type: burst, pos: [-1.8, 3.5, 3.4], scale: 1.8, color: "#5BFF8A", seed: 8, glow: 1.6}
+      - {type: burst, pos: [1.9, 3.5, 3.2], scale: 1.8, color: "#E88BFF", seed: 9, glow: 1.6}
+    chars:
+      jij: {pos: [-0.4, -4.6], rot: 180, pose: arms_up}
+      oma: {pos: [0.45, -4.6], rot: 180, pose: idle}
+    cam: {target: [0, -1.5, 2.9], dist: 8.5, pitch: -3, yaw: 0}
+    move: pull
+    sfx: ["firework*0.4@ooit"]
+
+  - say: "Oma krijgt een taakstraf."
+    set: straat
+    light: newyear
+    props:
+      - {type: gezinsauto, pos: [0.6, 0.7, 0], color: "#F4F4F4", politie: 1, bagage: false}
+    chars:
+      agente: {pos: [-0.5, -0.8], rot: 25, pose: point, expr: angry}
+      oma: {pos: [0.4, -0.8], rot: -10, pose: hips, expr: smug}
+    cam: {target: [0, -0.7, 1.1], dist: 3.2, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "In de keuken van het politiebureau."
+    set: bureau
+    light: warm
+    props: *pan
+    chars:
+      oma: {pos: [0, 0.72, 0.1], pose: table, expr: happy}
+      agent: {pos: [-0.85, 0.85], rot: 12, pose: hold, hold: {type: oliebol, scale: 1.0}, expr: love}
+      agente: {pos: [0.85, 0.85], rot: -12, pose: hold, hold: {type: oliebol, scale: 1.0}, expr: love}
+    cam: {target: [0, 0.4, 1.25], dist: 4.3, pitch: 5, yaw: 0}
+    move: push
+    sfx: ["ding*0.5@politiebureau"]
+
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    set: bureau
+    light: warm
+    props: *pan
+    chars:
+      oma: {pos: [0, 0.72, 0.1], pose: table, expr: smug}
+    cam: {target: [0, 0.65, 1.2], dist: 2.0, pitch: 4, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        chars:
+          oma: null
+          hond: {pos: [0, -0.75], tilt: -8}
+        cam: {target: hond, frame: face, dist: 2.2, yaw: 0}

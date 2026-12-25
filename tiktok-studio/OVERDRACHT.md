@@ -112,21 +112,25 @@ vooraf goedgekeurd te worden. De tools heten `creative_generate_speech`, `creati
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-24 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Verteller ep 10-29 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
 | Oma (ook ep 20 en 21) | Johanna | `F6nGuJbivpy6qJE45XFS` |
-| Vriendin | Noa | `94W4cf0CMSgymY1uoRiX` |
+| Vriendin, en de slimme bril (ep 29) | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard | John | `g02xX6ZwDQb1FkIzlRx9` |
 | Vader (ep 11, 12, 15-20, 22, 24) | Ridge | `F3GlMntvm6GTykIglZ1K` |
 | Moeder (ep 11, 12, 14-20, 24) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
 | Zusje (ep 11, 12, 15, 16, 19) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
-| Schoonvader (ep 13) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
-| Vriend Bram, hype (ep 14) | Dex | `SpRzmdV0YTgetjcWNbpH` |
+| Schoonvader (ep 13), agent (ep 27) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
+| Vriend Bram (ep 14), overvaller (ep 26) | Dex | `SpRzmdV0YTgetjcWNbpH` |
 | Dronken gast bij het urinoir (ep 14) | Marvin | `XWw6BayktH5jsnELw9Bc` |
-| Trump (ep 21), een Nederlandse stem, geen imitatie | Don – Close by & Very enthusiastic | `tAa3p5Wz62k1uTXVrItB` |
+| Trump (ep 21 en 28), een Nederlandse stem, geen imitatie | Don – Close by & Very enthusiastic | `tAa3p5Wz62k1uTXVrItB` |
 | Elon Musk (ep 23), een Nederlandse stem, geen imitatie | Sebastiaan – Clever, Youthful and Sharp | `vzp1VWf0thhcmt2UXGOY` |
 | Gordon Ramsay (ep 24), een Nederlandse stem, geen imitatie | John – High Agency Male (dezelfde als Gerard) | `g02xX6ZwDQb1FkIzlRx9` |
+
+Takes van personages hebben vaak lange pauzes met ruis erin, die `max_stilte` niet herkent. Haal ze eruit met
+`ffmpeg -af "silenceremove=stop_periods=-1:stop_duration=0.18:stop_threshold=-34dB:stop_silence=0.16"`. Klopt een woordtijd
+niet (te kort of te lang shot in `tijdlijn.py`), knip de take dan in losse bestanden per zin (zie ep 27, `oma2`).
 
 Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit je geheugen, alleen uit deze tabel of uit die lijst.
 
@@ -341,8 +345,12 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 23 | `23_elon` | "Kerst met Elon Musk" (satire, op verzoek van de gebruiker): eerste kerstdag, je vader heeft Elon Musk uitgenodigd voor zijn netwerk; hij koopt het kerstdiner voor 44 miljard, kerst heet voortaan X ("X-mas! Snap je?"), de hond, je zusje en oma ook; de kalkoen gaat met een raket naar Mars ("De eerste kalkoen op MARS!"), de raket ontploft boven de tuin ("Dat is een SUCCES! We hebben heel veel geleerd!"), het regent kalkoen; om tien uur ontslaat hij de halve familie, jij mag blijven als je tachtig uur per week afwast. Opent met de kalkoenregen. 39 s (Rachid 1,12x, Sebastiaan) | klaar, post vr 25 dec 12:30 |
 | 24 | `24_gordon` | "Kerstdiner met Gordon Ramsay" (satire, op verzoek van de gebruiker): je moeder heeft drie dagen gekookt, Gordon belt aan; de soep is koud ("Ik heb er DRIE dagen aan gewerkt!" "Dat PROEF ik!"), de kalkoen is rauw, leeft nog, staat op en loopt weg; twee boterhammen tegen het hoofd van je vader ("Wat ben jij?" "Een... idiote tosti."); hij huilt van geluk om oma's stoofpeertjes ("Dit is het BESTE wat ik ooit heb gegeten!"): ze komen uit een pot van de supermarkt. Volgend jaar kookt oma. Opent met de idiote tosti. 42 s (Rachid 1,12x, John, Julia, Ridge) | klaar, post vr 25 dec rond 17:30 |
 | 25 | `25_enzo` | "Wintersport na Enzo Knol" (op verzoek van de gebruiker): je moeder ziet het nieuws over zijn snowboardongeluk (3 rugwervels, nekwervel, borstbeen; 4 uur geopereerd in Innsbruck; na een week weer thuis) en laat jou alleen gaan met drie rugbeschermers om. Feiten uit het nieuws, geen stem van Enzo, de grap ligt bij de familie. Opent met een kleuter die boven op jou staat. 45 s (Rachid 1,12x, Julia, Ridge) | online sinds do 24 dec 18:00 |
-| 26 | `26_examen_moeder` | "Rijexamen met je moeder", vervolg op ep 10: je moeder zit met broodjes achterin ("Ik heb BETAALD!"), Gerard draagt nog zijn nekkraag, je gaat links op de rotonde, je moeder doet het fileparkeren voor en ramt de nieuwe auto van Gerard. Zij is gezakt, jij geslaagd. Slot: haar eerste rijexamen, jij achterin met broodjes | klaar, post za 26 dec 12:30 |
-| 27 | `27_vuurwerkverbod` | "Oud en nieuw zonder vuurwerk": eerste jaar met het vuurwerkverbod, je vader maakt zijn eigen show en jij bent de vuurpijl. Niemand klapt. Oma laat een oliebol vallen: enorme klap, de straat juicht, de politie neemt de oliebollen en oma mee | klaar, post di 29 dec rond 17:30 |
+| 26 | `26_examen_moeder` | "Rijexamen met je moeder", vervolg op ep 10: je moeder zit met broodjes achterin ("Ik heb BETAALD!"), Gerard draagt nog zijn nekkraag, je gaat links op de rotonde, je moeder doet het fileparkeren voor en ramt de nieuwe auto van Gerard. Zij is gezakt, jij geslaagd. Slot: haar eerste rijexamen, jij achterin met broodjes | **niet posten**: de gebruiker vond hem net te saai, vervangen door de nieuwe versie hieronder |
+| 27 | `27_vuurwerkverbod` | "Oud en nieuw zonder vuurwerk": eerste jaar met het vuurwerkverbod, je vader maakt zijn eigen show en jij bent de vuurpijl. Niemand klapt. Oma laat een oliebol vallen: enorme klap, de straat juicht, de politie neemt de oliebollen en oma mee | **niet posten**: de gebruiker vond hem net te saai, vervangen door de nieuwe versie hieronder |
+| 26 | `26_overvaller` | "Rijexamen met een overvaller": vijfde examen, moeder achterin met broodjes, bij het stoplicht stapt een overvaller in ("Eerst spiegelen."), 120 waar je 50 mag, broodje kaas, over een open brug, precies in een parkeervak. "Gezakt. Uw knipperlicht staat nog aan." Feit: de helft zakt de eerste keer (Rachid 1,12x, John, Dex, Julia) | klaar, post zo 27 dec 12:30 |
+| 27 | `27_oliebollen` | "Oma's illegale oliebollen": eerste jaar vuurwerkverbod, de politiehond loopt langs je vader (sterretjes mogen) recht op oma af. Eén oliebol blaast de schuur van de buurman weg ("En dat was er één zonder ROZIJNEN!"), explosievenrobot, het dorp kijkt, oma krijgt een taakstraf in de politiekeuken. Feit: ruim 61.000 kilo in beslag in 2026 (Rachid 1,1x, Ridge, Jim, Johanna) | klaar, post zo 27 dec rond 17:30 |
+| 28 | `28_kerstmanlijn` | "Trump neemt op als je de Kerstman belt" (satire): echt gebeurd op 24 dec 2026. Twee zinnen zijn echt gezegd en krijgen "ECHT GEZEGD" in beeld (kind van 8 kent Melania niet: "that's terrible"; de scherpe U-bocht door de schoorsteen), de rest is verzonnen en krijgt dat label nooit. Plus 1955: verkeerd nummer in de krant, kinderen kregen het leger. Bronnen: [JPost](https://www.jpost.com/international/article-919335), [Yahoo](https://www.yahoo.com/news/us/articles/trump-tells-kids-nobody-plays-001336541.html) (Rachid 1,12x, Don, Esmee) | klaar, post za 26 dec 12:30 |
+| 29 | `29_bril` | "Je vader heeft een slimme bril": de rechter verbood op 24 dec 2026 de verkoop van camerabrillen, wie er een heeft mag hem houden. Aan het kerstdiner verraadt de bril iedereen (11 uur schermtijd, zevende advocaatje, cadeau van het tankstation) en hij staat de hele dag live. Geen merknaam noemen. Bron: [NOS](https://nos.nl/artikel/2645268-mag-je-nog-op-straat-filmen-met-een-meta-bril-zes-vragen-over-het-verbod) (Rachid 1,16x, Noa, Ridge, Johanna) | klaar, post za 26 dec rond 17:30 |
 
 Views zoals ze op 21 december in het profielraster stonden (nieuwere cijfers in §7). Ep 1, 2 en 4 vielen buiten de
 screenshot. Volgens de gebruiker staat op 21 december alles online behalve Legendarisch. Ep 17-24 zijn daarna
@@ -357,11 +365,13 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 | do 24 dec rond 17:30 | ep 21 Kerstavond met Trump |
 | vr 25 dec 12:30 | ep 23 Kerst met Elon Musk |
 | vr 25 dec rond 17:30 | ep 24 Kerstdiner met Gordon Ramsay |
-| za 26 dec 12:30 | ep 26 Rijexamen met je moeder |
-| di 29 dec rond 17:30 | ep 27 Oud en nieuw zonder vuurwerk |
+| za 26 dec 12:30 | ep 28 Trump neemt de Kerstmanlijn op |
+| za 26 dec rond 17:30 | ep 29 De slimme bril |
+| zo 27 dec 12:30 | ep 26 Rijexamen met een overvaller |
+| zo 27 dec rond 17:30 | ep 27 Oma's illegale oliebollen |
 | do 31 dec 12:30 | ep 14 Legendarisch (versie 3), de enige oudere die nog niet online staat |
 
-Verder is er na 26 dec nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
+Verder is er na 27 dec (behalve Legendarisch, 31 dec) nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
 
