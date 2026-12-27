@@ -1,5 +1,5 @@
 title: "Je vader verbiedt alle telefoons"
-hook: "POV: je vader verbiedt alle telefoons\nals goed voornemen"
+hook: "POV: je vader verbiedt\nalle telefoons in huis"
 # Echt: jongeren van 15 t/m 21 zitten gemiddeld 5,8 uur per dag op hun telefoon (Grote Jongerenonderzoek 2026, 2.608 jongeren).
 # Het boek is van de maker van het kanaal zelf (Bookberry Lane, ISBN 9789465547381): zet bij het posten "je eigen merk" aan.
 stemmen:
@@ -11,7 +11,7 @@ stemmen:
 max_stilte: 0.18
 music: sneaky
 music_db: -21
-cover: {shot: 0, variant: 0, text: "Alle telefoons\nverboden", y: 0.56}
+cover: {shot: 0, variant: 0, text: "Alle telefoons\nverboden", y: 0.72}
 post: |
   5,8 uur per dag op je telefoon. Hoeveel uur zit jij? Eerlijk zijn 👇📵🖍️
   #goedevoornemens #schermtijd #kleurboek #familie #herkenbaar #fyp
@@ -67,11 +67,11 @@ shots:
     props:
       - {type: table, w: 1.7, d: 0.7, cloth: false}
       - {type: boterham, pos: [0.33, -0.08, 0.79], rot: [-14, 0, 0], scale: 0.85}
-      - {type: hart, pos: [0.58, -0.1, 1.02], r: 0.07}
+      - {type: hart, pos: [0.57, -0.1, 1.02], r: 0.07}
     chars:
       zusje: {pos: [0.33, 0.58, 0.22], pose: reach, head: [12, 0, 0], expr: {eyes: wide, brows: angry, mouth: line, bags: true}}
       jij: {pos: [-0.42, 0.62], pose: table, expr: side_eye}
-    cam: {target: [0, 0.4, 1.2], dist: 2.8, pitch: 5, yaw: 0}
+    cam: {target: [0.06, 0.4, 1.2], dist: 3.2, pitch: 5, yaw: 0}
     move: push
     then:
       - at: zover
@@ -95,7 +95,7 @@ shots:
     chars:
       vader: {pos: [0, 0.6], pose: point, expr: happy}
     talk: {who: vader, mouth: shout}
-    cam: {target: [0, 0.35, 1.28], dist: 3.0, pitch: 11, yaw: 0}
+    cam: {target: [0, 0.35, 0.9], dist: 3.0, pitch: 11, yaw: 0}
     move: punch
     sfx: ["thud*0.5@DOOS"]
 
@@ -112,7 +112,7 @@ shots:
     pop: "5,8 UUR PER DAG"
     pop_size: 110
     pop_at: zes
-    pop_y: 0.31
+    pop_y: 0.13
     then:
       - at: per
         cam: {target: [-0.35, 0.3, 1.1], dist: 1.8, pitch: 2, yaw: 0}
@@ -286,9 +286,6 @@ shots:
       vader: {pos: [0, 0.68], pose: table, hoofdlamp: true, top_style: robe, top: "#7A2E3A", hold: {type: stift, color: "#7A4FB8", scale: 1.5, at: [0, 0.06, -0.1]}, head: [10, 0, 0], expr: {eyes: wide, brows: angry, mouth: line, bags: true}}
     cam: {target: [0, 0.4, 1.3], dist: 3.2, pitch: 6, yaw: 0}
     move: push
-    pop: "03:00"
-    pop_at: Drie
-    pop_y: 0.2
     then:
       - at: kleurt
         cam: {target: [0, 0.6, 1.5], dist: 1.9, pitch: 3, yaw: 0}
@@ -303,7 +300,7 @@ shots:
     chars:
       moeder: {pos: [0, 0.6], pose: point, expr: furious}
     talk: {who: moeder, mouth: shout}
-    cam: {target: [0, 0.35, 1.22], dist: 2.8, pitch: 11, yaw: 0}
+    cam: {target: [0, 0.35, 0.86], dist: 2.8, pitch: 11, yaw: 0}
     move: punch
     sfx: ["thud*0.5@doos"]
 
