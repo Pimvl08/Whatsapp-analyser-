@@ -1,0 +1,372 @@
+title: "Kleurclub"
+hook: "POV: je volgt je beste vriend\nen ontdekt zijn geheim"
+# Echt: cozy kleurboeken zijn razend populair onder volwassenen, aangejaagd door TikTok (persbericht Jaarbeurs, 29 april 2026).
+# Het boek is van de maker van het kanaal zelf (Bookberry Lane, ISBN 9789465547381): zet bij het posten "je eigen merk" aan.
+stemmen:
+  verteller: stemmen/30_kleurclub/verteller.mp3   # Rachid
+  portier: stemmen/30_kleurclub/portier.mp3       # John
+  bram: stemmen/30_kleurclub/bram.mp3             # Dex
+  agent: stemmen/30_kleurclub/agent.mp3           # Jim
+max_stilte: 0.18
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Kleurclub", y: 0.56}
+post: |
+  Regel 1: je praat niet over kleurclub 🤫🖍️ Wie moet hier ook bij? Tag 'm 👇
+  #kleurboek #kleurenvoorvolwassenen #cozycoloring #humor #fyp
+
+cast:
+  jij: {}
+  vriend: {}
+  portier: {preset: buurman, hair_style: bald, hair: "#3A2A20", mustache: "#3A2A20", glasses: null, top: "#1C1C22", top_style: tee, pants: "#26262E", scale: 1.3, wide: 1.35, ketting: true}
+  kerel1: {preset: buurman, hair_style: geen, glasses: null, skin: "#C68B63", top: "#7A1E2A", top_style: tee, pants: "#26262E", scale: 1.28, wide: 1.35, mustache: "#1A1A1A"}
+  kerel2: {preset: buurman, hair_style: stekels, hair: "#C8A24A", glasses: null, top: "#2E4A3A", top_style: tee, pants: "#26262E", scale: 1.25, wide: 1.35, ketting: true}
+  agent: {preset: vader, hair_style: short, hair: "#5A4636", top: "#1D2F55", top_style: jas, pants: "#16233F", hat: politie}
+
+sets:
+  kelder:
+    type: room
+    wall: "#4A4650"
+    floor: "#5E5A58"
+    back: 1.9
+    window: false
+    props:
+      - {type: sign, pos: [0, 1.82, 2.55], text: "KLEURCLUB", w: 1.7, h: 0.4, size: 0.27, color: "#2A1420", ink: "#FF6AB0", ink_glow: 4}
+  straat: {type: street_night, lamps: [-3.5, 3.5]}
+  gang:
+    type: room
+    wall: "#5A3A3E"
+    floor: "#4A4442"
+    back: 1.2
+    window: false
+
+scenes:
+  club:
+    set: kelder
+    light: warm
+    props: &club
+      - {type: table, w: 2.6, d: 1.0, cloth: false, color: "#5A3A26"}
+      - {type: kleurboek, pos: [-0.88, -0.12, 0.79], open: true, plaat: plaat_half, w: 0.36}
+      - {type: kleurboek, pos: [0, -0.12, 0.79], open: true, plaat: pip_leeg, w: 0.36}
+      - {type: kleurboek, pos: [0.88, -0.12, 0.79], open: true, plaat: plaat_half, w: 0.36}
+      - {type: stiften, pos: [-0.44, -0.4, 0.79], n: 5, r: 0.14}
+      - {type: stiften, pos: [0.44, -0.4, 0.79], n: 5, r: 0.14, seed: 8}
+    chars: &kerels
+      kerel1: {pos: [-0.88, 0.8], pose: table, hold: {type: stift, color: "#E93C8C", scale: 1.5, at: [0, 0.06, -0.1]}, head: [16, 0, 0], expr: determined}
+      portier: {pos: [0, 0.72], pose: table, hold: {type: stift, color: "#F2C230", scale: 1.5, at: [0, 0.06, -0.1]}, head: [16, 0, 0], expr: determined}
+      kerel2: {pos: [0.88, 0.8], pose: table, hold: {type: stift, color: "#3CC8F0", scale: 1.5, at: [0, 0.06, -0.1]}, head: [16, 0, 0], expr: determined}
+
+shots:
+  - say: "Het is weer zover."
+    aanloop: 0.7
+    scene: club
+    chars:
+      portier: {pose: push, hold: null, head: [0, 0, 0], expr: love}
+    extra_props:
+      - {type: kleurplaat, pos: [0, -0.02, 0.85], plaat: pip_klaar, w: 0.44, h: 0.44}
+    cam: {target: [0, 0.4, 1.28], dist: 4.7, pitch: 9, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        chars:
+          jij: {pos: [0, 0], expr: shocked}
+          kerel1: null
+          kerel2: null
+          portier: null
+        props: []
+        cam: {target: [0, 0, 1.3], dist: 2.1, pitch: 1, yaw: 0}
+
+  - say: "Je beste vriend verdwijnt. Elke avond, tien uur."
+    set: straat
+    light: night
+    chars:
+      vriend: {pos: [0.2, 0], rot: 60, pose: idle, hat: cap, hat_color: "#26262E", expr: side_eye}
+    cam: {target: [0.1, 0, 1.15], dist: 3.4, pitch: 2, yaw: 0}
+    move: push
+    pop: "22:00"
+    pop_at: tien
+    pop_y: 0.31
+    then:
+      - at: Elke
+        chars:
+          vriend: {pos: [0.5, 1.0], rot: 160, pose: idle, hat: cap, hat_color: "#26262E"}
+          jij: {pos: [-0.75, -0.6], rot: 150, pose: idle}
+        cam: {target: [0, 0.2, 1.1], dist: 4.4, pitch: 4, yaw: 0}
+
+  - say: "Telefoon uit. Vlekken op zijn vingers."
+    set: gang
+    light: warm
+    chars:
+      vriend: {pos: [0, 0], pose: panic, expr: nervous, vlekken: true}
+    cam: {target: vriend, frame: bust, yaw: 6}
+    move: push
+
+  - say: "Je denkt... foute boel."
+    set: gang
+    light: warm
+    chars:
+      jij: {pos: [0, 0], pose: thinking, expr: {eyes: squint, brows: worried, mouth: line}}
+    cam: {target: jij, frame: face, yaw: -6}
+    move: push
+
+  - say: "Dus je volgt hem. Naar een kelder."
+    set: straat
+    light: night
+    props:
+      - {type: door, pos: [0.4, 1.5, 0], color: "#3A2A2A", open: 60}
+    chars:
+      vriend: {pos: [0.5, 0.6], rot: 175, hat: cap, hat_color: "#26262E"}
+      jij: {pos: [-0.7, -0.5], rot: 150, pose: fists, lean: -8}
+    cam: {target: [0, 0.4, 1.1], dist: 4.2, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Wachtwoord?"
+    stem: portier
+    set: gang
+    light: warm
+    chars:
+      portier: {pos: [0, 0], pose: cross, expr: angry}
+    talk: {who: portier, mouth: o}
+    cam: {target: [0, 0, 1.55], dist: 2.5, pitch: -6, yaw: 0}
+    move: punch
+
+  - say: "Pip het konijn."
+    stem: bram
+    set: gang
+    light: warm
+    chars:
+      vriend: {pos: [0, 0], pose: idle, hat: cap, hat_color: "#26262E", expr: deadpan}
+    talk: {who: vriend, mouth: o}
+    cam: {target: vriend, frame: face, yaw: 0}
+    move: push
+
+  - say: "Binnen zitten kerels van twee meter. Nekken als boomstammen."
+    scene: club
+    cam: {target: [0, 0.5, 1.3], dist: 4.9, pitch: 9, yaw: 0}
+    move: push
+    then:
+      - at: Nekken
+        cam: {target: [-0.88, 0.8, 1.62], dist: 2.0, pitch: -2, yaw: -14}
+
+  - say: "Ze KLEUREN."
+    scene: club
+    cam: {target: [0.8, 0.1, 0.98], dist: 2.1, pitch: 32, yaw: 0}
+    move: punch
+    sfx: ["ding*0.4@KLEUREN"]
+
+  - say: "Konijntjes."
+    scene: club
+    chars:
+      kerel1: null
+      kerel2: null
+    cam: {target: [0.17, -0.12, 0.82], dist: 0.85, pitch: 60, yaw: 0}
+    move: push
+
+  - say: "Tering."
+    set: kelder
+    light: warm
+    chars:
+      jij: {pos: [0, 0], expr: shocked}
+    cam: {target: jij, frame: face, yaw: 0}
+    move: punch
+
+  - say: "Regel één. Je praat NIET over kleurclub."
+    stem: portier
+    set: kelder
+    light: warm
+    chars:
+      portier: {pos: [0, 0.3], pose: point, expr: angry}
+    talk: {who: portier, mouth: shout}
+    cam: {target: [0, 0.3, 1.75], dist: 3.2, pitch: -4, yaw: 0}
+    move: push
+    pop: "REGEL 1"
+    pop_at: één
+    pop_y: 0.2
+    then:
+      - at: over
+        chars:
+          portier: null
+          jij: {pos: [0, 0], expr: nervous}
+        cam: {target: [0, 0, 1.3], dist: 1.9, pitch: 1, yaw: 0}
+
+  - say: "Regel twee. BINNEN de lijntjes."
+    stem: portier
+    set: kelder
+    light: warm
+    chars:
+      portier: {pos: [0, 0.3], pose: hold_up, hold: {type: stift, color: "#E93C8C", scale: 1.3, rot: [-90, 0, 0]}, expr: furious}
+    talk: {who: portier, mouth: shout}
+    cam: {target: [0, 0.3, 1.65], dist: 2.2, pitch: -2, yaw: 0}
+    move: punch
+    pop: "REGEL 2"
+    pop_at: twee
+    pop_y: 0.2
+
+  - say: "Volwassenen kleuren nu massaal. Echt waar, dankzij TikTok."
+    set: {type: room, wall: "#3E6E8E", floor: "#B9A48A", back: 1.6, window: false}
+    light: warm
+    props:
+      - {type: table, w: 2.4, d: 0.8, cloth: false}
+      - {type: kleurboek, pos: [-0.75, -0.1, 0.79], open: true, plaat: plaat_half, w: 0.24}
+      - {type: kleurboek, pos: [0, -0.1, 0.79], open: true, plaat: plaat_leeg, w: 0.24}
+      - {type: kleurboek, pos: [0.75, -0.1, 0.79], open: true, plaat: plaat_klaar, w: 0.24}
+    chars:
+      baas: {pos: [-0.75, 0.62], pose: table, hold: {type: stift, color: "#2F7FD0", scale: 1.5, at: [0, 0.06, -0.1]}, head: [12, 0, 0], expr: happy}
+      oma: {pos: [0, 0.62, 0.1], pose: table, hold: {type: stift, color: "#E93C8C", scale: 1.5, at: [0, 0.06, -0.1]}, head: [12, 0, 0], expr: determined}
+      karin: {pos: [0.75, 0.62], pose: table, hold: {type: stift, color: "#3FA66A", scale: 1.5, at: [0, 0.06, -0.1]}, head: [12, 0, 0], expr: happy}
+    cam: {target: [0, 0.35, 1.1], dist: 4.1, pitch: 17, yaw: 0}
+    move: push
+    pop: "KLOPT ECHT"
+    pop_size: 140
+    pop_at: Echt
+    pop_y: 0.2
+    then:
+      - at: Echt
+        cam: {target: [0, 0.5, 1.15], dist: 2.3, pitch: 8, yaw: 0}
+
+  - say: "Dan schiet er iemand uit."
+    set: kelder
+    light: warm
+    props:
+      - {type: table, w: 2.6, d: 1.0, cloth: false, color: "#5A3A26"}
+      - {type: kleurboek, pos: [0, -0.12, 0.79], open: true, plaat: pip_fout, w: 0.42}
+      - {type: stift, pos: [0.36, 0.1, 0.83], rot: [0, 110, 30], color: "#E93C8C"}
+    cam: {target: [0.22, -0.1, 0.82], dist: 1.0, pitch: 58, yaw: 0}
+    move: punch
+    shake: uit
+    sfx: ["whoosh*0.5@uit"]
+
+  - say: "Doodstil."
+    scene: club
+    chars:
+      kerel1: {pose: table, head: [0, 0, 25], expr: shocked}
+      portier: {pose: table, head: [0, 0, 0], expr: shocked}
+      kerel2: {pose: table, head: [0, 0, -25], expr: shocked}
+    cam: {target: [0, 0.6, 1.5], dist: 4.4, pitch: 6, yaw: 0}
+    move: push
+
+  - say: "Dat was Pip zijn OOR!"
+    stem: portier
+    scene: club
+    chars:
+      kerel1: null
+      kerel2: null
+      portier: {pose: arms_up, head: [0, 0, 0], expr: {eyes: squeeze, brows: worried, mouth: shout, tranen: true}}
+    talk: {who: portier, mouth: o}
+    cam: {target: [0, 0.72, 1.62], dist: 2.4, pitch: 0, yaw: 0}
+    move: punch
+    shake: OOR
+
+  - say: "Jij pakt een stift. Eén plaatje dan."
+    scene: club
+    chars:
+      kerel1: null
+      kerel2: null
+      portier: null
+      jij: {pos: [0, 0.72, 0.1], pose: hold_up, hold: {type: stift, color: "#E93C8C", scale: 1.3, rot: [-90, 0, 0]}, expr: side_eye}
+    cam: {target: [0, 0.6, 1.3], dist: 2.5, pitch: 4, yaw: 0}
+    move: push
+
+  - say: "Vier uur 's nachts."
+    scene: club
+    props:
+      - {type: table, w: 2.6, d: 1.0, cloth: false, color: "#5A3A26"}
+      - {type: kleurboek, pos: [0, -0.12, 0.79], open: true, plaat: plaat_klaar, w: 0.34}
+      - {type: kleurplaat, pos: [-0.6, 0.0, 0.8], rot: [-70, 0, 12], w: 0.3, h: 0.3}
+      - {type: kleurplaat, pos: [0.65, 0.0, 0.8], rot: [-70, 0, -10], w: 0.3, h: 0.3, plaat: pip_klaar}
+      - {type: stiften, pos: [0, -0.4, 0.79], n: 9, r: 0.5}
+    chars:
+      kerel1: null
+      portier: {pos: [0.92, 0.75], rot: -12, pose: table, hold: null, head: [14, 0, 0], expr: happy}
+      kerel2: null
+      jij: {pos: [0, 0.72, 0.1], pose: table, hold: {type: stift, color: "#E93C8C", scale: 1.5, at: [0, 0.06, -0.1]}, head: [14, 0, 0], expr: {eyes: wide, brows: angry, mouth: line, bags: true}}
+    cam: {target: [0, 0.45, 1.2], dist: 3.0, pitch: 12, yaw: 0}
+    move: push
+    pop: "04:00"
+    pop_at: Vier
+    pop_y: 0.2
+
+  - say: "De politie valt binnen."
+    set: gang
+    light: alarm
+    props:
+      - {type: door, pos: [0, 1.0, 0], color: "#3A2A2A", open: 85}
+    chars:
+      agent: {pos: [0, 0.3], pose: push, expr: shout}
+    cam: {target: [0, 0.4, 1.25], dist: 3.6, pitch: 0, yaw: 0}
+    move: punch
+    shake: binnen
+    sfx: ["thud*0.8@valt", "alarm*0.25@valt"]
+
+  - say: "Politie!"
+    stem: agent
+    set: kelder
+    light: alarm
+    chars:
+      agent: {pos: [0, 0], pose: point, expr: angry}
+    talk: {who: agent, mouth: shout}
+    cam: {target: agent, frame: bust, yaw: 0}
+    move: punch
+
+  - say: "Is de vos nog vrij?"
+    stem: agent
+    scene: club
+    chars:
+      kerel1: {head: [0, 0, 25], expr: deadpan}
+      portier: null
+      kerel2: {head: [0, 0, -25], expr: deadpan}
+      agent: {pos: [0, 0.72, 0.1], pose: table, expr: blush}
+    talk: {who: agent, mouth: o}
+    cam: {target: [0, 0.65, 1.4], dist: 2.9, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Het boek heet Bookberry Lane."
+    set: {type: room, wall: "#E9B8A4", floor: "#B98A6A", back: 1.5, window: false}
+    light: warm
+    props:
+      - {type: table, w: 1.6, d: 0.7, cloth: false}
+      - {type: kleurboek, pos: [0, -0.05, 0.79], rot: [-8, 0, 0], w: 0.62}
+      - {type: stiften, pos: [0, -0.27, 0.79], n: 8, r: 0.42}
+    cam: {target: [0, -0.05, 1.1], dist: 1.45, pitch: 5, yaw: 0}
+    move: push
+    sfx: ["ding*0.4@Bookberry"]
+
+  - say: "En ja, dat is van mij."
+    set: {type: room, wall: "#E9B8A4", floor: "#B98A6A", back: 1.5, window: false}
+    light: warm
+    chars:
+      jij: {pos: [-0.12, 0], pose: hips, expr: smug}
+    props:
+      - {type: table, pos: [0, -0.55, 0], w: 1.6, d: 0.5, cloth: false}
+      - {type: kleurboek, pos: [0.42, -0.55, 0.79], rot: [-8, 0, -8], w: 0.42}
+    cam: {target: [0.1, -0.1, 1.2], dist: 2.6, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Overal te koop. Maar je weet het niet van MIJ."
+    set: kelder
+    light: warm
+    chars:
+      jij: {pos: [0, 0], expr: side_eye}
+      portier: {pos: [0.5, 0.55], pose: cross, expr: angry}
+    cam: {target: [0.1, 0.1, 1.4], dist: 2.9, pitch: 0, yaw: 0}
+    move: push
+    then:
+      - at: Maar
+        chars:
+          jij: {pos: [0, 0], expr: scared}
+          portier: {pos: [0.5, 0.55], pose: cross, expr: angry}
+        cam: {target: [0.12, 0.1, 1.5], dist: 2.0, pitch: 0, yaw: 0}
+
+  - say: "Het is weer zover."
+    aanloop: 0.7
+    scene: club
+    chars:
+      kerel1: {}
+      portier: null
+      kerel2: {}
+      jij: {pos: [0, 0.72, 0.1], pose: table, hold: {type: stift, color: "#E93C8C", scale: 1.5, at: [0, 0.06, -0.1]}, expr: deadpan}
+    cam: {target: [0, 0.45, 1.25], dist: 3.6, pitch: 10, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        cam: {target: [0, 0.72, 1.36], dist: 1.9, pitch: 2, yaw: 0}

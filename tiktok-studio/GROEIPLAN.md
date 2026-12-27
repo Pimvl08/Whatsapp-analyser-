@@ -82,7 +82,11 @@ Bijgewerkt op woensdag 23 december (avond). Alles hieronder staat al online, beh
 | **za 26 dec, rond 17:30** | De slimme bril (`29_bril`, 44 s): je vader draagt de bril waarvan de verkoop net verboden is, en de bril verraadt iedereen aan het kerstdiner. | klaar |
 | **zo 27 dec, 12:30** | Rijexamen met een overvaller (`26_overvaller`, 44 s): vervangt `26_examen_moeder` (te saai). | klaar |
 | **zo 27 dec, rond 17:30** | Oma's illegale oliebollen (`27_oliebollen`, 44 s): vervangt `27_vuurwerkverbod` (te saai). | klaar |
+| **ma 28 dec, rond 17:30** | Kleurclub (`30_kleurclub`, 45 s): je volgt je beste vriend naar een kelder vol enorme kerels die konijntjes kleuren. Met lichte promo voor het eigen kleurboek. | klaar |
 | **do 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 3): "Het is weer zover." Oud en nieuw met je vrienden. Bram belooft dat het legendarisch wordt (vorig jaar lag hij om tien uur in de bosjes). Je moeder: "Doe je wel een jas aan?" Nee. Overhemd, min vijf, zestig euro voor een loods, muntjes, om twaalf uur sta je bij het urinoir met een dronken gast die wil knuffelen, en Bram zoent jouw crush. Thuis: Bram post een story met jou en die gast op de achtergrond. Tweeduizend views. Eén ervan: je moeder. "En? Was het leuk?" Post op oudejaarsdag rond de lunch, als iedereen zijn avond plant | **klaar, als enige nog niet online** |
+| **vr 1 jan, 12:30** | Je vader verbiedt alle telefoons (`31_telefoonverbod`, 45 s): goed voornemen, iedereen raakt verslaafd aan een kleurboek. Met lichte promo. | klaar |
+
+Bij ep 30 en 31: naast het AI-label ook "Reclame-inhoud, je eigen merk" aanzetten, en de link naar het boek in de bio.
 
 Online: alles behalve Legendarisch. Zelf geboekt (ep 12) staat weer online (5.372 views). Zelf geboekt (ep 12) is weer offline gehaald.
 

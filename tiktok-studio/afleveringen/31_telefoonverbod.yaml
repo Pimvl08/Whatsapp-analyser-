@@ -1,0 +1,369 @@
+title: "Je vader verbiedt alle telefoons"
+hook: "POV: je vader verbiedt alle telefoons\nals goed voornemen"
+# Echt: jongeren van 15 t/m 21 zitten gemiddeld 5,8 uur per dag op hun telefoon (Grote Jongerenonderzoek 2026, 2.608 jongeren).
+# Het boek is van de maker van het kanaal zelf (Bookberry Lane, ISBN 9789465547381): zet bij het posten "je eigen merk" aan.
+stemmen:
+  verteller: stemmen/31_telefoonverbod/verteller.mp3   # Rachid
+  vader: stemmen/31_telefoonverbod/vader.mp3           # Ridge
+  moeder: stemmen/31_telefoonverbod/moeder.mp3         # Julia
+  zusje: stemmen/31_telefoonverbod/zusje.mp3           # Esmee
+  oma: stemmen/31_telefoonverbod/oma.mp3               # Johanna
+max_stilte: 0.18
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Alle telefoons\nverboden", y: 0.56}
+post: |
+  5,8 uur per dag op je telefoon. Hoeveel uur zit jij? Eerlijk zijn 👇📵🖍️
+  #goedevoornemens #schermtijd #kleurboek #familie #herkenbaar #fyp
+
+cast:
+  jij: {}
+  vader: {top: "#2F6B55", top_style: sweater}
+  moeder: {}
+  oma: {}
+  zusje: {preset: vriendin, hair: "#D9B25A", top: "#7A4FB8", top_style: hoodie, scale: 0.78}
+
+sets:
+  kamer:
+    type: room
+    wall: "#2E5E6B"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.8
+    picture: true
+    picture_x: -1.6
+  nacht:
+    type: room
+    wall: "#1E2A44"
+    floor: "#4A3A34"
+    back: 1.8
+    window: true
+    window_x: 1.4
+
+scenes:
+  tafel:
+    set: kamer
+    light: warm
+    props: &tafel
+      - {type: table, w: 2.7, d: 1.0, cloth: false}
+      - {type: kleurboek, pos: [-1.0, -0.1, 0.79], open: true, plaat: plaat_half, w: 0.26}
+      - {type: kleurboek, pos: [-0.33, -0.1, 0.79], open: true, plaat: pip_leeg, w: 0.26}
+      - {type: kleurboek, pos: [0.33, -0.1, 0.79], open: true, plaat: plaat_half, w: 0.26}
+      - {type: kleurboek, pos: [1.0, -0.1, 0.79], open: true, plaat: pip_klaar, w: 0.26}
+      - {type: stiften, pos: [0, -0.37, 0.79], n: 12, r: 0.9}
+    chars: &familie
+      vader: {pos: [-1.0, 0.72], pose: table, hold: {type: stift, color: "#7A4FB8", scale: 1.5, at: [0, 0.06, -0.1]}, head: [16, 0, 0], expr: determined}
+      jij: {pos: [-0.33, 0.72], pose: table, hold: {type: stift, color: "#2F7FD0", scale: 1.5, at: [0, 0.06, -0.1]}, head: [16, 0, 0], expr: determined}
+      moeder: {pos: [0.33, 0.72], pose: table, hold: {type: stift, color: "#3FA66A", scale: 1.5, at: [0, 0.06, -0.1]}, head: [16, 0, 0], expr: determined}
+      oma: {pos: [1.0, 0.72, 0.08], pose: table, hold: {type: stift, color: "#F2C230", scale: 1.5, at: [0, 0.06, -0.1]}, head: [16, 0, 0], expr: determined}
+
+shots:
+  - say: "Het is weer zover."
+    aanloop: 0.7
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.7, d: 0.7, cloth: false}
+      - {type: boterham, pos: [0.33, -0.08, 0.79], rot: [-14, 0, 0], scale: 0.85}
+      - {type: hart, pos: [0.58, -0.1, 1.02], r: 0.07}
+    chars:
+      zusje: {pos: [0.33, 0.58, 0.22], pose: reach, head: [12, 0, 0], expr: {eyes: wide, brows: angry, mouth: line, bags: true}}
+      jij: {pos: [-0.42, 0.62], pose: table, expr: side_eye}
+    cam: {target: [0, 0.4, 1.2], dist: 2.8, pitch: 5, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        cam: {target: [0.33, 0.4, 1.22], dist: 1.8, pitch: 4, yaw: 0}
+
+  - say: "Het goede voornemen van je vader."
+    set: kamer
+    light: warm
+    chars:
+      vader: {pos: [0, 0], pose: hips, expr: smug}
+    cam: {target: vader, frame: bust, yaw: 8}
+    move: push
+
+  - say: "Alle telefoons in de DOOS!"
+    stem: vader
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.4, d: 0.6, pos: [0, -0.1, 0], cloth: false}
+      - {type: kartondoos, pos: [0, -0.1, 0.79], text: "TELEFOONS", text_size: 0.152, size: [0.7, 0.4, 0.25]}
+    chars:
+      vader: {pos: [0, 0.6], pose: point, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [0, 0.35, 1.28], dist: 3.0, pitch: 11, yaw: 0}
+    move: punch
+    sfx: ["thud*0.5@DOOS"]
+
+  - say: "Jongeren zitten bijna zes uur per dag op hun telefoon."
+    set: kamer
+    light: night
+    props:
+      - {type: couch, pos: [0, 0.6, 0]}
+    chars:
+      jij: {pos: [-0.35, 0.35, 0.05], sit: true, pose: text, hold: {type: phone}, head: [12, 0, 0], expr: deadpan}
+      zusje: {pos: [0.4, 0.35, 0.05], sit: true, pose: text, hold: {type: phone}, head: [12, 0, 0], expr: deadpan}
+    cam: {target: [0, 0.3, 0.95], dist: 3.1, pitch: 4, yaw: 0}
+    move: push
+    pop: "5,8 UUR PER DAG"
+    pop_size: 110
+    pop_at: zes
+    pop_y: 0.31
+    then:
+      - at: per
+        cam: {target: [-0.35, 0.3, 1.1], dist: 1.8, pitch: 2, yaw: 0}
+
+  - say: "Jij haalt dat voor de lunch."
+    set: kamer
+    light: night
+    props:
+      - {type: bed, pos: [0, 0.4, 0]}
+    chars:
+      jij: {pos: [0, 0], pose: text, hold: {type: phone}, head: [10, 0, 0], expr: {eyes: wide, brows: flat, mouth: line, bags: true}}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: push
+
+  - say: "Uur één. Je zusje swipet op een boterham."
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.7, d: 0.7, cloth: false}
+      - {type: boterham, pos: [0, -0.1, 0.79], rot: [-14, 0, 0], scale: 0.85}
+      - {type: hart, pos: [0.25, -0.1, 1.02], r: 0.07}
+    chars:
+      zusje: {pos: [0, 0.58, 0.22], pose: reach, head: [14, 0, 0], expr: {eyes: wide, brows: angry, mouth: line, bags: true}}
+    cam: {target: [0, 0.4, 1.15], dist: 2.3, pitch: 5, yaw: 0}
+    move: push
+    pop: "UUR 1"
+    pop_at: één
+    pop_y: 0.2
+    then:
+      - at: swipet
+        cam: {target: [0, 0.1, 1.08], dist: 1.5, pitch: 8, yaw: 12}
+    sfx: ["whoosh*0.3@swipet"]
+
+  - say: "Uur twee. Je moeder geeft de hond een hartje."
+    set: kamer
+    light: warm
+    chars:
+      moeder: {pos: [-0.5, 0.1], rot: 35, pose: reach, expr: {eyes: wide, brows: raised, mouth: smile, bags: true}}
+      hond: {pos: [0.5, -0.2], rot: -10}
+    cam: {target: [0, 0, 0.95], dist: 3.2, pitch: 5, yaw: 0}
+    move: push
+    pop: "UUR 2"
+    pop_at: twee
+    pop_y: 0.2
+    then:
+      - at: hond
+        props:
+          - {type: hart, pos: [0.5, -0.35, 1.25], r: 0.16}
+        chars:
+          moeder: {pos: [-0.5, 0.1], rot: 35, pose: reach, expr: love}
+          hond: {pos: [0.5, -0.2], rot: -10}
+        cam: {target: [0.3, -0.2, 0.9], dist: 2.2, pitch: 5, yaw: 0}
+    sfx: ["plets*0.4@hartje"]
+
+  - say: "Uur drie. Oma vraagt hoe het met je GAAT."
+    set: kamer
+    light: warm
+    props:
+      - {type: couch, pos: [0, 0.6, 0]}
+    chars:
+      jij: {pos: [-0.35, 0.35, 0.05], sit: true, expr: scared}
+      oma: {pos: [0.38, 0.35, 0.05], rot: -25, sit: true, expr: smile, head: [0, 0, -15]}
+    cam: {target: [0, 0.3, 1.0], dist: 2.8, pitch: 4, yaw: 0}
+    move: push
+    pop: "UUR 3"
+    pop_at: drie
+    pop_y: 0.2
+    then:
+      - at: hoe
+        cam: {target: [0.3, 0.3, 1.1], dist: 1.7, pitch: 2, yaw: 8}
+
+  - say: "Tering."
+    set: kamer
+    light: warm
+    props:
+      - {type: couch, pos: [0, 0.6, 0]}
+    chars:
+      jij: {pos: [0, 0.35, 0.05], sit: true, expr: shocked}
+    cam: {target: jij, frame: face, yaw: 0}
+    move: punch
+
+  - say: "Hier. Een KLEURBOEK."
+    stem: vader
+    set: kamer
+    light: warm
+    chars:
+      vader: {pos: [0, 0.35], pose: push, expr: happy}
+    props:
+      - {type: kleurboek, pos: [0, -0.22, 0.62], rot: [-6, 0, 0], w: 0.62}
+    talk: {who: vader, mouth: grin}
+    cam: {target: [0, 0, 1.18], dist: 2.6, pitch: 3, yaw: 0}
+    move: punch
+    sfx: ["ding*0.4@KLEURBOEK"]
+
+  - say: "Wat ben ik, VIER?"
+    stem: zusje
+    set: kamer
+    light: warm
+    chars:
+      zusje: {pos: [0, 0], pose: hips, expr: angry}
+    talk: {who: zusje, mouth: shout}
+    cam: {target: zusje, frame: bust, yaw: -6}
+    move: punch
+
+  - say: "Eén plaatje dan."
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.7, d: 0.8, cloth: false}
+      - {type: kleurboek, pos: [0, -0.1, 0.79], open: true, plaat: plaat_leeg, w: 0.34}
+      - {type: stiften, pos: [0, -0.33, 0.79], n: 7, r: 0.45}
+    chars:
+      jij: {pos: [0, 0.66], pose: table, hold: {type: stift, color: "#E93C8C", scale: 1.5, at: [0, 0.06, -0.1]}, head: [12, 0, 0], expr: deadpan}
+    cam: {target: [0, 0.35, 1.1], dist: 2.4, pitch: 16, yaw: 0}
+    move: push
+
+  - say: "Vier uur later. Niemand heeft gegeten."
+    scene: tafel
+    cam: {target: [0, 0.4, 1.12], dist: 5.0, pitch: 16, yaw: 0}
+    move: push
+    pop: "4 UUR LATER"
+    pop_size: 130
+    pop_at: Vier
+    pop_y: 0.2
+    then:
+      - at: Niemand
+        cam: {target: [0.35, 0.1, 0.95], dist: 2.3, pitch: 26, yaw: 0}
+
+  - say: "WIE heeft de roze stift?!"
+    stem: moeder
+    set: kamer
+    light: warm
+    chars:
+      moeder: {pos: [0, 0], pose: fists, expr: furious}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: face, yaw: 0}
+    move: punch
+    shake: WIE
+
+  - say: "Niemand ademt."
+    scene: tafel
+    chars:
+      vader: {head: [0, 0, 0], expr: scared}
+      jij: {head: [0, 0, 0], expr: scared}
+      moeder: null
+      oma: {head: [0, 0, 0], expr: side_eye}
+    cam: {target: [0, 0.6, 1.2], dist: 4.7, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Welke roze stift?"
+    stem: oma
+    set: kamer
+    light: warm
+    chars:
+      oma: {pos: [0, 0], pose: hips, expr: side_eye}
+    props:
+      - {type: stift, pos: [-0.24, 0.0, 1.55], rot: [0, 78, 0], color: "#E93C8C", scale: 2.2}
+    talk: {who: oma, mouth: smile}
+    cam: {target: oma, frame: face, yaw: 0}
+    move: push
+
+  - say: "Drie uur 's nachts. Je vader kleurt met een hoofdlamp."
+    set: nacht
+    light: night
+    props:
+      - {type: table, w: 1.7, d: 0.8, cloth: false}
+      - {type: clock, pos: [-0.5, 1.7, 2.15], time: "03:00"}
+      - {type: kleurboek, pos: [0, -0.1, 0.79], open: true, plaat: plaat_half, w: 0.34}
+      - {type: stiften, pos: [0, -0.33, 0.79], n: 7, r: 0.45}
+    chars:
+      vader: {pos: [0, 0.68], pose: table, hoofdlamp: true, top_style: robe, top: "#7A2E3A", hold: {type: stift, color: "#7A4FB8", scale: 1.5, at: [0, 0.06, -0.1]}, head: [10, 0, 0], expr: {eyes: wide, brows: angry, mouth: line, bags: true}}
+    cam: {target: [0, 0.4, 1.3], dist: 3.2, pitch: 6, yaw: 0}
+    move: push
+    pop: "03:00"
+    pop_at: Drie
+    pop_y: 0.2
+    then:
+      - at: kleurt
+        cam: {target: [0, 0.6, 1.5], dist: 1.9, pitch: 3, yaw: 0}
+
+  - say: "Alle STIFTEN in de doos!"
+    stem: moeder
+    set: kamer
+    light: warm
+    props:
+      - {type: table, w: 1.4, d: 0.6, pos: [0, -0.1, 0], cloth: false}
+      - {type: kartondoos, pos: [0, -0.1, 0.79], text: "STIFTEN", text_size: 0.17, size: [0.7, 0.4, 0.25], inhoud: stiften, n: 8}
+    chars:
+      moeder: {pos: [0, 0.6], pose: point, expr: furious}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [0, 0.35, 1.22], dist: 2.8, pitch: 11, yaw: 0}
+    move: punch
+    sfx: ["thud*0.5@doos"]
+
+  - say: "Je vader biedt vijftig euro. Voor paars."
+    set: kamer
+    light: warm
+    chars:
+      vader: {pos: [-0.45, 0], rot: 35, pose: reach, expr: scared}
+      zusje: {pos: [0.5, 0], rot: -30, pose: hold_up, hold: {type: stift, color: "#7A4FB8", scale: 1.6, rot: [-90, 0, 0]}, expr: smug}
+    props:
+      - {type: sign, pos: [-0.06, -0.5, 0.92], text: "€50", w: 0.42, h: 0.22, size: 0.18, color: "#F2A65A", ink: "#7A3A10"}
+    cam: {target: [0, 0, 1.15], dist: 3.0, pitch: 3, yaw: 0}
+    move: push
+    then:
+      - at: Voor
+        chars:
+          vader: null
+          zusje: {pos: [0, 0], pose: hold_up, hold: {type: stift, color: "#7A4FB8", scale: 1.6, rot: [-90, 0, 0]}, expr: smug}
+        props: []
+        cam: {target: [-0.13, 0, 1.0], dist: 2.3, pitch: 2, yaw: 0}
+
+  - say: "Het boek heet Bookberry Lane. Ik heb het zelf gemaakt."
+    set: {type: room, wall: "#E9B8A4", floor: "#B98A6A", back: 1.5, window: false}
+    light: warm
+    props:
+      - {type: table, w: 1.6, d: 0.7, cloth: false}
+      - {type: kleurboek, pos: [0, -0.05, 0.79], rot: [-8, 0, 0], w: 0.62}
+      - {type: stiften, pos: [0, -0.27, 0.79], n: 8, r: 0.42}
+    cam: {target: [0, -0.05, 1.1], dist: 1.45, pitch: 5, yaw: 0}
+    move: push
+    then:
+      - at: Ik
+        props:
+          - {type: table, pos: [0, -0.55, 0], w: 1.6, d: 0.5, cloth: false}
+          - {type: kleurboek, pos: [0.42, -0.55, 0.79], rot: [-8, 0, -8], w: 0.42}
+        chars:
+          jij: {pos: [-0.12, 0], pose: hips, expr: smug}
+        cam: {target: [0.1, -0.1, 1.2], dist: 2.6, pitch: 3, yaw: 0}
+
+  - say: "Overal te koop. Maar verstop je stiften."
+    set: kamer
+    light: warm
+    chars:
+      jij: {pos: [0, 0], pose: hold_up, hold: {type: stift, color: "#E93C8C", scale: 1.4, rot: [-90, 0, 0]}, expr: happy}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: push
+    then:
+      - at: Maar
+        chars:
+          jij: {pos: [0.1, 0], pose: fists, expr: side_eye}
+          oma: {pos: [-0.62, 0.35], rot: 25, pose: reach, expr: smug}
+        cam: {target: [-0.15, 0, 1.2], dist: 2.6, pitch: 2, yaw: 0}
+
+  - say: "Het is weer zover."
+    aanloop: 0.6
+    scene: tafel
+    cam: {target: [0, 0.4, 1.12], dist: 4.8, pitch: 16, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        chars:
+          jij: {head: [0, 0, 0], expr: deadpan}
+        cam: {target: [-0.33, 0.72, 1.32], dist: 2.0, pitch: 3, yaw: 0}

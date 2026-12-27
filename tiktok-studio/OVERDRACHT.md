@@ -112,17 +112,17 @@ vooraf goedgekeurd te worden. De tools heten `creative_generate_speech`, `creati
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-29 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
-| Oma (ook ep 20 en 21) | Johanna | `F6nGuJbivpy6qJE45XFS` |
+| Verteller ep 10-31 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Oma (ook ep 20, 21, 27, 29 en 31) | Johanna | `F6nGuJbivpy6qJE45XFS` |
 | Vriendin, en de slimme bril (ep 29) | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
-| Examinator Gerard | John | `g02xX6ZwDQb1FkIzlRx9` |
-| Vader (ep 11, 12, 15-20, 22, 24) | Ridge | `F3GlMntvm6GTykIglZ1K` |
-| Moeder (ep 11, 12, 14-20, 24) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
-| Zusje (ep 11, 12, 15, 16, 19) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
-| Schoonvader (ep 13), agent (ep 27) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
-| Vriend Bram (ep 14), overvaller (ep 26) | Dex | `SpRzmdV0YTgetjcWNbpH` |
+| Examinator Gerard, portier (ep 30) | John | `g02xX6ZwDQb1FkIzlRx9` |
+| Vader (ep 11, 12, 15-20, 22, 24, 31) | Ridge | `F3GlMntvm6GTykIglZ1K` |
+| Moeder (ep 11, 12, 14-20, 24, 31) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
+| Zusje (ep 11, 12, 15, 16, 19, 31) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
+| Schoonvader (ep 13), agent (ep 27 en 30) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
+| Vriend Bram (ep 14), overvaller (ep 26), beste vriend (ep 30) | Dex | `SpRzmdV0YTgetjcWNbpH` |
 | Dronken gast bij het urinoir (ep 14) | Marvin | `XWw6BayktH5jsnELw9Bc` |
 | Trump (ep 21 en 28), een Nederlandse stem, geen imitatie | Don – Close by & Very enthusiastic | `tAa3p5Wz62k1uTXVrItB` |
 | Elon Musk (ep 23), een Nederlandse stem, geen imitatie | Sebastiaan – Clever, Youthful and Sharp | `vzp1VWf0thhcmt2UXGOY` |
@@ -351,6 +351,14 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 27 | `27_oliebollen` | "Oma's illegale oliebollen": eerste jaar vuurwerkverbod, de politiehond loopt langs je vader (sterretjes mogen) recht op oma af. Eén oliebol blaast de schuur van de buurman weg ("En dat was er één zonder ROZIJNEN!"), explosievenrobot, het dorp kijkt, oma krijgt een taakstraf in de politiekeuken. Feit: ruim 61.000 kilo in beslag in 2026 (Rachid 1,1x, Ridge, Jim, Johanna) | klaar, post zo 27 dec rond 17:30 |
 | 28 | `28_kerstmanlijn` | "Trump neemt op als je de Kerstman belt" (satire): echt gebeurd op 24 dec 2026. Twee zinnen zijn echt gezegd en krijgen "ECHT GEZEGD" in beeld (kind van 8 kent Melania niet: "that's terrible"; de scherpe U-bocht door de schoorsteen), de rest is verzonnen en krijgt dat label nooit. Plus 1955: verkeerd nummer in de krant, kinderen kregen het leger. Bronnen: [JPost](https://www.jpost.com/international/article-919335), [Yahoo](https://www.yahoo.com/news/us/articles/trump-tells-kids-nobody-plays-001336541.html) (Rachid 1,12x, Don, Esmee) | klaar, post za 26 dec 12:30 |
 | 29 | `29_bril` | "Je vader heeft een slimme bril": de rechter verbood op 24 dec 2026 de verkoop van camerabrillen, wie er een heeft mag hem houden. Aan het kerstdiner verraadt de bril iedereen (11 uur schermtijd, zevende advocaatje, cadeau van het tankstation) en hij staat de hele dag live. Geen merknaam noemen. Bron: [NOS](https://nos.nl/artikel/2645268-mag-je-nog-op-straat-filmen-met-een-meta-bril-zes-vragen-over-het-verbod) (Rachid 1,16x, Noa, Ridge, Johanna) | klaar, post za 26 dec rond 17:30 |
+| 30 | `30_kleurclub` | "Kleurclub" (promo eigen boek): je volgt je beste vriend naar een kelder vol enorme kerels die konijntjes kleuren. Wachtwoord: "Pip het konijn." Regel één: je praat niet over kleurclub. Iemand schiet uit ("Dat was Pip zijn OOR!"), de politie valt binnen: "Is de vos nog vrij?" Feit: kleuren is razend populair onder volwassenen door TikTok (persbericht Jaarbeurs, 29 april 2026) (Rachid 1,21x, John, Dex, Jim) | klaar, post ma 28 dec rond 17:30 |
+| 31 | `31_telefoonverbod` | "Je vader verbiedt alle telefoons" (promo eigen boek): zusje swipet op een boterham, moeder geeft de hond een hartje, iedereen raakt verslaafd aan een kleurboek. Oma heeft de roze stift in haar knotje. Feit: jongeren van 15-21 jaar 5,8 uur per dag op hun telefoon (Grote Jongerenonderzoek 2026) (Rachid 1,17x, Ridge, Julia, Esmee, Johanna) | klaar, post vr 1 jan 12:30 |
+
+**Eigen kleurboek van de gebruiker:** "Bookberry Lane, knus kleurboek voor volwassenen en tieners", ISBN 9789465547381,
+€ 16,99, 50 platen. Te koop bij [Brave New Books](https://shop.bravenewbooks.nl/nl-NL/book/22101975/bookberry-lane/PB) en
+op Amazon. Het boek staat op een pennaam: noem die nooit in een video of post. Zeg in de video wel eerlijk dat het boek van
+de gebruiker zelf is, en zet bij het posten "Reclame-inhoud, je eigen merk" aan. Houd de promo licht: één beeld van de kaft,
+de grap gaat voor.
 
 Views zoals ze op 21 december in het profielraster stonden (nieuwere cijfers in §7). Ep 1, 2 en 4 vielen buiten de
 screenshot. Volgens de gebruiker staat op 21 december alles online behalve Legendarisch. Ep 17-24 zijn daarna
@@ -369,9 +377,11 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 | za 26 dec rond 17:30 | ep 29 De slimme bril |
 | zo 27 dec 12:30 | ep 26 Rijexamen met een overvaller |
 | zo 27 dec rond 17:30 | ep 27 Oma's illegale oliebollen |
+| ma 28 dec rond 17:30 | ep 30 Kleurclub |
 | do 31 dec 12:30 | ep 14 Legendarisch (versie 3), de enige oudere die nog niet online staat |
+| vr 1 jan 12:30 | ep 31 Je vader verbiedt alle telefoons |
 
-Verder is er na 27 dec (behalve Legendarisch, 31 dec) nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
+Verder is er na 1 jan nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
 

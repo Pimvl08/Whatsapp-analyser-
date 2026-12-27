@@ -121,6 +121,33 @@ def curved_bar(width, thick, depth, curve, loc, color, parent, segs=6, rot=(0, 0
     bm.to_mesh(me); bm.free()
     return _obj(name, me, mat(color, 0.4), loc, rot, parent)
 
+def plaatje(w, h, bestand, loc=(0, 0, 0), parent=None, rot=(90, 0, 0), emit=0.12, name="plaatje"):
+    """Vlak met een afbeelding uit afleveringen/beelden/. rot (90,0,0) = rechtop, voorkant naar -y; (0,0,0) = plat."""
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new("uv")
+    vs = [bm.verts.new((x * w / 2, y * h / 2, 0)) for (x, y) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    f = bm.faces.new(vs)
+    for lp, c in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        lp[uv].uv = c
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me); bm.free()
+    key = ("img", bestand, emit)
+    if key not in MATS:
+        m = bpy.data.materials.new("img%d" % len(MATS))
+        m.use_nodes = True
+        bs = m.node_tree.nodes.get("Principled BSDF")
+        tx = m.node_tree.nodes.new("ShaderNodeTexImage")
+        tx.image = bpy.data.images.load(os.path.abspath(os.path.join(HERE, "..", "afleveringen", "beelden", bestand)), check_existing=True)
+        m.node_tree.links.new(tx.outputs["Color"], bs.inputs["Base Color"])
+        bs.inputs["Roughness"].default_value = 0.6
+        for n in ("Emission Color", "Emission"):
+            if n in bs.inputs:
+                m.node_tree.links.new(tx.outputs["Color"], bs.inputs[n])
+                break
+        bs.inputs["Emission Strength"].default_value = emit
+        MATS[key] = m
+    return _obj(name, me, MATS[key], loc, rot, parent)
+
 def text3d(body, size, loc, color, parent=None, rot=(90, 0, 0), extrude=0.01, emit=0.0, align="CENTER", name="txt"):
     cu = bpy.data.curves.new(name, "FONT")
     cu.body = body
@@ -374,6 +401,10 @@ def character(name, spec, parent=None, loc=(0, 0, 0), rot=0.0):
         box((0.14, 0.15, 0.22), (0, 0, -0.1), top if sleeve_long else skin, 0.25, el, name="forearm")
         hand = box((0.15, 0.15, 0.14), (0, 0, -0.25), skin, 0.35, el, name="hand" + side)
         hands[side] = hand
+        if p.get("vlekken"):  # viltstiftvlekken op de vingers (ep 30)
+            for (vx, vy, vz, vc) in ((0.0, 0.078, -0.03, "#E93C8C"), (0.045, 0.078, 0.03, "#2F7FD0"), (-0.045, 0.078, 0.02, "#F2C230"),
+                                     (0.0, -0.078, -0.03, "#E93C8C"), (0.045, -0.078, 0.03, "#3FA66A"), (-0.045, -0.078, 0.02, "#7A4FB8")):
+                sphere(0.03, (vx, vy, vz), vc, hand, scale=(1, 0.25, 1), seg=(8, 5), name="vlek")
         if p.get("stokken"):  # skistok in elke hand, langs de onderarm naar beneden
             cyl(0.014, 1.15, (0, 0, -0.5), "#C0C6CE", hand, seg=6, name="skistok")
             cyl(0.06, 0.012, (0, 0, -0.98), "#1A1A1E", hand, seg=8, name="pluim")
@@ -626,6 +657,10 @@ def hair(g, p):
             box((0.09, 0.64, 0.64), (sx * 0.325, 0, 0.02), z_, 0.2, g, name="bivak")
             box((0.1, 0.06, 0.5), (sx * 0.29, -0.3, 0.02), z_, 0.2, g, name="bivak")
         box((0.7, 0.07, 0.1), (0, -0.3, -0.27), z_, 0.2, g, name="bivak")
+    if p.get("hoofdlamp"):  # hoofdlamp met band, felle lamp op het voorhoofd (ep 31)
+        box((0.72, 0.67, 0.07), (0, 0.0, 0.2), "#E8792B", 0.2, g, name="lampband")
+        cyl(0.1, 0.1, (0, -0.37, 0.2), "#26262B", g, rot=(90, 0, 0), seg=12)
+        cyl(0.08, 0.02, (0, -0.425, 0.2), "#FFF6D8", g, rot=(90, 0, 0), seg=12, emit=9)
     if p.get("skibril"):  # skibril op het voorhoofd
         box((0.77, 0.71, 0.06), (0, 0.01, top + 0.0), "#1A1A1E", 0.2, g, name="bandje")
         box((0.56, 0.05, 0.2), (0, -0.36, top + 0.01), "#F4F4F4", 0.3, g, name="brilrand")
@@ -2060,6 +2095,61 @@ def prop(kind, q, parent=None):
                 x = -w / 2 + sp * (i + 0.5)
                 cyl(0.09, 0.1, (x, 0.08, 1.55), "#2A2A2E", root, r2=0.05, seg=10)
                 cyl(0.07, 0.01, (x, 0.08, 1.5), "#FF8A3A", root, seg=10, emit=8)
+    elif k == "kleurboek":  # Bookberry Lane; standaard rechtop met de kaft naar -y (onderkant op z = 0)
+        # open: true = plat opengeslagen, rechts een kleurplaat; plaat: plaat_leeg | plaat_half | plaat_klaar | pip_leeg | pip_klaar | pip_fout
+        w = q.get("w", 0.42)
+        if q.get("open"):
+            for sx in (-1, 1):
+                box((w, w, 0.014), (sx * w / 2, 0, 0.007), "#F6D3BE", 0.05, root, name="kaft")
+                box((w * 0.96, w * 0.95, 0.02), (sx * w * 0.485, 0, 0.022), "#FBF8F0", 0.1, root, name="blad")
+            pl = q.get("plaat", "plaat_half")
+            plaatje(w * 0.88, w * 0.88, pl + ".jpg", (w * 0.485, 0, 0.0335), root, (0, 0, 0))
+        else:
+            box((w, 0.035, w), (0, 0, w / 2), "#F6D3BE", 0.05, root, name="boek")
+            box((0.012, 0.027, w * 0.95), (w / 2 + 0.001, 0, w / 2), "#FBF8F0", 0, root, name="snee")
+            plaatje(w * 0.995, w * 0.995, "boek_kaft.jpg", (0, -0.0185, w / 2), root)
+    elif k == "kleurplaat":  # los vel rechtop, voorkant naar -y (onderkant op z = 0)
+        w, h = q.get("w", 0.4), q.get("h", 0.4)
+        box((w * 1.06, 0.012, h * 1.06), (0, 0, h / 2), "#FBF8F0", 0, root, name="vel")
+        plaatje(w, h, q.get("plaat", "plaat_klaar") + ".jpg", (0, -0.008, h / 2), root)
+    elif k == "stift":  # viltstift langs z, punt naar beneden (-z); dop: true = dop erop
+        c = q.get("color", "#E93C8C")
+        cyl(0.024, 0.2, (0, 0, 0.1), "#F4F4F4", root, seg=10, name="stift")
+        cyl(0.0255, 0.05, (0, 0, 0.19), c, root, seg=10, name="achterkant")
+        if q.get("dop"):
+            cyl(0.027, 0.08, (0, 0, -0.01), c, root, seg=10, name="dop")
+        else:
+            cyl(0.008, 0.045, (0, 0, -0.022), c, root, r2=0.02, seg=8, name="punt")
+    elif k == "stiften":  # losse stiften plat op tafel; n, r = straal
+        rnd = random.Random(q.get("seed", 5))
+        cols = ["#E93C8C", "#F2C230", "#2F7FD0", "#3FA66A", "#7A4FB8", "#F26A1B", "#3CC8F0", "#C8202A"]
+        n, r = q.get("n", 8), q.get("r", 0.25)
+        for i in range(n):
+            st = prop("stift", {"color": cols[i % len(cols)], "dop": True}, root)
+            st.location = (-r + 2 * r * (i + 0.5) / n, rnd.uniform(-0.06, 0.06), 0.027)
+            st.rotation_euler = (math.radians(90), 0, math.radians(rnd.uniform(-35, 35)))
+    elif k == "kartondoos":  # open kartonnen doos met tekst op de voorkant (-y); inhoud: telefoons | stiften
+        w, d, h = q.get("size", (0.62, 0.42, 0.34))
+        c = "#C39560"
+        for sy in (-1, 1):
+            box((w, 0.02, h), (0, sy * d / 2, h / 2), c, 0, root, name="zij")
+            box((w, 0.02, 0.16), (0, sy * (d / 2 + 0.06), h + 0.03), _shade(c, 1.08), 0, root, rot=(sy * -50, 0, 0), name="flap")
+        for sx in (-1, 1):
+            box((0.02, d, h), (sx * w / 2, 0, h / 2), _shade(c, 0.9), 0, root, name="zij")
+        box((w, d, 0.02), (0, 0, 0.01), c, 0, root, name="bodem")
+        if q.get("text"):
+            box((w * 0.86, 0.008, q.get("text_size", 0.12) * 1.25), (0, -d / 2 - 0.012, h * 0.45), "#F7F3EA", 0, root, name="etiket")
+            text3d(q["text"], q.get("text_size", 0.12), (0, -d / 2 - 0.02, h * 0.45), "#1E1A18", root, extrude=0.002)
+        for i in range(q.get("n", 5)):
+            x = -w * 0.38 + w * 0.76 * i / max(1, q.get("n", 5) - 1)
+            if q.get("inhoud", "telefoons") == "stiften":
+                st = prop("stift", {"color": ["#E93C8C", "#F2C230", "#2F7FD0", "#3FA66A", "#7A4FB8", "#F26A1B"][i % 6], "dop": True}, root)
+                st.location, st.scale = (x, (-0.06, 0.05)[i % 2], h + 0.12), (1.6, 1.6, 1.6)
+                st.rotation_euler = (math.radians(180 - 12), math.radians((i % 3 - 1) * 16), 0)
+            else:
+                ph = prop("phone", {"screen": ["#58C8FF", "#FF8AB8", "#8AE07A"][i % 3], "glow": 2}, root)
+                ph.location = (x, (-0.07, 0.06)[i % 2], h + 0.03)
+                ph.rotation_euler = (math.radians(-8), math.radians((i % 3 - 1) * 14), 0)
     else:
         print("ONBEKENDE PROP", k)
     return root
