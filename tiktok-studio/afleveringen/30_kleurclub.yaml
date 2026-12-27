@@ -10,7 +10,7 @@ stemmen:
 max_stilte: 0.18
 music: sneaky
 music_db: -21
-cover: {shot: 0, variant: 0, text: "Kleurclub", y: 0.56}
+cover: {shot: 0, variant: 0, text: "Kleurclub", y: 0.7}
 post: |
   Regel 1: je praat niet over kleurclub 🤫🖍️ Wie moet hier ook bij? Tag 'm 👇
   #kleurboek #kleurenvoorvolwassenen #cozycoloring #humor #fyp
@@ -32,6 +32,7 @@ sets:
     window: false
     props:
       - {type: sign, pos: [0, 1.82, 2.55], text: "KLEURCLUB", w: 1.7, h: 0.4, size: 0.27, color: "#2A1420", ink: "#FF6AB0", ink_glow: 4}
+  kelder_kaal: {type: room, wall: "#4A4650", floor: "#5E5A58", back: 1.9, window: false}   # zonder bord, waar tekst in beeld staat
   straat: {type: street_night, lamps: [-3.5, 3.5]}
   gang:
     type: room
@@ -60,6 +61,7 @@ shots:
   - say: "Het is weer zover."
     aanloop: 0.7
     scene: club
+    set: kelder_kaal
     chars:
       portier: {pose: push, hold: null, head: [0, 0, 0], expr: love}
     extra_props:
@@ -172,7 +174,7 @@ shots:
 
   - say: "Regel één. Je praat NIET over kleurclub."
     stem: portier
-    set: kelder
+    set: kelder_kaal
     light: warm
     chars:
       portier: {pos: [0, 0.3], pose: point, expr: angry}
@@ -191,7 +193,7 @@ shots:
 
   - say: "Regel twee. BINNEN de lijntjes."
     stem: portier
-    set: kelder
+    set: kelder_kaal
     light: warm
     chars:
       portier: {pos: [0, 0.3], pose: hold_up, hold: {type: stift, color: "#E93C8C", scale: 1.3, rot: [-90, 0, 0]}, expr: furious}
