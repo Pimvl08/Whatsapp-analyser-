@@ -2150,6 +2150,33 @@ def prop(kind, q, parent=None):
                 ph = prop("phone", {"screen": ["#58C8FF", "#FF8AB8", "#8AE07A"][i % 3], "glow": 2}, root)
                 ph.location = (x, (-0.07, 0.06)[i % 2], h + 0.03)
                 ph.rotation_euler = (math.radians(-8), math.radians((i % 3 - 1) * 14), 0)
+    elif k == "brein":  # brein dat naar -y kijkt; aan: 0..1 = gloeiend plekje (middelpunt op 0,0,0, breed 1.0)
+        rnd = random.Random(q.get("seed", 5))
+        c = q.get("color", "#E58FA0")
+        for sx in (-1, 1):
+            sphere(0.3, (sx * 0.19, 0, 0), _shade(c, 0.72), root, scale=(0.8, 1.15, 0.95), seg=(14, 10), name="helft")
+            for i in range(60):  # bolle kronkels gelijk verdeeld over het oppervlak
+                b = 1 - 2 * (i + 0.5) / 60
+                a, r = i * 2.39996, math.sqrt(1 - b * b)
+                sphere(rnd.uniform(0.058, 0.075), (sx * 0.19 + math.cos(a) * r * 0.24, math.sin(a) * r * 0.345, b * 0.285),
+                       _shade(c, rnd.choice((0.94, 1.0, 1.06))), root, scale=(1.35, 1, 0.85), seg=(8, 6),
+                       rot=(0, rnd.uniform(-60, 60), 0), name="kronkel")
+        sphere(0.14, (0, 0.16, -0.27), _shade(c, 0.85), root, scale=(1.5, 1, 0.7), seg=(10, 7), name="kleine_hersenen")
+        if q.get("aan", 0):
+            sphere(0.12, (0.05, -0.36, -0.02), "#FFC83C", root, seg=(10, 8), emit=9 * q["aan"], name="plekje")
+            for i in range(8):
+                a = i / 8 * math.tau
+                box((0.09, 0.02, 0.022), (0.05 + math.cos(a) * 0.2, -0.42, -0.02 + math.sin(a) * 0.2), "#FFC83C", 0.3, root,
+                    rot=(0, -math.degrees(a), 0), emit=6 * q["aan"], name="straal")
+    elif k == "hersenscanner":  # grote witte ring met een tafel erin; opening naar -y, patient ligt met zijn hoofd naar -y
+        for i in range(20):
+            a = i / 20 * math.tau
+            box((0.4, 0.95 + i % 2 * 0.016, 0.44), (math.cos(a) * 0.98, 0.3, 1.2 + math.sin(a) * 0.98), "#DCE4EA", 0.08, root, rot=(0, -math.degrees(a), 0), name="ring")
+            box((0.05, 0.02, 0.27), (math.cos(a) * 0.86, -0.19, 1.2 + math.sin(a) * 0.86), q.get("licht", "#58C8FF"), 0, root,
+                rot=(0, -math.degrees(a), 0), emit=5, name="lichtring")
+        box((2.1, 1.03, 0.3), (0, 0.3, 0.15), "#DCE3E8", 0.2, root, name="voet")
+        box((0.86, 2.3, 0.14), (0, 0.0, 0.72), "#B8C8D4", 0.3, root, name="tafel")
+        box((0.5, 0.5, 0.66), (0, -0.85, 0.34), "#DCE3E8", 0.1, root, name="tafelpoot")
     else:
         print("ONBEKENDE PROP", k)
     return root

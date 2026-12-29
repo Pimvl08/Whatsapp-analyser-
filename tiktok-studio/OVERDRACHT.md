@@ -112,11 +112,11 @@ vooraf goedgekeurd te worden. De tools heten `creative_generate_speech`, `creati
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-31 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Verteller ep 10-32 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
 | Oma (ook ep 20, 21, 27, 29 en 31) | Johanna | `F6nGuJbivpy6qJE45XFS` |
 | Vriendin, en de slimme bril (ep 29) | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
-| Ex | Roos | `7qdUFMklKPaaAVMsBTBt` |
+| Ex (ep 4 en 32) | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard, portier (ep 30) | John | `g02xX6ZwDQb1FkIzlRx9` |
 | Vader (ep 11, 12, 15-20, 22, 24, 31) | Ridge | `F3GlMntvm6GTykIglZ1K` |
 | Moeder (ep 11, 12, 14-20, 24, 31) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
@@ -353,6 +353,7 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 29 | `29_bril` | "Je vader heeft een slimme bril": de rechter verbood op 24 dec 2026 de verkoop van camerabrillen, wie er een heeft mag hem houden. Aan het kerstdiner verraadt de bril iedereen (11 uur schermtijd, zevende advocaatje, cadeau van het tankstation) en hij staat de hele dag live. Geen merknaam noemen. Bron: [NOS](https://nos.nl/artikel/2645268-mag-je-nog-op-straat-filmen-met-een-meta-bril-zes-vragen-over-het-verbod) (Rachid 1,16x, Noa, Ridge, Johanna) | klaar, post za 26 dec rond 17:30 |
 | 30 | `30_kleurclub` | "Kleurclub" (promo eigen boek): je volgt je beste vriend naar een kelder vol enorme kerels die konijntjes kleuren. Wachtwoord: "Pip het konijn." Regel één: je praat niet over kleurclub. Iemand schiet uit ("Dat was Pip zijn OOR!"), de politie valt binnen: "Is de vos nog vrij?" Feit: kleuren is razend populair onder volwassenen door TikTok (persbericht Jaarbeurs, 29 april 2026) (Rachid 1,21x, John, Dex, Jim) | klaar, post ma 28 dec rond 17:30 |
 | 31 | `31_telefoonverbod` | "Je vader verbiedt alle telefoons" (promo eigen boek): zusje swipet op een boterham, moeder geeft de hond een hartje, iedereen raakt verslaafd aan een kleurboek. Oma heeft de roze stift in haar knotje. Feit: jongeren van 15-21 jaar 5,8 uur per dag op hun telefoon (Grote Jongerenonderzoek 2026) (Rachid 1,17x, Ridge, Julia, Esmee, Johanna) | klaar, post vr 1 jan 12:30 |
+| 32 | `32_ex_0001` | "Je ex appen om 00:01" (op verzoek): opent met "Dag mensen die dit zien! NIET doorscrollen! Want anders ga jij je ex appen." Je appje gaat naar de familie-app, oma appt je ex ("Hij mist je, meid!") en ze gaan samen lunchen. Bij het typen staat bovenaan al "Familie" (grapje voor oplettende kijkers). Feit: hersenscan bij liefdesverdriet (Fisher e.a., 2010) (Rachid 1,18x, Ridge, Julia, Johanna, Roos) | klaar, post wo 30 dec rond 17:30 |
 
 **Eigen kleurboek van de gebruiker:** "Bookberry Lane, knus kleurboek voor volwassenen en tieners", ISBN 9789465547381,
 € 16,99, 50 platen. Te koop bij [Brave New Books](https://shop.bravenewbooks.nl/nl-NL/book/22101975/bookberry-lane/PB) en
@@ -378,6 +379,7 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 | zo 27 dec 12:30 | ep 26 Rijexamen met een overvaller |
 | zo 27 dec rond 17:30 | ep 27 Oma's illegale oliebollen |
 | ma 28 dec rond 17:30 | ep 30 Kleurclub |
+| wo 30 dec rond 17:30 | ep 32 Je ex appen om 00:01 |
 | do 31 dec 12:30 | ep 14 Legendarisch (versie 3), de enige oudere die nog niet online staat |
 | vr 1 jan 12:30 | ep 31 Je vader verbiedt alle telefoons |
 

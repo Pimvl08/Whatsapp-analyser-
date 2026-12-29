@@ -1,0 +1,354 @@
+title: "Je ex appen om 00:01"
+hook: "NIET DOORSCROLLEN\nanders app je je ex"
+# Echt: hersenscans van mensen met liefdesverdriet die een foto van hun ex zagen, lieten activiteit zien in gebieden die ook bij
+# verslaving een rol spelen (Fisher e.a., Journal of Neurophysiology, 2010; 15 deelnemers). "Verslaafd" is dus de grap, het hersengebied niet.
+# Grapje voor oplettende kijkers: bij het typen staat bovenaan al "Familie".
+# Op verzoek van de gebruiker begint deze met "Dag mensen die dit zien", en komt "Het is weer zover." als tweede.
+stemmen:
+  verteller: stemmen/32_ex_0001/verteller.mp3   # Rachid
+  vader: stemmen/32_ex_0001/vader.mp3           # Ridge
+  moeder: stemmen/32_ex_0001/moeder.mp3         # Julia
+  oma: stemmen/32_ex_0001/oma.mp3               # Johanna
+  oma2: stemmen/32_ex_0001/oma2.mp3             # zelfde opname, tweede zin
+  ex: stemmen/32_ex_0001/ex.mp3                 # Roos
+max_stilte: 0.17
+hook_seconds: 5
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Je ex appen\nom 00:01", y: 0.7}
+post: |
+  Zag jij al vóór het versturen in welke chat hij zat? Eerlijk zijn 👀 Tag degene die dit donderdag écht gaat doen 👇
+  #oudennieuw #ex #nieuwjaar #appen #herkenbaar #fyp
+
+cast:
+  jij: {hat: party}
+  ex: {preset: vriendin, hair: "#5A2E1E", top: "#D9467A", top_style: tee}
+  vader: {top: "#7A2E3A", top_style: robe}
+  moeder: {}
+  oma: {}
+  daan: {preset: vriend, hat: party}
+  sanne: {preset: karin, top: "#7A4FB8"}
+  bram: {preset: vriend2, hat: party, top: "#2F6B55"}
+  lotte: {preset: tante, glasses: null, top: "#3CA0C8", top_style: tee, hat: party}
+  dokter: {preset: baas, top: "#F4F6F8", top_style: suit, pants: "#DCE3E8"}
+
+sets:
+  feest: {type: party, banner: "2027", banner_x: 0, back: 1.8}
+  feest_kaal: {type: party, back: 1.8, disco: false}
+  lab: {type: room, wall: "#4E8E96", floor: "#8FA0AA", back: 2.2, window: false}
+  donker: {type: studio, color: "#241A3A"}
+  slaapkamer: {type: room, wall: "#2A3A5E", floor: "#5A4636", back: 1.6, window: true, window_x: 1.3}
+  oma_kamer: {type: room, wall: "#8A5A6E", floor: "#7A5A42", back: 1.6, window: true, window_x: -1.3, picture: true, picture_x: 1.1}
+  cafe: {type: room, wall: "#C98A5A", floor: "#8A5E40", back: 1.6, window: true, window_x: 0, window_color: "#9CC4E0", window_emit: 1.0}
+
+scenes:
+  stop:              # eerste beeld: een enorme hand voor de camera
+    set: feest_kaal
+    light: party
+    props:
+      - {type: hand, pos: [0.4, -0.95, 0.8], rot: [0, 10, 180], scale: 0.62, cuff: "#F26A1B"}
+    chars:
+      jij: {pos: [-0.12, 0], pose: idle, expr: furious}
+    cam: {target: [0.05, 0, 1.3], dist: 2.35, pitch: 1, yaw: 0}
+  zoenen:
+    set: feest
+    light: party
+    chars:
+      daan: {pos: [-1.3, 0.75], rot: 66, lean: 5, pose: hold, expr: {eyes: closed, brows: raised, mouth: smirk, blush: true}}
+      sanne: {pos: [-0.58, 0.75], rot: -66, lean: 5, pose: hold, expr: {eyes: closed, brows: raised, mouth: smirk, blush: true}}
+      bram: {pos: [0.58, 0.75], rot: 66, lean: 5, pose: hold, expr: {eyes: closed, brows: raised, mouth: smirk, blush: true}}
+      lotte: {pos: [1.3, 0.75], rot: -66, lean: 5, pose: hold, expr: {eyes: closed, brows: raised, mouth: smirk, blush: true}}
+      jij: {pos: [0, 0.1], pose: idle, expr: deadpan}
+    props:
+      - {type: hart, pos: [-0.94, 0.4, 1.62], r: 0.1}
+      - {type: hart, pos: [0.94, 0.4, 1.62], r: 0.1}
+    cam: {target: [0, 0.4, 1.2], dist: 4.4, pitch: 5, yaw: 0}
+
+shots:
+  - say: "Dag mensen die dit zien!"
+    scene: stop
+    move: punch
+    sfx: ["scratch*0.6"]
+
+  - say: "NIET doorscrollen!"
+    scene: stop
+    chars:
+      jij: {pos: [-0.12, 0], pose: idle, expr: {eyes: wide, brows: angry, mouth: shout, vein: true}}
+    props:
+      - {type: hand, pos: [0.27, -1.2, 0.8], rot: [0, 6, 180], scale: 0.62, cuff: "#F26A1B"}
+    move: punch
+    shake: NIET
+    sfx: ["boom*0.6@NIET"]
+
+  - say: "Want anders ga jij je EX appen."
+    set: donker
+    light: party
+    chars:
+      jij: {pos: [0, 0], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 4}, head: [8, 0, 0], expr: {eyes: wide, brows: worried, mouth: smirk, sweat: true}}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: push
+    then:
+      - at: EX
+        chat: {name: "NIET APPEN ❌", sub: "online", avatar: "#D9467A", msgs: [{from: me, text: "Ok", time: "14 feb"}], draft: "Hey stranger 😏"}
+    sfx: ["pop@EX"]
+
+  - say: "Het is weer zover."
+    set: feest_kaal
+    light: party
+    chars:
+      jij: {pos: [0, 0], pose: hold, hold: {type: beer}, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: push
+
+  - say: "Nul nul nul één. Iedereen zoent."
+    scene: zoenen
+    extra_props:
+      - {type: confetti, pos: [0, -0.2, 0.2], n: 120, size: 2.4, height: 2.6, emit: 0.6}
+    move: punch
+    pop: "00:01"
+    pop_at: één
+    pop_y: 0.15
+    sfx: ["firework*0.7", "smak@zoent"]
+    then:
+      - at: Iedereen
+        cam: {target: [-0.94, 0.75, 1.2], dist: 2.9, pitch: 3, yaw: 0}
+
+  - say: "Jij hebt je telefoon."
+    scene: zoenen
+    chars:
+      jij: {pos: [0, 0.1], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 4}, head: [6, 0, 0], expr: deadpan}
+    cam: {target: [0, 0.3, 1.2], dist: 2.6, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Wetenschappers legden mensen met liefdesverdriet in een hersenscan."
+    set: lab
+    light: warm
+    props:
+      - {type: hersenscanner, pos: [0, 0.5, 0]}
+    chars:
+      jij: {pos: [0, 0.28, 0.72], rot: 180, lie: true, hat: null, expr: {eyes: wide, brows: worried, mouth: wavy, sweat: true}}
+      dokter: {pos: [-0.95, -0.7], rot: 60, pose: cross, expr: side_eye}
+    cam: {target: [-0.3, 0.0, 1.05], dist: 5.1, pitch: 20, yaw: 38}
+    move: push
+    then:
+      - at: liefdesverdriet
+        cam: {target: [0, -0.8, 0.95], dist: 2.0, pitch: 66, yaw: 180}
+    sfx: ["piep*0.3@hersenscan"]
+
+  - say: "Foto van hun ex erbij."
+    set: lab
+    light: warm
+    props:
+      - {type: sign, pos: [0, 0.28, 1.2], text: " ", w: 1.3, h: 1.7, color: "#FFFFFF"}
+      - {type: sign, pos: [0, 0.25, 1.24], text: " ", w: 1.12, h: 1.46, color: "#F7B8CC"}
+      - {type: hart, pos: [0.42, -0.1, 1.78], r: 0.1}
+      - {type: hart, pos: [-0.44, -0.1, 1.68], r: 0.07}
+    chars:
+      ex: {pos: [0, 0], expr: wink, pose: idle}
+    cam: {target: [0, 0, 1.2], dist: 2.6, pitch: 1, yaw: 0}
+    move: punch
+    sfx: ["klik*0.6@Foto"]
+
+  - say: "Hetzelfde stukje brein gaat aan als bij een verslaving."
+    set: donker
+    light: studio
+    props:
+      - {type: brein, seed: 6, pos: [0, 0, 1.2]}
+    cam: {target: [0, 0, 1.17], dist: 2.3, pitch: 6, yaw: -14}
+    move: push
+    then:
+      - at: gaat
+        props:
+          - {type: brein, seed: 6, pos: [0, 0, 1.2], aan: 1}
+        cam: {target: [0, 0, 1.17], dist: 1.9, pitch: 6, yaw: 6}
+    sfx: ["ding*0.5@gaat"]
+
+  - say: "Dus jij bent niet zielig."
+    set: feest_kaal
+    light: party
+    chars:
+      jij: {pos: [0, 0], pose: hips, expr: smug}
+    cam: {target: jij, frame: bust, yaw: -8}
+    move: push
+
+  - say: "Jij bent VERSLAAFD."
+    set: donker
+    light: party
+    chars:
+      jij: {pos: [0, 0], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 6}, head: [4, 0, 0], expr: {eyes: wide, brows: worried, mouth: grimace, bags: true, sweat: true}}
+    cam: {target: jij, frame: face, yaw: 0}
+    move: punch
+    sfx: ["boom*0.5@VERSLAAFD"]
+
+  - say: "Je stuurt haar: ik mis je. Met een hartje."
+    chat: &familie
+      name: "Familie 🎄"
+      sub: "Mama, Oma, Papa, jij"
+      avatar: "#2F6B55"
+      msgs:
+        - {from: them, who: "Oma", text: "👍", time: "21:14"}
+      draft: "ik mis je"
+    then:
+      - at: hartje
+        chat: {<<: *familie, draft: "ik mis je ❤️"}
+    move: push
+    sfx: ["tick@ik", "tick@mis", "tick@je"]
+
+  - say: "Verzonden."
+    chat:
+      name: "Familie 🎄"
+      sub: "Mama, Oma, Papa, jij"
+      avatar: "#2F6B55"
+      msgs:
+        - {from: them, who: "Oma", text: "👍", time: "21:14"}
+        - {from: me, text: "ik mis je ❤️", time: "00:02"}
+    move: punch
+    sfx: ["whoosh"]
+
+  - say: "Tering. Verkeerde chat."
+    set: donker
+    light: party
+    chars:
+      jij: {pos: [0, 0], pose: text, hold: {type: phone, screen: "#FF3B30", glow: 6}, expr: {eyes: wide, brows: raised, mouth: o, sweat: true}}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: punch
+    then:
+      - at: Verkeerde
+        cam: {target: jij, frame: face, yaw: 0}
+
+  - say: "De FAMILIE-APP."
+    chat:
+      name: "Familie 🎄"
+      sub: "Papa typt..."
+      avatar: "#2F6B55"
+      status: "Gelezen door iedereen"
+      msgs:
+        - {from: them, who: "Oma", text: "👍", time: "21:14"}
+        - {from: me, text: "ik mis je ❤️", time: "00:02"}
+      typing: true
+    move: punch
+    sfx: ["boom*0.7"]
+
+  - say: "Wie is er DOOD?!"
+    stem: vader
+    set: slaapkamer
+    light: warm
+    chars:
+      vader: {pos: [0, 0], pose: panic, expr: scared}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: bust, yaw: 0}
+    move: punch
+    shake: DOOD
+
+  - say: "Ben jij DRONKEN?!"
+    stem: moeder
+    set: slaapkamer
+    light: warm
+    chars:
+      moeder: {pos: [0, 0], pose: hips, expr: furious}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: face, yaw: 0}
+    move: punch
+
+  - say: "Ik mis jou ook, schat!"
+    stem: oma
+    set: oma_kamer
+    light: warm
+    chars:
+      oma: {pos: [0, 0], pose: text, hold: {type: phone, screen: "#FF8AB8", glow: 3}, expr: love}
+    props:
+      - {type: hart, pos: [0.4, -0.1, 1.45], r: 0.09}
+    talk: {who: oma, mouth: grin}
+    cam: {target: oma, frame: bust, yaw: 0}
+    move: push
+
+  - say: "Nul nul nul vier. Je ex appt. ZELF."
+    set: donker
+    light: party
+    chars:
+      jij: {pos: [0, 0], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 5}, head: [8, 0, 0], expr: scared}
+    cam: {target: jij, frame: bust, yaw: 8}
+    move: push
+    pop: "00:04"
+    pop_at: vier
+    pop_y: 0.13
+    then:
+      - at: Je
+        chat: {name: "NIET APPEN ❌", sub: "typt...", avatar: "#D9467A", typing: true, msgs: [{from: me, text: "Ok", time: "14 feb"}]}
+    sfx: ["buzz*0.7@Je", "ding*0.4@ZELF"]
+
+  - say: "Je oma heeft me net geappt."
+    stem: ex
+    set: {type: room, wall: "#3E5E8E", floor: "#5A4636", back: 1.6, window: false}
+    light: party
+    chars:
+      ex: {pos: [0, 0], pose: hold_up, hold: {type: phone, screen: "#FF8AB8", glow: 3}, expr: deadpan}
+    talk: {who: ex, mouth: o}
+    cam: {target: ex, frame: bust, yaw: 0}
+    move: punch
+    sfx: ["scratch*0.4"]
+
+  - say: "Oma had haar nummer nog."
+    set: oma_kamer
+    light: warm
+    chars:
+      oma: {pos: [0, 0], pose: text, hold: {type: phone, screen: "#FF8AB8", glow: 3}, head: [6, 0, 0], expr: smug}
+    cam: {target: oma, frame: face, yaw: 10}
+    move: push
+
+  - say: "Hij MIST je, meid!"
+    stem: oma2
+    chat:
+      name: "Oma"
+      sub: "online"
+      avatar: "#B48CCB"
+      msgs:
+        - {from: them, text: "Hij mist je, meid! 😘", time: "00:03"}
+        - {from: them, text: "Hij huilt ook veel", time: "00:03"}
+    move: punch
+    sfx: ["pop", "pop@meid"]
+
+  - say: "Nu gaan ze samen lunchen. Jij bent niet uitgenodigd."
+    set: cafe
+    light: warm
+    props:
+      - {type: table, w: 1.5, d: 0.7, cloth: false}
+      - {type: taart, pos: [0, -0.1, 0.79], scale: 0.42}
+    chars:
+      oma: {pos: [-0.42, 0.6, 0.08], rot: 20, pose: table, expr: happy}
+      ex: {pos: [0.42, 0.6], rot: -20, pose: table, expr: happy}
+      jij: null
+    cam: {target: [0, 0.4, 1.15], dist: 3.0, pitch: 5, yaw: 0}
+    move: push
+    then:
+      - at: Jij
+        props:
+          - {type: table, w: 1.5, d: 0.7, cloth: false}
+          - {type: taart, pos: [0, -0.1, 0.79], scale: 0.42}
+        chars:
+          oma: {pos: [-0.42, 0.6, 0.08], rot: 20, pose: table, expr: happy}
+          ex: {pos: [0.42, 0.6], rot: -20, pose: table, expr: happy}
+          jij: {pos: [0, 1.2, 0.35], pose: idle, expr: {eyes: wide, brows: worried, mouth: frown}}
+        cam: {target: [0, 0.6, 1.35], dist: 2.6, pitch: 4, yaw: 0}
+
+  - say: "Zo. Nu mag je scrollen."
+    set: feest_kaal
+    light: party
+    props:
+      - {type: hand, pos: [0.42, -0.6, 0.72], rot: [0, 0, 0], scale: 0.55, grip: thumb, cuff: "#F26A1B"}
+    chars:
+      jij: {pos: [-0.1, 0], pose: idle, expr: {eyes: half, brows: flat, mouth: smirk, bags: true}}
+    cam: {target: [0.05, 0, 1.25], dist: 2.4, pitch: 1, yaw: 0}
+    move: push
+
+  - say: "Het is weer zover."
+    set: donker
+    light: party
+    chars:
+      jij: {pos: [0, 0], pose: text, hold: {type: phone, screen: "#58C8FF", glow: 5}, head: [8, 0, 0], expr: smug}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: push
+    then:
+      - at: zover
+        chat: {name: "ANDERE EX ❌❌", sub: "online", avatar: "#F2A65A", msgs: [{from: me, text: "Oke doei", time: "2025"}], draft: "Hey stranger 😏"}
+    sfx: ["pop@zover"]
