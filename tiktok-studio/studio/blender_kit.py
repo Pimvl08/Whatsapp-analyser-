@@ -2150,6 +2150,29 @@ def prop(kind, q, parent=None):
                 ph = prop("phone", {"screen": ["#58C8FF", "#FF8AB8", "#8AE07A"][i % 3], "glow": 2}, root)
                 ph.location = (x, (-0.07, 0.06)[i % 2], h + 0.03)
                 ph.rotation_euler = (math.radians(-8), math.radians((i % 3 - 1) * 14), 0)
+    elif k == "eiland":  # klein tropisch eiland in zee, met palmboom en vlaggetje 2027
+        cyl(1.6, 0.12, (0, 0, 0), "#2E9FC8", root, seg=28, rough=0.15, spec=0.8, name="zee")
+        sphere(0.75, (0, 0, 0.0), "#F2DFA6", root, scale=(1, 0.8, 0.32), seg=(14, 8), rough=0.9, name="zand")
+        for i in range(6):
+            cyl(0.06, 0.2, (-0.2 + i * i * 0.008, 0, 0.28 + i * 0.17), _shade("#9A6B40", 1.0 + 0.08 * (i % 2)), root, r2=0.05, seg=8, rot=(0, 3 * i, 0), name="stam")
+        for i in range(7):
+            e = empty("blad", (0.02, 0, 1.24), (0, 0, i * 51.4), root)
+            box((0.34, 0.15, 0.03), (0.17, 0, 0.03), "#3FA050", 0.3, e, rot=(0, -8, 0))
+            box((0.32, 0.12, 0.03), (0.44, 0, -0.03), "#348A44", 0.3, e, rot=(0, 34, 0))
+        for x, y in ((0.07, -0.08), (-0.05, -0.09)):
+            sphere(0.06, (x, y, 1.17), "#6B4426", root, seg=(8, 6))
+        cyl(0.014, 0.62, (0.42, -0.1, 0.42), "#E8E8E8", root, seg=6)
+        box((0.36, 0.015, 0.2), (0.6, -0.1, 0.63), "#E8459A", 0.05, root, name="vlag")
+        text3d("2027", 0.13, (0.6, -0.115, 0.63), "#FFFFFF", root, extrude=0.002)
+    elif k == "koekenpan":  # pan met de bodem naar -y, steel naar beneden; kleng: true = strepen eromheen (middelpunt op 0,0,0)
+        c = q.get("color", "#3A3E46")
+        cyl(0.2, 0.05, (0, 0, 0), c, root, r2=0.23, seg=18, rot=(-90, 0, 0), rough=0.3, spec=0.8)
+        cyl(0.165, 0.052, (0, -0.002, 0), _shade(c, 1.35), root, seg=18, rot=(90, 0, 0), rough=0.25, spec=0.9)
+        box((0.055, 0.03, 0.32), (0, 0.01, -0.34), "#1E1E22", 0.4, root, name="steel")
+        if q.get("kleng"):
+            for i in range(9):
+                a = math.radians(-20 + i * 27.5)
+                box((0.13, 0.012, 0.022), (math.cos(a) * 0.35, 0, math.sin(a) * 0.35), "#FFD23C", 0.2, root, rot=(0, -math.degrees(a), 0), emit=4, name="streep")
     elif k == "brein":  # brein dat naar -y kijkt; aan: 0..1 = gloeiend plekje (middelpunt op 0,0,0, breed 1.0)
         rnd = random.Random(q.get("seed", 5))
         c = q.get("color", "#E58FA0")

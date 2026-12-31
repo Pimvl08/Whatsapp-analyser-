@@ -63,12 +63,14 @@ def _whisper(path, cache_dir):
 def align(tokens, words):
     """Leg de scriptwoorden op de Whisper-woorden (op letterniveau, zodat 'ex-appen' ≈ 'ex appen' en
     verhoorde woorden geen kwaad kunnen). Geeft per scriptwoord (start, eind) in seconden."""
+    cijfer = dict(zip("123456789", "een twee drie vier vijf zes zeven acht negen".split()))  # Whisper schrijft soms '3' voor 'drie'
+    letters = lambda t: cijfer.get(norm(t), norm(t))
     sc, spans = "", []
     for t in tokens:
-        a = len(sc); sc += norm(t); spans.append((a, len(sc)))
+        a = len(sc); sc += letters(t); spans.append((a, len(sc)))
     wc, ts, te = "", [], []
     for w in words:
-        n = norm(w["w"])
+        n = letters(w["w"])
         for j in range(len(n)):
             ts.append(w["s"] + (w["e"] - w["s"]) * j / len(n))
             te.append(w["s"] + (w["e"] - w["s"]) * (j + 1) / len(n))
