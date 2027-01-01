@@ -355,6 +355,7 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 31 | `31_telefoonverbod` | "Je vader verbiedt alle telefoons" (promo eigen boek): zusje swipet op een boterham, moeder geeft de hond een hartje, iedereen raakt verslaafd aan een kleurboek. Oma heeft de roze stift in haar knotje. Feit: jongeren van 15-21 jaar 5,8 uur per dag op hun telefoon (Grote Jongerenonderzoek 2026) (Rachid 1,17x, Ridge, Julia, Esmee, Johanna) | klaar, post vr 1 jan 12:30 |
 | 32 | `32_ex_0001` | "Je ex appen om 00:01" (op verzoek): opent met "Dag mensen die dit zien! NIET doorscrollen! Want anders ga jij je ex appen." Je appje gaat naar de familie-app, oma appt je ex ("Hij mist je, meid!") en ze gaan samen lunchen. Bij het typen staat bovenaan al "Familie" (grapje voor oplettende kijkers). Feit: hersenscan bij liefdesverdriet (Fisher e.a., 2010) (Rachid 1,18x, Ridge, Julia, Johanna, Roos) | klaar, post wo 30 dec rond 17:30 |
 | 33 | `33_tijdzones` | "Nieuwjaar in elke tijdzone met je vader": hij telt om 11:00 al af (Kiritimati), slaat op pannen omdat vuurwerk niet mag, 14:00 Australië, 16:00 Japan, 21:00 Dubai (valt in slaap bij "twee"). Om 00:00 slaapt iedereen, jij viert het met de hond. 06:00: "NEW YORK!" (Rachid 1,14x, Ridge, Johanna, Julia) | klaar, post do 31 dec rond 20:30 |
+| 34 | `realistisch/maak_r8.py` | "Je vader koopt een 'praktische' auto" (Audi R8): eerste **hyperrealistische** video, op verzoek van de gebruiker, met AI-foto's en dieptecamera in plaats van Blender. Zie `realistisch/LEESMIJ.md`. (Rachid 1,19x) | klaar, post za 2 jan 12:30 |
 
 **Eigen kleurboek van de gebruiker:** "Bookberry Lane, knus kleurboek voor volwassenen en tieners", ISBN 9789465547381,
 € 16,99, 50 platen. Te koop bij [Brave New Books](https://shop.bravenewbooks.nl/nl-NL/book/22101975/bookberry-lane/PB) en
@@ -384,8 +385,9 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 | do 31 dec 12:30 | ep 14 Legendarisch (versie 3), de enige oudere die nog niet online staat |
 | do 31 dec rond 20:30 | ep 33 Nieuwjaar in elke tijdzone |
 | vr 1 jan 12:30 | ep 31 Je vader verbiedt alle telefoons |
+| za 2 jan 12:30 | ep 34 Audi R8 (hyperrealistisch) |
 
-Verder is er na 1 jan nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
+Verder is er na 2 jan nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
 
