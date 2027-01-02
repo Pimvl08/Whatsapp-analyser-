@@ -1,0 +1,411 @@
+title: "Wintersport na Enzo Knol"
+hook: "POV: je moeder zag\nhet nieuws over Enzo Knol"
+stemmen:           # ElevenLabs: het hele verhaal in één take (tekst + tags in stemmen/25_enzo/*.txt)
+  verteller: stemmen/25_enzo/verteller.mp3   # Rachid
+  moeder: stemmen/25_enzo/moeder.mp3         # Julia
+  vader: stemmen/25_enzo/vader.mp3           # Ridge
+# Feiten over Enzo komen uit het nieuws (RTV Drenthe, Puna, Shownieuws, 11-19 dec 2026). De grap gaat nooit over
+# zijn blessures, maar over jouw moeder. Hij krijgt geen eigen stem en we verzinnen niet hoe hij viel.
+max_stilte: 0.24
+music: playful
+music_db: -21
+cover: {shot: 27, variant: 0, text: "Wintersport\nna Enzo Knol", y: 0.54}
+post: |
+  Wintersport na Enzo Knol 🏂 Beterschap Enzo! 🧡 Draag jij een rugbeschermer: ja of nee? 👇
+  #enzoknol #wintersport #snowboarden #ouders #herkenbaar #fyp
+
+cast:
+  jij: {}
+  # jij na het bezoek van je moeder aan de sportwinkel
+  pakket: {preset: jij, hat: helm, hat_color: "#D8202A", skibril: true, beschermers: true, pose: tpose, expr: deadpan}
+  vader: {preset: vader, top: "#2F7FD0", top_style: hoodie, scale: 1.05, hat: muts, hat_color: "#D8202A", skibril: true}
+  moeder: {preset: moeder, top: "#E8459A", top_style: hoodie}
+  enzo: {preset: vriend2, skin: "#EDBE98", hair: "#7A5233", hair_style: side, top: "#2E9E8E", top_style: jas, pants: "#2A2A30"}
+  patient: {preset: vriend2, skin: "#EDBE98", hair: "#7A5233", hair_style: side, top: "#6FB3CC", top_style: tee, pants: "#6FB3CC", nekkraag: true}
+  kleuter: {preset: broertje, scale: 0.5, top: "#F26A1B", top_style: jas, hat: muts, hat_color: "#2F7FD0", skibril: "#F2C230"}
+
+sets:
+  piste: {type: alpen, dag: true, zon: 1.3, chalet: [-17, 5], piste: true, piste_pos: [0, 9], helling: 14, piste_breed: 6}
+  top: {type: alpen, dag: true, zon: 1.3, chalet: [-17, -8], piste: true, piste_pos: [0, 4], helling: 30, piste_breed: 5}
+  dorp: {type: alpen, dag: true, zon: 1.3, chalet: [0, 6]}
+  kamer:
+    type: room
+    wall: "#2E4A6B"
+    floor: "#8A5A3B"
+    back: 1.8
+    side: -3.4
+    window: true
+    window_x: 1.7
+    lights: true
+    picture: true
+    picture_x: -1.5
+  ziekenhuis:
+    type: room
+    wall: "#7FB5B0"
+    floor: "#93A2AA"
+    back: 1.3
+    side: -2.8
+    window: true
+    window_x: 1.6
+    window_color: "#9CC4E0"
+    window_emit: 1.0
+    props:
+      - {type: monitor, pos: [-1.15, 1.18, 1.75]}
+      - {type: infuus, pos: [0.95, 0.55, 0]}
+
+scenes:
+  inpak:             # onderaan de piste: jij ingepakt
+    set: piste
+    light: sneeuw
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+    chars:
+      pakket: {pos: [0, 4.6, 0.12]}
+  woonkamer:
+    set: kamer
+    light: warm
+    props:
+      - {type: tv, pos: [0, 1.4, 0], screen: "#3C6FA8", glow: 1.2, tekst: "ENZO KNOL", size: 0.2}
+  berg:              # Enzo op zijn snowboard
+    set: piste
+    light: sneeuw
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: speedlines, pos: [0, 9.0, 0.6], rot: [0, 0, 90], n: 10}
+    chars:
+      enzo: {pos: [0, 7.0, 0.2], rot: 0, hat: helm, hat_color: "#2A2A30", skibril: "#3CC8F0", snowboard_aan: true, pose: push, expr: smile}
+  zaal:              # het ziekenhuis in Innsbruck
+    set: ziekenhuis
+    light: studio
+    props:
+      - {type: ziekenhuisbed, pos: [0, 0, 0]}
+    chars:
+      patient: {pos: [0, 0.2, 0.24], sit: true, pose: idle, expr: sad}
+
+shots:
+  # ---------------------------------------------------------------- opening: jij, ingepakt als een schildpad
+  - say: "Het is weer zover."
+    aanloop: 1.0
+    scene: inpak
+    chars:
+      pakket: {pos: [0.95, 4.6, 0.42], rot: 90, lie: true, head: [0, 0, -65], expr: deadpan}
+      kleuter: {pos: [0.05, 4.6, 1.02], rot: 0, pose: arms_up, expr: happy}
+    cam: {target: [0.0, 4.5, 0.95], dist: 4.1, pitch: 12, yaw: 0}
+    move: push
+    sfx: ["thud@zover"]
+
+  - say: "Morgen ga je op wintersport."
+    scene: woonkamer
+    props:
+      - {type: ski, pos: [0.75, -0.2, 0]}
+    chars:
+      jij: {pos: [0, -0.3], pose: arms_up, expr: happy, hat: muts, hat_color: "#2F7FD0", skibril: true}
+    cam: {target: [0.1, -0.3, 1.15], dist: 3.2, pitch: 4, yaw: 0}
+    move: push
+
+  - say: "Dan ziet je moeder het nieuws."
+    scene: woonkamer
+    chars:
+      moeder: {pos: [-0.75, 0.2], rot: 150, pose: idle, expr: shocked}
+    cam: {target: [-0.1, 0.9, 1.15], dist: 4.3, pitch: 5, yaw: 0}
+    then:
+      - at: nieuws
+        chars:
+          moeder: {pos: [0, -0.4], rot: 0, pose: panic, expr: shocked}
+        cam: {target: moeder, frame: face, dist: 1.75, pitch: 2, yaw: 0}
+    move: push
+
+  # ---------------------------------------------------------------- het ongeluk
+  - say: "Enzo Knol."
+    scene: berg
+    cam: {target: [0, 7.0, 1.1], dist: 3.6, pitch: 3, yaw: 12}
+    move: push
+    pop: "ENZO KNOL"
+    pop_at: Enzo
+
+  - say: "Keihard gevallen met zijn snowboard."
+    scene: berg
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: stuifsneeuw, pos: [0, 6.7, 0.1], n: 30, w: 1.1}
+    chars:
+      enzo: {pos: [0, 7.0, 0.25], rot: 15, hat: helm, hat_color: "#2A2A30", skibril: "#3CC8F0", snowboard_aan: true, pose: panic, lean: 38, expr: scared}
+    cam: {target: [0, 6.9, 0.85], dist: 3.2, pitch: 4, yaw: 0}
+    then:
+      - at: snowboard
+        props:
+          - {type: zon, pos: [-14, 70, 34], r: 3.2}
+          - {type: snowboard, pos: [0.1, 5.9, 0.85], rot: [0, 78, 12]}
+          - {type: stuifsneeuw, pos: [0.1, 6.0, 0.08], n: 34, w: 0.9, seed: 9}
+        chars:
+          enzo: null
+        cam: {target: [0.1, 6.0, 0.7], dist: 3.2, pitch: 5, yaw: 0}
+    move: punch
+    shake: Keihard
+    sfx: ["whoosh@Keihard", "thud@snowboard"]
+
+  - say: "Drie rugwervels gebroken."
+    scene: zaal
+    cam: {target: [0, 0.0, 1.1], dist: 4.2, pitch: 9, yaw: 0}
+    move: push
+    pop: "3 RUGWERVELS"
+    pop_at: rugwervels
+
+  - say: "Een nekwervel."
+    scene: zaal
+    cam: {target: patient, frame: bust, dist: 2.3, pitch: 4, yaw: 14}
+    move: push
+
+  - say: "En zijn borstbeen."
+    scene: zaal
+    chars:
+      patient: {pos: [0, 0.2, 0.24], sit: true, pose: idle, expr: {eyes: closed, brows: worried, mouth: line}}
+    cam: {target: patient, frame: face, pitch: 3, yaw: -8}
+    move: push
+
+  - say: "Kut."
+    scene: woonkamer
+    props: []
+    chars:
+      jij: {pos: [0, -0.3], pose: idle, expr: shocked, hat: muts, hat_color: "#2F7FD0", skibril: true}
+    cam: {target: jij, frame: face, pitch: 2, yaw: 0}
+    move: punch
+
+  - say: "Jij gaat NIET!"
+    stem: moeder
+    scene: woonkamer
+    props: []
+    chars:
+      moeder: {pos: [0, -0.3], pose: point, expr: furious}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: face, pitch: 2, yaw: 12}
+    move: punch
+    shake: NIET
+
+  # ---------------------------------------------------------------- het ziekenhuis
+  - say: "Hij ligt in het ziekenhuis in Innsbruck."
+    scene: zaal
+    cam: {target: [0, 0.1, 1.15], dist: 4.6, pitch: 8, yaw: -18}
+    then:
+      - at: Innsbruck
+        cam: {target: [0, 0.1, 1.15], dist: 3.2, pitch: 6, yaw: 12}
+    move: push
+
+  - say: "VIER uur geopereerd."
+    set: ziekenhuis
+    light: studio
+    props:
+      - {type: clock, pos: [0, 1.1, 1.75], scale: 1.6, time: "04:00"}
+    chars:
+      jij: {pos: [-0.4, 0.2], pose: idle, expr: nervous}
+      moeder: {pos: [0.45, 0.25], pose: panic, expr: scared}
+    cam: {target: [0, 0.3, 1.25], dist: 3.3, pitch: 3, yaw: 0}
+    move: push
+    sfx: ["ticktock*0.7@VIER"]
+
+  - say: "Dan maakt hij een filmpje vanuit bed."
+    scene: zaal
+    chars:
+      patient: {pos: [0, 0.2, 0.24], sit: true, pose: hold_up, hold: {type: phone, scale: 0.9}, expr: smile}
+    cam: {target: [0, 0.1, 1.25], dist: 3.3, pitch: 6, yaw: 16}
+    move: push
+    sfx: ["klik*0.7@filmpje"]
+
+  - say: "Hij is superhigh, zegt hij zelf."
+    scene: zaal
+    chars:
+      patient: {pos: [0, 0.2, 0.24], sit: true, pose: arms_up, expr: {eyes: half, brows: raised, mouth: grin, blush: true}}
+    cam: {target: patient, frame: face, pitch: 2, yaw: 0}
+    then:
+      - at: zegt
+        cam: {target: [0, 0.1, 1.2], dist: 3.0, pitch: 6, yaw: -10}
+    move: punch
+    pop: "SUPERHIGH"
+    pop_at: superhigh
+    sfx: ["ding@superhigh"]
+
+  - say: "Een week later loopt hij alweer kleine stukjes."
+    scene: zaal
+    props:
+      - {type: ziekenhuisbed, pos: [-0.75, 0, 0]}
+    chars:
+      patient: {sit: false, pos: [0.45, -0.7], rot: 10, pose: push, expr: determined}
+    cam: {target: [0.2, -0.5, 1.05], dist: 3.7, pitch: 5, yaw: 0}
+    then:
+      - at: kleine
+        chars:
+          patient: {sit: false, pos: [0.4, -1.1], rot: 0, pose: idle, expr: smile}
+        cam: {target: [0.4, -1.0, 1.0], dist: 3.0, pitch: 3, yaw: 8}
+    move: push
+    pop: "1 WEEK LATER"
+    pop_at: week
+
+  - say: "Held."
+    scene: zaal
+    props:
+      - {type: ziekenhuisbed, pos: [-0.75, 0, 0]}
+      - {type: confetti, pos: [0.4, -1.0, 0]}
+    chars:
+      patient: {sit: false, pos: [0.4, -1.1], rot: 0, pose: arms_up, expr: happy}
+    cam: {target: patient, frame: bust, pitch: 2, yaw: 0}
+    move: punch
+    sfx: ["juich@Held"]
+
+  # ---------------------------------------------------------------- je moeder heeft gewinkeld
+  - say: "Jij mag toch mee."
+    scene: woonkamer
+    props: []
+    chars:
+      jij: {pos: [0, -0.3], pose: arms_up, expr: happy, hat: muts, hat_color: "#2F7FD0", skibril: true}
+    cam: {target: jij, frame: bust, pitch: 3, yaw: -8}
+    move: push
+
+  - say: "Op één voorwaarde."
+    scene: woonkamer
+    props: []
+    chars:
+      moeder: {pos: [0, -0.3], pose: cross, expr: smug}
+    cam: {target: moeder, frame: face, pitch: 2, yaw: 8}
+    move: push
+
+  - say: "Eén voor je RUG, één voor je BUIK, één voor het BUFFET!"
+    stem: moeder
+    scene: woonkamer
+    props: []
+    chars:
+      moeder: {pos: [-0.95, -0.2], rot: 35, pose: point, expr: angry}
+      pakket: {pos: [0.4, -0.2], rot: 0, expr: shocked}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [-0.1, -0.2, 1.1], dist: 3.8, pitch: 4, yaw: 0}
+    then:
+      - at: BUIK
+        cam: {target: [0.4, -0.2, 1.1], dist: 2.6, pitch: 4, yaw: 28}
+      - at: BUFFET
+        chars:
+          moeder: {pos: [-0.95, -0.2], rot: 35, pose: point, expr: furious}
+          pakket: {pos: [0.4, -0.2], rot: 140, expr: shocked}
+        cam: {target: [0.1, -0.2, 0.95], dist: 3.0, pitch: 4, yaw: 0}
+    move: punch
+    sfx: ["plets@RUG", "plets@BUIK", "plets@BUFFET"]
+
+  - say: "Drie rugbeschermers."
+    cut: true      # te lang; je ziet ze al
+    scene: inpak
+    cam: {target: pakket, frame: bust, pitch: 3, yaw: 20}
+    move: punch
+    pop: "3 STUKS"
+    pop_at: Drie
+
+  - say: "Je kunt niet zitten."
+    set: dorp
+    light: sneeuw
+    props:
+      - {type: chair, pos: [-0.6, -0.2, 0], rot: [0, 0, 0]}
+    chars:
+      pakket: {pos: [0.4, -0.3], rot: -25, expr: awkward}
+    cam: {target: [0, -0.2, 0.95], dist: 4.0, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Een kleuter rolt je naar de piste."
+    scene: inpak
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+    chars:
+      pakket: {pos: [0.95, 4.6, 0.42], rot: 90, lie: true, head: [0, 0, -40], expr: scared}
+      kleuter: {pos: [0.1, 5.45, 0.35], scale: 0.62, rot: 0, pose: push, lean: 12, expr: happy}
+    cam: {target: [0.0, 4.8, 0.75], dist: 4.4, pitch: 26, yaw: 0}
+    move: push
+    sfx: ["whoosh@rolt"]
+
+  # ---------------------------------------------------------------- en je vader
+  - say: "Ik heb niks nodig!"
+    stem: vader
+    set: dorp
+    light: sneeuw
+    chars:
+      vader: {pos: [0, -0.6], pose: hips, expr: smug}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: bust, pitch: 2, yaw: -10}
+    move: push
+
+  - say: "Ik ski al sinds 1998!"
+    stem: vader
+    set: dorp
+    light: sneeuw
+    chars:
+      vader: {pos: [0, -0.6], pose: arms_up, expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: vader, frame: face, pitch: 2, yaw: 6}
+    move: punch
+    pop: "1998"
+    pop_at: "1998"
+
+  - say: "Hij valt."
+    set: dorp
+    light: sneeuw
+    props:
+      - {type: gezinsauto, pos: [-0.2, 1.6, 0], skibox: true}
+    chars:
+      vader: {pos: [0.2, -0.5, 0.05], rot: 30, pose: panic, lean: -35, expr: shocked}
+    cam: {target: [0.1, -0.2, 1.0], dist: 3.9, pitch: 4, yaw: 0}
+    move: punch
+    shake: valt
+    sfx: ["whoosh@Hij", "thud@valt"]
+
+  - say: "Op de parkeerplaats."
+    set: dorp
+    light: sneeuw
+    props:
+      - {type: gezinsauto, pos: [-0.2, 1.6, 0], skibox: true}
+      - {type: pistebord, pos: [0.95, 0.1, 0], text: "P", size: 0.26, color: "#2F5BD0"}
+    chars:
+      vader: {pos: [0.95, -0.6, 0], rot: 90, lie: true, pose: tpose, expr: pain}
+    cam: {target: [0.05, -0.3, 0.75], dist: 4.7, pitch: 20, yaw: 0}
+    move: push
+    pop: "PARKEERPLAATS"
+    pop_at: parkeerplaats
+
+  # ---------------------------------------------------------------- slot
+  - say: "Enzo is alweer thuis."
+    scene: woonkamer
+    props:
+      - {type: couch, pos: [0, 0.5, 0]}
+    chars:
+      patient: {pos: [0, 0.3, 0.02], sit: true, pose: wave, expr: happy, top: "#2E9E8E", top_style: hoodie, pants: "#2A2A30"}
+    cam: {target: [0, 0.2, 1.1], dist: 3.3, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Jij staat nog boven."
+    set: top
+    light: sneeuw
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: box, pos: [0.3, 11.4, 3.9], size: [2.2, 1.4, 0.45], color: "#F4F7FB", bevel: 0.1}
+    chars:
+      pakket: {pos: [0.3, 11.2, 4.4]}
+    cam: {target: [0.3, 11.2, 5.3], dist: 4.2, pitch: -12, yaw: 0}
+    move: pull
+
+  - say: "Beterschap, Enzo."
+    set: top
+    light: sneeuw
+    props:
+      - {type: zon, pos: [-14, 70, 34], r: 3.2}
+      - {type: box, pos: [0.3, 11.4, 3.9], size: [2.2, 1.4, 0.45], color: "#F4F7FB", bevel: 0.1}
+      - {type: hart, pos: [0.82, 11.0, 6.15], r: 0.13}
+    chars:
+      pakket: {pos: [0.3, 11.2, 4.4], expr: smile}
+    cam: {target: pakket, frame: bust, pitch: 2, yaw: 0}
+    move: push
+
+  - say: "Het is weer zover."
+    aanloop: 0.9
+    scene: inpak
+    chars:
+      pakket: {pos: [0.95, 4.6, 0.42], rot: 90, lie: true, head: [0, 0, -65], expr: deadpan}
+      kleuter: {pos: [0.05, 4.6, 1.02], rot: 0, pose: arms_up, expr: happy}
+    cam: {target: [0.0, 4.5, 0.95], dist: 4.1, pitch: 12, yaw: 0}
+    then:
+      - at: zover
+        cam: {target: [-0.55, 4.5, 0.75], dist: 2.3, pitch: 10, yaw: 0}
+    move: push

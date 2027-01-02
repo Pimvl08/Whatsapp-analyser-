@@ -1,0 +1,306 @@
+title: "Nieuwjaar in elke tijdzone met je vader"
+hook: "POV: je vader viert nieuwjaar\nin ELKE tijdzone"
+# Echt (Nederlandse tijd, nagerekend met de tijdzonedatabase): Kiritimati in de Stille Oceaan heeft als eerste 2027, om 11:00;
+# Sydney 14:00, Japan 16:00, Dubai 21:00, New York 1 januari 06:00. Vuurwerk afsteken mag deze jaarwisseling voor het eerst niet meer.
+stemmen:
+  verteller: stemmen/33_tijdzones/verteller.mp3   # Rachid
+  vader: stemmen/33_tijdzones/vader.mp3           # Ridge
+  vader2: stemmen/33_tijdzones/vader2.mp3         # zelfde opname: in slaap vallen
+  vader3: stemmen/33_tijdzones/vader3.mp3         # zelfde opname: New York
+  oma: stemmen/33_tijdzones/oma.mp3               # Johanna
+  moeder: stemmen/33_tijdzones/moeder.mp3         # Julia
+max_stilte: 0.17
+hook_seconds: 5
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Nieuwjaar met\nje vader", y: 0.7}
+post: |
+  Wie haalt bij jullie thuis 12 uur NIET? Tag 'm 👇😴🎉 Gelukkig nieuwjaar!
+  #oudennieuw #gelukkignieuwjaar #2027 #vader #herkenbaar #fyp
+
+cast:
+  jij: {}
+  vader: {hat: party, top: "#2F7FD0", top_style: sweater}
+  moeder: {}
+  oma: {}
+  zusje: {preset: vriendin, hair: "#D9B25A", top: "#7A4FB8", top_style: hoodie, scale: 0.78}
+  hond: {}
+
+sets:
+  dag: &kamer {type: room, wall: "#3F7F78", floor: "#8A5A3B", back: 1.8, side: -3.4, window: true, window_x: 1.5, window_color: "#A8D8F0", window_emit: 1.2, lights: true}
+  avond: {<<: *kamer, window_color: "#0E1A33", window_emit: 0.2}
+  slaapkamer: {type: room, wall: "#2E4A78", floor: "#5A4636", back: 1.7, window: true, window_x: 1.5}
+
+shots:
+  - say: "Het is weer zover."
+    aanloop: 0.6
+    set: slaapkamer         # eerste beeld: vader hangt met een pan boven je bed
+    light: warm
+    props:
+      - {type: bed, pos: [0.15, 0.4, 0]}
+      - {type: koekenpan, pos: [0.0, -0.5, 1.02], rot: [0, -20, 0], scale: 1.05, kleng: true}
+    chars:
+      jij: {pos: [0.45, 0.95, 0.42], sit: true, pose: panic, expr: {eyes: wide, brows: worried, mouth: shout, bags: true}}
+      vader: {pos: [-0.5, -0.1], rot: 22, pose: push, expr: happy}
+    cam: {target: [-0.02, 0.2, 1.24], dist: 3.5, pitch: 6, yaw: 0}
+    move: punch
+    sfx: ["pan*0.8"]
+
+  - say: "Elf uur 's OCHTENDS. Je vader telt af."
+    set: dag
+    light: warm
+    props:
+      - {type: clock, pos: [-0.75, 1.65, 1.95], time: "11:00"}
+    chars:
+      vader: {pos: [0, 0], pose: hold, hold: {type: champagne, scale: 0.6}, expr: {eyes: wide, brows: raised, mouth: grin}}
+    cam: {target: [-0.1, 0, 1.3], dist: 3.0, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Drie! Twee! Eén! GELUKKIG NIEUWJAAR!"
+    stem: vader
+    set: dag
+    light: warm
+    chars:
+      vader: {pos: [0, 0], pose: arms_up, expr: happy}
+      jij: {pos: [-0.75, 0.35], rot: 12, pose: idle, expr: deadpan}
+      zusje: {pos: [0.72, 0.35], rot: -12, pose: phone, expr: side_eye}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [0, 0.1, 1.25], dist: 3.3, pitch: 3, yaw: 0}
+    move: push
+    then:
+      - at: GELUKKIG
+        extra_props:
+          - {type: confetti, pos: [0, -0.2, 0.2], n: 130, size: 2.0, height: 2.5, emit: 0.6}
+        cam: {target: [0, 0.1, 1.25], dist: 2.8, pitch: 3, yaw: 0}
+    sfx: ["tick@Drie", "tick@Twee", "tick@Eén", "juich*0.6@GELUKKIG"]
+
+  - say: "Op een eiland in de Stille Oceaan is het al 2027."
+    set: {type: studio, color: "#2E86B8"}
+    light: warm
+    props:
+      - {type: eiland, pos: [0, 0, 0.45]}
+    cam: {target: [0, 0, 1.0], dist: 3.4, pitch: 12, yaw: 0}
+    move: push
+    then:
+      - at: is
+        cam: {target: [0.35, 0, 1.02], dist: 2.0, pitch: 8, yaw: 0}
+    pop: "KIRITIMATI"
+    pop_at: eiland
+    pop_size: 130
+    pop_y: 0.17
+    sfx: ["ding*0.4@eiland"]
+
+  - say: "Hij weet niet welk eiland."
+    set: dag
+    light: warm
+    chars:
+      vader: {pos: [0, 0], pose: shrug, expr: {eyes: side, brows: raised, mouth: smile}}
+    cam: {target: vader, frame: bust, yaw: 0}
+    move: push
+
+  - say: "Vuurwerk mag niet meer. Dus hij heeft PANNEN."
+    set: dag
+    light: warm
+    chars:
+      vader: {pos: [0, 0], pose: cross, expr: sad}
+    cam: {target: vader, frame: face, yaw: 0}
+    move: push
+    then:
+      - at: Dus
+        chars:
+          vader: {pos: [0, 0], pose: {L: [80, 30, 40], R: [80, 30, 40]}, expr: happy}
+        props:
+          - {type: koekenpan, pos: [-0.42, -0.5, 0.98], rot: [0, -16, 0], scale: 0.95, kleng: true}
+          - {type: koekenpan, pos: [0.42, -0.5, 0.98], rot: [0, 16, 0], scale: 0.95, kleng: true}
+        cam: {target: [0, 0, 1.22], dist: 2.7, pitch: 2, yaw: 0}
+    shake: PANNEN
+    sfx: ["pan@PANNEN"]
+
+  - say: "Twee uur. Australië. Weer iedereen zoenen."
+    set: dag
+    light: warm
+    props:
+      - {type: clock, pos: [-0.75, 1.65, 1.95], time: "14:00"}
+    chars:
+      vader: {pos: [-0.42, 0.1], rot: 62, lean: 12, pose: push, expr: {eyes: closed, brows: raised, mouth: smirk, blush: true}}
+      jij: {pos: [0.42, 0.1], rot: -20, lean: -10, pose: push, expr: scared}
+    cam: {target: [0, 0.2, 1.3], dist: 3.2, pitch: 3, yaw: 0}
+    move: push
+    pop: "AUSTRALIË"
+    pop_at: Australië
+    pop_size: 130
+    pop_y: 0.12
+    then:
+      - at: Weer
+        cam: {target: [0.05, 0.1, 1.3], dist: 2.2, pitch: 2, yaw: 0}
+    sfx: ["pan*0.6@Twee", "smak@zoenen"]
+
+  - say: "ALWEER?!"
+    stem: oma
+    set: dag
+    light: warm
+    chars:
+      oma: {pos: [0, 0], pose: hips, expr: shocked}
+    talk: {who: oma, mouth: shout}
+    cam: {target: oma, frame: face, yaw: 0}
+    move: punch
+
+  - say: "Vier uur. Japan. De derde fles gaat open."
+    set: dag
+    light: warm
+    props:
+      - {type: table, pos: [0, -0.2, 0], w: 1.5, d: 0.6, cloth: false}
+      - {type: champagne, pos: [-0.5, -0.2, 0.79], scale: 0.9}
+      - {type: champagne, pos: [-0.27, -0.12, 0.79], scale: 0.9}
+      - {type: clock, pos: [-0.75, 1.65, 1.95], time: "16:00"}
+    chars:
+      vader: {pos: [0.12, 0.5], pose: cheers, hold: {type: champagne, scale: 0.6}, expr: drunk}
+    cam: {target: [0, 0.2, 1.28], dist: 3.0, pitch: 5, yaw: 0}
+    move: push
+    then:
+      - at: De
+        cam: {target: [0.05, 0.4, 1.35], dist: 2.1, pitch: 4, yaw: 0}
+    pop: "JAPAN"
+    pop_at: Japan
+    pop_y: 0.12
+    sfx: ["pan*0.6@Vier", "crack*0.5@open"]
+
+  - say: "Het is VIER UUR 's middags!"
+    stem: moeder
+    set: dag
+    light: warm
+    chars:
+      moeder: {pos: [0, 0], pose: fists, expr: furious}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: moeder, frame: face, yaw: 0}
+    move: punch
+    shake: VIER
+
+  - say: "Negen uur. Dubai. Vader telt af."
+    set: avond
+    light: warm
+    props:
+      - {type: clock, pos: [-0.75, 1.65, 1.95], time: "21:00"}
+      - {type: couch, pos: [0, 0.6, 0]}
+    chars:
+      vader: {pos: [0, 0.35, 0.05], sit: true, pose: hold, hold: {type: koekenpan, scale: 0.8}, expr: {eyes: half, brows: raised, mouth: smile, bags: true, blush: true}}
+    cam: {target: [-0.05, 0.3, 1.2], dist: 3.0, pitch: 4, yaw: 0}
+    move: push
+    pop: "DUBAI"
+    pop_at: Dubai
+    pop_y: 0.12
+    sfx: ["pan*0.35@Negen"]
+
+  - say: "Drie... twee..."
+    stem: vader2
+    set: avond
+    light: warm
+    props:
+      - {type: couch, pos: [0, 0.6, 0]}
+    chars:
+      vader: {pos: [0, 0.35, 0.05], sit: true, pose: arms_up, expr: {eyes: half, brows: flat, mouth: o, bags: true}}
+    cam: {target: [0, 0.3, 1.25], dist: 2.2, pitch: 3, yaw: 0}
+    move: push
+    then:
+      - at: twee
+        chars:
+          vader: {pos: [0, 0.35, 0.05], sit: true, pose: idle, head: [22, 0, 14], expr: {eyes: closed, brows: neutral, mouth: o}}
+
+  - say: "Hij haalt de één niet."
+    set: avond
+    light: warm
+    props:
+      - {type: couch, pos: [0, 0.6, 0]}
+      - {type: koekenpan, pos: [0.0, -0.32, 0.56], rot: [-60, 0, 20], scale: 0.9}
+    chars:
+      vader: {pos: [0, 0.35, 0.05], sit: true, pose: idle, head: [22, 0, 14], expr: {eyes: closed, brows: neutral, mouth: o}}
+      jij: {pos: [-0.82, 0.35, 0.05], sit: true, pose: idle, expr: side_eye}
+      hond: {pos: [0.85, -0.1], rot: -10}
+    cam: {target: [0, 0.3, 1.0], dist: 3.1, pitch: 5, yaw: 0}
+    move: push
+
+  - say: "Twaalf uur. ECHT twaalf uur."
+    set: avond
+    light: night
+    props:
+      - {type: clock, pos: [0, 0, 1.05], time: "00:00", scale: 1.3}
+      - {type: confetti, pos: [0, -0.2, 0.2], n: 40, size: 1.6, height: 0.02, emit: 0.3}
+    cam: {target: [0, 0, 1.3], dist: 2.6, pitch: 3, yaw: 0}
+    move: punch
+    sfx: ["bell*0.6@ECHT"]
+
+  - say: "Iedereen slaapt."
+    set: avond
+    light: night
+    props:
+      - {type: couch, pos: [0, 0.6, 0]}
+    chars:
+      vader: {pos: [0, 0.35, 0.05], sit: true, pose: arms_up, head: [-14, 0, 10], expr: {eyes: closed, brows: neutral, mouth: o}}
+      moeder: {pos: [-0.62, 0.35, 0.05], sit: true, head: [10, 0, -16], expr: sleep}
+      oma: {pos: [0.62, 0.35, 0.05], sit: true, head: [12, 0, 16], expr: {eyes: closed, brows: neutral, mouth: smile}}
+      zusje: {pos: [0.1, -0.55], sit: true, head: [20, 0, 0], expr: sleep}
+    cam: {target: [0, 0.2, 0.95], dist: 3.3, pitch: 7, yaw: 0}
+    move: push
+
+  - say: "Tering."
+    set: avond
+    light: night
+    chars:
+      jij: {pos: [0, 0], pose: idle, hat: party, expr: deadpan}
+    cam: {target: jij, frame: face, yaw: 0}
+    move: punch
+
+  - say: "Gelukkig nieuwjaar, hond."
+    set: avond
+    light: night
+    props:
+      - {type: sterretje, pos: [-0.62, -0.42, 0.95], scale: 1.2}
+    chars:
+      jij: {pos: [-0.36, 0.1], rot: 18, pose: hold, hat: party, expr: {eyes: half, brows: raised, mouth: smile}}
+      hond: {pos: [0.46, -0.1], rot: -18, eyes: happy}
+    cam: {target: [0, 0, 0.98], dist: 2.9, pitch: 4, yaw: 0}
+    move: push
+    sfx: ["fizz*0.4"]
+
+  - say: "Eindelijk rust. Zes uur 's ochtends."
+    set: slaapkamer
+    light: night
+    props:
+      - {type: bed, pos: [0, 0.2, 0]}
+    chars:
+      jij: {pos: [0, -0.35, 0.53], lie: true, expr: {eyes: closed, brows: neutral, mouth: smile}}
+    cam: {target: [0, 0.6, 0.85], dist: 1.9, pitch: 62, yaw: 0}
+    move: push
+    then:
+      - at: Zes
+        props:
+          - {type: clock, pos: [0, 0, 1.05], time: "06:00", scale: 1.3}
+        chars: {jij: null}
+        cam: {target: [0, 0, 1.3], dist: 2.4, pitch: 3, yaw: 0}
+    sfx: ["ticktock*0.5@Zes"]
+
+  - say: "NEW YORK! GELUKKIG NIEUWJAAR!"
+    stem: vader3
+    set: slaapkamer
+    light: warm
+    props:
+      - {type: door, pos: [0, 0.75, 0], open: 80}
+      - {type: koekenpan, pos: [-0.42, -0.5, 0.98], rot: [0, -16, 0], scale: 0.95, kleng: true}
+      - {type: koekenpan, pos: [0.42, -0.5, 0.98], rot: [0, 16, 0], scale: 0.95, kleng: true}
+    chars:
+      vader: {pos: [0, 0], pose: {L: [80, 30, 40], R: [80, 30, 40]}, top_style: robe, top: "#7A2E3A", expr: happy}
+    talk: {who: vader, mouth: shout}
+    cam: {target: [0, 0, 1.28], dist: 2.8, pitch: 2, yaw: 0}
+    move: punch
+    shake: NEW
+    sfx: ["pan@NEW", "pan@GELUKKIG", "juich*0.4@GELUKKIG"]
+
+  - say: "Het is weer zover."
+    set: slaapkamer
+    light: warm
+    props:
+      - {type: bed, pos: [0, 0.4, 0]}
+    chars:
+      jij: {pos: [0, 0.95, 0.42], sit: true, pose: idle, expr: {eyes: half, brows: flat, mouth: line, bags: true}}
+    cam: {target: [0, 0.8, 1.45], dist: 2.2, pitch: 3, yaw: 0}
+    move: push

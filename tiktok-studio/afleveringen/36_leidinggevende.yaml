@@ -1,0 +1,277 @@
+title: "Je leidinggevende is 18"
+hook: "POV: je leidinggevende is 18\nen denkt dat hij de BAAS\nvan de wereld is"
+# Echt: minimumloon per 1 januari 2027 voor 18 jaar = 9,56 euro per uur (62,5% van 15,29), 17 jaar = 7,65. Verschil 1,91.
+stemmen:
+  verteller: stemmen/36_leidinggevende/verteller.mp3   # Rachid
+  kevin: stemmen/36_leidinggevende/kevin.mp3           # Dex
+  kevin2: stemmen/36_leidinggevende/kevin2.mp3         # zelfde opname: tegen zijn moeder
+  zusje: stemmen/36_leidinggevende/zusje.mp3           # Esmee
+  moeder: stemmen/36_leidinggevende/moeder.mp3         # Julia
+max_stilte: 0.17
+hook_seconds: 5
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Je leidinggevende\nis 18", y: 0.7}
+post: |
+  Tag jouw Kevin. Hij is vast weer te laat met zien dat hij getagd is. 🔑👑
+  #leidinggevende #bijbaan #supermarkt #werk #herkenbaar #fyp
+
+cast:
+  jij: {top: "#F26A1B", top_style: tee}
+  kevin: {preset: vriend2, hair: "#7A4A2B", hair_style: stekels, top: "#22304A", top_style: suit, tie: "#F2C230"}
+  zusje: {preset: vriendin, hair: "#7A4A2B", top: "#F26A1B", top_style: tee, scale: 0.84}
+  vriend: {top: "#F26A1B", top_style: tee}
+  moeder: {hair: "#7A4A2B"}
+  oma: {}
+
+sets:
+  winkel: &winkel {type: winkel, bord: "", seed: 2}
+  groente: {<<: *winkel, bord: "GROENTE", seed: 9, wall: "#A8C97A"}
+  kantoor: {type: studio, color: "#2E5A8C"}
+
+shots:
+  - say: "Het is weer zover."
+    aanloop: 0.6
+    set: winkel             # eerste beeld: Kevin als koning op een kruk, met een gigantische sleutelbos
+    light: warm
+    props:
+      - {type: kruk, pos: [0, 0.35, 0], h: 0.5}
+      - {type: sleutelbos, pos: [0.66, 0.0, 2.1], scale: 2.0}
+    chars:
+      kevin: {pos: [0, 0.35, 0.52], pose: hold_up, expr: smug}
+      jij: {pos: [-0.66, 0.1], rot: 28, pose: idle, expr: side_eye}
+      zusje: {pos: [0.72, 0.1], rot: -25, pose: cross, expr: deadpan}
+    cam: {target: [0, 0.2, 1.35], dist: 4.4, pitch: -2, yaw: 0}
+    move: punch
+    sfx: ["bell*0.6", "juich*0.35"]
+
+  - say: "Kevin is achttien. Sinds DINSDAG is hij leidinggevende."
+    set: winkel
+    light: warm
+    chars:
+      kevin: {pos: [0, 0.2], pose: hips, expr: smug}
+    cam: {target: kevin, frame: bust, yaw: 0}
+    move: push
+    then:
+      - at: DINSDAG
+        cam: {target: [0, 0.2, 1.1], dist: 3.3, pitch: -4, yaw: 0}
+    sfx: ["thud*0.6@DINSDAG"]
+
+  - say: "Hij heeft een sleutelbos met vierentwintig sleutels. Er past er ÉÉN."
+    set: kantoor
+    light: warm
+    props:
+      - {type: sleutelbos, pos: [0, 0, 1.5], scale: 3.0, n: 14}
+    cam: {target: [0, 0, 1.32], dist: 3.3, pitch: 2, yaw: 0}
+    move: push
+    then:
+      - at: vierentwintig
+        cam: {target: [0, 0, 1.25], dist: 1.9, pitch: 2, yaw: 0}
+      - at: past
+        props: []
+        chars:
+          kevin: {pos: [0, 0], pose: hold_up, hold: {type: sleutelbos, scale: 1.0}, expr: {eyes: side, brows: worried, mouth: flat}}
+        cam: {target: [0, -0.1, 1.35], dist: 2.5, pitch: 2, yaw: 0}
+    sfx: ["bell*0.4@sleutelbos", "tick*0.7@vierentwintig", "ding*0.4@ÉÉN"]
+
+  - say: "Mijn mensen! Verzamelen!"
+    stem: kevin
+    set: winkel
+    light: warm
+    props:
+      - {type: kruk, pos: [0, 0.35, 0], h: 0.5}
+    chars:
+      kevin: {pos: [0, 0.35, 0.52], pose: arms_up, expr: happy}
+    talk: {who: kevin, mouth: shout}
+    cam: {target: [0, 0.3, 1.7], dist: 3.0, pitch: -6, yaw: 0}
+    move: punch
+    sfx: ["juich*0.3"]
+
+  - say: "Zijn mensen zijn met z'n drieën. Eentje is zijn zusje."
+    set: winkel
+    light: warm
+    chars:
+      jij: {pos: [-0.72, 0.2], pose: idle, expr: deadpan}
+      vriend: {pos: [0, 0.3], pose: phone, hold: telefoon, expr: side_eye}
+      zusje: {pos: [0.7, 0.2], pose: cross, expr: deadpan}
+    cam: {target: [0, 0.2, 1.15], dist: 3.6, pitch: 3, yaw: 0}
+    move: push
+    then:
+      - at: Eentje
+        cam: {target: zusje, frame: face, yaw: 0}
+    sfx: ["scratch*0.5@Eentje"]
+
+  - say: "Wij zijn geen team. Wij zijn een FAMILIE."
+    stem: kevin
+    set: winkel
+    light: romantic
+    chars:
+      kevin: {pos: [0, 0.2], pose: push, expr: {eyes: closed, brows: raised, mouth: smile}}
+    talk: {who: kevin, mouth: open}
+    cam: {target: kevin, frame: bust, yaw: 0}
+    move: push
+    sfx: ["bell*0.4@FAMILIE"]
+
+  - say: "Kevin... wij ZIJN familie."
+    stem: zusje
+    set: winkel
+    light: warm
+    chars:
+      zusje: {pos: [0, 0.2], pose: hips, expr: deadpan}
+    talk: {who: zusje, mouth: open}
+    cam: {target: zusje, frame: face, yaw: 0}
+    move: push
+    sfx: ["scratch*0.6"]
+
+  - say: "Functioneringsgesprek. Bij de KOMKOMMERS."
+    aanloop: 0.45
+    set: groente
+    light: warm
+    props: &komkom
+      - {type: komkommers, pos: [0, -0.35, 0.42], w: 1.5}
+      - {type: table, pos: [0, -0.25, -0.48], w: 1.5, d: 0.5, cloth: false}
+    chars: &gesprek
+      kevin: {pos: [-0.45, 0.5], rot: 30, pose: idle, expr: smug}
+      jij: {pos: [0.45, 0.5], rot: -25, pose: idle, expr: awkward}
+    cam: {target: [0, 0.3, 1.2], dist: 3.3, pitch: 6, yaw: 0}
+    move: push
+    then:
+      - at: KOMKOMMERS
+        cam: {target: [0, -0.2, 0.95], dist: 2.5, pitch: 18, yaw: 0}
+    sfx: ["boom*0.4@KOMKOMMERS"]
+
+  - say: "Waar zie jij jezelf over vijf jaar?"
+    stem: kevin
+    set: groente
+    light: warm
+    props: *komkom
+    chars:
+      kevin: {pos: [0, 0.5], pose: hold, hold: {type: klembord, scale: 0.6, text: ""}, expr: determined}
+    talk: {who: kevin, mouth: open}
+    cam: {target: [0, 0.4, 1.35], dist: 2.5, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Niet HIER, Kevin."
+    set: groente
+    light: warm
+    props: *komkom
+    chars:
+      jij: {pos: [0, 0.5], pose: idle, expr: deadpan}
+    cam: {target: jij, frame: face, yaw: 0}
+    move: push
+
+  - say: "Hij pakt zijn KLEMBORD. Er zit een kleurplaat op."
+    set: kantoor
+    light: warm
+    chars:
+      kevin: {pos: [0, 0], pose: hold, hold: {type: klembord, scale: 0.8, text: ""}, expr: angry}
+    cam: {target: [0, 0, 1.3], dist: 2.8, pitch: 2, yaw: 0}
+    move: push
+    then:
+      - at: Er
+        chars:
+          kevin: {pos: [0, 0.3], pose: push, hold: null, expr: smug}
+        props:
+          - {type: klembord, pos: [0, -0.5, 0.78], scale: 0.95, text: ""}
+          - {type: kleurplaat, pos: [0, -0.54, 0.53], w: 0.4, h: 0.42}
+        cam: {target: [0, -0.3, 1.2], dist: 2.2, pitch: 2, yaw: 0}
+    sfx: ["thud*0.6@KLEMBORD", "ding*0.4@kleurplaat"]
+
+  - say: "Sinds één januari krijgt hij minimaal negen euro zesenvijftig per uur. Jij zeven vijfenzestig."
+    set: kantoor
+    light: warm
+    chars:
+      kevin: {pos: [-0.42, 0], pose: hips, expr: smug}
+      jij: {pos: [0.45, 0], pose: idle, expr: deadpan}
+    cam: {target: [0, 0, 1.25], dist: 3.4, pitch: 2, yaw: 0}
+    move: push
+    then:
+      - at: negen
+        cam: {target: kevin, frame: bust, yaw: 0}
+      - at: Jij
+        cam: {target: jij, frame: face, yaw: 0}
+    pop: "18: €9,56   17: €7,65"
+    pop_at: negen
+    pop_size: 96
+    pop_y: 0.12
+    sfx: ["ding*0.5@negen", "buzz*0.4@zeven"]
+
+  - say: "Voor die ene euro eenennegentig... is hij GOD."
+    set: kantoor
+    light: warm
+    chars:
+      kevin: {pos: [0, 0], pose: fists, expr: determined}
+    cam: {target: kevin, frame: face, yaw: 0}
+    move: push
+    then:
+      - at: is
+        chars:
+          kevin: {pos: [0, 0.2, 0.5], pose: tpose, expr: {eyes: closed, brows: raised, mouth: smile}}
+        props:
+          - {type: sleutelbos, pos: [0, 0.1, 2.55], scale: 1.3}
+        cam: {target: [0, 0.2, 1.6], dist: 3.8, pitch: -8, yaw: 0}
+    pop: "+ €1,91"
+    pop_at: ene
+    pop_y: 0.12
+    sfx: ["bell*0.7@GOD", "juich*0.4@GOD"]
+
+  - say: "KEVIN! Je bent je BROODTROMMEL vergeten!"
+    stem: moeder
+    set: winkel
+    light: warm
+    chars:
+      moeder: {pos: [0, 0.2], pose: push, expr: happy}
+    props:
+      - {type: door, pos: [0, 1.0, 0], open: 80}
+      - {type: broodtrommel, pos: [0, -0.42, 0.74], scale: 1.15}
+    talk: {who: moeder, mouth: shout}
+    cam: {target: [0, 0, 1.25], dist: 2.7, pitch: 2, yaw: 0}
+    move: punch
+    shake: KEVIN
+    then:
+      - at: BROODTROMMEL
+        cam: {target: [0, -0.4, 0.98], dist: 2.1, pitch: 3, yaw: 0}
+    sfx: ["bell*0.6", "boom*0.4@KEVIN"]
+
+  - say: "Mam... niet NU."
+    stem: kevin2
+    set: winkel
+    light: warm
+    chars:
+      kevin: {pos: [0, 0.2], pose: idle, expr: {eyes: side, brows: worried, mouth: grimace, blush: true}}
+      jij: {pos: [-0.75, 0.75], rot: 15, pose: idle, expr: happy}
+      zusje: {pos: [0.75, 0.75], rot: -15, pose: phone, hold: telefoon, expr: happy}
+    talk: {who: kevin, mouth: o}
+    cam: {target: [0, 0.3, 1.4], dist: 2.5, pitch: 2, yaw: 0}
+    move: push
+    sfx: ["juich*0.4"]
+
+  - say: "De volgende dag. Hij heeft een TWEEDE sleutelbos."
+    set: winkel
+    light: warm
+    chars:
+      jij: {pos: [0, 0.2], pose: hold, hold: {type: melkpak, scale: 1.3}, expr: neutral}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: push
+    then:
+      - at: Hij
+        chars:
+          jij: null
+          kevin: {pos: [0, 0.2], pose: tpose, expr: smug}
+        props:
+          - {type: sleutelbos, pos: [-0.72, 0.05, 1.3], scale: 1.7}
+          - {type: sleutelbos, pos: [0.72, 0.05, 1.3], scale: 1.7}
+        cam: {target: [0, 0.2, 1.2], dist: 3.5, pitch: -2, yaw: 0}
+    sfx: ["bell*0.4@Hij", "bell*0.7@TWEEDE"]
+
+  - say: "Het is weer zover."
+    set: winkel
+    light: warm
+    props:
+      - {type: sleutelbos, pos: [0.98, 0.25, 1.3], scale: 1.5}
+      - {type: sleutelbos, pos: [-0.05, 0.25, 1.3], scale: 1.5}
+    chars:
+      jij: {pos: [-0.55, 0.0], rot: 12, pose: facepalm, expr: pain}
+      kevin: {pos: [0.47, 0.35], pose: {L: [0, 50, 10], R: [0, 50, 10]}, expr: happy}
+    cam: {target: [0.1, 0.2, 1.25], dist: 4.1, pitch: 2, yaw: 0}
+    move: push

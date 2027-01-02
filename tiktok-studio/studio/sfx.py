@@ -309,7 +309,17 @@ def kauw(d=0.4):
     return 0.6 * out
 
 
-LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots, boe, plets, klik, smak, juich, tril, piep, kauw)}
+def pan(d=0.7):
+    """Klap op een koekenpan: valse metalen boventonen, twee keer kort na elkaar."""
+    t = _t(d)
+    def klap(t0, f0):
+        u = np.clip(t - t0, 0, None)
+        x = sum(a * np.sin(2 * np.pi * f0 * m * u) * np.exp(-u * k) for m, a, k in ((1, 0.5, 9), (2.76, 0.4, 12), (5.4, 0.25, 18), (8.93, 0.12, 26)))
+        return x * (t >= t0)
+    return 0.4 * (klap(0, 520) + klap(0.22, 560))
+
+
+LIB = {f.__name__: f for f in (whoosh, pop, crack, thud, boom, alarm, ding, scratch, tick, ticktock, bell, crackle, firework, fizz, launch, buzz, ring, hangup, toeter, afslaan, kots, boe, plets, klik, smak, juich, tril, piep, kauw, pan)}
 
 
 def get(name):
