@@ -721,6 +721,14 @@ def _hart(parent, loc, r, rot=(0, 0, 0), color="#E0283A"):
     box((r * 1.05, r * 1.05, r * 0.38), (0, -r * 0.22, 0), color, 0.2, e, rot=(0, 0, 45), rough=0.3, emit=0.3)
     return e
 
+def _blik(parent, loc, c):
+    """Conservenblik van 0.24 hoog met etiket."""
+    x, y, z = loc
+    cyl(0.095, 0.24, (x, y, z + 0.12), "#C4C8CE", parent, seg=14, rough=0.25, spec=0.8)
+    cyl(0.0975, 0.17, (x, y, z + 0.12), c, parent, seg=14, rough=0.5)
+    cyl(0.099, 0.045, (x, y, z + 0.12), "#FFF6E0", parent, seg=14, rough=0.5)
+
+
 def prop(kind, q, parent=None):
     """Bouw een prop; geeft root-object terug. q = parameters uit het script."""
     root = empty("prop_" + kind, parent=parent)
@@ -2164,6 +2172,58 @@ def prop(kind, q, parent=None):
         cyl(0.014, 0.62, (0.42, -0.1, 0.42), "#E8E8E8", root, seg=6)
         box((0.36, 0.015, 0.2), (0.6, -0.1, 0.63), "#E8459A", 0.05, root, name="vlag")
         text3d("2027", 0.13, (0.6, -0.115, 0.63), "#FFFFFF", root, extrude=0.002)
+    elif k == "blik":  # blik witte bonen (eigen ontwerp), h 0.24
+        _blik(root, (0, 0, 0), q.get("color", "#E8572A"))
+        if q.get("tekst", True):
+            box((0.17, 0.02, 0.07), (0, -0.095, 0.12), "#FFF6E0", 0.1, root)
+            text3d("BONEN", 0.055, (0, -0.109, 0.12), "#1E1E22", root, extrude=0.002)
+    elif k == "blikkentoren":  # piramide van blikken; rijen = hoogte; om: true = alles ligt verspreid over de grond
+        n = q.get("rijen", 6)
+        rnd = random.Random(q.get("seed", 4))
+        kl = ("#E8572A", "#F2C230", "#2E8C4F")
+        if q.get("om"):
+            for i in range(q.get("n", 34)):
+                b = empty("b", (rnd.uniform(-1.5, 1.5), rnd.uniform(-0.9, 0.9), 0.1), (90, 0, rnd.uniform(0, 360)) if i % 4 else (0, 0, 0), root)
+                if not i % 4:
+                    b.location.z = 0.0
+                _blik(b, (0, 0, -0.12 if i % 4 else 0), kl[i % 3])
+        else:
+            for r in range(n):
+                for i in range(n - r):
+                    _blik(root, ((i - (n - r - 1) / 2) * 0.21, 0, r * 0.245), kl[r % 3])
+    elif k == "komkommers":  # groentekrat vol komkommers, voorkant schuin naar -y
+        b = empty("krat", (0, 0, 0), (22, 0, 0), root)
+        w = q.get("w", 1.2)
+        box((w, 0.6, 0.04), (0, 0, 0), "#8A5A3B", 0.1, b)
+        for y in (-0.3, 0.3):
+            box((w, 0.04, 0.2), (0, y, 0.08), "#A9744A", 0.1, b)
+        for x in (-w / 2, w / 2):
+            box((0.04, 0.6, 0.2), (x, 0, 0.08), "#A9744A", 0.1, b)
+        rnd = random.Random(3)
+        for l in range(2):
+            x = -w / 2 + 0.09
+            while x < w / 2 - 0.06:
+                cyl(0.045, 0.46, (x, rnd.uniform(-0.03, 0.03), 0.08 + l * 0.085), rnd.choice(("#2F7A35", "#3C8F3E", "#27682E")), b, seg=8, rot=(90, 0, rnd.uniform(-5, 5)), rough=0.35, spec=0.6)
+                x += 0.1
+    elif k == "sleutelbos":  # enorme bos sleutels aan een ring (middelpunt ring op 0,0,0, sleutels hangen naar -z)
+        for i in range(16):
+            a = i / 16 * math.tau
+            box((0.022, 0.022, 0.052), (math.cos(a) * 0.11, 0, math.sin(a) * 0.11), "#C8CCD2", 0.2, root, rot=(0, -math.degrees(a), 0), rough=0.2, spec=0.9)
+        for i in range(q.get("n", 13)):
+            a = math.radians(200 + i * 140 / max(1, q.get("n", 13) - 1))
+            b = empty("sl", (math.cos(a) * 0.11, (i % 3 - 1) * 0.02, math.sin(a) * 0.11), (0, 270 - math.degrees(a), 0), root)
+            c = ("#E0B23A", "#C8CCD2", "#B8763A")[i % 3]
+            cyl(0.038, 0.014, (0, 0, -0.035), c, b, seg=8, rot=(90, 0, 0), rough=0.25, spec=0.9)
+            box((0.018, 0.013, 0.13), (0, 0, -0.13), c, 0, b, rough=0.25, spec=0.9)
+            for z in (-0.15, -0.18):
+                box((0.03, 0.013, 0.014), (0.018, 0, z), c, 0, b, rough=0.25, spec=0.9)
+    elif k == "broodtrommel":  # kinderbroodtrommel met handvat en dino
+        box((0.42, 0.16, 0.28), (0, 0, 0), q.get("color", "#35B4E8"), 0.35, root)
+        box((0.43, 0.165, 0.02), (0, 0, 0.05), "#F2C230", 0, root)
+        cyl(0.02, 0.2, (0, 0, 0.19), "#F2C230", root, seg=8, rot=(0, 90, 0))
+        for x in (-0.1, 0.1):
+            cyl(0.018, 0.07, (x, 0, 0.16), "#F2C230", root, seg=8)
+        text3d(q.get("text", "KEVIN"), 0.1, (0, -0.088, -0.065), "#FFFFFF", root, extrude=0.003)
     elif k == "koekenpan":  # pan met de bodem naar -y, steel naar beneden; kleng: true = strepen eromheen (middelpunt op 0,0,0)
         c = q.get("color", "#3A3E46")
         cyl(0.2, 0.05, (0, 0, 0), c, root, r2=0.23, seg=18, rot=(-90, 0, 0), rough=0.3, spec=0.8)
@@ -2295,6 +2355,22 @@ def build_set(s):
         if s.get("lights"):
             lt = prop("lights", {"w": 4.0, "n": 22}, None)
             lt.location = (0, s.get("back", 1.6) - 0.1, 2.6)
+    elif t == "winkel":  # supermarkt: lichte vloer, schappen op y = back, hangbord met tekst
+        bk = s.get("back", 1.7)
+        box((14, 14, 0.1), (0, 0, -0.05), s.get("floor", "#D9DEE2"), 0, name="floor", rough=0.25, spec=0.6)
+        for i in range(-7, 8):
+            box((0.015, 14, 0.102), (i * 0.9, 0, -0.05), "#BFC6CC", 0, name="voeg")
+            box((14, 0.015, 0.102), (0, i * 0.9, -0.05), "#BFC6CC", 0, name="voeg")
+        box((14, 0.1, 6), (0, bk + 0.45, 3), s.get("wall", "#F2C66A"), 0, name="wall", rough=0.9)
+        box((14, 0.12, 0.5), (0, bk + 0.38, 2.75), s.get("band", "#2E8C4F"), 0, name="band")
+        for i in range(-2, 3):
+            sh = prop("shelf", {"w": 2.3, "seed": s.get("seed", 2) + i * 3}, None)
+            sh.location = (i * 2.36, bk, 0)
+        for x in (-1.6, 1.6):
+            box((1.5, 0.16, 0.05), (x, 0.3, 3.6), "#FFFFFF", 0.1, emit=5, name="tl")
+        if s.get("bord"):
+            sg = prop("sign", {"text": s["bord"], "w": s.get("bord_w", 1.5), "h": 0.36, "size": 0.17, "color": "#2E8C4F", "ink": "#FFFFFF"}, None)
+            sg.location = (s.get("bord_x", 0), bk - 0.45, 2.42)
     elif t == "exterior_night":
         sneeuw = s.get("sneeuw", True)
         box((30, 30, 0.1), (0, 0, -0.05), "#EEF3FA" if sneeuw else s.get("grond", "#5E8A45"), 0, name="snowfloor", rough=0.9)

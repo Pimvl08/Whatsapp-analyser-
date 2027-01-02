@@ -1,0 +1,322 @@
+title: "Verliefd op je collega bij de supermarkt"
+hook: "POV: je bent verliefd\nop je collega bij\nde supermarkt"
+# Jij en Noor zijn allebei 17. Echt: minimumjeugdloon per 1 januari 2027 voor 17 jaar = 7,65 euro per uur
+# (50% van 15,29); drie kwartier = 5,74 euro.
+stemmen:
+  verteller: stemmen/35_vakkenvuller/verteller.mp3   # Rachid
+  noor: stemmen/35_vakkenvuller/noor.mp3             # Noa
+  kevin: stemmen/35_vakkenvuller/kevin.mp3           # Dex, door de omroep
+  oma: stemmen/35_vakkenvuller/oma.mp3               # Johanna
+max_stilte: 0.17
+hook_seconds: 5
+music: sneaky
+music_db: -21
+cover: {shot: 0, variant: 0, text: "Je crush werkt\nbij de supermarkt", y: 0.7}
+post: |
+  Tag die ene collega. Of juist NIET. 🥫❤️
+  #supermarkt #vakkenvuller #crush #bijbaan #herkenbaar #fyp
+
+cast:
+  jij: &werk {top: "#F26A1B", top_style: tee}
+  noor: {preset: vriendin, top: "#F26A1B", top_style: tee}
+  kevin: {preset: vriend2, hair: "#7A4A2B", hair_style: stekels, top: "#22304A", top_style: suit, tie: "#F2C230"}
+  oma: {}
+
+sets:
+  pad3: &winkel {type: winkel, bord: "GANGPAD 3", seed: 2}
+  pad4: {<<: *winkel, bord: "GANGPAD 4", seed: 9, wall: "#E8937A"}
+  kaal: {<<: *winkel, bord: ""}
+
+shots:
+  - say: "Het is weer zover."
+    aanloop: 0.6
+    set: kaal               # eerste beeld: jij ligt met een rood hoofd onder een berg blikken
+    light: warm
+    props:
+      - {type: blikkentoren, pos: [0, 0.1, 0], om: true, n: 46, seed: 7}
+      - {type: blik, pos: [0.06, -0.32, 1.22], rot: [0, 14, 0]}
+      - {type: blik, pos: [-0.62, 0.0, 1.05], rot: [0, -60, 0]}
+    chars:
+      jij: {pos: [0, 0.2, -0.42], sit: true, pose: panic, expr: {eyes: wide, brows: worried, mouth: grimace, blush: true}}
+      noor: {pos: [0.95, 0.9], rot: -28, pose: idle, expr: shocked}
+    cam: {target: [0.1, 0.2, 0.95], dist: 3.9, pitch: 10, yaw: 0}
+    move: punch
+    sfx: ["pan*0.7"]
+
+  - say: "Jij vult al drie kwartier hetzelfde blik BONEN."
+    set: pad3
+    light: warm
+    chars:
+      jij: {pos: [0, 0.3], pose: hold, hold: {type: blik, scale: 1.1}, expr: {eyes: side, brows: raised, mouth: smile, blush: true}}
+    cam: {target: [0, 0.3, 1.25], dist: 3.2, pitch: 3, yaw: 0}
+    move: push
+    then:
+      - at: hetzelfde
+        cam: {target: [-0.1, 0.1, 1.0], dist: 1.7, pitch: 4, yaw: 0}
+    sfx: ["tick*0.6@drie", "tick*0.6@kwartier", "ding*0.4@BONEN"]
+
+  - say: "Want in het gangpad ernaast staat Noor."
+    set: pad4
+    light: romantic
+    props:
+      - {type: hart, pos: [-0.62, 0.2, 1.95], r: 0.12}
+      - {type: hart, pos: [0.6, 0.2, 1.75], r: 0.09}
+      - {type: hart, pos: [0.5, 0.3, 2.15], r: 0.07}
+    chars:
+      noor: {pos: [0, 0.2], pose: hold, hold: {type: melkpak, scale: 1.3}, expr: happy}
+    cam: {target: [0, 0.2, 1.35], dist: 3.0, pitch: 3, yaw: 0}
+    move: push
+    sfx: ["bell*0.5@Noor"]
+
+  - say: "Ze lacht naar je. Jij zegt..."
+    set: pad4
+    light: romantic
+    chars:
+      noor: {pos: [0, 0.2], pose: wave, expr: happy}
+    cam: {target: noor, frame: bust, yaw: 0}
+    move: push
+    then:
+      - at: Jij
+        chars:
+          noor: null
+          jij: {pos: [0, 0.2], pose: hold, hold: {type: blik}, expr: {eyes: wide, brows: worried, mouth: grimace, blush: true}}
+        cam: {target: jij, frame: face, yaw: 0}
+
+  - say: "Bonen."
+    set: pad3
+    light: warm
+    chars:
+      jij: {pos: [0, 0.2], pose: hold_up, hold: {type: blik, scale: 1.2}, expr: {eyes: wide, brows: worried, mouth: smile, blush: true}}
+    cam: {target: [0, 0, 1.4], dist: 2.5, pitch: 2, yaw: 0}
+    move: static
+    sfx: ["scratch*0.6"]
+
+  - say: "Bonen?"
+    stem: noor
+    set: pad4
+    light: warm
+    chars:
+      noor: {pos: [0, 0.2], pose: idle, expr: awkward}
+    talk: {who: noor, mouth: o}
+    cam: {target: noor, frame: face, yaw: 0}
+    move: static
+
+  - say: "Tering. Weglopen. NU."
+    set: pad3
+    light: alarm
+    chars:
+      jij: {pos: [0, 0.2], pose: panic, expr: scared}
+    cam: {target: jij, frame: face, yaw: 0}
+    move: push
+    then:
+      - at: NU
+        cam: {target: [0, 0.2, 1.3], dist: 3.0, pitch: 2, yaw: 0}
+    sfx: ["alarm*0.4"]
+
+  - say: "Jij loopt achteruit, in een toren van TWEEHONDERD blikken."
+    set: kaal
+    light: warm
+    props:
+      - {type: blikkentoren, pos: [0.72, 0.6, 0], rijen: 7}
+    chars:
+      jij: {pos: [-0.6, 0.2], rot: -50, lean: -6, pose: wave, expr: awkward}
+    cam: {target: [0.05, 0.3, 1.0], dist: 3.9, pitch: 5, yaw: 0}
+    move: push
+    then:
+      - at: toren
+        chars:
+          jij: {pos: [-0.2, 0.2], rot: -45, lean: -14, pose: arms_up, expr: shocked}
+        cam: {target: [0.3, 0.4, 1.1], dist: 2.9, pitch: 4, yaw: 0}
+      - at: blikken
+        props:
+          - {type: blikkentoren, pos: [0, 0.1, 0], om: true, n: 46, seed: 7}
+          - {type: blik, pos: [-0.62, 0.0, 1.05], rot: [0, -60, 0]}
+          - {type: blik, pos: [0.66, 0.05, 1.4], rot: [0, 50, 20]}
+        chars:
+          jij: {pos: [0, 0.2, -0.42], sit: true, pose: arms_up, expr: pain}
+        cam: {target: [0, 0.2, 0.9], dist: 3.2, pitch: 10, yaw: 0}
+    shake: blikken
+    sfx: ["pan*1.0@blikken", "boom*0.5@blikken"]
+
+  - say: "Schoonmaak bij gangpad drie."
+    stem: kevin
+    set: {type: studio, color: "#2E8C4F"}
+    light: warm
+    chars:
+      kevin: {pos: [0, 0], pose: phone, hold: telefoon, expr: smug}
+    talk: {who: kevin, mouth: open}
+    cam: {target: kevin, frame: bust, yaw: 0}
+    move: push
+    sfx: ["bell*0.5"]
+
+  - say: "Romeo heeft weer iets omgegooid."
+    stem: kevin
+    set: kaal
+    light: warm
+    props:
+      - {type: blikkentoren, pos: [0, 0.0, 0], om: true, n: 46, seed: 7}
+    chars:
+      jij: {pos: [0, 0.2, -0.42], sit: true, pose: facepalm, expr: pain}
+      noor: {pos: [-0.85, 0.9], rot: 25, pose: idle, expr: awkward}
+      oma: {pos: [0.9, 0.9], rot: -25, pose: point, expr: happy}
+    cam: {target: [0, 0.3, 1.0], dist: 3.7, pitch: 8, yaw: 0}
+    move: push
+
+  - say: "Jongen, waar staan de eieren?"
+    stem: oma
+    set: pad3
+    light: warm
+    chars:
+      oma: {pos: [-0.42, 0.2], rot: 32, pose: point, expr: smile}
+      jij: {pos: [0.45, 0.2], rot: -5, pose: hold, hold: {type: blik}, expr: love}
+    talk: {who: oma, mouth: open}
+    cam: {target: [0, 0.2, 1.25], dist: 3.1, pitch: 3, yaw: 0}
+    move: push
+
+  - say: "Ach... je bent VERLIEFD!"
+    stem: oma
+    set: pad3
+    light: romantic
+    props:
+      - {type: hart, pos: [-0.6, 0.3, 1.75], r: 0.1}
+      - {type: hart, pos: [0.58, 0.3, 1.6], r: 0.08}
+    chars:
+      oma: {pos: [0, 0.2], pose: panic, expr: happy}
+    talk: {who: oma, mouth: shout}
+    cam: {target: [0, 0.2, 1.3], dist: 2.3, pitch: 2, yaw: 0}
+    move: punch
+    sfx: ["juich*0.3@VERLIEFD"]
+
+  - say: "Sinds één januari verdien je minimaal zeven euro vijfenzestig per uur."
+    set: {type: studio, color: "#2E8C4F"}
+    light: warm
+    chars:
+      jij: {pos: [0, 0], pose: hold, hold: {type: blik}, expr: smile}
+    cam: {target: [0, 0, 1.3], dist: 3.0, pitch: 3, yaw: 0}
+    move: push
+    then:
+      - at: zeven
+        cam: {target: jij, frame: face, yaw: 0}
+    pop: "17 JAAR: €7,65"
+    pop_at: zeven
+    pop_size: 120
+    pop_y: 0.12
+    sfx: ["ding*0.5@zeven"]
+
+  - say: "Drie kwartier staren. Dat is vijf euro vierenzeventig. BETAALD."
+    set: pad3
+    light: warm
+    chars:
+      jij: {pos: [0, 0.2], pose: thinking, expr: love}
+    cam: {target: jij, frame: bust, yaw: 0}
+    move: push
+    then:
+      - at: Dat
+        chars:
+          jij: {pos: [0, 0.2], pose: cross, expr: smug}
+        cam: {target: jij, frame: face, yaw: 0}
+      - at: vierenzeventig
+        chars:
+          jij: {pos: [0, 0.2], pose: arms_up, expr: happy}
+        extra_props:
+          - {type: confetti, pos: [0, 0, 0.2], n: 110, size: 1.8, height: 2.4, emit: 0.5}
+        cam: {target: [0, 0.2, 1.3], dist: 3.1, pitch: 3, yaw: 0}
+    pop: "€5,74"
+    pop_at: vijf
+    pop_y: 0.12
+    sfx: ["ding*0.5@vijf", "juich*0.5@BETAALD"]
+
+  - say: "Dan komt ze naar je toe."
+    set: pad3
+    light: romantic
+    chars:
+      noor: {pos: [0, 0.3], pose: wave, expr: happy}
+    props:
+      - {type: hart, pos: [-0.6, 0.3, 1.9], r: 0.11}
+      - {type: hart, pos: [0.65, 0.4, 1.5], r: 0.08}
+    cam: {target: [0, 0.3, 1.3], dist: 3.3, pitch: 2, yaw: 0}
+    move: push
+    sfx: ["bell*0.4"]
+
+  - say: "Hé! Mag ik je iets vragen?"
+    stem: noor
+    set: pad3
+    light: romantic
+    chars:
+      noor: {pos: [0, 0.2], pose: idle, expr: smile}
+    talk: {who: noor, mouth: open}
+    cam: {target: noor, frame: bust, yaw: 0}
+    move: push
+
+  - say: "Dit is het. Dit is HET."
+    set: pad3
+    light: romantic
+    chars:
+      jij: {pos: [0, 0.2], pose: fists, expr: love}
+    cam: {target: jij, frame: face, yaw: 0}
+    move: push
+    sfx: ["thud*0.5@het", "thud*0.6@HET"]
+
+  - say: "Kun jij zaterdag..."
+    stem: noor
+    set: pad3
+    light: romantic
+    chars:
+      noor: {pos: [0, 0.2], pose: idle, expr: smile}
+    talk: {who: noor, mouth: open}
+    cam: {target: noor, frame: face, yaw: 0}
+    move: static
+
+  - say: "JA."
+    set: pad3
+    light: romantic
+    chars:
+      jij: {pos: [0, 0.2], pose: arms_up, expr: happy}
+    props:
+      - {type: speedlines, pos: [0, 1.0, 1.3]}
+    cam: {target: [0, 0.2, 1.35], dist: 2.6, pitch: 2, yaw: 0}
+    move: punch
+    sfx: ["juich*0.5"]
+
+  - say: "mijn dienst overnemen?"
+    stem: noor
+    set: pad3
+    light: warm
+    chars:
+      noor: {pos: [-0.42, 0.2], rot: 25, pose: handshake, expr: happy}
+      jij: {pos: [0.45, 0.2], rot: -10, pose: idle, expr: {eyes: wide, brows: worried, mouth: flat}}
+    talk: {who: noor, mouth: open}
+    cam: {target: [0, 0.2, 1.3], dist: 3.0, pitch: 3, yaw: 0}
+    move: static
+    sfx: ["scratch*0.8"]
+
+  - say: "Jij hebt ja gezegd."
+    set: pad3
+    light: warm
+    chars:
+      jij: {pos: [0, 0.2], pose: idle, expr: deadpan}
+    cam: {target: jij, frame: face, yaw: 0}
+    move: push
+
+  - say: "Zaterdag. Zeven uur 's ochtends."
+    set: kaal
+    light: night
+    props:
+      - {type: clock, pos: [-0.85, 1.2, 2.0], time: "07:00"}
+      - {type: blikkentoren, pos: [0.62, 0.7, 0], rijen: 6}
+    chars:
+      jij: {pos: [-0.3, 0.2], pose: hold, hold: {type: blik}, lean: 8, expr: {eyes: half, brows: worried, mouth: flat, bags: true}}
+    cam: {target: [0, 0.3, 1.25], dist: 3.5, pitch: 4, yaw: 0}
+    move: push
+    sfx: ["ring*0.4"]
+
+  - say: "Het is weer zover."
+    set: kaal
+    light: warm
+    props:
+      - {type: blikkentoren, pos: [0.8, 0.7, 0], rijen: 6}
+    chars:
+      jij: {pos: [-0.3, 0.2], pose: hold, hold: {type: blik}, expr: {eyes: half, brows: worried, mouth: flat, bags: true}}
+      oma: {pos: [0.4, 0.1], rot: -25, pose: point, expr: happy}
+    cam: {target: [0, 0.2, 1.25], dist: 3.0, pitch: 3, yaw: 0}
+    move: push

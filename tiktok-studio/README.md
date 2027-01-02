@@ -215,7 +215,7 @@ Props uit ep 26-29: `geldzak`, `stoplicht` (`aan`), `hoorn`, `telefoon` (`hoorn:
 `warmtepomp`, `robot` (`bol: true`), `schuur` (`kapot: true`). `gezinsauto` met `richting: true` = richtingaanwijzer aan; `burst` met `glow: 1.6` = gekleurd vuurwerk.
 Props uit ep 30-31: `kleurboek` (rechtop met de kaft; `open: true` = plat opengeslagen met `plaat: plaat_leeg|plaat_half|plaat_klaar|pip_leeg|pip_klaar|pip_fout`, `w`),
 `kleurplaat` (los vel, zelfde `plaat`), `stift` (`color`, `dop`; vasthouden aan tafel met `hold: {type: stift, scale: 1.5, at: [0, 0.06, -0.1]}`),
-`stiften` (`n`, `r`), `kartondoos` (`text`, `inhoud: telefoons|stiften`, `n`), `brein` (`aan: 1` = gloeiend plekje), `koekenpan` (`kleng: true` = strepen eromheen; geluid `pan`), `eiland`,
+`stiften` (`n`, `r`), `kartondoos` (`text`, `inhoud: telefoons|stiften`, `n`), `brein` (`aan: 1` = gloeiend plekje), `koekenpan` (`kleng: true` = strepen eromheen; geluid `pan`), `eiland`, `blik` (bonen), `blikkentoren` (`rijen`, `om: true` = omgevallen, `n`), `komkommers` (krat, `w`), `sleutelbos` (`n`), `broodtrommel` (`text`), set `type: winkel` (supermarkt met schappen; `bord`, `seed`, `wall`),
 `hersenscanner` (patiënt: `lie: true, rot: 180`, 0,22 vóór de scanner op hoogte 0.72). Bij een personage: `hoofdlamp: true`, `vlekken: true` (stift op de vingers).
 Plaatjes staan in `afleveringen/beelden/`; in de studio zet `plaatje()` ze op een vlak.
 Gezinsauto: `les: 1` (lesbord), `deuk: true`, `politie: 1` (strepen en zwaailicht). Prop `sterretje`: los naast de hand zetten met `pos`, dan zie je de vonken goed.

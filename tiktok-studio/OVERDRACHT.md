@@ -112,9 +112,9 @@ vooraf goedgekeurd te worden. De tools heten `creative_generate_speech`, `creati
 |---|---|---|
 | Verteller ep 4 (ex appen) | Daan – Energetic and natural | `SFlhmoT9q6x81D3fl3dp` |
 | Verteller ep 5-9 | Milan (rustige jonge gast) | `X47hgIK01mak7V68z9pH` |
-| Verteller ep 10-33 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
+| Verteller ep 10-36 (chagrijnig, vloekt echt; ep 21 op 1,1x en ep 22-24 op 1,12x versneld) | Rachid – Vibrant | `D2zDPjSHApQfRzJjaUCR` |
 | Oma (ook ep 20, 21, 27, 29 en 31) | Johanna | `F6nGuJbivpy6qJE45XFS` |
-| Vriendin, en de slimme bril (ep 29) | Noa | `94W4cf0CMSgymY1uoRiX` |
+| Vriendin, de slimme bril (ep 29), Noor (ep 35) | Noa | `94W4cf0CMSgymY1uoRiX` |
 | Scharrel Karin | Lieke – Bright and upbeat | `kZQ3IGqYUStQ8u1Y62s6` |
 | Ex (ep 4 en 32) | Roos | `7qdUFMklKPaaAVMsBTBt` |
 | Examinator Gerard, portier (ep 30) | John | `g02xX6ZwDQb1FkIzlRx9` |
@@ -122,7 +122,7 @@ vooraf goedgekeurd te worden. De tools heten `creative_generate_speech`, `creati
 | Moeder (ep 11, 12, 14-20, 24, 31) | Julia | `T1uvaoKN7LLhSt9tmJUv` |
 | Zusje (ep 11, 12, 15, 16, 19, 31) | Esmee | `TuUL8QNimlzrTWC5Op2c` |
 | Schoonvader (ep 13), agent (ep 27 en 30) | Jim – middelbare man | `rYT96nVOJgtLaRf1wBEJ` |
-| Vriend Bram (ep 14), overvaller (ep 26), beste vriend (ep 30) | Dex | `SpRzmdV0YTgetjcWNbpH` |
+| Vriend Bram (ep 14), overvaller (ep 26), beste vriend (ep 30), Kevin (ep 35, 36) | Dex | `SpRzmdV0YTgetjcWNbpH` |
 | Dronken gast bij het urinoir (ep 14) | Marvin | `XWw6BayktH5jsnELw9Bc` |
 | Trump (ep 21 en 28), een Nederlandse stem, geen imitatie | Don – Close by & Very enthusiastic | `tAa3p5Wz62k1uTXVrItB` |
 | Elon Musk (ep 23), een Nederlandse stem, geen imitatie | Sebastiaan – Clever, Youthful and Sharp | `vzp1VWf0thhcmt2UXGOY` |
@@ -356,6 +356,8 @@ Zoek nieuwe stemmen met `creative_list_voices`. Gebruik een voice_id nooit uit j
 | 32 | `32_ex_0001` | "Je ex appen om 00:01" (op verzoek): opent met "Dag mensen die dit zien! NIET doorscrollen! Want anders ga jij je ex appen." Je appje gaat naar de familie-app, oma appt je ex ("Hij mist je, meid!") en ze gaan samen lunchen. Bij het typen staat bovenaan al "Familie" (grapje voor oplettende kijkers). Feit: hersenscan bij liefdesverdriet (Fisher e.a., 2010) (Rachid 1,18x, Ridge, Julia, Johanna, Roos) | klaar, post wo 30 dec rond 17:30 |
 | 33 | `33_tijdzones` | "Nieuwjaar in elke tijdzone met je vader": hij telt om 11:00 al af (Kiritimati), slaat op pannen omdat vuurwerk niet mag, 14:00 Australië, 16:00 Japan, 21:00 Dubai (valt in slaap bij "twee"). Om 00:00 slaapt iedereen, jij viert het met de hond. 06:00: "NEW YORK!" (Rachid 1,14x, Ridge, Johanna, Julia) | klaar, post do 31 dec rond 20:30 |
 | 34 | `realistisch/maak_r8.py` | "Je vader koopt een 'praktische' auto" (Audi R8): eerste **hyperrealistische** video, op verzoek van de gebruiker, met AI-foto's en dieptecamera in plaats van Blender. Zie `realistisch/LEESMIJ.md`. (Rachid 1,19x) | klaar, post za 2 jan 12:30 |
+| 35 | `35_vakkenvuller` | "Verliefd op je collega bij de supermarkt": jij en Noor zijn **allebei 17** (nooit veranderen). Je zegt alleen "Bonen", loopt achteruit in een toren van tweehonderd blikken, Kevin roept "Romeo" om, een oma ziet dat je verliefd bent. Noor vraagt je iets: je zegt ja voordat de zin af is, en neemt zaterdag haar dienst over. Feit: minimumjeugdloon per 1 jan 2027 voor 17 jaar € 7,65 ([SRA](https://www.sra.nl/nieuws/004501/2026/11/minimumuurloon-per-2027-naar-15-29), [Maxius](https://maxius.nl/arbeidsrecht/minimumloon)) (Rachid 1,2x, Noa, Dex, Johanna) | klaar, post zo 3 jan 12:30 |
+| 36 | `36_leidinggevende` | "Je leidinggevende is 18": Kevin is sinds dinsdag leidinggevende, 24 sleutels waarvan er één past, functioneringsgesprek bij de komkommers, een kleurplaat op zijn klembord, en dan komt zijn moeder met zijn broodtrommel. Zelfde winkel en zelfde Kevin als ep 35. Feit: 18 jaar € 9,56, 17 jaar € 7,65, verschil € 1,91. Kevin niet blond met rode das maken: dan lijkt hij op Trump (Rachid 1,19x, Dex, Esmee, Julia) | klaar, post ma 4 jan rond 17:30 |
 
 **Eigen kleurboek van de gebruiker:** "Bookberry Lane, knus kleurboek voor volwassenen en tieners", ISBN 9789465547381,
 € 16,99, 50 platen. Te koop bij [Brave New Books](https://shop.bravenewbooks.nl/nl-NL/book/22101975/bookberry-lane/PB) en
@@ -386,8 +388,10 @@ De postdata staan in `GROEIPLAN.md`. Vraag de gebruiker welke al online staan vo
 | do 31 dec rond 20:30 | ep 33 Nieuwjaar in elke tijdzone |
 | vr 1 jan 12:30 | ep 31 Je vader verbiedt alle telefoons |
 | za 2 jan 12:30 | ep 34 Audi R8 (hyperrealistisch) |
+| zo 3 jan 12:30 | ep 35 Verliefd op je collega |
+| ma 4 jan rond 17:30 | ep 36 Je leidinggevende is 18 |
 
-Verder is er na 2 jan nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
+Verder is er na 4 jan nog niets gemaakt. Ideeën staan in §8 en in `GROEIPLAN.md`.
 
 ## 7. Advies dat al gegeven is (blijf daarbij)
 

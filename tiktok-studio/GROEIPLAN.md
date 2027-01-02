@@ -87,6 +87,9 @@ Bijgewerkt op woensdag 23 december (avond). Alles hieronder staat al online, beh
 | **do 31 dec, 12:30** | Legendarisch (`14_legendarisch`, versie 3): "Het is weer zover." Oud en nieuw met je vrienden. Bram belooft dat het legendarisch wordt (vorig jaar lag hij om tien uur in de bosjes). Je moeder: "Doe je wel een jas aan?" Nee. Overhemd, min vijf, zestig euro voor een loods, muntjes, om twaalf uur sta je bij het urinoir met een dronken gast die wil knuffelen, en Bram zoent jouw crush. Thuis: Bram post een story met jou en die gast op de achtergrond. Tweeduizend views. Eén ervan: je moeder. "En? Was het leuk?" Post op oudejaarsdag rond de lunch, als iedereen zijn avond plant | **klaar, als enige nog niet online** |
 | **do 31 dec, rond 20:30** | Nieuwjaar in elke tijdzone (`33_tijdzones`, 45 s): je vader telt vanaf 11:00 elk uur af en haalt zelf 12 uur niet. | klaar |
 | **vr 1 jan, 12:30** | Je vader verbiedt alle telefoons (`31_telefoonverbod`, 45 s): goed voornemen, iedereen raakt verslaafd aan een kleurboek. Met lichte promo. | klaar |
+| **za 2 jan, 12:30** | Je vader koopt een praktische auto (Audi R8, hyperrealistisch, `realistisch/`) | klaar |
+| **zo 3 jan, 12:30** | Verliefd op je collega bij de supermarkt (`35_vakkenvuller`, 44 s) | klaar |
+| **ma 4 jan, rond 17:30** | Je leidinggevende is 18 (`36_leidinggevende`, 44 s) | klaar |
 
 Bij ep 30 en 31: naast het AI-label ook "Reclame-inhoud, je eigen merk" aanzetten, en de link naar het boek in de bio.
 
