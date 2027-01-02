@@ -13,7 +13,7 @@ music: sneaky
 music_db: -21
 cover: {shot: 0, variant: 0, text: "Je leidinggevende\nis 18", y: 0.7}
 post: |
-  Tag jouw Kevin. Hij is vast weer te laat met zien dat hij getagd is. 🔑👑
+  Tag jouw Kevin. Hij ziet het zo, tussen twee FUNCTIONERINGSGESPREKKEN door. 🔑👑
   #leidinggevende #bijbaan #supermarkt #werk #herkenbaar #fyp
 
 cast:
@@ -36,12 +36,12 @@ shots:
     light: warm
     props:
       - {type: kruk, pos: [0, 0.35, 0], h: 0.5}
-      - {type: sleutelbos, pos: [0.66, 0.0, 2.1], scale: 2.0}
+      - {type: sleutelbos, pos: [0.77, 0.16, 2.2], scale: 1.6}
     chars:
-      kevin: {pos: [0, 0.35, 0.52], pose: hold_up, expr: smug}
+      kevin: {pos: [0, 0.35, 0.52], pose: {L: [10, 140, 10], R: [-10, 30, 100]}, expr: smug}
       jij: {pos: [-0.66, 0.1], rot: 28, pose: idle, expr: side_eye}
-      zusje: {pos: [0.72, 0.1], rot: -25, pose: cross, expr: deadpan}
-    cam: {target: [0, 0.2, 1.35], dist: 4.4, pitch: -2, yaw: 0}
+      zusje: {pos: [0.72, -0.1], rot: -25, pose: cross, expr: deadpan}
+    cam: {target: [0.06, 0.2, 1.35], dist: 4.4, pitch: -2, yaw: 0}
     move: punch
     sfx: ["bell*0.6", "juich*0.35"]
 
@@ -124,7 +124,7 @@ shots:
     sfx: ["scratch*0.6"]
 
   - say: "Functioneringsgesprek. Bij de KOMKOMMERS."
-    aanloop: 0.45
+    aanloop: 0.76
     set: groente
     light: warm
     props: &komkom
