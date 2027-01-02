@@ -36,9 +36,9 @@ shots:
     light: warm
     props:
       - {type: kruk, pos: [0, 0.35, 0], h: 0.5}
-      - {type: sleutelbos, pos: [0.62, -0.02, 2.1], scale: 2.0}
+      - {type: sleutelbos, pos: [0.66, 0.0, 2.1], scale: 2.0}
     chars:
-      kevin: {pos: [0, 0.35, 0.52], pose: {L: [-10, 30, 100], R: [95, 20, 20]}, expr: smug}
+      kevin: {pos: [0, 0.35, 0.52], pose: hold_up, expr: smug}
       jij: {pos: [-0.66, 0.1], rot: 28, pose: idle, expr: side_eye}
       zusje: {pos: [0.72, 0.1], rot: -25, pose: cross, expr: deadpan}
     cam: {target: [0, 0.2, 1.35], dist: 4.4, pitch: -2, yaw: 0}
@@ -55,10 +55,6 @@ shots:
     then:
       - at: DINSDAG
         cam: {target: [0, 0.2, 1.1], dist: 3.3, pitch: -4, yaw: 0}
-    pop: "SINDS DINSDAG"
-    pop_at: DINSDAG
-    pop_size: 120
-    pop_y: 0.12
     sfx: ["thud*0.6@DINSDAG"]
 
   - say: "Hij heeft een sleutelbos met vierentwintig sleutels. Er past er ÉÉN."
@@ -128,6 +124,7 @@ shots:
     sfx: ["scratch*0.6"]
 
   - say: "Functioneringsgesprek. Bij de KOMKOMMERS."
+    aanloop: 0.45
     set: groente
     light: warm
     props: &komkom

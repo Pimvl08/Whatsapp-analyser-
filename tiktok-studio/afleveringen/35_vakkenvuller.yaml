@@ -8,7 +8,7 @@ stemmen:
   kevin: stemmen/35_vakkenvuller/kevin.mp3           # Dex, door de omroep
   oma: stemmen/35_vakkenvuller/oma.mp3               # Johanna
 max_stilte: 0.17
-hook_seconds: 5
+hook_seconds: 3.1
 music: sneaky
 music_db: -21
 cover: {shot: 0, variant: 0, text: "Je crush werkt\nbij de supermarkt", y: 0.7}
